@@ -1,0 +1,274 @@
+{
+  "chapter": "introduction",
+  "title": "Introduction: when the rules argue",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 16; guesses: every legal move at depth 16",
+  "sources": {
+    "idea": "Rules in conflict (the course's theme), in our own words.",
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/6BrnKP49",
+        "note": "Lichess database, January 2015 (CC0), blitz, 1500 v 1524; 7.Nf3 is the move played"
+      },
+      {
+        "line": 2,
+        "source": "set up by us: the same game with 7.Qb3, Stockfish's choice"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "introduction/1",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 34,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "coach",
+          "score": -39,
+          "best": "e5",
+          "bestScore": -28
+        },
+        {
+          "san": "c4",
+          "uci": "c2c4",
+          "by": "coach",
+          "score": -14,
+          "best": "d4",
+          "bestScore": 43
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "coach",
+          "score": -60,
+          "best": "d5",
+          "bestScore": 7
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 24,
+          "best": "e5",
+          "bestScore": 50
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "coach",
+          "score": -27,
+          "best": "d5",
+          "bestScore": -29
+        },
+        {
+          "san": "cxd5",
+          "uci": "c4d5",
+          "by": "coach",
+          "score": 23,
+          "best": "e5",
+          "bestScore": 28
+        },
+        {
+          "san": "exd5",
+          "uci": "e6d5",
+          "by": "coach",
+          "score": -33,
+          "best": "exd5",
+          "bestScore": -32
+        },
+        {
+          "san": "exd5",
+          "uci": "e4d5",
+          "by": "coach",
+          "score": -9,
+          "best": "e5",
+          "bestScore": 36
+        },
+        {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "by": "coach",
+          "score": 0,
+          "best": "Nxd5",
+          "bestScore": 4
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 0,
+          "best": "Nf3",
+          "bestScore": -8
+        },
+        {
+          "san": "Be6",
+          "uci": "c8e6",
+          "by": "coach",
+          "score": -13,
+          "best": "Nb6",
+          "bestScore": 12
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": -563,
+          "best": "Qb3",
+          "bestScore": 3
+        },
+        {
+          "san": "Nxc3",
+          "uci": "d5c3",
+          "by": "coach",
+          "score": 583,
+          "best": "Nxc3",
+          "bestScore": 566
+        },
+        {
+          "san": "bxc3",
+          "uci": "b2c3",
+          "by": "coach",
+          "score": -664,
+          "best": "Qb3",
+          "bestScore": -587
+        },
+        {
+          "san": "Bxc4",
+          "uci": "e6c4",
+          "by": "coach",
+          "score": 675,
+          "best": "Bxc4",
+          "bestScore": 651
+        }
+      ]
+    },
+    {
+      "line": "introduction/2",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 34,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "coach",
+          "score": -39,
+          "best": "e5",
+          "bestScore": -28
+        },
+        {
+          "san": "c4",
+          "uci": "c2c4",
+          "by": "coach",
+          "score": -14,
+          "best": "d4",
+          "bestScore": 43
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "coach",
+          "score": -60,
+          "best": "d5",
+          "bestScore": 7
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 24,
+          "best": "e5",
+          "bestScore": 50
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "coach",
+          "score": -27,
+          "best": "d5",
+          "bestScore": -29
+        },
+        {
+          "san": "cxd5",
+          "uci": "c4d5",
+          "by": "coach",
+          "score": 23,
+          "best": "e5",
+          "bestScore": 28
+        },
+        {
+          "san": "exd5",
+          "uci": "e6d5",
+          "by": "coach",
+          "score": -33,
+          "best": "exd5",
+          "bestScore": -32
+        },
+        {
+          "san": "exd5",
+          "uci": "e4d5",
+          "by": "coach",
+          "score": -9,
+          "best": "e5",
+          "bestScore": 36
+        },
+        {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "by": "coach",
+          "score": 0,
+          "best": "Nxd5",
+          "bestScore": 4
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 0,
+          "best": "Nf3",
+          "bestScore": -8
+        },
+        {
+          "san": "Be6",
+          "uci": "c8e6",
+          "by": "coach",
+          "score": -13,
+          "best": "Nb6",
+          "bestScore": 12
+        },
+        {
+          "san": "Qb3",
+          "uci": "d1b3",
+          "by": "coach",
+          "score": 0,
+          "best": "Qb3",
+          "bestScore": 5
+        },
+        {
+          "san": "Qe7",
+          "uci": "d8e7",
+          "by": "coach",
+          "score": 3,
+          "best": "Nb4",
+          "bestScore": 0
+        }
+      ]
+    }
+  ]
+}

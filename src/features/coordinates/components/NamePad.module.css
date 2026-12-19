@@ -1,0 +1,45 @@
+.pad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* With a mouse and keyboard, typing the square (NameInput) is quicker than two clicks. */
+@media (pointer: fine) {
+  .pad {
+    display: none;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.key {
+  padding: 10px 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: 700 1.1rem var(--font-mono);
+  transition: background-color 120ms var(--ease-out);
+}
+
+.key:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+}
+
+.key:disabled {
+  opacity: 0.4;
+}
+
+.selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.selected:hover:not(:disabled) {
+  background: var(--color-accent);
+}

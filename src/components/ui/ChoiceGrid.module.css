@@ -1,0 +1,97 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-2);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  transition:
+    border-color 120ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-1px);
+}
+
+.checked {
+  border-color: var(--color-accent);
+}
+
+.checked .name {
+  color: var(--color-accent);
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Dense: small square pictures with a one-line name. */
+.dense .grid {
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+}
+
+.dense .card {
+  gap: 3px;
+  min-width: 0;
+  padding: 3px 3px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.dense .name {
+  width: 100%;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Compact: a small preview beside the name, for a few choices with icons. */
+.compact .grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.compact .card {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.compact .preview {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: auto;
+  aspect-ratio: auto;
+}

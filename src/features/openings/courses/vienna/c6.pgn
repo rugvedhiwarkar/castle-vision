@@ -1,0 +1,31 @@
+[Event "The Vienna Game: 2...c6"]
+[Annotator "Castle Vision"]
+
+{Pawn to c6 prepares pawn to d5, but it takes the c6 square from my knight. Against it, you push your d-pawn to d4
+at once. If I take, your queen takes back, and no knight of mine can chase it.} {Many of my replies here are
+mistakes, and you can punish them quickly.}
+1. e4 {Start with your king's pawn.} e5 2. Nc3 {Knight to c3.} c6 {I play pawn to c6, preparing pawn to d5. About one
+player in twenty-two does this.} 3. d4 {[%cal Rd4e5] Push your d-pawn and hit my e5 pawn.} {Pawn to d4. You're
+clearly better.} exd4 {I take. Almost half of players do this.} (3... d6 {I guard e5 with my d-pawn. One player in
+ten does this.} 4. f4 {[%cal Rf4e5] Push your f-pawn too, and hit e5 again. You have a small edge.}) (3... Bb4 {I pin
+your knight. About one player in twelve does this.} 4. dxe5 {[%ask My e5 pawn has no guard. Take it.] Pawn takes e5.
+You're a pawn up, and the computer says you're winning.}) (3... Bd6 {I guard e5 with my bishop. About one player in
+twelve does this. It blocks my d-pawn.} 4. Nf3 {[%cal Rf3e5,Rd4e5] Develop your knight. Now two of your pieces hit
+e5, and my bishop is in the way of my d-pawn. The computer says you're winning.}) (3... Qf6 {I guard e5 with my
+queen. About one player in fourteen does this.} 4. Nf3 {Develop your knight and hit e5 again. Next, your bishop can
+chase my queen from g5. The computer says you're winning.}) (3... f6 {I guard e5 with my f-pawn. About one player in
+fifteen does this. It's a mistake: it opens my king.} 4. dxe5 {Take on e5.} fxe5 {I take back. Most players do
+this.} 5. Qh5+ {[%ask My king is open. Find the check.] Queen to h5, check. If I block with pawn to g6, your queen
+takes e5 with check, and then my rook on h8. You're winning.}) (3... d5 {I hit your e4 pawn with my d-pawn. About one
+player in twenty-two does this.} 4. dxe5 {Take on e5 first. You're a pawn up and clearly better.}) (3... Qe7 {I guard
+e5 with my queen. About one player in twenty-four does this.} 4. dxe5 {Take on e5.} Qxe5 {I take back. Almost all
+players do this.} 5. Nf3 {[%cal Rf3e5] Develop your knight with an attack on my queen. You're clearly better.}) 4.
+Qxd4 {[%cal Bd4g7] Take back with your queen. My pawn on c6 has taken that square from my knight, so nothing chases
+your queen away.} {Queen takes d4. You're clearly better.} Nf6 {I develop my knight. About a quarter of players do
+this.} (4... d6 {I play pawn to d6. About one player in six does this.} 5. Bf4 {[%cal Rf4d6] Develop your bishop to
+f4. It hits my d6 pawn. The computer says you're winning.}) (4... Qf6 {I offer a queen trade. About one player in
+seven does this.} 5. e5 {[%ask Don't trade. Kick my queen with a pawn.] Pawn to e5. It hits my queen, and you're
+clearly better.}) (4... c5 {I hit your queen with my c-pawn. About one player in eight does this.} 5. Qe5+ {[%ask
+Your queen has a square where it gives check. Find it.] Queen to e5, check. If my queen blocks on e7, trade queens.
+The computer says you're winning.}) 5. e5 {[%cal Re5f6] Push your e-pawn and kick my knight. The computer says you're
+winning.} *

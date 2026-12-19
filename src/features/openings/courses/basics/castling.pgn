@@ -1,0 +1,21 @@
+[Event "First Moves: Castling"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1"]
+
+{Castling is the only move in which two pieces move at once: the king and a rook. The king moves two squares
+towards the rook, and the rook jumps over to the square beside it.} {It does two jobs in one move. Your king hides
+in the corner, behind its pawns, and your rook comes towards the middle, where it's useful.} 1. O-O {Castle
+kingside: move your king two squares, to g1. The rook comes to f1 by itself.} O-O-O {[%cal Ye8c8,Ya8d8] I castle
+the other way, queenside: my king goes to c8 and my rook to d8. That's the long castle.}
+
+[Event "First Moves: Castling, the rules"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3k2r/pppppppp/8/8/1b6/8/PPP2PPP/R3K2R w KQkq - 0 1"]
+
+{You may not castle if the king or that rook has already moved, even once, or if anything stands between them.}
+{And the king may not castle while it's in check, nor pass over or land on a square that's attacked. The rook
+doesn't matter: only the king's squares count.} {[%cal Rb4e1] Here my bishop on b4 gives check. No castling now.}
+1. c3 {So block the check first: pawn from c2 to c3.} Bd6 {My bishop goes back.} 2. O-O {[%ask Now you can castle.
+Castle kingside.] King to g1, rook to f1. Your king is safe.}

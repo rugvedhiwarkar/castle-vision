@@ -1,0 +1,15 @@
+.card {
+  composes: glass from global;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}

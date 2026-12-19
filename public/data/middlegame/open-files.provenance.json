@@ -1,0 +1,84 @@
+{
+  "set": "open-files",
+  "title": "Open files and the seventh rank",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "open-files-2YEGreYa-56",
+      "source": "https://lichess.org/2YEGreYa",
+      "idea": "open-file",
+      "position": "6nr/2p2k2/6n1/p2Nb1B1/4R2p/P1N2b2/1PP5/1K5R w - - 1 29"
+    },
+    {
+      "id": "open-files-602MDfZv-54",
+      "source": "https://lichess.org/602MDfZv",
+      "idea": "seventh-rank",
+      "position": "3rr1k1/1q4pp/1p2pp2/p2pB3/4n1Q1/7P/PP3PP1/2R1R1K1 w - - 0 28"
+    },
+    {
+      "id": "open-files-I9iDcB2k-53",
+      "source": "https://lichess.org/I9iDcB2k",
+      "idea": "seventh-rank",
+      "position": "b2r2k1/6b1/1p1q1nQp/1Pp5/2P4N/2N3P1/5P1P/4R1K1 b - - 0 27"
+    },
+    {
+      "id": "open-files-gKtgDUBk-39",
+      "source": "https://lichess.org/gKtgDUBk",
+      "idea": "open-file",
+      "position": "2r2rk1/Qpqn1pp1/4p2p/1P1p4/N2P4/P3P3/2P2PPP/R4RK1 b - - 0 20"
+    },
+    {
+      "id": "open-files-favFa8qO-41",
+      "source": "https://lichess.org/favFa8qO",
+      "idea": "open-file",
+      "position": "r1bq1k2/ppp2r1p/8/nP6/2PpQ3/P7/1R3PPP/1NB1KB1R b K - 0 21"
+    },
+    {
+      "id": "open-files-Db7SfuKJ-47",
+      "source": "https://lichess.org/Db7SfuKJ",
+      "idea": "open-file",
+      "position": "r3k3/5p2/2pp1q1r/pp2p1b1/4P1Q1/3P1P2/PPP4P/1K1R2R1 b q - 3 24"
+    },
+    {
+      "id": "open-files-HOATkVPr-37",
+      "source": "https://lichess.org/HOATkVPr",
+      "idea": "open-file",
+      "position": "2k3r1/Qpp4p/3rqp1b/8/3P4/P1N2N1P/1P3PP1/R5K1 b - - 0 19"
+    },
+    {
+      "id": "open-files-fRyODVKI-21",
+      "source": "https://lichess.org/fRyODVKI",
+      "idea": "open-file",
+      "position": "rnbqk2r/1p5p/p2bpnNQ/3p4/3P4/8/PP1B1PPP/RN2KB1R b KQkq - 2 11"
+    },
+    {
+      "id": "open-files-7tYrB3zp-41",
+      "source": "https://lichess.org/7tYrB3zp",
+      "idea": "open-file",
+      "position": "r2k2r1/1p2b2B/2n2p2/p1p5/7P/2P1BP2/P1P2P2/R4R1K b - - 0 21"
+    },
+    {
+      "id": "open-files-giynaFDE-42",
+      "source": "https://lichess.org/giynaFDE",
+      "idea": "open-file",
+      "position": "r3k2r/2q2p2/1p1p4/p1pPpPnp/P1P1n3/6RP/1P2BPP1/3Q1RK1 w kq - 2 22"
+    },
+    {
+      "id": "open-files-diHDAb4S-48",
+      "source": "https://lichess.org/diHDAb4S",
+      "idea": "open-file",
+      "position": "r3kb1r/p1p1p1pp/5p2/2N5/1pPNP3/1P3P1b/PQKP2q1/R6R w kq - 6 25"
+    },
+    {
+      "id": "open-files-ArEmWwef-27",
+      "source": "https://lichess.org/ArEmWwef",
+      "idea": "open-file",
+      "position": "r2q1rk1/pN1bn2p/8/4p1p1/1QPp4/8/PP2PPPP/R3KB1R b KQ - 0 14"
+    }
+  ]
+}

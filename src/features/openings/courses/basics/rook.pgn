@@ -1,0 +1,24 @@
+[Event "First Moves: The rook"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/8/8/R6K w - - 0 1"]
+
+{The rook moves in straight lines: up and down a file, or along a rank, as many squares as it likes.}
+{[%cal Ga1a7,Ga1g1] From a1 your rook can go anywhere up the a-file, or along the first rank.} {You'll see a king
+in each corner. Every chess position has both kings, so they're always there; you'll meet the king properly in
+chapter 6. For now, just move your rook. I'll move my king in between, because we take turns.} 1. Ra7 {[%ask Move
+your rook up to a7.] Straight up the file to a7.} Kg8 {My turn: I step my king aside.} 2. Rc7 {[%ask Now slide it
+along the rank to c7.] Along the seventh rank to c7.} Kf8 {I move again.} 3. Rc2 {[%ask Down the c-file to c2.]
+Down to c2. Any distance, in a straight line.} Kg8 {Your rook can reach any square on the board in two moves at
+most.}
+
+[Event "First Moves: The rook, blocked and capturing"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/p7/8/P7/8/R6K w - - 0 1"]
+
+{[%csl Ba3] A rook can't jump. Your own pawn on a3 blocks the a-file, so your rook can't go past it.} {But it can
+take one of my pieces. It lands on that piece's square, and my piece leaves the board. Every piece captures that
+way, except the pawn, which has its own way.} 1. Rb1 {First, go round your pawn: rook to b1.} Kg8 {I wait.}
+2. Rb5 {Now up the b-file to b5.} Kf8 3. Rxa5 {[%ask Now take my pawn on a5.] Captured! Your rook stands on a5,
+and my pawn is gone.}

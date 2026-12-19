@@ -1,0 +1,106 @@
+{
+  "set": "adv-move-orders",
+  "title": "Move orders and transpositions",
+  "exercises": [
+    {
+      "id": "adv-move-orders-3xrrEw8o-19",
+      "moves": "e4 c5 Bc4 Nc6 Nf3 g6 h4 Bg7 d3 Nf6 h5 Nxh5 Rxh5 gxh5 Ng5 Ne5 Qxh5 e6 f4",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3xrrEw8o"
+      },
+      "note": "Sicilian Defense: Bowdler Attack (B20); played Nxc4 (-9999), best h6 (208)"
+    },
+    {
+      "id": "adv-move-orders-q4uA89kG-23",
+      "moves": "d4 e6 e4 c5 d5 exd5 exd5 Nf6 c4 Qb6 Bg5 Be7 Qe2 Qd6 Nc3 O-O Nb5 Qb6 Qxe7 Re8 Bxf6 Rxe7+ Bxe7",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/q4uA89kG"
+      },
+      "note": "Franco-Benoni Defense (A43); played Qa5+ (-382), best a6 (0)"
+    },
+    {
+      "id": "adv-move-orders-MmKMiHHc-24",
+      "moves": "d4 d5 Bg5 f6 Bh4 Nc6 e3 e5 c3 exd4 cxd4 Bd7 Bb5 Qe7 Nf3 a6 Ba4 Qb4+ Nbd2 g5 Bxg5 fxg5 Nxg5 h6",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/MmKMiHHc"
+      },
+      "note": "Queen's Pawn Game: Levitsky Attack (D00); played Nf3 (-314), best a3 (-58)"
+    },
+    {
+      "id": "adv-move-orders-8KC5Xzqh-21",
+      "moves": "e4 e5 Bc4 Bc5 Qh5 Qf6 Nf3 Nc6 c3 g6 Qg5 d6 b4 Bb6 a4 a6 a5 Ba7 Bd5 Bd7 O-O",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8KC5Xzqh"
+      },
+      "note": "Bishop's Opening: Boi Variation (C20); played O-O-O (-107), best h6 (30)"
+    },
+    {
+      "id": "adv-move-orders-8lSuio2y-18",
+      "moves": "e4 e5 Nf3 d6 Bc4 Be7 O-O Bg4 c3 a6 d4 exd4 cxd4 b5 Bb3 Nf6 Re1 O-O",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8lSuio2y"
+      },
+      "note": "Philidor Defense #4 (C41); played Bf4 (28), best h3 (154)"
+    },
+    {
+      "id": "adv-move-orders-fQTsywxT-21",
+      "moves": "e4 d6 Nf3 Nf6 Nc3 g6 d4 Bg7 Be3 O-O h3 e5 d5 c6 Bg5 cxd5 Nxd5 Nbd7 Qd2 Re8 h4",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fQTsywxT"
+      },
+      "note": "Pirc Defense: Classical Variation (B08); played Nc5 (-110), best h6 (13)"
+    },
+    {
+      "id": "adv-move-orders-k7gN8Arg-23",
+      "moves": "e4 c5 Nc3 Nc6 Bc4 g6 Nf3 Bg7 O-O e6 d3 Nge7 Re1 O-O Bg5 d5 exd5 exd5 Bxd5 Qd7 Bxc6 Nxc6 h3",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/k7gN8Arg"
+      },
+      "note": "Sicilian Defense: Closed Variation, Traditional (B25); played Qc7 (-196), best h6 (-79)"
+    },
+    {
+      "id": "adv-move-orders-TUKzLOJI-22",
+      "moves": "e4 e5 f4 exf4 Nf3 d6 Bc4 Be7 d4 Nc6 Bxf4 Bg4 c3 Nf6 Bd3 d5 e5 Nh5 Be3 O-O O-O f5",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/TUKzLOJI"
+      },
+      "note": "King's Gambit Accepted, Fischer Defense (C34); played exf6 (32), best h3 (144)"
+    },
+    {
+      "id": "adv-move-orders-wq8tlbcQ-18",
+      "moves": "b3 Nf6 Bb2 d5 e3 Nc6 Qe2 e5 Nc3 Be6 O-O-O Be7 f4 exf4 exf4 O-O h3 Nb4",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/wq8tlbcQ"
+      },
+      "note": "Nimzo-Larsen Attack: Indian Variation (A01); played Kb1 (-188), best a3 (-79)"
+    },
+    {
+      "id": "adv-move-orders-fDmRYklo-14",
+      "moves": "f4 g6 e4 Bg7 d4 d6 Nf3 Nf6 Nc3 O-O Bd3 b6 Be3 Bg4",
+      "principles": ["move-order"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fDmRYklo"
+      },
+      "note": "Pirc Defense: Austrian Attack, Weiss Variation (B09); played Qd2 (88), best h3 (192)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[Event "Opening Principles: The weak f7 square, Scholar's mate"]
+[Annotator "Castle Vision"]
+
+{Part 3 is about danger. First, the weakest square on your side of the board: f7. At the start, only your king
+guards it. So it's the first target for an early attack. The rule: guard f7. And when you play White, it's f2.} {This
+time you play Black, and I'll try the most famous early attack of all, Scholar's mate. In real games at your level, a queen mate on
+f7 catches a player in about every ninety games.} 1. e4 e5 2. Qh5 {[%cal Yh5f7] Queen to h5. She attacks f7, and she
+also attacks your pawn on e5.} Nc6 {[%ask Guard your pawn on e5 with a developing move.] Knight to c6. It guards e5.}
+3. Bc4 {[%cal Yc4f7,Yh5f7] Bishop to c4. Now two pieces attack f7, and only your king guards it. I threaten queen
+takes f7, checkmate.} g6 {[%ask Block my queen's path to f7. A pawn can do it, and it attacks my queen.] Pawn to g6.
+It blocks the queen, and kicks her away.} 4. Qf3 {[%cal Yf3f7] My queen comes back to f3, aiming at f7 again.} Nf6
+{[%ask Block once more, with a piece this time.] Knight to f6. It blocks the queen's line, and develops. Never play
+knight to f6 while queen and bishop both see f7 and nothing blocks: that's the move that gets mated.} 5. Qb3 {[%cal
+Yb3f7] My queen moves a third time, to b3. She and the bishop aim at f7 from another side.} Nd4 {[%ask My queen has
+moved three times. Attack her with a developing move, and hit c2 as well.] Knight to d4! It attacks my queen and the
+pawn on c2.} 6. Bxf7+ {I take on f7 with check anyway.} Ke7 {King to e7: the only move, but a safe one.} 7. Qc4
+{My queen escapes to c4, and my bishop is still on f7.} b5 {[%ask My queen and bishop
+are both loose now. Attack the queen with a pawn.] Pawn to b5! My queen must run again, and then your king takes my
+bishop on f7. You'll be a piece up. That's how a defender punishes an early queen.}
+
+[Event "Opening Principles: The weak f7 square, the Fried Liver"]
+[Annotator "Castle Vision"]
+
+{Now a sharper attack on f7, with a knight. You play Black again.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 {Knight to f6: the
+Two Knights Defence.} 4. Ng5 {[%cal Yg5f7,Yc4f7] Knight to g5. My knight moves twice, but for a good reason: knight
+and bishop both attack f7.} d5 {[%ask Block my bishop's line to f7 with a pawn.] Pawn to d5. It blocks the bishop and
+fights for the centre.} 5. exd5 {I take.} Na5 {[%ask Don't take back with the knight on f6. Attack my bishop
+instead.] Knight to a5, attacking the bishop. If you take with knight takes d5, my knight takes f7! Your king must take
+it, my queen comes to f3 with check, and your king walks into the open. That's the famous Fried Liver attack.} 6.
+Bb5+ {Check.} c6 {Pawn to c6 blocks, and attacks my pawn and bishop.} 7. dxc6 bxc6 8. Be2 {My bishop goes back.} h6
+{[%ask My knight on g5 has moved twice. Chase it.] Pawn to h6.} 9. Nf3 e4 {[%ask Chase the knight again, with a centre
+pawn.] Pawn to e4!} 10. Ne5 {You're a pawn down, but every one of your moves gained time, and Stockfish even prefers your side a little. That's this gambit's idea: a pawn for time and space.}

@@ -1,0 +1,215 @@
+{
+  "chapter": "pawn-grabs",
+  "title": "Pawn grabs and poisoned pawns",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 16; guesses: every legal move at depth 16",
+  "sources": {
+    "idea": "Counting the time a pawn grab costs (in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "set up by us"
+      },
+      {
+        "line": 2,
+        "source": "set up by us (the coach's 3...b5 is the lesson's deliberate mistake)"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/39oeTq5Y",
+        "note": "Lichess database, January 2015 (CC0); 6.Nfd2 was played"
+      }
+    ],
+    "facts": [
+      "london-qb6"
+    ]
+  },
+  "lines": [
+    {
+      "line": "pawn-grabs/1",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "player",
+          "score": 22,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "coach",
+          "score": -23,
+          "best": "Nf6",
+          "bestScore": -17
+        },
+        {
+          "san": "Bf4",
+          "uci": "c1f4",
+          "by": "player",
+          "score": 13,
+          "best": "c4",
+          "bestScore": 25
+        },
+        {
+          "san": "c5",
+          "uci": "c7c5",
+          "by": "coach",
+          "score": -11,
+          "best": "c5",
+          "bestScore": -7
+        },
+        {
+          "san": "e3",
+          "uci": "e2e3",
+          "by": "player",
+          "score": 6,
+          "best": "Nc3",
+          "bestScore": 17
+        },
+        {
+          "san": "Qb6",
+          "uci": "d8b6",
+          "by": "coach",
+          "score": -68,
+          "best": "Nc6",
+          "bestScore": -3
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "player",
+          "score": 65,
+          "best": "Nc3",
+          "bestScore": 71
+        },
+        {
+          "san": "Qxb2",
+          "uci": "b6b2",
+          "by": "coach",
+          "score": -455,
+          "best": "e6",
+          "bestScore": -80
+        },
+        {
+          "san": "Nxd5",
+          "uci": "c3d5",
+          "by": "player",
+          "score": 519,
+          "best": "Nxd5",
+          "bestScore": 502
+        }
+      ]
+    },
+    {
+      "line": "pawn-grabs/2",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "player",
+          "score": 22,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "coach",
+          "score": -23,
+          "best": "Nf6",
+          "bestScore": -17
+        },
+        {
+          "san": "c4",
+          "uci": "c2c4",
+          "by": "player",
+          "score": 25,
+          "best": "c4",
+          "bestScore": 25
+        },
+        {
+          "san": "dxc4",
+          "uci": "d5c4",
+          "by": "coach",
+          "score": -34,
+          "best": "e6",
+          "bestScore": -26
+        },
+        {
+          "san": "e3",
+          "uci": "e2e3",
+          "by": "player",
+          "score": 36,
+          "best": "e3",
+          "bestScore": 34
+        },
+        {
+          "san": "b5",
+          "uci": "b7b5",
+          "by": "coach",
+          "score": -98,
+          "best": "e6",
+          "bestScore": -39
+        },
+        {
+          "san": "a4",
+          "uci": "a2a4",
+          "by": "player",
+          "score": 108,
+          "best": "a4",
+          "bestScore": 103
+        },
+        {
+          "san": "c6",
+          "uci": "c7c6",
+          "by": "coach",
+          "score": -216,
+          "best": "b4",
+          "bestScore": -113
+        },
+        {
+          "san": "axb5",
+          "uci": "a4b5",
+          "by": "player",
+          "score": 206,
+          "best": "axb5",
+          "bestScore": 204
+        },
+        {
+          "san": "cxb5",
+          "uci": "c6b5",
+          "by": "coach",
+          "score": -426,
+          "best": "e6",
+          "bestScore": -208
+        },
+        {
+          "san": "Qf3",
+          "uci": "d1f3",
+          "by": "player",
+          "score": 441,
+          "best": "Qf3",
+          "bestScore": 424
+        }
+      ]
+    },
+    {
+      "line": "pawn-grabs/3",
+      "start": "rnbqkbnr/pp3ppp/8/2p1P3/4p3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
+      "moves": [
+        {
+          "san": "Qxd8+",
+          "uci": "d1d8",
+          "by": "player",
+          "score": 301,
+          "best": "Qxd8+",
+          "bestScore": 346
+        }
+      ]
+    }
+  ]
+}

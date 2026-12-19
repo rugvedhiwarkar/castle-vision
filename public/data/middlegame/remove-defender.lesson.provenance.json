@@ -1,0 +1,135 @@
+{
+  "chapter": "remove-defender",
+  "title": "Removing the defender and overloaded pieces",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/IBqeB"
+      },
+      {
+        "source": "https://lichess.org/training/GW4aE"
+      },
+      {
+        "source": "https://lichess.org/training/w88iz"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "remove-defender/1",
+      "start": "2kr3r/pp2qN1p/2p1b3/3pPn1Q/8/3B3P/PP3PP1/3R1RK1 b - - 0 22",
+      "moves": [
+        {
+          "san": "Qxf7",
+          "uci": "e7f7",
+          "by": "coach",
+          "score": -355,
+          "best": "Ng7",
+          "bestScore": 353
+        },
+        {
+          "san": "Qxf7",
+          "uci": "h5f7",
+          "by": "player",
+          "score": 349,
+          "best": "Qxf7",
+          "bestScore": 374
+        },
+        {
+          "san": "Bxf7",
+          "uci": "e6f7",
+          "by": "coach",
+          "score": -383,
+          "best": "Bxf7",
+          "bestScore": -379
+        },
+        {
+          "san": "Bxf5+",
+          "uci": "d3f5",
+          "by": "player",
+          "score": 389,
+          "best": "Bxf5+",
+          "bestScore": 383
+        }
+      ]
+    },
+    {
+      "line": "remove-defender/2",
+      "start": "2r2rk1/3b1ppp/4pb2/p3N3/4Q3/PqP5/5PPP/B1R2RK1 b - - 6 21",
+      "moves": [
+        {
+          "san": "Qd5",
+          "uci": "b3d5",
+          "by": "coach",
+          "score": -566,
+          "best": "Bxe5",
+          "bestScore": 99
+        },
+        {
+          "san": "Qxd5",
+          "uci": "e4d5",
+          "by": "player",
+          "score": 564,
+          "best": "Qxd5",
+          "bestScore": 565
+        },
+        {
+          "san": "exd5",
+          "uci": "e6d5",
+          "by": "coach",
+          "score": -579,
+          "best": "exd5",
+          "bestScore": -585
+        },
+        {
+          "san": "Nxd7",
+          "uci": "e5d7",
+          "by": "player",
+          "score": 556,
+          "best": "Nxd7",
+          "bestScore": 578
+        }
+      ]
+    },
+    {
+      "line": "remove-defender/3",
+      "start": "r2q1rk1/ppp2ppp/2n5/3n4/2Bp3P/5NQ1/PPPN1PP1/3K3R b - - 0 12",
+      "moves": [
+        {
+          "san": "Qd6",
+          "uci": "d8d6",
+          "by": "coach",
+          "score": -467,
+          "best": "Nb6",
+          "bestScore": 375
+        },
+        {
+          "san": "Qxd6",
+          "uci": "g3d6",
+          "by": "player",
+          "score": 465,
+          "best": "Qxd6",
+          "bestScore": 467
+        },
+        {
+          "san": "cxd6",
+          "uci": "c7d6",
+          "by": "coach",
+          "score": -460,
+          "best": "cxd6",
+          "bestScore": -468
+        },
+        {
+          "san": "Bxd5",
+          "uci": "c4d5",
+          "by": "player",
+          "score": 461,
+          "best": "Bxd5",
+          "bestScore": 457
+        }
+      ]
+    }
+  ]
+}

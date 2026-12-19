@@ -1,0 +1,63 @@
+[Event "The Vienna Game: Model games against the other defences, the Grand Prix Attack"]
+[Site "https://lichess.org/zcknSMWn"]
+[Annotator "Castle Vision"]
+
+{Four real games from Lichess, January 2015, one for each of the main defences. White plays the course's set-up every
+time. I'll play both sides; just watch.} {First, the Sicilian. A blitz game between players rated about 1580 and 1740:
+the lower-rated player has White.} 1. e4 c5 2. Nc3 Nc6 3. f4 {Pawn to f4: the Grand Prix Attack, as in the chapter.} e6
+4. Nf3 d6 5. d4 {White opens the centre.} cxd4 6. Nxd4 Be7 7. Bb5 {[%cal Gb5c6] Bishop to b5 pins the knight on c6.}
+Bd7 8. Nf3 Nf6 9. e5 {Pawn to e5, with the f-pawn behind it. It kicks the knight.} Ng4 10. h3 {Pawn to h3 asks the
+knight to move again.} Qb6 {[%cal Yb6b2] Black's queen hits the pawn on b2, and leaves the knight on g4 to its fate.}
+11. hxg4 {White takes it. A piece up, and the h-file is open for the rook.} dxe5 12. Qe2 exf4 13. Bxf4 {Black has won
+a pawn back, but every White move develops a piece.} O-O-O 14. O-O-O {Both kings go queenside, and White's rook
+lands on the d-file at once.} f6 15. Rxd7 {Rook takes d7! A rook for a bishop, to open the way to e6.} Rxd7 16. Qxe6
+{[%cal Ge6c8] Queen takes e6, and pins the rook on d7 to Black's king.} Rd8 17. Rd1 {The other rook joins the attack on
+the pinned rook.} Nd4 {Black's knight attacks the queen.} 18. Bxd7+ {But the pinned rook falls first, with check.} Rxd7
+19. Qxb6 axb6 20. Nxd4 {The queens are off, and the knight on d4 falls too.} g5 21. Bg3 Bc5 22. Ne6 {Black resigned,
+two knights down.}
+
+[Event "The Vienna Game: Model games against the other defences, the weak f7 square"]
+[Site "https://lichess.org/ywfRhHJl"]
+[Annotator "Castle Vision"]
+
+{Next, the Scandinavian. A classical game between two players rated about 1750.} 1. e4 d5 2. exd5 Qxd5 3. Nc3 {Knight
+to c3 hits the queen, the course's move.} Qd8 {The queen goes all the way home.} 4. d4 c6 5. Nf3 h6 {A slow pawn move.}
+6. Bc4 {[%cal Gc4f7] Bishop to c4, aiming at f7.} Nf6 7. Ne5 {[%cal Ge5f7,Gc4f7] Knight to e5. Now the knight and the
+bishop both hit f7.} Nbd7 {Black develops the knight to d7, and takes away the king's last free square.} 8. Nxf7 {Knight
+takes f7, forking the queen and the rook. Look again, though: bishop takes f7 was checkmate. With the knight on d7,
+Black's king had nowhere to go.} Qc7 9. Nxh8 {The knight takes the rook.} b5 10. Bf7+ Kd8 11. O-O {White castles
+before the fight.} Nb6 12. d5 {Pawn to d5 opens lines towards Black's king.} cxd5 13. Nxd5 Nbxd5 14. Bxd5 Nxd5 15.
+Qxd5+ {The queen arrives with check.} Ke8 16. Qf7+ Kd8 17. Qxf8+ Kd7 18. Rd1+ {The rook joins in on the open d-file.}
+Kc6 19. Qf3+ Kb6 20. Qxa8 Bb7 21. Be3+ Ka6 22. Qxa7# {Checkmate. It began with a knight on e5 and the weak square
+on f7.}
+
+[Event "The Vienna Game: Model games against the other defences, the open h-file"]
+[Site "https://lichess.org/zvE35BaR"]
+[Annotator "Castle Vision"]
+
+{The French now. A classical game: White is rated about 1710, Black about 1830.} 1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5
+{Bishop to g5 pins the knight.} Be7 5. e5 Nfd7 6. h4 {[%cal Gh1h8] Pawn to h4: the course's pawn offer. If Black takes
+the bishop, the h-file opens for White's rook.} Bxg5 7. hxg5 {Pawn takes back, and the h-file is open.} Qxg5 8. Nh3
+{Knight to h3 hits the queen, as in the chapter.} Qe7 9. Nf4 {[%cal Gf4d5,Gf4e6] The knight heads for f4, where it hits
+d5 and e6.} a6 10. Qg4 {[%cal Gg4g7] The queen eyes g7.} g6 11. O-O-O {White castles queenside. The d-rook joins the
+centre, and the h-rook already stands on an open file.} Nc6 12. Qg3 b6 {A slow move. White strikes.} 13. Nfxd5 {Knight
+takes d5! A knight for two pawns, to open Black's king.} exd5 14. Nxd5 {[%cal Gd5e7,Gd5c7] The other knight takes d5,
+and hits the queen and c7.} Qd8 15. e6 {Pawn to e6 opens more lines, and hits the knight on d7.} O-O 16. exd7 Bxd7 17.
+Qf4 {[%cal Gf4c7] The queen hits c7.} f5 18. Nxc7 {Knight takes c7, and attacks the rook on a8.} Rc8 19. Bc4+ {The
+last piece comes out, with check.} Kh8 20. Rxh7+ {Rook takes h7! The h-file that opened on move seven decides the
+game.} Kxh7 21. Rh1+ Kg7 22. Qh6+ Kf6 23. Nd5+ Ke6 24. Qxg6+ Rf6 25. Nxf6+ Kd6 26. Ne8+ Ke7 27. Qf7# {Checkmate.
+White gave a knight and a rook, and the open h-file paid for both.}
+
+[Event "The Vienna Game: Model games against the other defences, the hidden attack"]
+[Site "https://lichess.org/NSkW450W"]
+[Annotator "Castle Vision"]
+
+{Last, the Pirc. A blitz game between players rated about 1920 and 1700.} 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 {The
+f-pawn again, as in the chapter: White builds a big centre.} Bg7 5. Nf3 O-O 6. e5 {Pawn to e5 kicks the knight.} Nfd7
+7. Bc4 {[%cal Gc4f7] Bishop to c4, aiming at f7.} Nb6 8. Bb3 c5 9. dxc5 dxc5 10. Qe2 {The queen stands behind the pawn
+on e5.} Bg4 11. Be3 c4 12. Bxc4 Nxc4 13. Qxc4 {White has won a pawn.} Bxf3 14. gxf3 e6 15. Ne4 {[%cal Ge4f6,Ge4d6] The
+knight comes to the centre, eyeing f6 and d6.} Nc6 16. Bc5 Qh4+ 17. Bf2 {The bishop blocks the check.} Qxf4 {Black
+grabs the pawn on f4. Look at the line from White's queen on c4 to f4.} 18. Nf6+ {[%cal Gc4f4] Knight to f6, check!
+The knight steps out of the line, and now White's queen attacks Black's queen. Black must deal with the check first.}
+Bxf6 19. Qxf4 {White wins the queen for a knight.} Bxe5 20. Qc1 Nd4 21. c3 Nxf3+ 22. Ke2 Rad8 23. Kxf3 {The king takes
+the knight itself.} f5 24. Qe3 {Black resigned. A queen up, White simply has to stay careful.}

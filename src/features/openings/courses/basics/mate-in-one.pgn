@@ -1,0 +1,29 @@
+[Event "First Moves: Mate in one"]
+[Annotator "Castle Vision"]
+
+{Checkmate ends the game, so it's worth more than any piece. In every position, look for it first, by trying
+every check you have.} {Remember Scholar's mate from the very first chapter? Now you play it. And then I'll show
+you how to stop it.} 1. e4 {[%ask Start with your e-pawn, two squares.] Pawn to e4.} e5 {I copy you.} 2. Bc4
+{[%ask Bring out the bishop that aims at f7.] Bishop to c4. It looks at f7, next to my king.} Nc6 3. Qh5 {[%ask
+Now the queen joins in: put her on h5, aiming at f7 too.] Queen to h5. Two pieces aim at f7, and only my king
+guards it.} Nf6 {My knight attacks your queen. A mistake: I didn't look at your threats.} 4. Qxf7# {[%ask Mate in
+one.] Queen takes f7, guarded by the bishop. Checkmate!} {To stop it, I should have played pawn to g6 or queen to
+e7, guarding f7 or blocking the queen. Look at threats, and this mate never happens to you.}
+
+[Event "First Moves: Mate in one, the back rank"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1"]
+
+{Here's the pattern you'll see most often. My king is boxed in by its own pawns.} 1. Rd8# {[%ask Mate in one.]
+Rook to d8, on the back rank. Checkmate.} {Your own king can fall for it too. Once the game calms down, many
+players give their king an escape square by pushing one of the pawns in front of it, a single step.}
+
+[Event "First Moves: Mate in one, the knight"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1"]
+
+{My king is in the corner, hemmed in by my own rook and pawns. Only a knight can reach it now, by jumping.}
+1. Nf7# {[%ask Mate in one.] Knight to f7. My own pieces box my king in, and nothing can take your knight. That's
+called a smothered mate.}

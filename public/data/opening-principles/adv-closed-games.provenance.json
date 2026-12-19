@@ -1,0 +1,92 @@
+{
+  "set": "adv-closed-games",
+  "title": "Closed and flank openings",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-closed-games-m9bKyNUZ-12",
+      "source": "https://lichess.org/m9bKyNUZ",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/p1p2ppp/4pn2/8/1ppPPP2/2N2N2/PP4PP/R1BQKB1R w KQkq - 0 7"
+    },
+    {
+      "id": "adv-closed-games-HyC3wMJK-10",
+      "source": "https://lichess.org/HyC3wMJK",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkbnr/ppp1pp1p/2np2pP/6P1/8/8/PPPPPP2/RNBQKBNR w KQkq - 1 6"
+    },
+    {
+      "id": "adv-closed-games-hFXW1bdO-12",
+      "source": "https://lichess.org/hFXW1bdO",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/pp3ppp/5n2/3p4/2pP4/2N3P1/PP2PPBP/R1BQK1NR w KQkq - 0 7"
+    },
+    {
+      "id": "adv-closed-games-edvaR5JH-12",
+      "source": "https://lichess.org/edvaR5JH",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn2kbnr/1pp1pppp/pq6/5b2/3P4/2N1P3/PP1B1PPP/R2QKBNR w KQkq - 4 7"
+    },
+    {
+      "id": "adv-closed-games-BYaGswZJ-11",
+      "source": "https://lichess.org/BYaGswZJ",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r2qkb1r/ppp1pppp/5n2/3pP1B1/6b1/2N5/PPP1PPPP/R2QKB1R b KQkq - 0 6"
+    },
+    {
+      "id": "adv-closed-games-tdRUSuAd-12",
+      "source": "https://lichess.org/tdRUSuAd",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r2qkbnr/ppp1pppp/6b1/4P3/3p2P1/7P/PPP1PP2/RNBQKB1R w KQkq - 0 7"
+    },
+    {
+      "id": "adv-closed-games-OvgaXGW9-10",
+      "source": "https://lichess.org/OvgaXGW9",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/ppp2ppp/8/3p4/3Pn3/2P1P3/PP4PP/RNBQKBNR w KQkq - 0 6"
+    },
+    {
+      "id": "adv-closed-games-GAZvxFEK-11",
+      "source": "https://lichess.org/GAZvxFEK",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/1pp1p1pp/p4p2/3p4/3PnB2/2NQ1N2/PPP1PPPP/R3KB1R b KQkq - 1 6"
+    },
+    {
+      "id": "adv-closed-games-HDgYVtdQ-11",
+      "source": "https://lichess.org/HDgYVtdQ",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkbnr/p3ppp1/2p4p/1p6/2pP3B/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 6"
+    },
+    {
+      "id": "adv-closed-games-37p4SUCA-13",
+      "source": "https://lichess.org/37p4SUCA",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnb1kbnr/pp3ppp/8/4p3/2p5/5N2/PP2PPPP/R1BNKB1R b KQkq - 0 7"
+    }
+  ]
+}

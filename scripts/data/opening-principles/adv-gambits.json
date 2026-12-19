@@ -1,0 +1,106 @@
+{
+  "set": "adv-gambits",
+  "title": "Gambits",
+  "exercises": [
+    {
+      "id": "adv-gambits-jruihXWo-5",
+      "moves": "e4 e5 f4 Nf6 Nc3",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/jruihXWo"
+      },
+      "note": "Vienna Game: Vienna Gambit (C28); played Bb4 (-336), best d5 (0)"
+    },
+    {
+      "id": "adv-gambits-sCGuvNOW-5",
+      "moves": "d4 d5 e4 Nf6 e5",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/sCGuvNOW"
+      },
+      "note": "Blackmar-Diemer Gambit (D00); played Ne4 (-418), best Nfd7 (-84)"
+    },
+    {
+      "id": "adv-gambits-OE1mwFkJ-5",
+      "moves": "f4 e5 fxe5 Nc6 d4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/OE1mwFkJ"
+      },
+      "note": "Bird Opening: Schlechter Gambit (A02); played b6 (-198), best Qh4+ (81)"
+    },
+    {
+      "id": "adv-gambits-SX35HkV3-5",
+      "moves": "e4 e5 Nf3 Nf6 Bc4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/SX35HkV3"
+      },
+      "note": "Russian Game: Urusov Gambit (C42); played h6 (-233), best Nxe4 (26)"
+    },
+    {
+      "id": "adv-gambits-IAgUIPrk-5",
+      "moves": "e4 e5 Bc4 Nf6 Nf3",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IAgUIPrk"
+      },
+      "note": "Russian Game: Urusov Gambit (C42); played Bc5 (-158), best Nxe4 (30)"
+    },
+    {
+      "id": "adv-gambits-IPRykze1-5",
+      "moves": "f4 e5 fxe5 Bc5 d4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IPRykze1"
+      },
+      "note": "Bird Opening: From's Gambit (A02); played Be7 (-226), best Qh4+ (-40)"
+    },
+    {
+      "id": "adv-gambits-DrRhKC9N-6",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 g5",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/DrRhKC9N"
+      },
+      "note": "Ruy Lopez: Brentano Gambit (C60); played O-O (8), best d4 (154)"
+    },
+    {
+      "id": "adv-gambits-Go9ZQGT1-6",
+      "moves": "e4 e5 Nf3 Bc5 Nc3 c6",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Go9ZQGT1"
+      },
+      "note": "King's Pawn Game: Busch-Gass Gambit (C40); played d4 (91), best Nxe5 (222)"
+    },
+    {
+      "id": "adv-gambits-g0wmspzS-6",
+      "moves": "e4 e5 f4 Nc6 Nf3 exf4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/g0wmspzS"
+      },
+      "note": "King's Gambit Accepted, MacLeod Defense (C34); played Bc4 (-106), best d4 (23)"
+    },
+    {
+      "id": "adv-gambits-AMbbJ5SW-6",
+      "moves": "e4 Nf6 Nc3 e5 f4 exf4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/AMbbJ5SW"
+      },
+      "note": "Vienna Game: Vienna Gambit (C28); played d4 (-61), best e5 (45)"
+    }
+  ]
+}

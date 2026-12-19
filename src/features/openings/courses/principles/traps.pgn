@@ -1,0 +1,67 @@
+[Event "Opening Principles: Classic traps, the Blackburne Shilling"]
+[Annotator "Castle Vision"]
+
+{Some opening mistakes are so common they have names. They are traps. The rule for this chapter: when something
+looks free, ask why. A trap almost always starts with a gift.} {I chose the traps in this chapter from real games:
+these are the ones players rated 800 to 1300 actually fell into, in nearly fifty thousand games. After Scholar's mate, the most common is
+a queen fork. White's queen comes out to h5 on move two. If Black blocks the attack on f7 with pawn to g6, she
+takes the pawn on e5 with check, and forks king and rook. You'll meet it in the exercises. We'll see the others from both sides. First, a trap set for you as White.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 {[%csl Ye5] Knight to d4. Now my
+pawn on e5 has no defender. It looks free.} 4. O-O {[%ask My pawn on e5 looks free. Ask why, and play a calm
+developing move instead.] Castle. Calm and safe.} {Here's the trap. If you take, knight takes e5, my queen goes to g5.
+She attacks your knight and your pawn on g2. If your knight then takes f7, my queen takes g2, then takes e4 with
+check, and my knight gives mate on f3. It's called the Blackburne Shilling trap, after the English master Joseph
+Blackburne, who is said to have won a shilling a game with it.}
+
+[Event "Opening Principles: Classic traps, Noah's Ark"]
+[Annotator "Castle Vision"]
+
+{Next, Noah's Ark: a bishop gets caught in a cage of pawns. It happens in the Spanish Game.} 1. e4 e5 2. Nf3 Nc6 3.
+Bb5 a6 4. Ba4 d6 5. d4!? b5 {[%cal Yb5a4] My pawn chases your bishop.} 6. Bb3 Nxd4 7. Nxd4 exd4 8. c3 {[%ask My pawn
+on d4 looks free for your queen. Ask why. Play the safe pawn move instead.] Pawn to c3. It attacks my pawn.} {If your
+queen takes d4, I play pawn to c5. Your queen must move, then my bishop chases her, and my pawn goes to c4. Your
+bishop on b3 is trapped by my pawns: an ark full of animals, with nowhere to go. In real games at your level, this
+caught a player in about one game in two and a half thousand.}
+
+[Event "Opening Principles: Classic traps, the Fishing Pole"]
+[Annotator "Castle Vision"]
+
+{Another gift: a knight offered on g4.} 1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Ng4 {My knight jumps to g4.} 5. h3 h5
+{[%cal Yh8h1] I leave the knight there, and push my h-pawn. If you take the knight, my h-file opens towards your
+king.} 6. d4 {[%ask My knight looks free. Ask why. Take the centre instead.] Pawn to d4. Calm and strong.} {If pawn
+takes g4, my pawn takes back, and my rook stares down the h-file. Then my queen comes to h4, with mate on h2 coming.
+Stockfish says the knight is poison: your pawn move is much stronger.}
+
+[Event "Opening Principles: Classic traps, the Petrov trap"]
+[Annotator "Castle Vision"]
+
+{Now the other side: traps you can spring. Here I copy your moves, and walk into one.} 1. e4 e5 2. Nf3 Nf6 3. Nxe5
+{Knight takes e5.} Nxe4 {I copy you: knight takes e4. This is the mistake.} 4. Qe2 {[%ask Attack my knight with your
+queen. She lines up with my king on the e-file.] Queen to e2. She attacks my knight, and she stands on the same file
+as my king.} Nf6 {My knight runs away. Another mistake.} 5. Nc6+ {[%ask Your knight is blocking your queen's line to
+my king. Move it with check, and attack my queen at the same time.] Knight to c6, discovered check! Your queen checks
+my king, and your knight attacks my queen. I lose her.}
+
+[Event "Opening Principles: Classic traps, the Damiano"]
+[Annotator "Castle Vision"]
+
+{Another one to spring. I defend my pawn the wrong way.} 1. e4 e5 2. Nf3 f6 {[%cal Ye8h5] Pawn to f6 guards my pawn.
+But it opens the diagonal to my king, and takes f6 from my knight.} 3. Nxe5 {[%ask My pawn is guarded, but take it
+anyway. Look at the diagonal to my king.] Knight takes e5! If I take back, the diagonal decides it.} fxe5 4. Qh5+
+{[%ask Check on the open diagonal.] Queen to h5, check.} Ke7 {Pawn to g6 loses my rook, so my king walks.} 5. Qxe5+
+{Queen takes e5, check.} Kf7 6. Bc4+ {[%ask Keep checking, with a new piece.] Bishop to c4, check. My king is in the
+open, and you're winning.}
+
+[Event "Opening Principles: Classic traps, Légal's mate"]
+[Site "Paris"]
+[Date "1750.??.??"]
+[White "Légal de Kermeur"]
+[Black "Saint Brie"]
+[Annotator "Castle Vision"]
+
+{Our master game is the oldest trap of all. It's said that Légal de Kermeur, the best player in Paris, won this game
+around 1750. Historians doubt the story, but the mate is real, and it still happens. You play Légal.} 1. e4 e5 2. Nf3
+d6 3. Bc4!? Bg4 {Black pins the knight to the queen.} 4. Nc3 g6 {A slow pawn move.} 5. Nxe5 {[%ask Break the pin! Take
+on e5, and offer your queen.] Knight takes e5! Your queen hangs on d1.} Bxd1 {Black takes the queen. It looked free.}
+6. Bxf7+ {[%ask Check with the bishop.] Bishop takes f7, check.} Ke7 7. Nd5# {[%ask Mate with a knight.] Knight to d5.
+Checkmate with three minor pieces! Black should have taken the knight on e5 instead. When something looks free, ask
+why.}

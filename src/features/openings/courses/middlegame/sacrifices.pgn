@@ -1,0 +1,38 @@
+[Event "Middlegame: Sacrifices: the Greek gift"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bqk2r/ppp2ppp/2nb1n2/1B1p4/3Pp3/2N1P3/PPPN1PPP/R1BQ1RK1 b kq - 0 8"]
+
+{A sacrifice gives up material to get something bigger. Our rule: a sacrifice must open the king or win something back. If you can't say what you get,
+don't do it.} {The most famous one is called the Greek gift: a bishop takes the pawn next to the castled king, with check. It usually needs three things. A
+bishop aimed at that pawn. A knight that can jump in with check. A queen that can join on the h-file. And no defender nearby. I set this position up so
+that all three are there. You're Black.} 8... Bxh2+ {[%ask Your bishop, knight and queen are ready. Start.] [%cal Gd6h2] Bishop takes h2, check! The gift.}
+9. Kxh2 {I accept.} Ng4+ {[%ask Bring in the knight, with check.] [%cal Gf6g4] Knight to g4, check. Your pawn on e4 stops my knight from coming to f3 to help.} 10. Kg1 {I go home.} Qh4 {[%ask Now the queen.] [%cal Gd8h4,Gh4h2] Queen to h4. You threaten queen to h2, checkmate.} 11. Qxg4 {I give
+my queen for your knight. It's the only way to stop the mate.} Bxg4 {[%ask Take.] Bishop takes g4. You gave a bishop and a knight for my queen and a pawn.}
+
+[Event "Middlegame: Sacrifices: opening the h-file"]
+[Site "https://lichess.org/training/VwoVa"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2kr4/1p6/p1q3p1/2bp1n2/8/2NQ1P2/PPP3PP/3RR1K1 w - - 3 21"]
+
+{Now a smaller gift, with one clear purpose. Your bishop on c5 gives me check.} 21. Kh1 {I step into the corner.} Ng3+ {[%ask Give up the
+knight, with check.] Knight to g3, check.} 22. hxg3 {I must take, and that opens the h-file.} Rh8# {[%ask Now the file is open.] Rook to h8. Checkmate.
+The knight bought the open file.}
+
+[Event "Middlegame: Sacrifices: Paulsen v Morphy"]
+[Site "New York"]
+[Date "1857.??.??"]
+[White "Paulsen, Louis"]
+[Black "Morphy, Paul"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4r1k1/p1pb1ppp/Qbp1r3/8/1P6/2Pq1B2/R2P1PPP/2B2RK1 b - - 4 17"]
+
+{Now the biggest gift of all. Louis Paulsen played Paul Morphy at New York in 1857. You are Morphy. I'm Paulsen, and my queen has just gone off to a6. My
+bishop on f3 guards my king.} 17... Qxf3 {[%ask Remove that bishop, whatever it costs.] [%cal Gd3f3] Queen takes f3! You give your queen for a bishop, to tear
+my king open.} 18. gxf3 {I take.} Rg6+ {[%ask The g-file is open.] Rook to g6, check.} 19. Kh1 {My only square.} Bh3 {[%ask Bring the bishop.] Bishop to h3. You
+threaten bishop to g2, check, and then a mate.} 20. Rd1 {I make room for my king.} Bg2+!? {Bishop to g2, check.} 21. Kg1 Bxf3+ {[%ask Collect a pawn,
+with discovered check.] Bishop takes f3. The rook on g6 gives check.} 22. Kf1 Bg2+!? {Bishop to g2, check, back again.} 23. Kg1 Bh3+ {[%ask Discovered check
+again.] Bishop to h3. Again the rook gives check.} 24. Kh1 Bxf2!? {Bishop takes f2, threatening bishop to g2, mate. Stockfish finds a faster mate here, and Morphy missed it, but this wins too.} 25. Qf1 {I bring my
+queen all the way back. I have to give her up.} Bxf1 {[%ask Take.] Bishop takes my queen. You've won it back, with more besides, and Morphy went on to win.}

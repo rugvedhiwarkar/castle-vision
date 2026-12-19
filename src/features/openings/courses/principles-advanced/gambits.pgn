@@ -1,0 +1,53 @@
+[Event "Opening Principles: Advanced, Gambits, a pawn for time"]
+[Annotator "Castle Vision"]
+
+{The rule: take a gambit pawn only if you can finish developing. A gambit gives a pawn, or more, for time. Emanuel
+Lasker explained it in Common Sense in Chess: in the opening, development counts for so much that a pawn can be worth
+giving to get ahead in it. Count the tempi, as in the first chapter: a pawn is worth about three moves.} {You play
+Black. First, you give the pawn. This is the Two Knights Defence.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 {Knight to
+g5. It moves a second time, but it attacks f7, your weak square, twice.} d5 {Pawn to d5. You block the bishop.} 5.
+exd5 {I take.} Na5 {[%cal Ya5c4] Knight to a5! Don't take back on d5: my knight and bishop would hit f7 together. Chase
+my bishop instead. You're giving a pawn for time. At your level, Black scores better here than after knight takes on
+d5: about 52 per cent against 34.} 6. Bb5+ {I check.} c6 {Pawn to c6 blocks.} 7. dxc6 bxc6 {Pawn takes back, towards
+the centre.} 8. Be2 {My bishop goes back.} h6 {[%ask Chase the other piece that has moved twice.] Pawn to h6! My
+knight on g5 must move again.} 9. Nf3 e4 {[%ask Keep chasing, with a centre pawn.] Pawn to e4! The knight moves a
+fourth time.} 10. Ne5 Bc5 {Bishop to c5, developing and aiming at f2.} {Count. My knight has made four moves, my bishop three.
+You have a pawn in the centre and pieces ready to come out. That's the time you bought with a pawn. Stockfish even
+gives you a small edge.}
+
+[Event "Opening Principles: Advanced, Gambits, take it and give it back"]
+[Annotator "Castle Vision"]
+
+{Now the other side: accepting a gambit. The Queen's Gambit isn't a true gambit, because White wins the pawn back
+easily. So take it if you like, but don't hold on to it.} 1. d4 d5 2. c4 dxc4 {You take the pawn.} 3. e3 {Pawn to e3.
+My bishop threatens to take back on c4.} Nf6 {[%ask Don't defend the pawn. Develop.] Knight to f6. Let the pawn go.}
+4. Bxc4 e6 {Pawn to e6 opens a path for your bishop.} 5. Nf3 c5 {[%ask Now strike at my centre.] Pawn to c5! You hit
+my pawn on d4.} 6. O-O a6 {Pawn to a6, making room for a pawn on b5 later, with tempo against my bishop.} {The pawn
+went back, but you developed while I spent two moves with my bishop to win it back. The position is level, and
+Black's game is free.}
+
+[Event "Opening Principles: Advanced, Gambits, declining"]
+[Annotator "Castle Vision"]
+
+{Last, declining a gambit. Sometimes the best answer is not to take at all. This is the Evans Gambit: I offer my
+b-pawn to gain time for pawn to c3 and d4.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 {Pawn to b4. Take it, and I'll chase
+your bishop with tempo while I build a big centre.} Bb6!? {[%cal Yb6f2] Bishop to b6. You decline. Your bishop stays on
+the long diagonal, aiming at f2, and I've spent a move on a pawn that does little. Stockfish slightly prefers taking,
+but taking means defending for a long time. At your level, Black scores better after declining: White wins about 48
+games in a hundred, against 55 after the pawn is taken.} 5. a4 {I threaten to trap your
+bishop with pawn to a5.} a6 {[%ask Make a home for your bishop.] Pawn to a6. Now the bishop can step back to a7.} 6.
+Nc3 Nf6 {Develop.} 7. Nd5 O-O {Castle. My knight on d5 looks active, but my pawns on a4 and b4 are loose, and my king
+is still in the middle.} {Gambits are a choice, not a duty. You take the pawn when you can still develop, and turn it
+down when taking would hand your opponent the time.}
+
+[Event "Opening Principles: Advanced, Gambits, a real game"]
+[Site "https://lichess.org/MW93ZYAS"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pppp1ppp/2n5/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 3 4"]
+
+{Last, a real game at your level: a blitz game from January 2015, both players rated about 1250. It's the King's
+Gambit, and Black has taken the pawn. In the game, Black played bishop to d6, which blocks the d-pawn and does nothing
+for f4. Can you keep the pawn and still develop?} 4... g5 {[%ask Guard the gambit pawn with a pawn.] Pawn to g5! It
+guards f4, and pawn to g4 will chase my knight. Your pieces can still come out behind it. Stockfish gives you nearly a
+pawn: here the gambit pawn is worth keeping.}

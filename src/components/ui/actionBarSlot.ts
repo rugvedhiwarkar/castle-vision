@@ -1,0 +1,8 @@
+import { createContext } from 'react'
+
+/**
+ * Where an {@link ActionBar} renders: an element the app shell pins to the bottom of the window,
+ * outside the page content, whose frosted pane (a backdrop filter) would otherwise become the
+ * containing block of anything fixed inside it. Null outside the shell: the bar then renders in place.
+ */
+export const ActionBarSlot = createContext<HTMLElement | null>(null)

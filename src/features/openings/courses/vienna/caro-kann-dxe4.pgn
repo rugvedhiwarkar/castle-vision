@@ -1,0 +1,39 @@
+[Event "The Vienna Game: Caro-Kann, 3...dxe4"]
+[Annotator "Castle Vision"]
+
+{[%cal Yc7c6,Yd7d5] Some players answer 1.e4 with the Caro-Kann: pawn to c6, then d5. It's a solid defence. You meet
+it with two knights: knight to c3, then knight to f3. This is called the Two Knights Attack.} {In this lesson I take
+your e4 pawn at once, as about half of players do. You take back with your knight, chase my pieces, and develop with
+gain of time.} {Watch for one beautiful trap: a knight checkmate on d6.} 1. e4 {Start with your king's pawn.} c6 {I
+answer with the Caro-Kann: pawn to c6. About one player in seventeen does this.} 2. Nc3 {Bring your knight to c3, as
+always.} d5 {[%cal Rd5e4] I strike at your e4 pawn with pawn to d5. Nearly nine players in ten do this.} 3. Nf3
+{[%cal Bg1f3] Bring your other knight to f3. Your e4 pawn is defended by your knight on c3, so you can develop
+calmly.} dxe4 {I take your e4 pawn. About half of players do this.} 4. Nxe4 {Take back with your knight. It stands
+proudly in the centre.} Bf5 {[%cal Rf5e4] I attack your knight with my bishop. Four players in ten do this.} (4... Nf6
+{[%cal Rf6e4] I attack your knight with mine. About a third of players do this.} 5. Qe2 {Bring your queen to e2. It
+defends your knight, and it sets a trap. If I bring my other knight to d7, your knight jumps to d6, and that's
+checkmate: my own pieces block my king.} {[%cal Be4d6,Re2e8] Queen to e2. You have a small edge.} Nxe4 {I trade
+knights. Six players in ten do this.} (5... Bf5 {[%cal Rf5e4] I attack your knight with my bishop. About one player in
+nine does this.} 6. Nxf6+ {[%ask Your knight is attacked. Trade it off with check.] Knight takes f6, check. My pawns
+get split when I take back. You have a small edge.}) (5... Bg4 {[%cal Rg4f3] I pin your knight on f3 to your queen.
+About one player in nine does this.} 6. h3 {Ask my bishop what it wants with your h-pawn. If I take your knight on f3,
+take on f6 with check first, then take back on f3. You have a small edge.}) 6. Qxe4 {Take back with your queen. Next,
+develop your bishops, push your d-pawn, and castle. You have a small edge.}) (4... Bg4 {[%cal Rg4f3] I pin your knight
+to your queen. About one player in seven does this.} 5. c3 $5 {The computer slightly prefers pawn to d3. Pawn to c3 is
+a quiet, useful move.} {[%cal Bd1b3,Rb3b7] Push your c-pawn to c3. It opens the way for your queen to b3, where it
+eyes my b7 pawn. My bishop has left c8, so nothing guards b7. The game is level.}) (4... Nd7 {I bring my knight to d7.
+About one player in sixteen does this.} 5. Qe2 $5 {The computer gives a tiny preference to bishop to c4. Queen to e2
+sets the trap you're about to see.} {[%cal Be4d6] Bring your queen to e2.} e6 {I open the way for my bishop with pawn
+to e6. Four players in ten do this.} (5... Ngf6 {I bring out my other knight. Almost one player in five falls for
+this.} 6. Nd6# {[%ask My king is surrounded by my own pieces. Find the knight move that ends the game.] Knight to d6.
+It's checkmate! The pawn on e7 can't take, because your queen pins it to my king.}) (5... Ndf6 {I put my knight on f6
+to challenge yours. About a quarter of players do this.} 6. d3 {Support your knight with your d-pawn. You have a small
+edge.}) 6. d4 {Take the centre with your d-pawn. You have a small edge.}) (4... f5 {I push my f-pawn and kick your
+knight. That's a mistake, played in fewer than one game in a hundred.} 5. Ng3 {Step back to g3. My f-pawn move
+weakened my king, and you're clearly better.}) 5. Ng3 {[%cal Rg3f5] Step back to g3, and hit my bishop again.} Bg6 {I
+retreat my bishop to g6. More than eight players in ten do this.} (5... Bg4 {I put my bishop on g4 and pin your
+knight. About one player in nine does this.} 6. c3 $5 {[%cal Bd1b3,Rb3b7] The computer gives a tiny preference to
+bishop to c4. Pawn to c3 opens the way for your queen to b3, where it eyes my b7 pawn.} {Push your c-pawn to c3. You
+have a small edge.}) 6. h4 {[%cal Bh4h5,Rh5g6] Push your h-pawn to h4. It threatens to go to h5 and chase my bishop
+again. My bishop is getting short of good squares.} {If I stop it with my h-pawn, keep developing: knight to e5, pawn
+to d4, and castle. You're clearly better.} *

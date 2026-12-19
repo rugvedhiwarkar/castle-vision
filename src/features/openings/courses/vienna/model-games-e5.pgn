@@ -1,0 +1,49 @@
+[Event "The Vienna Game: Model games against 1...e5, the gambit and a knight on d5"]
+[Site "https://lichess.org/tScPjybs"]
+[Annotator "Castle Vision"]
+
+{Three real games now, from Lichess in January 2015, between club players. In each one White plays the course's moves,
+and you'll see where they lead. I'll play both sides. Just watch, and pause whenever you like.} {First, a blitz game
+between two players rated about 1550. It's the Vienna Gambit.} 1. e4 e5 2. Nc3 Nf6 3. f4 {The gambit: White offers the
+f-pawn.} exf4 4. e5 {Pawn to e5, the course's move. It kicks the knight.} Nd5 {Knight to d5. This is one of the knight
+moves from the chapter on 4...Qe7: on d5 the knight can simply be taken.} 5. Nxd5 {White takes it.} c6 {Black attacks
+the knight, hoping to trap it.} 6. Nxf4 {But it escapes, and wins back the gambit pawn on the way. White is a whole
+knight up.} Qe7 {Black's queen hits the pawn on e5.} 7. d4 {Pawn to d4 guards it, and takes the centre.} d6 8. Nf3
+{White develops, and guards e5 a second time.} dxe5 9. dxe5 Nd7 10. Bd3 {Bishop to d3. It aims at h7, next to where
+Black's king will castle.} Nxe5 {Black wins a pawn back.} 11. O-O {White castles. Black's king is still in the middle.}
+Nxf3+ 12. Qxf3 Qc5+ 13. Be3 Qg5 14. Qe4+ {[%cal Gd3h7,Ge4h7] Queen to e4, with check. Queen and bishop now point at h7
+together.} Be7 15. g3 {White guards the knight on f4.} O-O {Black castles, straight into the line of fire.} 16. Qxh7#
+{Queen takes h7. Checkmate! The bishop on d3 guards the queen. Black castled into an attack that was already aimed.}
+
+[Event "The Vienna Game: Model games against 1...e5, the knight goes home"]
+[Site "https://lichess.org/bH45GiMh"]
+[Annotator "Castle Vision"]
+
+{The second game, also blitz, between players rated about 1490 and 1420. The gambit again, and this time Black plays
+the main line.} 1. e4 e5 2. Nc3 Nf6 3. f4 exf4 4. e5 Ng8 {The knight goes home, as in the chapter on 4...Ng8.} 5. Nf3
+{Knight to f3 first, so Black's queen can't check from h4.} g5 {Black holds on to the f4 pawn with the g-pawn.} 6. Bc4
+{[%cal Gc4f7] Bishop to c4, aiming at f7. Stockfish likes pawn to h4 even more, to break up Black's pawns at once.} Bb4
+{Black pins the knight.} 7. Nd5 {[%cal Gd5b4,Gd5f6] Knight to d5 hits the bishop, and eyes f6 and c7.} c6 {Black chases
+the knight.} 8. Nxb4 {So it takes the bishop instead.} b5 {Black chases the bishop.} 9. Bb3 Qb6 {[%cal Yb6g1] Black's queen aims at g1, so White can't castle
+kingside.} 10. Nxg5 {[%cal Gg5f7,Gb3f7] Knight takes g5. Now the knight and bishop both hit f7.} h6 11. Nxf7 {Knight takes f7.
+It attacks the rook on h8.} Rh7 12. Qh5 {The queen joins the attack.} d6 13. Nxd6+
+{Knight takes d6, with check.} Kd7 14. Qe8+ Kc7 15. Qxg8 {Queen takes g8. Look again: queen takes c8 was checkmate at
+once. Always look at checks first.} Re7 {Black resigned here. White is two pieces up, and the attack goes on.}
+
+[Event "The Vienna Game: Model games against 1...e5, the bishop that moved three times"]
+[Site "https://lichess.org/961WWRO3"]
+[Annotator "Castle Vision"]
+
+{The last game, blitz, between players rated about 1440 and 1370. Black brings the bishop to b4 at once.} 1. e4 e5 2.
+Nc3 Bb4 3. Nd5 {Knight to d5, the course's answer. It hits the bishop.} Bd6 {The bishop goes back to d6, and blocks
+Black's d-pawn.} 4. d4 {Pawn to d4. White hits e5 and takes the centre.} c6 5. Nc3 {The knight goes back to c3.} Bb4
+{The bishop moves a third time, back to b4. Count: Black has made five moves, and three of them were the same bishop.}
+6. dxe5 {White takes on e5: a pawn up.} Bxc3+ 7. bxc3 {White's pawns are doubled, but White has both bishops and an
+extra pawn.} d5 8. exd6 {Pawn takes d6 in passing. This is en passant: a pawn that rushes two squares past an enemy
+pawn can be taken as if it had moved one.} Qd7 9. e5 {Now two White pawns stand deep in Black's camp, on d6 and e5. Black's
+pieces have no room.} Na6 10. Bxa6 bxa6 11. Nf3 Qf5 12. O-O {White develops and castles.} Be6 13. Nd4 Qg6 14. Nxe6 Qxe6
+15. Qf3 {The queen comes out on the long diagonal.} Rc8 16. Rd1 {The rook stands behind the pawn on d6.} f6
+17. d7+ {The pawn marches on, with check.} Ke7 18. Ba3+ Kf7 19. Rd6 {[%cal Gd7c8] The rook attacks the queen, and the
+pawn is ready to take the rook on c8.} Qxe5 20. dxc8=Q {The pawn becomes a queen.} Qg5 21. Qe6+ Kg6 22. Qe8+ Kh6 23.
+Qh3+ Qh5 24. Qexh5# {Checkmate, with two queens. Black's bishop wandered, White took the centre, and the pawns did the
+rest.}

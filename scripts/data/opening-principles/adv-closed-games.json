@@ -1,0 +1,106 @@
+{
+  "set": "adv-closed-games",
+  "title": "Closed and flank openings",
+  "exercises": [
+    {
+      "id": "adv-closed-games-m9bKyNUZ-12",
+      "moves": "d4 Nf6 f4 e6 c4 d5 Nc3 dxc4 e4 b5 Nf3 b4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/m9bKyNUZ"
+      },
+      "note": "Canard Opening (A45); played Nb5 (-402), best e5 (-20)"
+    },
+    {
+      "id": "adv-closed-games-HyC3wMJK-10",
+      "moves": "g4 Nc6 g5 g6 h4 Bg7 h5 d6 h6 Bf8",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HyC3wMJK"
+      },
+      "note": "Grob Opening (A00); played b4 (-53), best d4 (132)"
+    },
+    {
+      "id": "adv-closed-games-hFXW1bdO-12",
+      "moves": "c4 c5 Nc3 Nf6 g3 e6 Bg2 d5 cxd5 exd5 d4 c4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/hFXW1bdO"
+      },
+      "note": "English Opening: Symmetrical Variation, Fianchetto Variation (A34); played e4 (6), best Bg5 (184)"
+    },
+    {
+      "id": "adv-closed-games-edvaR5JH-12",
+      "moves": "d4 d5 e3 Bf5 c4 a6 cxd5 Qxd5 Nc3 Qa5 Bd2 Qb6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/edvaR5JH"
+      },
+      "note": "Queen's Pawn Game #2 (D00); played Nf3 (122), best e4 (293)"
+    },
+    {
+      "id": "adv-closed-games-BYaGswZJ-11",
+      "moves": "d4 d5 Nc3 Nf6 Nf3 Bg4 Bg5 Nc6 Ne5 Nxe5 dxe5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BYaGswZJ"
+      },
+      "note": "Queen's Pawn Game: Chigorin Variation (D01); played Nd7 (-97), best d4 (57)"
+    },
+    {
+      "id": "adv-closed-games-tdRUSuAd-12",
+      "moves": "Nf3 d5 h3 Nc6 d4 Bf5 g4 Bg6 Ne5 Nxe5 dxe5 d4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/tdRUSuAd"
+      },
+      "note": "Reti Opening (A06); played f4 (-79), best Bg2 (75)"
+    },
+    {
+      "id": "adv-closed-games-OvgaXGW9-10",
+      "moves": "e3 d5 c3 e5 d4 e4 f3 Nf6 fxe4 Nxe4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/OvgaXGW9"
+      },
+      "note": "Van't Kruijs Opening (A00); played Qf3 (-201), best Nf3 (-64)"
+    },
+    {
+      "id": "adv-closed-games-GAZvxFEK-11",
+      "moves": "d4 d5 Nf3 a6 Nc3 Nf6 Bg5 Ne4 Qd3 f6 Bf4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GAZvxFEK"
+      },
+      "note": "Queen's Pawn Game: Zukertort Variation (D02); played Nc6 (-92), best Bf5 (40)"
+    },
+    {
+      "id": "adv-closed-games-HDgYVtdQ-11",
+      "moves": "d4 d5 c4 dxc4 Nc3 c6 Nf3 b5 Bg5 h6 Bh4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HDgYVtdQ"
+      },
+      "note": "Slav Defense #3 (D10); played Bf5 (-86), best Nf6 (40)"
+    },
+    {
+      "id": "adv-closed-games-37p4SUCA-13",
+      "moves": "d4 d5 c4 dxc4 Nc3 c5 Nf3 cxd4 Nxd4 e5 Nf3 Qxd1+ Nxd1",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/37p4SUCA"
+      },
+      "note": "Queen's Gambit Accepted (D20); played Nf6 (21), best Nc6 (141)"
+    }
+  ]
+}

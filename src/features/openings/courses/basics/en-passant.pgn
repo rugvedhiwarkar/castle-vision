@@ -1,0 +1,12 @@
+[Event "First Moves: En passant"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "k7/3p4/8/4P3/8/8/8/K7 b - - 0 1"]
+
+{One last rule, and it surprises everyone the first time. It's called en passant, French for "in passing".}
+{[%csl Bd6] Your pawn is on e5. If my pawn moved one square, to d6, your pawn could take it.} 1... d5 {So I push
+my pawn two squares instead, from d7 to d5, right past your pawn.} 2. exd6 {[%ask Take my pawn en passant: your
+pawn goes to d6.] Your pawn goes to d6, the square mine skipped, and my pawn on d5 leaves the board. It's as if I
+had moved only one square.} {The rule has three parts. Only a pawn can take en passant. It can only take a pawn
+that has just moved two squares and landed right beside it. And it must do it at once, on the very next move:
+wait, and the chance is gone.}

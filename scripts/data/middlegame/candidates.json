@@ -1,0 +1,166 @@
+{
+  "set": "candidates",
+  "title": "Candidate moves",
+  "exercises": [
+    {
+      "id": "candidates-hAoY5APR-53",
+      "fen": "r6k/pp5p/2q1Np2/b1p2p2/8/P2BP1P1/Q2n1P1P/1N4KR b - - 6 27",
+      "lastMove": "f1g1",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "d2b1",
+        "reply": "d3b1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/hAoY5APR"
+      },
+      "note": "best Nf3+ (392), second -344; played Nxb1 (-438); players 1390/1127"
+    },
+    {
+      "id": "candidates-6bsF95Pa-63",
+      "fen": "7k/5Q1p/p3K1p1/8/8/1BP2P2/PP4rq/8 b - - 1 32",
+      "lastMove": "f5e6",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "h2h3",
+        "reply": "e6d6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6bsF95Pa"
+      },
+      "note": "best h5 (0), second -622; played Qh3+ (-627); players 1348/1367"
+    },
+    {
+      "id": "candidates-EXnfTYLI-22",
+      "fen": "r2qkb1r/pb1p1ppp/1p6/2pp4/4P3/2NPPN1P/PP4P1/R2Q1RK1 w kq - 0 12",
+      "lastMove": "e6d5",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "e4d5",
+        "reply": "f8e7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/EXnfTYLI"
+      },
+      "note": "best Ne5 (490), second 16; played exd5 (1); players 1387/1245"
+    },
+    {
+      "id": "candidates-GWlYbiKf-64",
+      "fen": "3k4/3p1p2/r1nN4/1N5r/Pp6/1P4P1/7P/R5K1 w - - 3 33",
+      "lastMove": "a5a6",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "d6f7",
+        "reply": "d8e7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GWlYbiKf"
+      },
+      "note": "best Re1 (436), second -21; played Nxf7+ (-41); players 1348/1327"
+    },
+    {
+      "id": "candidates-9KR4fbUI-22",
+      "fen": "r1bqk2r/pp1n1ppp/2p2b2/4p3/4N1n1/1Q1P1N2/PB2BPPP/R4RK1 w kq - 10 12",
+      "lastMove": "h6g4",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "e4f6",
+        "reply": "g4f6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9KR4fbUI"
+      },
+      "note": "best Nd6+ (545), second 159; played Nxf6+ (27); players 1307/1200"
+    },
+    {
+      "id": "candidates-C2F8a8vw-68",
+      "fen": "2b1r1k1/p1P5/5p1R/N5p1/1P1bn1P1/P4K1P/4P3/7R w - - 0 35",
+      "lastMove": "f7f6",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "h6g6",
+        "reply": "g8f7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/C2F8a8vw"
+      },
+      "note": "best Rd1 (281), second -97; played Rg6+ (-379); players 1105/1263"
+    },
+    {
+      "id": "candidates-IoxtqjUS-28",
+      "fen": "r1bq1rk1/1pp3b1/p1n3p1/3pp1N1/3P1BQ1/2PBP3/PP1K1P2/R6R w - - 0 15",
+      "lastMove": "e6e5",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "d3g6",
+        "reply": "c8g4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IoxtqjUS"
+      },
+      "note": "best Qh4 (558), second 241; played Bxg6 (0); players 1217/1182"
+    },
+    {
+      "id": "candidates-72gCUvDR-38",
+      "fen": "2r3r1/pp1k3p/4p1qp/3p4/8/1Pb2N2/P3QPPP/1R3RK1 w - - 8 20",
+      "lastMove": "f6g6",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "e2b5",
+        "reply": "d7d6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/72gCUvDR"
+      },
+      "note": "best g3 (-39), second -348; played Qb5+ (-361); players 1220/1296"
+    },
+    {
+      "id": "candidates-D5weuoK5-45",
+      "fen": "6k1/2p1brpp/p2p3B/P3pbN1/8/2P3QP/Pq3PP1/5RK1 b - - 5 23",
+      "lastMove": "f3g5",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "e7g5",
+        "reply": "g3g5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/D5weuoK5"
+      },
+      "note": "best Rf6 (425), second 195; played Bxg5 (99); players 1341/1367"
+    },
+    {
+      "id": "candidates-ETt7x3Mn-36",
+      "fen": "r1b4r/2kp1Np1/n1p2n1p/2p5/P1B1P3/N1q5/4KPPP/R2Q3R w - - 1 19",
+      "lastMove": "d8c7",
+      "idea": "candidates",
+      "card": "candidates",
+      "trap": {
+        "move": "f7h8",
+        "reply": "f6e4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ETt7x3Mn"
+      },
+      "note": "best Qd6+ (371), second 165; played Nxh8 (75); players 1217/1242"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[Event "Opening Principles: Advanced, Which trades help, the cramped side"]
+[Annotator "Castle Vision"]
+
+{Welcome to Part 3: decisions. Two rules about trades. First, the cramped side wants trades. Fewer pieces need less
+room, so every trade frees the pieces that are left. Second, in an open position, keep the bishop pair: two bishops
+cover both colours, and open lines make them strong. Steinitz was the first to rate the two bishops so highly, and
+Emanuel Lasker built a whole defence on the first idea.} {You play Black in the Queen's Gambit Declined. Your bishop on
+c8 is shut in, and your pieces have little room.} 1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4
+Ne4 {[%ask Lasker's idea: you're a little cramped. Offer two trades at once.] Knight to e4! It offers to trade knights,
+and your bishop on e7 is ready to trade for mine.} 8. Bxe7 Qxe7 {The bishops are gone.} 9. cxd5 Nxc3 {[%ask Trade the
+knights too.] Knight takes on c3.} 10. bxc3 exd5 {Pawn takes back. Two pairs of pieces are off, your queen is out, and
+your bishop on c8 can come to e6, f5 or g4. The cramp is over. Stockfish calls it about level.}
+
+[Event "Opening Principles: Advanced, Which trades help, the bishop pair"]
+[Annotator "Castle Vision"]
+
+{Now the second rule. In the Spanish Game I'll give up my bishop for your knight. You get the two bishops, and I get a
+better pawn structure. Your job: open the position, and don't trade the bishops back cheaply.} 1. e4 e5 2. Nf3 Nc6 3.
+Bb5 a6 4. Bxc6 {I take your knight. This is the Exchange Variation.} dxc6 {Take back towards the centre: your queen and
+bishop on c8 get open lines.} 5. O-O f6 {Pawn to f6 guards e5.} 6. d4 exd4 7. Nxd4 c5 {[%ask Chase my knight with a
+pawn, and make room for your bishops.] Pawn to c5! My knight must move again.} 8. Nb3 Qxd1 9. Rxd1 Bg4 {Bishop to g4,
+with tempo on my rook.} 10. f3 Be6 {Back to e6, where it eyes my knight on b3 and the queenside.} 11. Nc3 Bd6 {Bishop
+to d6. Both bishops are out, side by side, on open diagonals. You'll castle queenside next.} {Stockfish calls this
+level, though you have doubled pawns. The two bishops pay for them, as long as you keep them both.}

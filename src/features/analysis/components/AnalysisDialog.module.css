@@ -1,0 +1,66 @@
+.dialog {
+  /* Full screen over the app: none of the shell's margins apply inside. */
+  --shell-block: 0px;
+
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: none;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-y: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+@media (max-width: 600px) {
+  .dialog {
+    padding: var(--space-3);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-inline-size: 1200px;
+  margin: 0 auto var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.close:hover {
+  background: var(--color-surface-raised);
+}
+
+.close kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.dialog > :last-child {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}

@@ -1,0 +1,42 @@
+[Event "Opening Principles: Advanced, Open, closed and fixed centres, the French chain"]
+[Annotator "Castle Vision"]
+
+{The rule: when the centre is closed, play where your pawns point. Centres come in three kinds. Open: few pawns left
+in the middle, and pieces decide. Closed: the pawns are locked head to head and nobody can get through. Fixed: some
+pawns locked, some lines still open. Nimzowitsch taught how to read a locked chain: it points like an arrow at the side
+where you have more room, and you attack its base, the pawn at the back.} {You play White against the French Defence.}
+1. e4 e6 2. d4 d5 3. e5 {Pawn to e5 locks the centre. Your chain d4 and e5 points at my kingside.} c5 {I attack the
+base of your chain, the pawn on d4, at once.} 4. c3 {[%ask Guard the base of your chain with a pawn.] Pawn to c3. Now
+d4 is guarded by a pawn.} Nc6 5. Nf3 Bd7 {My bishop, shut in behind e6 and d5, goes to d7.} 6. Be2 Nge7 7. O-O Ng6
+{[%quiz The centre is closed. Where do you play?|*On the kingside, where your pawns point: you have more room there.|On
+the queenside, where my pawns point.|Open the centre by taking on c5.] [%why On the kingside. Your pawn on e5 takes
+away f6 from my pieces, and your chain points that way. My chain points the other way, at the queenside, and that's
+where I'll play.]} 8. g3 {[%ask My knight on g6 eyes your e5 pawn. Take away its other square, f4.] Pawn to g3. Your
+next idea is pawn to h4 and h5, chasing my knight.} Be7 9. h4 {[%ask Gain space on your side.] Pawn to h4! It threatens
+h5, and my knight has no good square.} {Each side plays where its pawns point: you on the kingside, me with pawn to c4
+or a queenside push. In a closed centre, the race goes to the side whose plan is faster.}
+
+[Event "Opening Principles: Advanced, Open, closed and fixed centres, the King's Indian"]
+[Annotator "Castle Vision"]
+
+{Now a chain that points the other way. In the King's Indian Defence the centre often closes with your pawn on d5. You
+play White.} 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 {Pawn to d5 closes the
+centre and chases my knight.} Ne7 {[%quiz The centre is closed. Your chain is c4, d5 and e4. Where does it point?|*At
+the queenside: push your pawns there, towards c5.|At the kingside: attack my king.|Nowhere: open the f-file.] [%why At
+the queenside. Your pawns on c4 and d5 lean that way, and that's where you have room. My chain, d6 and e5, points at
+your kingside, and I'll attack there with pawn to f5.]} 9. b4 {[%ask Start the queenside push.] Pawn to b4! It prepares
+c5, which hits the base of my chain on d6.} Nh5 {My knight makes way for pawn to f5.} 10. Re1 f5 {I strike on my side.}
+11. Ng5 {Knight to g5 eyes e6, and your plan with c5 goes on.} {Each side plays where the pawns point. Pieces follow
+the plan of the pawns, not the other way round.}
+
+[Event "Opening Principles: Advanced, Open, closed and fixed centres, a real game"]
+[Site "https://lichess.org/KF5ogR1x"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2q1rk1/ppp2ppp/2nbbn2/3p4/3Pp3/PP2P2P/1BPNBPP1/R2QK1NR w KQ - 3 10"]
+
+{Last, a real game at your level: a blitz game from January 2015, both players rated about 1500. The centre is
+locked: my pawns on d5 and e4 point at your kingside, and yours, on d4 and e3, point at the queenside. In the game,
+White pushed pawn to g4, on my side.} 10. c4 {[%ask Play where your pawns point, and hit the base of my chain.] Pawn to
+c4! It hits d5, the pawn holding my chain up. Stockfish still gives me about half a pawn, but after the game's pawn to
+g4 it gave me more than a pawn and a half.}

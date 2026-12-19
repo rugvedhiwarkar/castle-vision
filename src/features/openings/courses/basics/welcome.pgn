@@ -1,0 +1,18 @@
+[Event "First Moves: Welcome"]
+[Annotator "Castle Vision"]
+
+{Welcome! I'm glad you're here. Chess is a game for two players, White and Black, on a board of sixty-four
+squares. Each player starts with sixteen pieces: a king, a queen, two rooks, two bishops, two knights and eight
+pawns.} {White always moves first. Then the players take turns, one move each, and nobody may skip a turn.}
+{The aim is simple to say: attack the other side's king so that it can't escape. That's called checkmate, and it
+wins the game at once. Watch a very short game, and you'll see one.} 1. e4 {White pushes a pawn two squares, into
+the middle of the board.} e5 {Black does the same.} 2. Bc4 {[%cal Gc4f7] White brings out a bishop. It points at
+f7, the square right next to Black's king.} Nc6 {Black brings out a knight.} 3. Qh5 {[%cal Gh5f7,Gc4f7] Now
+White's queen comes out too. Queen and bishop both aim at f7.} Nf6 {Black's other knight attacks the queen, but
+Black hasn't seen the danger.} 4. Qxf7# {The queen takes the pawn on f7. Black's king is attacked and has nowhere
+to go. Nothing can block the queen, and nothing can take her, because the bishop guards her. Checkmate: White
+wins.} {That was Scholar's mate. Later you'll learn to play it, and to stop it. But first you need the board and
+the pieces.} {Here's how the course works. Each chapter starts with a lesson like this one, except that from now
+on you move the pieces yourself, and I'll ask you questions along the way. Then come a few exercises. Each part
+ends with a short test, and anything you miss comes back later for review, so the rules stay fresh.} {By the end
+you'll know every rule of chess, and you'll play your first real game, against me. Let's start with the board.}

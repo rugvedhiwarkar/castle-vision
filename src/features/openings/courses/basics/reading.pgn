@@ -1,0 +1,14 @@
+[Event "First Moves: Reading moves"]
+[Annotator "Castle Vision"]
+
+{Chess players write their moves down in a short code. You'll see it in books, in the other courses here, in the
+review of your games and on the analysis board. It takes five minutes to learn.} {Each move is written as the
+piece's letter, then the square it goes to. K is the king, Q the queen, R the rook, B the bishop and N the
+knight, because K was already taken. Pawns have no letter: a pawn move is just the square.} 1. e4 {[%ask Play
+e4.] A pawn to e4.} d5 {I play d5: a pawn to d5.} 2. exd5 {[%ask Play exd5. The x means "takes", and e is the file
+your pawn comes from.] Your e-pawn takes on d5.} Qxd5 {I play Qxd5: queen takes d5.} 3. Nc3 {[%ask Play Nc3.]
+Knight to c3. And it attacks my queen.} Qa5 {Qa5: my queen moves away.} 4. Bc4 {[%ask Play Bc4.] Bishop to c4.}
+Nf6 5. Nf3 {[%ask Play Nf3.] Knight to f3.} Bg4 6. O-O {[%ask Play O-O. Two O's mean castling kingside; three,
+O-O-O, mean queenside.] You've castled.} e6 {Two more signs: a plus, +, means check, and a hash, #, means
+checkmate. So Qxf7# means "queen takes f7, checkmate".} {Moves are numbered in pairs: 1. e4 d5 means White played
+e4 and Black answered d5. Now you can read any chess book.}

@@ -1,0 +1,92 @@
+{
+  "set": "adv-semi-open",
+  "title": "Semi-open games",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-semi-open-xkoxfhjF-13",
+      "source": "https://lichess.org/xkoxfhjF",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn1qkbnr/pp2ppp1/2p3bp/8/2BP4/5NN1/PPP2PPP/R1BQK2R b KQkq - 1 7"
+    },
+    {
+      "id": "adv-semi-open-D8v7sXgW-13",
+      "source": "https://lichess.org/D8v7sXgW",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkbnr/pp3ppp/2n5/1B1p4/3N4/8/PPP2PPP/RNBQK2R b KQkq - 1 7"
+    },
+    {
+      "id": "adv-semi-open-f1cLq3U3-14",
+      "source": "https://lichess.org/f1cLq3U3",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkbnr/ppp3pp/2n5/3pp3/8/2P1BN2/PP3PPP/RN1QKB1R w KQkq - 0 8"
+    },
+    {
+      "id": "adv-semi-open-AEiyLFdt-14",
+      "source": "https://lichess.org/AEiyLFdt",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r2qkb1r/pp1n1ppp/4p3/2ppPn2/3P1P2/2P5/PP4PP/RNBQK1NR w KQkq - 1 8"
+    },
+    {
+      "id": "adv-semi-open-7k0HqvVy-14",
+      "source": "https://lichess.org/7k0HqvVy",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn1qk2r/1bpp1ppp/p3pn2/8/1bPPP3/5N2/1P1N1PPP/R1BQKB1R w KQkq - 0 8"
+    },
+    {
+      "id": "adv-semi-open-zSrVJLvJ-13",
+      "source": "https://lichess.org/zSrVJLvJ",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqk1nr/1ppp1pb1/p5pp/3QP3/8/2N2N2/PPP2PPP/R1B1KB1R b KQkq - 0 7"
+    },
+    {
+      "id": "adv-semi-open-kbW3DIR5-11",
+      "source": "https://lichess.org/kbW3DIR5",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnb1k1nr/pp3ppp/1q2p3/2bpP3/8/6PN/PPP2P1P/RNBQKB1R b KQkq - 1 6"
+    },
+    {
+      "id": "adv-semi-open-2tHFJLMS-14",
+      "source": "https://lichess.org/2tHFJLMS",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bq1rk1/pp2bppp/2nppn2/8/3PP3/N1P1Q3/PP3PPP/R1B1KBNR w KQ - 3 8"
+    },
+    {
+      "id": "adv-semi-open-HEnp7P6A-10",
+      "source": "https://lichess.org/HEnp7P6A",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqk2r/ppp2ppp/5n2/2bp4/8/5Q1P/PPPPNPP1/RNB1KB1R w KQkq - 1 6"
+    },
+    {
+      "id": "adv-semi-open-VDUlXfHY-13",
+      "source": "https://lichess.org/VDUlXfHY",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/pp2pppp/2p2n2/3p2N1/2P5/1B6/PP1PQPPP/RNB1K2R b KQkq - 0 7"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[Event "Endgame Fundamentals: The opposition"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1"]
+
+{Two kings facing each other on a file, with one square between them, are in opposition. Neither can step forward.
+Whoever has to move must give way. Having the opposition means it's the other king that has to move.} {[%csl Be6]
+Here I have a king and a pawn, and you have only your king. A king and a pawn often win, but not if the defending
+king knows the opposition. You're Black, and you'll hold the draw.} {The method: stay in front of my pawn. When my
+king comes up, face it. When my pawn steps forward, step straight back. Do that, and the most I can get is
+stalemate.} 1. Kd4 {I step to d4. I want to go round your king and reach the squares in front of my pawn.} Kd6 {[%csl
+Bd6,Yd4] [%ask My king is on d4. Take the opposition.] King to d6. Our kings face each other, one square apart, and
+it's my move: I have to give way.} 2. e4 {I give way with my pawn: it steps up to e4, next to my king.} Ke6 {Back in
+front of the pawn: e6. That's where your king belongs.} 3. e5 {I push again.} Ke7 {When the pawn steps forward, step
+straight back: e7.} 4. Kd5 {My king comes up to d5.} Kd7 {[%ask My king is on d5. Face it again.] King to d7: the
+opposition again. I have to move.} 5. e6+ {I push with check.} Ke7 {In front of the pawn: e7.} 6. Ke5 {I bring my
+king up behind the pawn.} Ke8 {[%ask My king has come up behind its pawn. Step straight back, ready to face it.] King to e8,
+straight back. King to d8 or f8 would lose: my king would step to d6 or f6, next to the pawn, and the pawn would walk
+through. From e8 you can face my king whichever way it goes.} 7. Kd6 {I go round to d6.} Kd8 {Face me again: d8. The
+opposition once more.} 8. e7+ {My last push, with check.} Ke8 {Your only move: in front of the pawn.} 9. Ke6 {I have
+nothing better than to guard my pawn, and now you have no move at all: stalemate. A draw. That's the defence: in
+front of the pawn, face the king, step straight back.}
+
+[Event "Endgame Fundamentals: The opposition, keeping it"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4k3/8/8/4PK2/8/8/8/8 b - - 0 1"]
+
+{Same idea, a little further up the board. Your king is on e8, in front of my pawn, and it's your move.} {King to d7
+would lose: my king walks to f6, beside the pawn, and you can't stop it from there.} 1... Kf7 {[%csl Bf7,Yf5] Face my
+king instead: f7. The opposition, so my king can't come forward.} 2. e6+ {I push with check.} Ke7 {Back in front of
+the pawn.} 3. Ke5 {My king comes up behind the pawn again.} Ke8 {[%ask You know this one. Find the move that keeps the
+draw.] Straight back: e8. Ready to face my king wherever it goes.} 4. Kd6 {I try d6.} Kd8 {Face me: d8.} 5. e7+ {My
+last push.} Ke8 {Your only move.} 6. Ke6 {And it's stalemate again. A draw.}

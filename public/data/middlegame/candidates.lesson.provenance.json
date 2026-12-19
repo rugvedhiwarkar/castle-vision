@@ -1,0 +1,158 @@
+{
+  "chapter": "candidates",
+  "title": "Candidate moves",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "idea": "Candidate moves, after Alexander Kotov (idea only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/rV5vgxdV"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/Qx0wqibT"
+      }
+    ],
+    "masterGame": {
+      "game": "Bernstein v Capablanca, Moscow, 1914, from move 27 (moves only)",
+      "checkedAgainst": [
+        "https://chessgame-scala.blogspot.com/2018/06/ossip-bernstein-x-jose-raul-capablanca.html",
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-2"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "candidates/1",
+      "start": "1r2k2r/p5pp/2p1p3/1N1p4/1b6/2P2P1P/P4P2/R3KB1R b KQk - 0 18",
+      "moves": [
+        {
+          "san": "Ba5",
+          "uci": "b4a5",
+          "by": "player",
+          "score": 194,
+          "best": "Ba5",
+          "bestScore": 185
+        },
+        {
+          "san": "Rb1",
+          "uci": "a1b1",
+          "by": "coach",
+          "score": -162,
+          "best": "Rb1",
+          "bestScore": -174
+        },
+        {
+          "san": "cxb5",
+          "uci": "c6b5",
+          "by": "player",
+          "score": 161,
+          "best": "cxb5",
+          "bestScore": 149
+        },
+        {
+          "san": "Bxb5+",
+          "uci": "f1b5",
+          "by": "coach",
+          "score": -150,
+          "best": "Bxb5+",
+          "bestScore": -163
+        },
+        {
+          "san": "Kf7",
+          "uci": "e8f7",
+          "by": "player",
+          "score": 134,
+          "best": "Ke7",
+          "bestScore": 143
+        }
+      ]
+    },
+    {
+      "line": "candidates/2",
+      "start": "3r1rk1/pp3p1b/2q4p/1Q2p2P/3pN1P1/P3PP2/2P5/1R3RK1 b - - 4 23",
+      "moves": [
+        {
+          "san": "Bxe4",
+          "uci": "h7e4",
+          "by": "player",
+          "score": 390,
+          "best": "Bxe4",
+          "bestScore": 382
+        },
+        {
+          "san": "fxe4",
+          "uci": "f3e4",
+          "by": "coach",
+          "score": -428,
+          "best": "fxe4",
+          "bestScore": -449
+        },
+        {
+          "san": "Qxe4",
+          "uci": "c6e4",
+          "by": "player",
+          "score": 428,
+          "best": "Qxe4",
+          "bestScore": 419
+        }
+      ]
+    },
+    {
+      "line": "candidates/3",
+      "start": "3r2k1/p4ppp/1q6/1Nrn4/8/2p1P3/P1R1QPPP/2R3K1 w - - 8 27",
+      "moves": [
+        {
+          "san": "Nxc3",
+          "uci": "b5c3",
+          "by": "coach",
+          "score": -529,
+          "best": "Nd4",
+          "bestScore": -38
+        },
+        {
+          "san": "Nxc3",
+          "uci": "d5c3",
+          "by": "player",
+          "score": 519,
+          "best": "Nxc3",
+          "bestScore": 537
+        },
+        {
+          "san": "Rxc3",
+          "uci": "c2c3",
+          "by": "coach",
+          "score": -578,
+          "best": "Qe1",
+          "bestScore": -536
+        },
+        {
+          "san": "Rxc3",
+          "uci": "c5c3",
+          "by": "player",
+          "score": 585,
+          "best": "Rxc3",
+          "bestScore": 583
+        },
+        {
+          "san": "Rxc3",
+          "uci": "c1c3",
+          "by": "coach",
+          "score": -639,
+          "best": "Rf1",
+          "bestScore": -561
+        },
+        {
+          "san": "Qb2",
+          "uci": "b6b2",
+          "by": "player",
+          "score": 720,
+          "best": "Qb2",
+          "bestScore": 704
+        }
+      ]
+    }
+  ]
+}

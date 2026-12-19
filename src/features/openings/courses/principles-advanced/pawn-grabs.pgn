@@ -1,0 +1,34 @@
+[Event "Opening Principles: Advanced, Pawn grabs, the poisoned pawn"]
+[Annotator "Castle Vision"]
+
+{The rule: before you grab a pawn, count the moves it costs. A pawn far from the centre often costs three moves: one to
+take it, and two to get the piece back to safety. That's the pawn's whole value, spent before it's won.} {You play
+White. This is the London System. I'll be the greedy one.} 1. d4 d5 2. Bf4 c5 3. e3 Qb6 {Queen to b6. She looks at
+your pawn on b2, which your bishop on f4 no longer guards.} 4. Nc3 {Knight to c3. You develop and leave the pawn
+hanging on purpose. At your level, White scores about 63 per cent with this knight move, against 44 with pawn to b3.}
+Qxb2 {I take the pawn. My queen is deep in your camp, and none of my other pieces is out.} 5. Nxd5 {[%ask Count what my
+queen's trip costs. Then punish it: take a pawn of your own, with a threat.] Knight takes on d5! Now the knight
+threatens to jump to c7, forking my king and rook, and your rook to b1 would trap my queen. Stockfish gives you more
+than five pawns.} {That's the poisoned pawn: one pawn won, and the queen and the game lost.}
+
+[Event "Opening Principles: Advanced, Pawn grabs, holding on"]
+[Annotator "Castle Vision"]
+
+{Holding on to a pawn can be worse than grabbing it. In the Queen's Gambit, Black may take on c4. Here's my mistake of
+the lesson: I'll try to keep the pawn at any cost.} 1. d4 d5 2. c4 dxc4 3. e3 {Pawn to e3. Your bishop threatens to win
+the pawn back.} b5 {I defend it with another pawn.} 4. a4 {[%ask Attack the pawn chain from below.] Pawn to a4! You
+hit the pawn that guards c4.} c6 {I defend again.} 5. axb5 cxb5 {I take back. Three pawn moves, and nothing developed.
+Something on my side is now loose.} 6. Qf3 {[%ask Find the queen move that wins a whole rook.] Queen to f3! She
+attacks my rook on a8 down the long diagonal, and my knight on b8 blocks the way back. I lose a rook for my pawn.}
+
+[Event "Opening Principles: Advanced, Pawn grabs and poisoned pawns, a real game"]
+[Site "https://lichess.org/39oeTq5Y"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp3ppp/8/2p1P3/4p3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6"]
+
+{Last, a real game at your level: a classical game from January 2015, players rated about 1400 and 1600.
+My pawn on e4 attacks your knight. In the game, White retreated the knight to d2. Count instead: is the pawn on e4
+yours for the taking?} 6. Qxd8+ {[%ask Trade the queens with check first.] Queen takes on d8, with check! After king
+takes, your knight jumps to g5 and hits e4 and f7 at once. My king has lost the right to castle, and the pawn falls.
+Stockfish gives you a winning advantage. This grab is safe because it costs no time: every move comes with a threat.}

@@ -1,0 +1,54 @@
+[Event "The Vienna Game: Vienna Gambit, 3...Nc6 and the bishop moves"]
+[Annotator "Castle Vision"]
+
+{In this lesson I ignore your gambit pawn. I bring out my knight to c6, as about one player in six does. Or I bring
+out a bishop, which is a mistake.} {You take on e5, and your pawns chase my knights backwards: first your d-pawn, then
+your e-pawn. You get a big centre and lots of space.} {Watch for my bishop on c5. With it there, my queen check from
+h4 becomes dangerous.} 1. e4 {Start with your king's pawn.} e5 2. Nc3 {Knight to c3.} Nf6 3. f4 $5 {And the gambit: pawn
+to f4.} Nc6 {I develop my knight and leave your pawn alone. About one player in six does this.} (3... Bb4
+{[%cal Rb4e1] I pin your knight with my bishop. That's a mistake, played in about three games in a hundred.} 4. fxe5
+{[%cal Re5f6] Take on e5. It hits my knight on f6, and that knight has no good square.} Bxc3 {I take your knight
+first. Most players do.} (4... Ng8 {I retreat my knight home. About one player in twelve does this.} 5. Nf3 {Develop
+your knight. You're far ahead in development, and the computer says you're winning.}) (4... Nxe4 {My knight grabs your
+e4 pawn. That's rare.} 5. Nxe4 {[%ask Take the knight.] Knight takes e4. A free piece.}) 5. bxc3 {[%cal Bd2d4] Take
+back with your b-pawn. Your pawn on c3 will support your d-pawn when it comes to d4.} Nxe4 {I grab your e4 pawn with
+my knight. Nearly every player does this.} 6. Qg4 {[%cal Rg4e4,Rg4g7] [%ask One queen move attacks my knight on e4 and
+my pawn on g7 at the same time. Find it.] Queen to g4. It hits my knight and my g7 pawn, and after taking g7 it would
+hit my rook. I can't hold everything, and you're winning.}) (3... Bc5 {[%cal Rc5f2] I aim my bishop at f2. That's a
+mistake, played in about one game in forty.} 4. fxe5 {[%cal Re5f6] Take on e5 and hit my knight.} Ng8 {I retreat my
+knight home. More than four players in ten do this.} {If I castle instead, simply take my knight on f6 with your
+pawn.} (4... Nxe4 {My knight grabs your e4 pawn. About a quarter of players do this.} 5. Nxe4 {Take it with your
+knight.} Qh4+ {I check you from h4. Most players try this.} 6. Ng3 {[%cal Rh4e1,Rc5f2] Check every check. Blocking
+with your knight on f2 is checkmate: my bishop on c5 also hits f2. Blocking with your g-pawn loses your rook on h1.}
+{Block with your knight on g3. You're a piece up and winning.}) (4... Bxg1 {I take your knight on g1. About one player
+in ten does this.} 5. Rxg1 {[%cal Re5f6] Take back with your rook. My knight on f6 is still attacked, and you're
+winning.}) (4... Ng4 {My knight jumps to g4. About one player in ten does this.} 5. Qxg4 {[%ask You know what to do
+with a knight on g4.] Queen takes g4. A free knight.}) 5. d4 {[%cal Rd4c5] Push your d-pawn and hit my bishop. You
+take the centre and gain time, and you're winning.}) (3... Bd6 {[%csl Rd7] I put my bishop on d6. That's a mistake,
+played in about one game in fifty. It blocks my own d-pawn.} 4. fxe5 {Take on e5.} Bxe5 {I take back with my bishop.
+Nearly every player does.} 5. d4 {[%cal Rd4e5] Push your d-pawn and kick my bishop. If my knight grabs your e4 pawn,
+take it. Against my queen check from h4, block with your knight on f2. You're winning.}) 4. fxe5 {[%cal Re5f6] Take on
+e5. You win a pawn for now, and your pawn hits my knight on f6.} Nxe5 {I take back with my knight. Nearly every player
+does this.} 5. d4 {[%cal Rd4e5] Push your d-pawn. It kicks my knight and takes the centre.} Nc6 {My knight goes back
+to c6. Half of players choose this square.} (5... Ng6 {My knight goes to g6 instead. A third of players choose this
+square.} 6. e5 {Now push to e5 and kick my other knight.} Ng8 {My knight goes home. About two players in three do
+this.} (6... Qe7 {[%cal Re7e1] I pin your e5 pawn with my queen. About a quarter of players do this.} 7. Qe2
+{[%cal Re5f6] Block with your queen, as you learned before. Now your pawn threatens my knight again.} Ng8 {My knight
+goes home. Most players do.} 8. Nf3 {Develop your knight.} d6 {I hit your e5 pawn. Half of players do this.} {If I
+play pawn to f6 instead, the same knight jump to d5 is your answer.} 9. Nd5 {[%cal Rd5e7,Rd5c7] [%ask You've seen this
+position before. Find the knight jump that hits my queen and eyes c7.] Knight to d5. My queen must move, and then
+knight takes c7, or pawn takes d6 with a discovered check, wins material. You're winning.}) 7. Nf3 {Develop your
+knight.} Bb4 {I pin your knight on c3. About four players in ten do this.} (7... d6 {I hit your e5 pawn. About four
+players in ten do this.} 8. Bc4 {[%cal Rc4f7] [%ask Develop your bishop to the square where it aims at f7.] Bishop to
+c4. Castle next. You're clearly better.}) 8. Bb5 {[%cal Bf1b5,Be1g1] Many players put the bishop on c4 here. That's
+good too, but b5 is stronger: your bishop comes out, and you castle next.} {Develop your bishop to b5. If my c-pawn
+kicks it, step back to c4, where it aims at f7. You're clearly better.}) 6. e5 {Now push to e5 and kick my other
+knight.} Ng8 {My knight goes all the way home. Seven players in ten do this.} (6... Qe7 {[%cal Re7e1] I pin your e5
+pawn with my queen. Almost one player in five does this.} 7. Be2 {[%cal Re5f6] [%ask My queen pins your e5 pawn again.
+Block the e-file, this time with a bishop.] Bishop to e2. Your pawn is free again, and it threatens my knight. You're
+winning.}) 7. Nf3 {Develop your knight.} Bb4 {I pin your knight on c3. About four players in ten do this.} {If I push
+my d-pawn to d5 instead, pin my knight with your bishop on b5.} (7... d6 {I hit your e5 pawn. About a third of players
+do this.} 8. Bc4 {[%cal Bc4f7,Bf3g5,Rg5f7] Develop your bishop to c4, where it aims at f7. Castle next. If I take on
+e5, castle. Then if I grab your d-pawn too, your knight jumps to g5, and my f7 square collapses.} {Bishop to c4.
+You're clearly better.}) 8. d5 {[%cal Rd5c6] Push your d-pawn and kick my knight again, as in the first lesson. My
+pieces are all back home, and you have the centre. The computer says you're close to winning.} *

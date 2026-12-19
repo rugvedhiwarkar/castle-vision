@@ -1,0 +1,20 @@
+[Event "Opening Principles: Introduction, two ways to start"]
+[Annotator "Castle Vision"]
+
+{Welcome to Opening Principles. I'm going to teach you how to start a game well. Not by memorising moves, but with a
+handful of rules that strong players have followed for over a hundred years.} {The opening has three jobs. One: take
+your share of the centre. Two: bring out your knights and bishops. Three: make your king safe, usually by castling. Do
+those three, and you'll reach the middlegame ready to fight.} {Watch a short game. I'll play both sides. White follows
+the rules. Black breaks them, the way many players do. Count the pieces as we go.} 1. e4 {White: a pawn in the
+centre.} e5 {Black does the same. So far, so good.} 2. Nf3 {White develops a knight, and attacks the pawn on e5.} Nc6
+{Black defends with a knight. Still fine.} 3. Bc4 {White develops a bishop. It aims at the centre and at f7.} h6 {Now
+Black pushes an edge pawn. It stops a knight jumping to g5, but it brings out nothing.} 4. O-O {White castles. The king
+is safe.} a6 {Another edge pawn for Black.} 5. d4 {White opens the centre, while Black's pieces are still at home.}
+exd4 6. Nxd4 {The knight takes back, in the centre.} Qf6 {Black's queen comes out to attack the knight.} 7. Nxc6 {White
+trades knights.} dxc6 8. Nc3 {And White brings out another piece.} {Now count. White has two minor pieces out, a
+castled king and a pawn in the centre. Black has the queen out and nothing else, and the king is still in the middle.
+Stockfish already prefers White, and in a real game the edge would soon grow.} {That's the course. Part 1
+teaches the three jobs. Part 2 is about not wasting time. Part 3 is about danger: traps, loose pieces, and how to
+punish an opponent who breaks the rules. Each chapter has a lesson, exercises and a game against Maia, a computer
+opponent that plays like a human at your level. Its weakest setting is about 600, so it stands in for players below
+that. Your list of rules grows as you go. Let's begin.}

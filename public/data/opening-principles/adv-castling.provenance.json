@@ -1,0 +1,92 @@
+{
+  "set": "adv-castling",
+  "title": "Where to castle",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-castling-wTAz3Cys-13",
+      "source": "https://lichess.org/wTAz3Cys",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1bqk2r/p1pp1pbp/1pn2np1/4p1N1/2B1P3/2NP4/PPP2PPP/R1BQ1RK1 b kq - 1 7"
+    },
+    {
+      "id": "adv-castling-gBCGpgpz-9",
+      "source": "https://lichess.org/gBCGpgpz",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 3 5"
+    },
+    {
+      "id": "adv-castling-81qiuFhW-11",
+      "source": "https://lichess.org/81qiuFhW",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r3kbnr/pbqppppp/1pn5/2p1P3/5P2/6PN/PPPP2BP/RNBQK2R b KQkq - 3 6"
+    },
+    {
+      "id": "adv-castling-pHgkDTYR-8",
+      "source": "https://lichess.org/pHgkDTYR",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "rnbqk2r/ppp2ppp/3b1n2/3Pp3/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 1 5"
+    },
+    {
+      "id": "adv-castling-YUncyUoq-8",
+      "source": "https://lichess.org/YUncyUoq",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1bqkbnr/ppp2ppp/2np4/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R w KQkq - 2 5"
+    },
+    {
+      "id": "adv-castling-4dbudKtp-7",
+      "source": "https://lichess.org/4dbudKtp",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "rnbqk2r/pppp1ppp/4pn2/8/1b1PP3/2N5/PPP1NPPP/R1BQKB1R b KQkq - 4 4"
+    },
+    {
+      "id": "adv-castling-qsjiKanD-12",
+      "source": "https://lichess.org/qsjiKanD",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1bqkb1r/pp3ppp/2p2n2/3PN3/2Bn4/2N5/PPPP1PPP/R1BQK2R w KQkq - 0 7"
+    },
+    {
+      "id": "adv-castling-dthRxxAX-11",
+      "source": "https://lichess.org/dthRxxAX",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1bqk2r/ppppbppp/2n2n2/6B1/4P3/2N5/PPP2PPP/R2QKBNR b KQkq - 6 6"
+    },
+    {
+      "id": "adv-castling-Dq6oDhmt-14",
+      "source": "https://lichess.org/Dq6oDhmt",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1b1kbnr/1p3ppp/pq2p3/n1ppP3/3P4/P1P2N2/1P2BPPP/RNBQK2R w KQkq - 2 8"
+    },
+    {
+      "id": "adv-castling-GcsfKlp0-14",
+      "source": "https://lichess.org/GcsfKlp0",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "rn1qkb1r/3p1ppp/ppp1pn2/8/3P1P2/2PBPQ2/PP4PP/RNB1K2R w KQkq - 0 8"
+    }
+  ]
+}

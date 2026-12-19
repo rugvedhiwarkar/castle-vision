@@ -1,0 +1,134 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 5px var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.table tbody tr:hover {
+  background: var(--color-surface-raised);
+}
+
+.table tfoot tr {
+  border-top: 2px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.number {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.move {
+  padding: 2px 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: 600 0.92rem var(--font-mono);
+  cursor: pointer;
+}
+
+.move:hover {
+  color: var(--color-accent);
+}
+
+.move:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.share {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.games {
+  margin-left: var(--space-2);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.results {
+  width: 45%;
+}
+
+/* Results use fixed board-like colours in every theme, with matching text. */
+.bar {
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  font: 600 0.68rem/18px var(--font-mono);
+}
+
+.bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.white {
+  background: #f4f1ea;
+  color: #1b1a1e;
+}
+
+.draw {
+  background: #a5a5a9;
+  color: #1b1a1e;
+}
+
+.black {
+  background: #1b1a1e;
+  color: #f4f1ea;
+}
+
+.none {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: var(--space-1);
+  vertical-align: middle;
+}
+
+.yours,
+.prepared {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.yours {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.prepared {
+  border: 1px solid var(--color-success);
+  color: var(--color-text);
+}

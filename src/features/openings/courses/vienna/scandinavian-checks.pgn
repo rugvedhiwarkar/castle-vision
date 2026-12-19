@@ -1,0 +1,43 @@
+[Event "The Vienna Game: Scandinavian, the queen checks"]
+[Annotator "Castle Vision"]
+
+{In this lesson my queen gives a check, from e6 or from e5. About three players in ten do this. It looks
+aggressive, but it blocks my own pieces.} {You block with your bishop on e2. Then develop with moves that hit my queen again: knight to f3,
+pawn to d4, or knight to b5.} {Watch for my queen grabbing your g2 pawn. It's
+poisoned: your rook comes to g1 and hunts it.}
+1. e4 {Start with your king's pawn.} d5 {I play the Scandinavian.} 2. exd5 {Take my pawn.} Qxd5 {I take back with
+my queen.} 3. Nc3 {Hit my queen with your knight.} Qe6+ {[%cal Re6e1] My queen checks you from e6. About one player
+in seven does this.} (3... Qe5+ {[%cal Re5e1] My queen checks you from e5. About one player in seven does this.} 4.
+Be2 {Block the check with your bishop on e2. You're clearly better.} Bg4 {[%cal Rg4e2] I attack your bishop with
+mine. Four players in ten do this.} (4... Nc6 {I develop my knight. About one player in ten does this.} 5. Nf3 {[%ask
+Develop a piece and hit my queen at the same time.] Knight to f3. My queen must move again, and you're clearly
+better.}) (4... Nf6 {I develop my knight. About one player in twelve does this.} 5. Nb5 {[%cal Rb5c7,Bd2d4] Jump
+your knight to b5. Next, your d-pawn kicks my queen away from guarding c7, and then your knight forks my king and
+rook on c7. You're clearly better.}) (4... Qg5 {My queen goes to g5 and eyes your g2 pawn. About one player in
+twelve does this.} 5. Nf3 {[%cal Rf3g5] Develop your knight and hit my queen. If my queen grabs your g2 pawn, your
+rook comes to g1 and hunts it. You're clearly better.}) (4... e6 {I play pawn to e6. About one player in thirteen
+does this.} 5. Nb5 {[%ask You've seen this knight jump in this lesson. Make it.] Knight to b5. Next, your d-pawn
+kicks my queen, and then your knight forks on c7.}) (4... Bf5 {I develop my bishop to f5. About one player in
+thirteen does this.} 5. Nb5 {[%cal Rb5c7] Jump your knight to b5, with the same fork idea on c7. You're clearly
+better.}) (4... c6 {I play pawn to c6. About one player in seventeen does this.} 5. d4 {[%cal Rd4e5] Push your d-pawn
+and hit my queen. You're clearly better.}) 5. d4 {[%cal Rd4e5] Push your d-pawn and hit my queen.} {If I trade
+bishops on e2, take back with your knight, and my queen still has to run. If my queen steps to e6, push your f-pawn
+to f3 and chase my bishop: the computer says you're winning.} {Pawn to d4. You're clearly better.}) 4. Be2 {Block
+the check with your bishop on e2. Next, your knight and your d-pawn will hit my queen again. You're clearly
+better.} Nc6 {I develop my knight. About a quarter of players do this.} (4... Qg6 {[%cal Rg6g2] My queen goes to g6
+and eyes your g2 pawn. About one player in five does this.} 5. Nf3 {Develop your knight. Don't worry about your g2
+pawn: if my queen takes it, she gets into trouble.} Qxg2 {I grab your g2 pawn. Three players in four do this.} 6.
+Rg1 {[%ask My queen grabbed your g2 pawn. Attack it with your rook.] Rook to g1. My queen has to run, and your rook
+can later take my g7 pawn. The computer says you're winning.}) (4... Nf6 {I develop my knight. About one player in seven does
+this.} 5. d4 {Take the centre with your d-pawn. Next, knight to f3, and castle. You're clearly better.}) (4... b6 {I
+prepare to bring my bishop to b7. About one player in twelve does this.} 5. d4 {[%ask Take the centre.] Pawn to d4.
+You're clearly better.}) (4... c6 {I play pawn to c6. About one player in thirteen does this.} 5. d4 $5 {The
+computer gives a tiny preference to knight to f3. Pawn to d4 is simpler: it grabs the centre now.} {Pawn to d4.
+You're clearly better.}) (4... a6 {I play pawn to a6. About one player in twenty-two does this.} 5. Nf3 {Develop your
+knight. You're clearly better.}) (4... Bd7 {I develop my bishop to d7. About one player in twenty-three does this.}
+5. d4 {Take the centre with your d-pawn. You're clearly better.}) (4... g6 {I prepare to bring my bishop to g7.
+About one player in twenty-five does this.} 5. Nf3 {Develop your knight. You're clearly better.}) (4... Qc6 {My
+queen goes to c6. About one player in thirty does this, and it's a bad mistake.} 5. Bb5 {[%ask My queen and my king
+are on the same diagonal. Find the pin.] Bishop to b5. My queen is pinned, and you win it for your bishop.}) 5. d4
+{[%cal Bd4d5,Rd5c6,Rd5e6] Push your d-pawn to d4. Next, it threatens to go to d5, forking my queen and my knight.}
+{Pawn to d4. The computer says you're winning.} *

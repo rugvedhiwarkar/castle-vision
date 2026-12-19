@@ -1,0 +1,92 @@
+{
+  "set": "queen",
+  "title": "The queen stays home",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "queen-home-dsBxGTSg-7",
+      "source": "https://lichess.org/dsBxGTSg",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnbqkb1r/ppp2ppp/3p1n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 1 4"
+    },
+    {
+      "id": "queen-home-VSbOhsXU-5",
+      "source": "https://lichess.org/VSbOhsXU",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnb1kbnr/ppp1pppp/8/3q4/8/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 3"
+    },
+    {
+      "id": "queen-home-3NMwGnzv-6",
+      "source": "https://lichess.org/3NMwGnzv",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnbqkbnr/ppppp3/5p2/6pp/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+    },
+    {
+      "id": "queen-home-REfjwRvv-6",
+      "source": "https://lichess.org/REfjwRvv",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnbqkb1r/ppp2ppp/3p3n/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 4"
+    },
+    {
+      "id": "queen-home-D1JsruAV-7",
+      "source": "https://lichess.org/D1JsruAV",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnb1kbnQ/ppppqp1p/6p1/8/8/4P3/PPPP1PPP/RNB1KBNR b KQq - 0 4"
+    },
+    {
+      "id": "queen-home-TIsB4SXQ-8",
+      "source": "https://lichess.org/TIsB4SXQ",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnbqk1nr/ppp2ppp/8/3pb3/8/1P2P3/P1PP2PP/RNBQKBNR w KQkq - 0 5"
+    },
+    {
+      "id": "queen-home-cOf8a7y0-5",
+      "source": "https://lichess.org/cOf8a7y0",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnbqk1nr/pppp1ppp/8/4B3/1b6/8/P1PPPPPP/RN1QKBNR b KQkq - 0 3"
+    },
+    {
+      "id": "queen-home-9tyjpSim-6",
+      "source": "https://lichess.org/9tyjpSim",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnb1kb1r/ppppqppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4"
+    },
+    {
+      "id": "queen-home-7OguLir4-8",
+      "source": "https://lichess.org/7OguLir4",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnbqkb1r/ppp2ppp/4p3/3p4/3PnPP1/7P/PPP1P3/RNBQKBNR w KQkq - 1 5"
+    },
+    {
+      "id": "queen-home-o44qPIww-7",
+      "source": "https://lichess.org/o44qPIww",
+      "principles": [
+        "queen-home"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/5q2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4"
+    }
+  ]
+}

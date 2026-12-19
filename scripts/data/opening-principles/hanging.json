@@ -1,0 +1,106 @@
+{
+  "set": "hanging",
+  "title": "Hanging pieces",
+  "exercises": [
+    {
+      "id": "loose-0VDbLyWv-6",
+      "moves": "e4 e5 a4 a5 h4 Nc6",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0VDbLyWv"
+      },
+      "note": "leaves-loose: played Ra3, best Nf3"
+    },
+    {
+      "id": "loose-fqG1b4p9-9",
+      "moves": "e4 e5 Bc4 Nc6 b3 a6 Bb2 b5 Bd5",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fqG1b4p9"
+      },
+      "note": "leaves-loose: played d6, best Nf6"
+    },
+    {
+      "id": "loose-UCQSFwhR-6",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/UCQSFwhR"
+      },
+      "note": "leaves-loose: played Ng5, best c3"
+    },
+    {
+      "id": "loose-X3HGpsIO-6",
+      "moves": "e4 e6 Nf3 Nf6 e5 Ng4",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/X3HGpsIO"
+      },
+      "note": "leaves-loose: played Ng5, best c3"
+    },
+    {
+      "id": "loose-v23Iomch-8",
+      "moves": "e4 b6 Nc3 Bb7 Bc4 Nf6 d3 d5",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/v23Iomch"
+      },
+      "note": "leaves-loose: played Nf3, best exd5"
+    },
+    {
+      "id": "loose-OH1BcPDn-8",
+      "moves": "e4 e6 Nf3 g5 Na3 h6 b4 Bg7",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/OH1BcPDn"
+      },
+      "note": "leaves-loose: played Bb2, best d4"
+    },
+    {
+      "id": "loose-bOUzW86u-9",
+      "moves": "e4 f6 Bc4 g5 d3 h5 h3 h4 Nc3",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/bOUzW86u"
+      },
+      "note": "leaves-loose: played Rh5, best e6"
+    },
+    {
+      "id": "loose-iyMEtKPD-9",
+      "moves": "e4 Nf6 Nc3 d5 exd5 Ng4 Bb5+ c6 dxc6",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/iyMEtKPD"
+      },
+      "note": "leaves-loose: played Nxf2, best Nxc6"
+    },
+    {
+      "id": "loose-Mlbt0cAE-6",
+      "moves": "e4 e5 Nf3 Bc5 Nxe5 Qf6",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Mlbt0cAE"
+      },
+      "note": "leaves-loose: played Qf3, best d4"
+    },
+    {
+      "id": "loose-9494oSOT-6",
+      "moves": "e4 e5 Nf3 Nc6 Ng5 Nf6",
+      "principles": ["loose"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9494oSOT"
+      },
+      "note": "leaves-loose: played Nxf7, best Bc4"
+    }
+  ]
+}

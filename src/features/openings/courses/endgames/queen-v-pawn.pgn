@@ -1,0 +1,28 @@
+[Event "Endgame Fundamentals: Queen against a pawn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7Q/8/8/8/3p4/2k5/8/7K w - - 0 1"]
+
+{A queen against a pawn should win easily, as long as the pawn hasn't reached its seventh rank. My pawn on d4 still
+has three steps to go, and my king is right beside it. Your king is far away.} {The method: use the queen to attack my
+pawn, or stand in its way, so my king has to keep guarding it. Every move my king spends guarding is a move for your
+king to come closer. Once your king arrives, the pawn falls.} 1. Qe5 {[%cal Re5d4] Queen to e5. It attacks my pawn,
+so I have to guard it.} Kc4 {I guard it with my king.} 2. Kg2 {Now bring your king. Every move counts.} d3 {I push
+while I can.} 3. Kf1 {[%csl Bd1,Bd2] Your king heads for d1 and d2, the squares in front of my pawn.} Kb3 {I head for
+c2, to escort the pawn home.} 4. Qd4 {[%cal Rd4d3] Queen to d4. It attacks my pawn from behind, along the file.} Kc2
+{I guard it from c2.} 5. Qc4+ {[%cal Rc4d3] [%ask Check my king, and keep your queen on my pawn.] Queen to c4, check. My
+king has to step away, and your queen still attacks the pawn.} Kb2 {I step to b2. My pawn has lost its guard.} 6. Ke1
+{[%csl Bd1,Bd2] Your king arrives: e1. It guards d1 and d2, so my pawn can't get past.} d2+ {I push anyway, with
+check. It's all I have left.} 7. Kxd2 {[%ask Take the pawn.] King takes d2. The pawn is gone, and queen and king
+against a lone king is the mate you already know.}
+
+[Event "Endgame Fundamentals: Queen against a pawn, check and take"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/8/2Q5/3pk3/8/7K w - - 0 1"]
+
+{Here my pawn is closer, and my king stands right next to it. Sometimes the quickest win is a check that also attacks
+the pawn.} 1. Kg2 {King to g2, one step closer. It also stops my king from coming to f2.} d2 {I push to d2. One more
+step and I promote.} 2. Qc3+ {[%cal Rc3e3,Rc3d2] Queen to c3, check. It also attacks my pawn on d2.} Ke4 {I have to
+move my king, and it can't guard the pawn from e4.} 3. Qxd2 {[%ask Win the pawn.] Queen takes d2. The pawn is gone,
+and the rest is the queen mate.}

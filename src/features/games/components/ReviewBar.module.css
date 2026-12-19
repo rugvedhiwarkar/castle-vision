@@ -1,0 +1,37 @@
+/*
+ * In the page's action bar: the tools on the left, ‹ and Next on the right. Every button keeps
+ * its size whatever its state, so nothing moves under the pointer.
+ */
+.back,
+.next,
+.tool {
+  white-space: nowrap;
+}
+
+.next {
+  min-inline-size: 8.5rem;
+  justify-content: center;
+}
+
+.tool {
+  font-size: 0.9rem;
+}
+
+/* A tool that is on: outlined in the accent, as the line it shows replaces the game's move. */
+.active,
+.active:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  color: var(--color-accent);
+}
+
+/* Too narrow for labelled tools: icons only, named by their aria-label. */
+@media (max-width: 720px) {
+  .label {
+    display: none;
+  }
+
+  .next {
+    min-inline-size: 0;
+  }
+}

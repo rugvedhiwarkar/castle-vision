@@ -1,0 +1,53 @@
+[Event "Endgame Fundamentals: Stalemate traps"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2k5/2P5/8/2K5/8/8/8/8 w - - 0 1"]
+
+{Stalemate is when the side to move has no legal move and isn't in check. The game ends at once, and it's a draw.}
+{For the side with only a king, it's the last hope. In this lesson I'm that side, and I'll be hoping you give me one.
+Every position here hides a stalemate one move away.} {One more rule while we're at it: some material
+can't mate at all. A lone knight or a lone bishop can't, and two knights can't force it either. If your last pawn
+turns into one of those, or you trade down to them, it's a draw.} {[%csl Rc6] Here your pawn is one step from
+promoting, and my king sits right in front of it. King to c6 looks natural, guarding the pawn. But then I have no move
+at all: stalemate.} 1. Kd6 {[%cal Bd6d7] Go round instead: king to d6. Next you'll step to d7 and guard the queening
+square.} Kb7 {I step out to b7.} 2. Kd7 {King to d7. It guards c8, so the pawn can
+promote.} Ka6 {I can't stop it. I just run.} 3. c8=Q+ {Promote to a queen, with check. From here it's the queen mate
+you already know.}
+
+[Event "Endgame Fundamentals: Stalemate traps, the pawn on the g-file"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5K1k/8/8/6P1/8/8/8/8 w - - 0 1"]
+
+{My king is in the corner, and your king is close. It looks easy: push the pawn. But pawn to g6 takes away h7, your
+king already covers g7 and g8, and I'd have no move: stalemate.} 1. Kf7 {[%cal Bf7g7] [%ask Push the pawn now and
+it's stalemate. Find the king move that wins.] King to f7. Now my king gets the square h7 to move to, and your pawn
+can come forward with check.} Kh7 {I step out to h7.} 2. g6+ {Pawn to g6, check. Now it's no stalemate: the check
+makes me move.} Kh6 {I go to h6.} 3. g7 {[%cal Bg7g8] Pawn to g7. Your king on f7 guards the queening square.} Kg5
+{I can only watch.} 4. g8=Q+ {Promote to a queen, with check. The win is safe.}
+
+[Event "Endgame Fundamentals: Stalemate traps, the rook promotion"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/k1P5/8/K7/8/8/8/8 w - - 0 1"]
+
+{Here your pawn is about to promote, and my king is close by. You'd normally make a queen. Look closely before you do.}
+1. c8=R {[%csl Ya8,Yb7,Yb8] [%ask Promote, but look at my king's squares first. Find the promotion that wins.] A
+rook! A queen on c8 would cover a8, b7 and b8, and your king already covers a6 and b6: no move for me, stalemate. A rook
+covers the back rank but leaves me b7. And a knight or bishop couldn't mate at all.} Kb7 {I take my square.} 2. Rc5
+{[%cal Bc5c8] Now it's the rook mate you know. Rook to c5 keeps a wall on the c-file.} Ka7 {I step back towards the
+corner.} 3. Rc7+ {Rook to c7, check along the seventh rank.} Ka8 {Into the corner.} 4. Kb6 {King to b6, close to my
+corner.} Kb8 {I face your king.} 5. Rc6 {[%cal Bc7c6] Our kings face each other and it's your move, so wait with the
+rook: c6. It stays on the c-file.} Ka8 {My only move.} 6. Rc8# {[%ask Find the mate.] Rook to c8, checkmate.}
+
+[Event "Endgame Fundamentals: Stalemate traps, from a real game"]
+[Site "https://lichess.org/ZRNM8KHs"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2k5/8/1K1Q4/8/8/8/8/8 w - - 49 89"]
+
+{This one comes from a real game on Lichess, between two players rated about 1,000. White had a queen against a lone
+king, and this was the position.} {[%csl Ra7] White played king to a7, a natural step closer. It left Black's king
+without a single move: stalemate, and the game was drawn on the spot. Yet White had mate in one.} 1. Qc7# {[%ask Find
+the mate in one.] Queen to c7, checkmate. Before every move in these endings, count my king's squares. If it has none
+and isn't in check, that's stalemate.}

@@ -1,0 +1,201 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.stage {
+  /* Fit the board within the viewport height, leaving room for the status bar above it. */
+  /* The player's size (resize handle) never makes the board taller than the screen. */
+  width: min(100%, var(--board-size, 640px), max(300px, 100dvh - var(--shell-block, 0px) - 106px));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.titleIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  font-size: 0.8rem;
+}
+
+.matchNote {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.headerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+}
+
+.headerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.headerLink:hover {
+  color: var(--color-text);
+}
+
+.options {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.options p {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.result {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.result p {
+  margin: 0;
+}
+
+.solved {
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.failed {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Where the puzzle board puts Hint and Show solution, at the start of the action bar. */
+.assists {
+  display: contents;
+}
+
+.themes {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.delta {
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* One square per puzzle this session, like Lichess's puzzle history. */
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.round {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.win {
+  background: var(--color-success);
+}
+
+.loss {
+  background: var(--color-danger);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 560px;
+  margin: var(--space-6) auto;
+}
+
+.empty h1,
+.empty p {
+  margin: 0;
+}

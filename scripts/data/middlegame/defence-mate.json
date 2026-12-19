@@ -1,0 +1,606 @@
+{
+  "set": "defence-mate",
+  "title": "Flipped puzzles: mate",
+  "exercises": [
+    {
+      "id": "flip-kw0fT",
+      "fen": "6rk/p2Q1pp1/6bp/8/5n2/2P2P1P/P4qPK/3RR3 w - - 2 30",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "e1f1",
+        "reply": "f2g2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "kw0fT"
+      },
+      "note": "rated 816; the blunder loses 9862"
+    },
+    {
+      "id": "flip-kvfSw",
+      "fen": "4rrk1/pp3pp1/1b5p/2pq4/3P4/2P5/PP4NP/R1BQR2K w - - 0 21",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "d1g4",
+        "reply": "e8e1"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "kvfSw"
+      },
+      "note": "rated 823; the blunder loses 10299"
+    },
+    {
+      "id": "flip-M4Tif",
+      "fen": "1r2r1k1/p4pb1/3p1p1p/QPpNp3/2P3qn/3PPPP1/3B2KP/R4R2 w - - 1 26",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "g2f2",
+        "reply": "g4f3"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "M4Tif"
+      },
+      "note": "rated 827; the blunder loses 10075"
+    },
+    {
+      "id": "flip-zvbLY",
+      "fen": "r4rk1/p4ppp/3q4/2bP4/3NP1n1/3Q4/3N1PPP/R4RK1 w - - 3 18",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "d4c6",
+        "reply": "d6h2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "zvbLY"
+      },
+      "note": "rated 837; the blunder loses 10330"
+    },
+    {
+      "id": "flip-6H0PO",
+      "fen": "6k1/3n1pp1/2pQ1n1p/p5r1/4P3/P4P2/B1q3PP/1R4RK w - - 0 34",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "g1c1",
+        "reply": "c2g2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "6H0PO"
+      },
+      "note": "rated 861; the blunder loses 10340"
+    },
+    {
+      "id": "flip-KYM6g",
+      "fen": "2k2bnr/ppp3pp/6q1/8/5Np1/1P5P/PBP2P2/3RR1K1 b - - 3 17",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "g6g5",
+        "reply": "e1e8"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "KYM6g"
+      },
+      "note": "rated 870; the blunder loses 10458"
+    },
+    {
+      "id": "flip-twsL7",
+      "fen": "r4r1k/pp5p/4N1bQ/q1pp1p2/2B1pP2/P1n5/6P1/R4RK1 b - - 1 24",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "f8d8",
+        "reply": "h6g7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "twsL7"
+      },
+      "note": "rated 885; the blunder loses 10469"
+    },
+    {
+      "id": "flip-m0JST",
+      "fen": "rnbq1rk1/pp3p2/4p2p/4P1p1/1Pp1n2B/2Q5/1P3PPP/R3KBNR w KQ - 1 13",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "c3c4",
+        "reply": "d8d2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "m0JST"
+      },
+      "note": "rated 898; the blunder loses 9959"
+    },
+    {
+      "id": "flip-UubBD",
+      "fen": "1b4k1/ppqn1ppp/2p5/3pN2b/3P4/1P1B3P/P1PN1PP1/4Q1K1 w - - 4 22",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "e5d7",
+        "reply": "c7h2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "UubBD"
+      },
+      "note": "rated 919; the blunder loses 9984"
+    },
+    {
+      "id": "flip-WCv8D",
+      "fen": "rn2kb1r/pp3p2/5q1p/6p1/4Pp2/3Q3B/PP1P1P1P/R1B1K1R1 b Qkq - 0 15",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "b8c6",
+        "reply": "d3d7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "WCv8D"
+      },
+      "note": "rated 928; the blunder loses 10186"
+    },
+    {
+      "id": "flip-bCPVj",
+      "fen": "2k2bnr/ppp2ppp/2n3q1/4p3/Q1pBP3/2N2B2/PP3PPP/R3K2R b KQ - 0 12",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "c6d4",
+        "reply": "a4e8"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "bCPVj"
+      },
+      "note": "rated 949; the blunder loses 9975"
+    },
+    {
+      "id": "flip-fwT3P",
+      "fen": "2rq1r2/1b3ppk/p3p2p/1p2P2Q/1P1Pp1R1/P3P3/6PP/3RB1K1 b - - 3 22",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "f7f5",
+        "reply": "h5g6"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "fwT3P"
+      },
+      "note": "rated 957; the blunder loses 10041"
+    },
+    {
+      "id": "flip-j6FQI",
+      "fen": "1k5r/Nqp1n1p1/1p3p2/3r4/1Q6/4B2p/PP3PPP/2RR2K1 w - - 1 21",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "b4e7",
+        "reply": "d5d1"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "j6FQI"
+      },
+      "note": "rated 983; the blunder loses 10315"
+    },
+    {
+      "id": "flip-PZfme",
+      "fen": "r4bk1/2qb1ppp/2n2n2/p2p2N1/1ppP4/2P3NP/PPBB1PP1/RQ4K1 b - - 5 19",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "h7h6",
+        "reply": "c2h7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "PZfme"
+      },
+      "note": "rated 996; the blunder loses 10056"
+    },
+    {
+      "id": "flip-clSo7",
+      "fen": "1r2R3/2kb2Q1/p4p2/4pP2/1n1pN3/qP3N2/2P2P2/1K1R4 w - - 1 31",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "e8b8",
+        "reply": "a3a2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "clSo7"
+      },
+      "note": "rated 1039; the blunder loses 10154"
+    },
+    {
+      "id": "flip-63FEB",
+      "fen": "r4rk1/pbpp1ppp/1p1b4/3P1q1n/2P1p3/2NnP2P/PP2NPB1/R1BQ2KR w - - 1 15",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "g2e4",
+        "reply": "f5f2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "63FEB"
+      },
+      "note": "rated 1068; the blunder loses 10048"
+    },
+    {
+      "id": "flip-JIOCn",
+      "fen": "2k4r/ppp2p2/4p2p/4r3/bq5p/1B1Q2P1/P1P2P1P/1K1R3R b - - 5 23",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "a4b3",
+        "reply": "d3d7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "JIOCn"
+      },
+      "note": "rated 1073; the blunder loses 10413"
+    },
+    {
+      "id": "flip-AjyPb",
+      "fen": "r1b1Qrk1/pp1p1ppp/8/q2B4/5B2/2b5/P4PPP/3RR1K1 b - - 3 18",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "c3e1",
+        "reply": "d5f7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "AjyPb"
+      },
+      "note": "rated 1076; the blunder loses 10162"
+    },
+    {
+      "id": "flip-2rSk6",
+      "fen": "r4r2/pN2k3/5p2/1B4b1/8/4nP2/PPP5/4R1RK w - - 4 30",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "f3f4",
+        "reply": "f8h8"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "2rSk6"
+      },
+      "note": "rated 1086; the blunder loses 10463"
+    },
+    {
+      "id": "flip-U7XsS",
+      "fen": "5rk1/pQp1nppp/8/8/3PB1b1/2PKP3/PP6/R1B2qNR w - - 4 18",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "d3d2",
+        "reply": "f1d1"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "U7XsS"
+      },
+      "note": "rated 1099; the blunder loses 10462"
+    },
+    {
+      "id": "flip-432S4",
+      "fen": "2kr3r/p1pp2pp/1pn1p3/4P3/8/5QN1/Pq3PPP/2RR2K1 b - - 1 16",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "c6e5",
+        "reply": "f3a8"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "432S4"
+      },
+      "note": "rated 1129; the blunder loses 10471"
+    },
+    {
+      "id": "flip-Nr6bV",
+      "fen": "2kr3r/pbpp2b1/1p1q1p1p/3Np3/2Q5/6P1/PPP2PBP/3RR1K1 b - - 3 16",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "d6e6",
+        "reply": "c4c7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "Nr6bV"
+      },
+      "note": "rated 1136; the blunder loses 10012"
+    },
+    {
+      "id": "flip-Rw4CP",
+      "fen": "N1b2b1r/pp1kpppp/2n5/3p4/3PnB2/2P5/Pq3PPP/R2QKBNR w KQ - 1 10",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "a1c1",
+        "reply": "b2f2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "Rw4CP"
+      },
+      "note": "rated 1146; the blunder loses 10281"
+    },
+    {
+      "id": "flip-d1RvT",
+      "fen": "2Q2k2/5p2/2pqrp1p/p7/3P3N/P5RP/nr3PPK/8 b - - 11 33",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "f8e7",
+        "reply": "h4f5"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "d1RvT"
+      },
+      "note": "rated 1151; the blunder loses 10271"
+    },
+    {
+      "id": "flip-jMpIz",
+      "fen": "r2qr1k1/1pp1npp1/8/p1bpP1N1/4b1PQ/PP1p3K/2P4P/RNB2R2 b - - 0 17",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "e7g6",
+        "reply": "h4h7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "jMpIz"
+      },
+      "note": "rated 1166; the blunder loses 10382"
+    },
+    {
+      "id": "flip-GzQ7O",
+      "fen": "r4rk1/1p4b1/pn2bqQB/3p4/3P4/2N5/PP4PP/R3R1K1 w - - 3 22",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "e1e6",
+        "reply": "f6f2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "GzQ7O"
+      },
+      "note": "rated 1169; the blunder loses 10442"
+    },
+    {
+      "id": "flip-HhT66",
+      "fen": "r1b1r1k1/ppp2pp1/3p3p/1P2nP2/P1PBP3/6qP/3Q2P1/3RRBK1 w - - 5 26",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "d4f2",
+        "reply": "e5f3"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "HhT66"
+      },
+      "note": "rated 1193; the blunder loses 10168"
+    },
+    {
+      "id": "flip-xQCGL",
+      "fen": "2kr4/ppp2p2/7n/4P1q1/2n3P1/bNP2P2/P1Q1K1PB/5B1R w - - 5 22",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "h2g3",
+        "reply": "g5e3"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "xQCGL"
+      },
+      "note": "rated 1198; the blunder loses 9999"
+    },
+    {
+      "id": "flip-bIIpP",
+      "fen": "r2r4/pbp4k/1p2QNpp/5pq1/2PP4/3B4/6PP/5RK1 b - - 2 30",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "h7g7",
+        "reply": "e6e7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "bIIpP"
+      },
+      "note": "rated 1216; the blunder loses 10444"
+    },
+    {
+      "id": "flip-3tkeA",
+      "fen": "1q4rk/3b1Rpp/pp2p3/8/2P2NQ1/1P6/P5P1/b6K b - - 2 32",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "b8d6",
+        "reply": "f4g6"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "3tkeA"
+      },
+      "note": "rated 1223; the blunder loses 10401"
+    },
+    {
+      "id": "flip-M4klI",
+      "fen": "6rk/ppp2p1p/2nq4/5Q2/8/5Nr1/PPN2P2/R3R1K1 w - - 0 27",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "f2g3",
+        "reply": "d6g3"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "M4klI"
+      },
+      "note": "rated 1240; the blunder loses 10407"
+    },
+    {
+      "id": "flip-eUFTY",
+      "fen": "2k4r/ppp3p1/2n1p2r/4P2q/4Q3/2P2NP1/PP1p1PK1/R5R1 w - - 2 22",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "a1d1",
+        "reply": "h5h3"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "eUFTY"
+      },
+      "note": "rated 1252; the blunder loses 10097"
+    },
+    {
+      "id": "flip-Ooaz9",
+      "fen": "r3k3/pp3p1r/2n5/3pp3/6q1/NQP1b3/PP2N1PP/R4R1K w q - 0 17",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "b3b7",
+        "reply": "h7h2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "Ooaz9"
+      },
+      "note": "rated 1272; the blunder loses 10000"
+    },
+    {
+      "id": "flip-C7gZk",
+      "fen": "5b1r/8/8/1p1kp3/pBp2p2/P1N2R2/1r5P/R6K b - - 1 37",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "d5d4",
+        "reply": "a1d1"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "C7gZk"
+      },
+      "note": "rated 1296; the blunder loses 10420"
+    },
+    {
+      "id": "flip-Ki3g1",
+      "fen": "5rn1/pbpp2k1/1p3q1p/6pQ/8/3BR3/PPP2PPP/R5K1 w - - 8 25",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "a1e1",
+        "reply": "f6f2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "Ki3g1"
+      },
+      "note": "rated 1310; the blunder loses 10476"
+    },
+    {
+      "id": "flip-MmluS",
+      "fen": "rnbq3r/pp1k2p1/2p4p/4P3/1b3Q2/1B1P4/PPP2PPP/R4RK1 b - - 0 16",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "b4e7",
+        "reply": "e5e6"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "MmluS"
+      },
+      "note": "rated 1336; the blunder loses 10458"
+    },
+    {
+      "id": "flip-5yM9w",
+      "fen": "1QRb2rk/6qp/3p4/p2Pp3/4Pp2/5Ppn/6P1/2R2BBK w - - 0 42",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "c8d8",
+        "reply": "h3f2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "5yM9w"
+      },
+      "note": "rated 1343; the blunder loses 10399"
+    },
+    {
+      "id": "flip-pc2gj",
+      "fen": "3r1r2/pppq2kp/1bb2pp1/8/2N1PR2/1BPP3P/PP2Q1P1/3R3K w - - 1 23",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "e4e5",
+        "reply": "d7h3"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "pc2gj"
+      },
+      "note": "rated 1356; the blunder loses 10246"
+    },
+    {
+      "id": "flip-DXigg",
+      "fen": "r1b2rk1/5pbp/p2ppqpB/2n4P/1p2P3/5P2/PPPQ2P1/2KR1BNR w - - 0 14",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "h5g6",
+        "reply": "f6b2"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "DXigg"
+      },
+      "note": "rated 1368; the blunder loses 10414"
+    },
+    {
+      "id": "flip-bY23S",
+      "fen": "r1b2rk1/pp3ppp/8/3Q4/5qP1/2P5/PP4BP/3R1RK1 b - - 1 23",
+      "idea": "safe",
+      "card": "last-move",
+      "trap": {
+        "move": "f4g4",
+        "reply": "d5f7"
+      },
+      "source": {
+        "kind": "puzzle",
+        "id": "bY23S"
+      },
+      "note": "rated 1389; the blunder loses 10067"
+    }
+  ]
+}

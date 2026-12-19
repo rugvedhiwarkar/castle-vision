@@ -1,0 +1,45 @@
+[Event "The Vienna Game: Sicilian, 2...d6, 2...e6 and the rest"]
+[Annotator "Castle Vision"]
+
+{In this lesson I play the Sicilian again. This time my second move is different: pawn to d6, e6, g6 or a6.} {Your
+answer is always the same: pawn to f4, then develop your knight to f3. Many of these positions lead back to the ones
+you learned in the last lesson.} {The games are calm and level. Develop, castle, and keep an eye out for my few real
+mistakes.} 1. e4 {Start with your king's pawn.} c5 {I answer with the Sicilian: pawn to c5.} 2. Nc3 {Bring your knight
+to c3.} d6 {I play pawn to d6. About a quarter of players do this.} (2... e6 {I play pawn to e6. About one player in
+six does this.} 3. f4 $5 {Push your f-pawn to f4.} d5 {[%cal Rd5e4] I strike at once with pawn to d5. A quarter of
+players do this.} (3... Nc6 {I bring my knight to c6. You've met this position in the last lesson.} 4. Nf3 {[%ask Same
+position as in the last lesson. Develop.] Knight to f3.}) (3... a6 {I play pawn to a6. About a quarter of players do
+this.} 4. Nf3 {Develop your knight to f3. If I push my b-pawn to b5, push your d-pawn to d4. The game is level.})
+(3... d6 {I play pawn to d6, a rarer move order.} 4. Nf3 {[%ask Develop, as always.] Knight to f3.}) 4. Bb5+
+{[%cal Rb5e8] Check with your bishop on b5. If I block with my knight, develop your knight to f3. If I block with my
+bishop, bring your queen to e2.} {Bishop to b5, check. The game is level.}) (2... g6 {I prepare to bring my bishop to
+g7. About one player in eighteen does this.} 3. f4 $5 {Push your f-pawn to f4.} Bg7 {My bishop comes to g7. Most
+players do this.} (3... Nc6 {I bring my knight to c6. You've met this position in the last lesson.} 4. a4 {[%ask Which
+pawn move stops my b-pawn from reaching b5?] Pawn to a4.}) (3... d6 {I play pawn to d6. You've met this position
+earlier in this lesson.} 4. d4 {[%ask Grab the centre, as you did earlier in this lesson.] Pawn to d4.}) (3... e6 {I
+play pawn to e6. That's rare.} 4. d4 {Take the centre with your d-pawn. You have a small edge.}) 4. a4
+{[%cal Ya7a6,Yb7b5] Push your a-pawn to a4, just as against my g6 plan in the last lesson. It stops my b-pawn from
+reaching b5.} {Next, knight to f3, pawn to d3, and castle. The game is level.}) (2... a6 {I play pawn to a6, preparing
+b5. About one player in twenty does this.} 3. f4 $5 {Push your f-pawn to f4.} b5 {[%cal Yb5b4] I push my b-pawn to b5.
+About one player in six does this.} (3... e6 {I play pawn to e6. About a third of players do this.} 4. Nf3
+{[%ask You've seen this position earlier in this lesson. Develop.] Knight to f3.}) (3... Nc6 {I bring my knight to c6.
+About one player in five does this.} 4. g3 {[%ask You've seen this position in the last lesson. Which pawn move did
+you play?] Pawn to g3, and your bishop goes to g2.}) (3... d6 {I play pawn to d6. About one player in six does this.}
+4. a4 {[%ask You've seen this position earlier in this lesson. Stop my b-pawn.] Pawn to a4.}) (3... g6 {I prepare to
+bring my bishop to g7. That's rare.} 4. d4 {[%cal Bd4c5] Take the centre with your d-pawn. You have a small edge.}) 4.
+d4 $5 {The computer gives a tiny preference to pawn to a3. Pawn to d4 is simpler: my b-pawn has wandered off, so you
+take the centre.} {Push your d-pawn to d4. If I take, take back with your queen. The game is level.}) 3. f4 $5 {Push
+your f-pawn to f4, as always.} Nf6 {[%cal Rf6e4] I attack your e4 pawn with my knight. A quarter of players do this.}
+(3... Nc6 {I bring my knight to c6. You've met this position in the last lesson.} 4. Nf3 {[%ask Same position as in
+the last lesson. Develop.] Knight to f3.}) (3... e6 {I play pawn to e6. About one player in eight does this.} 4. Nf3
+{Develop your knight. If I push my a-pawn to a6, answer with pawn to a4. You have a small edge.}) (3... g6 {I prepare
+to bring my bishop to g7. About one player in nine does this.} 4. d4 $5 {Knight to f3 and pawn to d4 are both good
+here. Pawn to d4 grabs the centre at once, and if I take, you take back with your queen.} {[%cal Rd4h8,Yb8c6] Then
+watch for a trap. If I bring my knight to c6 to chase your queen, take my rook on h8: my bishop hasn't reached g7
+yet.} {Push your d-pawn to d4. The game is level.}) (3... a6 {I play pawn to a6. About one player in twelve does
+this.} 4. a4 $5 {The computer prefers pawn to d4. Pawn to a4 is simpler: it stops my b-pawn from reaching b5.} {Push
+your a-pawn to a4. Next, knight to f3, and develop. The game is level.}) (3... e5 {I play pawn to e5. About one player
+in thirty does this.} 4. Nf3 {[%cal Rf3e5,Rf4e5] Develop your knight and hit e5 twice. If I take on f4, push your
+d-pawn to d4. You have a small edge.}) 4. Nf3 {Develop your knight to f3. Your knight on c3 already guards e4.} {If I
+fianchetto my bishop, play pawn to e6 or pin with my bishop, check with your bishop on b5. If I play pawn to a6, push
+your d-pawn to d4.} {Knight to f3. The game is level.} *

@@ -1,0 +1,68 @@
+.gradient {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.upload,
+.urlForm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.urlForm input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+.fileButton {
+  flex: none;
+  padding: 7px var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.fileButton:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* The file input is visually hidden; show its focus on the label that stands in for it. */
+.upload input:focus-visible + .fileButton,
+.upload:has(input:focus-visible) .fileButton {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.linkButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.linkButton:hover {
+  color: var(--color-text);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: 0.82rem;
+  color: var(--color-danger);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}

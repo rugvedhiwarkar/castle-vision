@@ -1,0 +1,32 @@
+[Event "Middlegame: Removing the defender: the bishop leaves"]
+[Site "https://lichess.org/training/IBqeB"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2kr3r/pp2qN1p/2p1b3/3pPn1Q/8/3B3P/PP3PP1/3R1RK1 b - - 0 22"]
+
+{Every piece on the board has a job, and many of them guard something. Take the guard away, and what it guarded falls.
+Our rule: count the defenders, take one away, and see what falls.} {Look at my knight on f5. Your bishop attacks it. My
+bishop on e6 guards it. You're White.} 22... Qxf7 {My queen takes your knight on f7.} 23. Qxf7 {[%ask Take my queen. See
+what has to recapture.] Queen takes f7.} Bxf7 {My bishop takes back. But it was guarding the knight.} 24. Bxf5+ {[%ask
+What is loose now?] Bishop takes f5, with check. The guard was dragged away.}
+
+[Event "Middlegame: Removing the defender: trade off the guard"]
+[Site "https://lichess.org/training/GW4aE"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2r2rk1/3b1ppp/4pb2/p3N3/4Q3/PqP5/5PPP/B1R2RK1 b - - 6 21"]
+
+{A piece doing two jobs is called overloaded. Your knight attacks my bishop on d7. Keep an eye on what guards it.}
+21... Qd5 {My queen comes to d5. She guards my bishop and offers a trade.} 22. Qxd5 {[%ask She is the guard. Take her.]
+Queen takes d5.} exd5 {My pawn takes back, but a pawn on d5 guards nothing on d7.} 23. Nxd7 {[%ask Now the bishop.] Knight takes d7. You've won a piece, and your knight now attacks my rook and my bishop too.}
+
+[Event "Middlegame: Removing the defender: the knight on d5"]
+[Site "https://lichess.org/training/w88iz"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2q1rk1/ppp2ppp/2n5/3n4/2Bp3P/5NQ1/PPPN1PP1/3K3R b - - 0 12"]
+
+{Last one. Your bishop on c4 attacks my knight on d5. My queen guards it, along the d-file.} 12... Qd6 {I offer a trade of
+queens. It seems safe.} 13. Qxd6 {[%ask What happens to the guard?] Queen takes d6.} cxd6 {My pawn takes back. My queen
+is gone, and a pawn on d6 doesn't guard d5.} 14. Bxd5 {[%ask Collect.] Bishop takes d5. Count the guards before and after
+every trade.}

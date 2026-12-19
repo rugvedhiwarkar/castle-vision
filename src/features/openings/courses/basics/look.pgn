@@ -1,0 +1,29 @@
+[Event "First Moves: Look before you move"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/5ppp/8/8/6n1/8/5PPP/3Q2K1 w - - 0 1"]
+
+{You know every rule now. Here's the habit that wins games at your level, and it takes ten seconds a move.} {Before
+every move, look at three things. Checks: can anyone give check? Captures: can anything be taken? Threats: what
+does the last move attack? Look for both sides: yours and your opponent's.} {Most games between new players are
+won and lost by a piece left where it can be taken for free. We call such a piece loose.} 1. Qxg4 {[%ask Something
+of mine is loose. Find it and take it.] Queen takes my knight on g4. Nothing guarded it, so you win 3 points for
+free.} h6 {I should have looked before I put my knight there.}
+
+[Event "First Moves: Look before you move, threats"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/5ppp/8/8/8/1b6/5PPP/3Q2K1 w - - 0 1"]
+
+{Now my bishop has just moved to b3. Ask the question: what does my last move attack?} {[%cal Rb3d1] It attacks
+your queen.} 1. Qxb3 {[%ask Answer the threat with the best move.] Take my bishop! Nothing guards it. When a piece
+attacks you, first see if you can simply take it.} h6
+
+[Event "First Moves: Look before you move, guarded"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/5ppp/5n2/3p4/8/8/5PPP/3QR1K1 w - - 0 1"]
+
+{[%cal Rf6d5] Last one. My pawn on d5 looks free for your queen, but count the guards: my knight on f6 protects it.
+Take it, and you lose your queen for a pawn.} 1. Re7 {So do something useful instead: rook to e7, onto my second
+rank.} h6 {Before every move: checks, captures, threats. Make it a habit and you'll stop giving pieces away.}

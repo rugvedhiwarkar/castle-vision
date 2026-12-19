@@ -1,0 +1,13 @@
+.key {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: rgb(0 0 0 / 0.15);
+  font: 600 0.72rem var(--font-mono);
+  opacity: 0.8;
+}
+
+@media (hover: none), (max-width: 560px) {
+  .key {
+    display: none;
+  }
+}

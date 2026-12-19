@@ -1,0 +1,39 @@
+[Event "Middlegame: Deflection and decoy: the rook is dragged away"]
+[Site "https://lichess.org/training/xkn0s"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/pp2R3/2b1Qr1p/2qp2p1/8/2PB3P/PP4P1/5R1K b - - 4 24"]
+
+{Deflection pulls a piece away from its job. A decoy pulls a piece onto a bad square. Both start with something you offer.
+The rule from last time still holds: count the defenders and take one away.} {Here my rook on f6 guards my rook on f8. You're
+White, and your queen has just been left on e6.} 24... Rxe6 {I take your queen. Surely that wins.} 25. Bh7+ {[%ask My rook has
+left the f-file. Start with a check.] [%cal Gh7g8,Gf1f8] Bishop to h7, check.} Kh8 {If my king takes the bishop, your rook
+still takes on f8. So I step to the corner.} 26. Rxf8# {[%ask And now?] Rook takes f8. Checkmate. Your queen was the bait.}
+
+[Event "Middlegame: Deflection and decoy: the king is lured out"]
+[Site "https://lichess.org/training/RrXjn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r1r2/ppp2p2/1b3Rkp/4q1pN/2Q5/8/PPP3PP/2K2R2 b - - 5 23"]
+
+{A decoy can even work on a king.} 23... Kxh5 {My king takes your knight. A free piece, and my king feels fine on h5.} 24.
+g4+ {[%ask A pawn can give check too.] Pawn to g4, check.} Kh4 {I have only this square.} 25. Rxh6# {[%ask Finish.] Rook
+takes h6. Checkmate. Your knight lured my king into the net.}
+
+[Event "Middlegame: Deflection and decoy: Adams v Torre"]
+[Site "New Orleans"]
+[Date "1920.??.??"]
+[White "Adams, Edwin"]
+[Black "Torre, Carlos"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2r1r1k1/1p1q1ppp/3p1b2/p2P4/3Q4/5N2/PP2RPPP/4R1K1 w - - 0 18"]
+
+{Here is the most famous deflection there is. It's given as Adams against Torre, New Orleans, 1920. The historian Edward Winter found strong evidence that it was never really played. It's still a lovely lesson. You
+are White.} {My rook on e8 is attacked twice by your rooks. It's guarded twice: by my queen and by my rook on c8. Each guard
+must stay where it is, or I'm mated on the back rank.} 18. Qg4 {[%ask Offer your queen. Attack my queen, and she can't
+take.] [%cal Gg4d7,Gg4c8] Queen to g4! If my queen takes, your rook takes e8 and it's mate soon after.} Qb5 {I stay on the
+diagonal that guards e8.} 19. Qc4 {[%ask Again.] Queen to c4! My rook can't take, for the same reason.} Qd7 20. Qc7 {[%ask
+Again!] Queen to c7. Neither my queen nor my rook dares to take.} Qb5 21. a4 {[%ask Now chase my queen off the diagonal.]
+Pawn to a4.} Qxa4 22. Re4 {[%ask Attack her again.] Rook to e4.} Qb5 23. Qxb7 {[%ask The last blow.] Queen takes b7. My
+queen can no longer guard e8 and stay safe. Black gave up.}

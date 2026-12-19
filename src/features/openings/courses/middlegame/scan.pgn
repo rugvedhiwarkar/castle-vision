@@ -1,0 +1,79 @@
+[Event "Middlegame: Checks, captures, threats: checks"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b2rk1/pp3ppp/2q5/n2Np3/4P3/5N2/PPP2PPP/R2Q1RK1 w - - 0 1"]
+
+{The opening is over. Your pieces are out, and no rule tells you the next move. So you need a habit,
+one you use on every single move.} {Here it is. Before you move, look for checks. Then captures. Then
+threats. Do it for your side, then do it for mine. The American teacher Dan Heisman made this little
+scan famous.} {A check is a direct attack on the king. A capture takes something. A threat says: next
+move, I win something. We call all three forcing moves, because your opponent has to answer them.}
+{Why start there? Forcing moves leave few replies, so you can see what happens next. Quiet moves leave
+dozens.} {I looked at sixteen thousand positions from games between players rated 800 to 1400. In about
+one position in sixty, one move clearly stood out, and the player missed it. In about half of those,
+the missed move was a check or a capture that won something. The scan finds those.} {Let's begin with
+checks. You're White. Your knight on d5 can give check in two ways.} 1. Ne7+ {[%ask Knight to f6 or
+knight to e7? Both are check. Which one wins something?] [%cal Ge7g8,Ge7c6] Knight to e7, check! It
+also attacks my queen. One piece attacking two at once is called a fork. Knight to f6 was check too,
+but my queen would simply take it.} Kh8 {A check can't wait. My king has one square, so I go there.} 2.
+Nxc6 {[%ask Now collect what the check won.] Knight takes my queen.} Nxc6 {I take your knight. You gave a
+knight and won a queen. It began with one question: what checks do I have?}
+
+[Event "Middlegame: Checks, captures, threats: captures"]
+[Site "https://lichess.org/rpcV3ti1"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3q1rk1/Q2n1p1p/4pbp1/1N1p4/3P4/6PN/P4P1P/2R3K1 b - - 0 17"]
+
+{Next, captures. Look at all of them, not only the first you notice. This position comes from a real
+game between two players rated about 1250 on Lichess. I'm Black, and I don't like your queen on a7.}
+17... Qa8? {[%cal Ra8a7] Queen to a8. I offer a trade of queens. It looks sensible, doesn't it?} 18. Qxd7
+{[%ask You have two captures with your queen. Which is better?] [%csl Gd7] Queen takes d7! My queen was
+the only guard of that knight, and I just moved her away. Queen takes a8 would only have been a trade.
+In the real game, White played rook to c7 and missed it.} Qxa2 {I grab a pawn. A pawn for a knight is a
+poor deal, and you stay well ahead.}
+
+[Event "Middlegame: Checks, captures, threats: threats, for both sides"]
+[Site "https://lichess.org/f904YCUZ"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3k2r/ppp2ppp/5n2/1BbPp3/4P1b1/2N2N2/PqPQ2PP/R3K2R b KQkq - 0 13"]
+
+{Now threats, and the other half of the scan: my side. Ask what I could do if you passed. This is
+another real game at your level. I'm Black again.} 13... c6 {[%cal Rc6b5,Rb2a1] Pawn to c6. It attacks your
+bishop. A capture is sitting right there: pawn takes c6. But scan for me first. What do I threaten?} 14.
+Rb1 {[%ask My pawn hits your bishop, and my queen hits something too. Find the move that saves it and makes
+a threat of your own.] [%cal Gb1b2] Rook to b1! My queen was attacking your rook on a1. Now the rook is safe,
+and it attacks my queen. In the real game, White took on c6 at once. Then my queen takes the rook on a1,
+with check.} Qa3 {My queen has to move. Your threat bought you a free move.} 15. dxc6 {[%ask Now deal with
+the pawn that attacks your bishop.] Pawn takes c6. Both my threats are answered, and the game is level. One
+natural capture, played a move too early, would have cost a rook.}
+
+[Event "Middlegame: Checks, captures, threats: Steinitz v von Bardeleben"]
+[Site "Hastings"]
+[Date "1895.08.17"]
+[White "Steinitz, Wilhelm"]
+[Black "von Bardeleben, Curt"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1r5/pp1qnkpp/4Np2/3p4/8/8/PP2QPPP/2R1R1K1 w - - 4 20"]
+
+{Now a master game. Wilhelm Steinitz, the first world champion, played Curt von Bardeleben at Hastings
+in 1895. You are Steinitz. I'm his opponent. We join the game at move 20.} {Scan the board. My rook on c8
+faces your rook on c1. Your queen is free to move. What can you threaten?} 20. Qg4
+{[%cal Gg4g7,Ge6g7] Queen to g4. She and the knight both aim at g7, and the knight stands between our two queens.} g6 {I push the pawn. It blocks your
+queen's file.} 21. Ng5+ {[%ask You have a check with the knight. Find it.] Knight to g5, check. Moving the
+knight also opens the line between our queens. If my pawn takes the knight, your queen takes mine.} Ke8
+{[%csl Rg4,Rc1,Rg5] I step away. Now scan your own side. My queen attacks your queen. My rook attacks your
+rook on c1. My pawn attacks your knight. Three of your pieces are under fire.} 22. Rxe7+ {[%ask A quiet move
+loses something. Only a forcing move will do. Find the check.] Rook takes e7, check! This is one of the most
+famous moves ever played. If my queen takes it, your rook takes c8 with check, and your queen wins my other
+rook. If my king takes it, your last rook comes to e1 with check. Stockfish agrees: every other move throws
+most of your advantage away.} Kf8 {I won't touch that rook. King to f8.} 23. Rf7+ {[%ask Keep checking. Where
+does the rook go?] Rook to f7, check. My king can't take it, because your knight guards f7. If my queen takes
+it, you take on c8 with check again.} Kg8 24. Rg7+ {[%ask One more check with the same rook.] Rook to g7, check.
+If my king takes it, your queen takes mine, with check.} Kh8 25. Rxh7+ {[%ask And the last one?] Rook takes h7,
+check. Stockfish gives White more than six pawns' worth now.
+
+Von Bardeleben did not play on. He let his clock run out. Look at what you did: five checks in a row, with
+three pieces hanging. Forcing moves come first, on every move, for both sides. That's the rule.}

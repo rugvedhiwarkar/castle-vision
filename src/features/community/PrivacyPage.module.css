@@ -1,0 +1,35 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.title {
+  margin: 0;
+}
+
+.page h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.1rem;
+}
+
+.page p {
+  margin: 0 0 var(--space-2);
+  line-height: 1.6;
+}
+
+.updated {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-4);
+  line-height: 1.6;
+}

@@ -1,0 +1,60 @@
+{
+  "set": "adv-gambits-review",
+  "title": "Gambits: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-gambits-review-CerH7q8S-7",
+      "source": "https://lichess.org/CerH7q8S",
+      "principles": [
+        "gambit-pawn"
+      ],
+      "position": "rnbqkbnr/pppp2pp/5p2/8/2BPPp2/8/PPP3PP/RNBQK1NR b KQkq - 0 4"
+    },
+    {
+      "id": "adv-gambits-review-7L34Q4TS-7",
+      "source": "https://lichess.org/7L34Q4TS",
+      "principles": [
+        "gambit-pawn"
+      ],
+      "position": "r1bqkbnr/ppp1pppp/2n5/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4"
+    },
+    {
+      "id": "adv-gambits-review-yk7joIPE-6",
+      "source": "https://lichess.org/yk7joIPE",
+      "principles": [
+        "gambit-pawn"
+      ],
+      "position": "rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+    },
+    {
+      "id": "adv-gambits-review-qkOwTaWa-6",
+      "source": "https://lichess.org/qkOwTaWa",
+      "principles": [
+        "gambit-pawn"
+      ],
+      "position": "rnb1kbnr/pppp1ppp/5q2/4p3/4PP2/6P1/PPPP3P/RNBQKBNR w KQkq - 1 4"
+    },
+    {
+      "id": "adv-gambits-review-4pLW4PnA-7",
+      "source": "https://lichess.org/4pLW4PnA",
+      "principles": [
+        "gambit-pawn"
+      ],
+      "position": "rnbqkbnr/pp1ppppp/8/8/2B1P3/2p5/PP3PPP/RNBQK1NR b KQkq - 1 4"
+    },
+    {
+      "id": "adv-gambits-review-QfcuEXiB-6",
+      "source": "https://lichess.org/QfcuEXiB",
+      "principles": [
+        "gambit-pawn"
+      ],
+      "position": "rn1qkb1r/ppp1pppp/5n2/3p4/2PP2b1/5N2/PP2PPPP/RNBQKB1R w KQkq - 3 4"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "chapter": "real-attack",
+  "title": "Real games: attack",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/j3tf8lTn"
+      },
+      {
+        "source": "https://lichess.org/aaOy2eGT"
+      },
+      {
+        "source": "https://lichess.org/ylO2TCV5"
+      },
+      {
+        "source": "https://lichess.org/q0v7YHcU"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "real-attack/1",
+      "start": "r1b2rk1/pp3pp1/2p1pb1p/7q/3P1Q2/1P1PBNR1/P2K1P1P/7R w - - 4 18",
+      "moves": [
+        {
+          "san": "Qxf6",
+          "uci": "f4f6",
+          "by": "player",
+          "score": 813,
+          "best": "Qxf6",
+          "bestScore": 829
+        }
+      ]
+    },
+    {
+      "line": "real-attack/2",
+      "start": "r4rk1/pp1q1ppp/2pb1n2/3p4/7n/2QBP3/PPPN1P1P/R1B3RK w - - 8 14",
+      "moves": [
+        {
+          "san": "Qxf6",
+          "uci": "c3f6",
+          "by": "player",
+          "score": 519,
+          "best": "Qxf6",
+          "bestScore": 523
+        }
+      ]
+    },
+    {
+      "line": "real-attack/3",
+      "start": "r2q1rk1/b1p2pp1/1p6/pP1n1bN1/P1B2Q2/N1PP3P/5P2/R3K2R w KQ - 0 21",
+      "moves": [
+        {
+          "san": "Qxf5",
+          "uci": "f4f5",
+          "by": "player",
+          "score": 753,
+          "best": "Qxf5",
+          "bestScore": 740
+        }
+      ]
+    },
+    {
+      "line": "real-attack/4",
+      "start": "r4rk1/6p1/pq2p1np/2p2p1N/R2pPPQb/3P3P/2P3P1/1N3RK1 w - - 0 27",
+      "moves": [
+        {
+          "san": "Qxg6",
+          "uci": "g4g6",
+          "by": "player",
+          "score": 539,
+          "best": "Qxg6",
+          "bestScore": 515
+        }
+      ]
+    }
+  ]
+}

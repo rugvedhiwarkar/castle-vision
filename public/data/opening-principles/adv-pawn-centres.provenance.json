@@ -1,0 +1,92 @@
+{
+  "set": "adv-pawn-centres",
+  "title": "Pawn centres",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-pawn-centres-XMHoKJ3T-7",
+      "source": "https://lichess.org/XMHoKJ3T",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4"
+    },
+    {
+      "id": "adv-pawn-centres-u7VrTHBg-7",
+      "source": "https://lichess.org/u7VrTHBg",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkb1r/ppp1pppp/2n2n2/1N1p4/3P1B2/8/PPP1PPPP/R2QKBNR b KQkq - 5 4"
+    },
+    {
+      "id": "adv-pawn-centres-7uGWXnpn-6",
+      "source": "https://lichess.org/7uGWXnpn",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnb1kbnr/pp1pqppp/8/2p1N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4"
+    },
+    {
+      "id": "adv-pawn-centres-Ii3QLxlg-7",
+      "source": "https://lichess.org/Ii3QLxlg",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnbqk1nr/pp1p1ppp/2p5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4"
+    },
+    {
+      "id": "adv-pawn-centres-sGOFaEOI-5",
+      "source": "https://lichess.org/sGOFaEOI",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnbqkbnr/pp1p1ppp/4p3/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+    },
+    {
+      "id": "adv-pawn-centres-Gk0pe9Mq-6",
+      "source": "https://lichess.org/Gk0pe9Mq",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4"
+    },
+    {
+      "id": "adv-pawn-centres-Wb0g2xE3-7",
+      "source": "https://lichess.org/Wb0g2xE3",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2P2Q2/PP1P1PPP/RNB1KBNR b KQkq - 2 4"
+    },
+    {
+      "id": "adv-pawn-centres-1kR7mXMG-7",
+      "source": "https://lichess.org/1kR7mXMG",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnbqkb1r/pp1p1ppp/2p1pn2/8/2BPP3/2N5/PPP2PPP/R1BQK1NR b KQkq - 0 4"
+    },
+    {
+      "id": "adv-pawn-centres-u8VzXgx5-7",
+      "source": "https://lichess.org/u8VzXgx5",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/2B1PP2/P7/1PPP2PP/RNBQK1NR b KQkq - 0 4"
+    },
+    {
+      "id": "adv-pawn-centres-gKawncpo-6",
+      "source": "https://lichess.org/gKawncpo",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkbnr/pp2pppp/2np4/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 4"
+    }
+  ]
+}

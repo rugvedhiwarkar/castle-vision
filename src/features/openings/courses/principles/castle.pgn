@@ -1,0 +1,40 @@
+[Event "Opening Principles: Castle, kingside"]
+[Annotator "Castle Vision"]
+
+{The third rule: castle early. In the middle of the board your king stands on the files that open first. Castling
+tucks it behind a wall of pawns, and brings a rook towards the centre, all in one move. Wilhelm Steinitz, the first
+world champion, taught players to judge the king's safety before anything else.} {Castling has three conditions. The king and that rook have
+not moved. Nothing stands between them. And the king is not in check, and doesn't pass through or land on an attacked
+square.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 {Knight and bishop are out. The squares between your king and rook are empty.}
+Bc5 4. O-O {[%ask You can castle now. Do it.] Castle kingside: the king jumps two squares to g1, and the rook lands on
+f1.} Nf6 5. d3 {Pawn to d3. It guards e4 and lets your other bishop out.} O-O {I castle too.} {Now, leave the pawns in
+front of your castled king alone: f2, g2 and h2. Each pawn move there leaves a hole an attacker can use. Move them
+only with a good reason.}
+
+[Event "Opening Principles: Castle, the open centre"]
+[Annotator "Castle Vision"]
+
+{Why castle early? Because the centre opens up, and a king left there gets hit. Here's my mistake of the lesson: I
+leave my king at home and grab a pawn with my queen.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Qe7 {[%cal Ye7e5] Queen to
+e7. She guards e5, but she isn't developing anything new.} 5. d4 {Pawn to d4: a centre pawn with a threat.} exd4 6.
+O-O {[%ask My king is still in the middle. Get yours safe first, and let me take pawns.] Castle! Pawns can wait.} dxc3
+{I take a second pawn. Greedy.} 7. Nxc3 {[%ask Take back, and bring a piece out.] Knight takes c3. You're two pawns
+down, yet Stockfish says you're more than two pawns better. Look: you have three pieces out, a castled king, and open
+lines towards my king. I have a knight, a bishop and my queen out, and my king is stuck in the middle.}
+
+[Event "Opening Principles: Castle, Réti v Tartakower"]
+[Site "Vienna"]
+[Date "1910.??.??"]
+[White "Richard Réti"]
+[Black "Savielly Tartakower"]
+[Annotator "Castle Vision"]
+
+{Our master game: Vienna, 1910, a famous short game between two great players. Tartakower leaves his king in the
+centre, and it is mated there. You play Réti. Watch for castling on the other side: queenside, where the king goes
+to c1 and the rook to d1.} 1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Qd3 {Réti brings his queen out early, to make
+room for castling queenside.} e5 6. dxe5 Qa5+ 7. Bd2 Qxe5 8. O-O-O {[%ask Castle queenside. Your rook lands on the
+d-file, facing Black's king.] Castle queenside: king to c1, rook to d1.} Nxe4 {Black takes the knight. But your rook on d1
+looks straight up the open d-file, at d8, right next to Black's king.} 9. Qd8+ {[%ask Here's the
+famous move. Give your queen with check.] Queen to d8, check! A queen sacrifice.} Kxd8 10. Bg5+ {[%cal Gd1d8] Bishop
+to g5: double check, from the bishop and from the rook.} Kc7 11. Bd8# {Bishop to d8. Checkmate! The king never
+castled, and the open d-file killed it.}

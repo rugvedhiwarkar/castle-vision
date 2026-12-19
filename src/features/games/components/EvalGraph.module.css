@@ -1,0 +1,44 @@
+.graph {
+  display: block;
+  width: 100%;
+  /* Pages short of room set a lower height. */
+  height: var(--eval-graph-height, 110px);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Fixed light and dark, like the evaluation bar: the graph shows sides, not the theme. */
+.black {
+  fill: #2a2b2e;
+}
+
+.white {
+  fill: #f4f4f0;
+}
+
+.midline {
+  stroke: rgb(128 128 128 / 0.6);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.cursor {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.mistake,
+.blunder {
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mistake {
+  stroke: #e69f00;
+}
+
+.blunder {
+  stroke: #df5353;
+}

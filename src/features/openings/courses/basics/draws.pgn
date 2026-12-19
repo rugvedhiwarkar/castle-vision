@@ -1,0 +1,15 @@
+[Event "First Moves: Other draws"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/4k3/8/8/2B5/3K4/8 w - - 0 1"]
+
+{Stalemate isn't the only way a game can end in a draw. Here's the first: not enough pieces to mate.} {A king and
+a bishop can never checkmate a lone king, and nor can a king and a knight. When that's all that's left, the game
+is drawn at once. With two kings alone, it's a draw too.} 1. Bd4 {Your bishop can chase my king as much as it
+likes.} Kf5 {But it can never trap me. This game is already a draw.} {A rook or a queen is enough to mate, though,
+and so is a pawn that can still become a queen.}
+{The second: repetition. If the same position appears three times, with the same player to move, the game is a
+draw. It often happens when one side keeps giving check and the other can't escape it.} {The third: the
+fifty-move rule. If fifty moves go by on each side with no capture and no pawn move, the game is a draw. It stops
+a game going on for ever.} {And the last: agreement. Either player may offer a draw, and if the other accepts, the
+game ends. In the app you'll find the button for it next to Resign.}

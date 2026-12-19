@@ -1,0 +1,33 @@
+[Event "Endgame Fundamentals: The ladder"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/4k3/8/8/1R6/R6K w - - 0 1"]
+
+{Two rooks against a lone king is the easiest mate there is. Your king doesn't even need to help.} {[%csl Ba4,Bb5]
+The method is a ladder. One rook closes a rank, the other checks on the next one. My king is pushed back a rank at a
+time, and the rooks take turns, like climbing a ladder.} {The one thing to watch: if my king comes close to a rook, move
+that rook to the far side of the board, on the same rank. It keeps its job, and I can't reach it.} 1. Ra4 {[%cal
+Ba4h4] Rook to a4. It closes the fourth rank. My king can't come down any more.} Kd5 {I walk towards your rooks. If I
+can reach one of them, I'll take it.} 2. Rb5+ {[%cal Bb5h5] Rook to b5, check. Your other rook still holds the fourth
+rank, so I have to go up to the sixth.} Kc6 {[%cal Rc6b5] I go to c6, and now I'm attacking your rook on b5.} 3. Rh5
+{[%cal Bh5a5] Move the attacked rook to the far side: h5. It stays on the fifth rank, so I still can't come back down,
+and I can't catch it there.} Kb6 {I go to b6, still close to your rooks.} 4. Rg4 {[%cal Bg4g6] Checking from a6
+won't work: my king would take the rook. So this rook goes to the far side too, to g4. From there it can check on the
+sixth rank, out of my reach.} Kc6 {I come back to c6. I can't get at either rook now.} 5. Rg6+ {Rook to g6, check. The
+fifth rank is still closed, so I have to go up to the seventh.} Kb7 {I go to b7.} 6. Rh7+ {[%cal Bh7a7] Now the other
+rook climbs past: rook to h7, check. The rooks have taken turns all the way up.} Ka8 {I'm on the back rank, in the
+corner.} 7. Rg8# {[%ask Your rook on h7 closes the seventh rank. Find the mate.] Rook to g8, checkmate. One rook checks
+on the back rank, the other guards the seventh. That's the ladder.}
+
+[Event "Endgame Fundamentals: The ladder, with queen and rook"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/1k6/8/8/6QR/7K w - - 0 1"]
+
+{A queen and a rook climb the ladder even faster. They work the same way: one closes a rank, the other checks on the
+next. Here my king is far from your pieces, so it can't bother them.} 1. Rh4 {[%cal Bh4a4] Rook to h4. It closes the
+fourth rank.} Kb6 {I step up to b6, away from the rook.} 2. Qg5 {[%cal Bg5a5] Queen to g5. It isn't a check, but it
+closes the fifth rank. Now I'm shut in on the top three ranks.} Kc6 {I move across to c6.} 3. Rh6+ {Rook to h6, check.
+I have to go up to the seventh rank.} Kb7 {I go to b7.} 4. Qg7+ {[%cal Bg7a7] Queen to g7, check, the next rung of the
+ladder. Up I go again.} Ka8 {Into the corner, on the back rank.} 5. Rh8# {[%ask Find the mate.] Rook to h8,
+checkmate. Your queen guards the seventh rank, and the rook checks along the eighth.}

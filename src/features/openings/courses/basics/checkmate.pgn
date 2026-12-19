@@ -1,0 +1,28 @@
+[Event "First Moves: Checkmate"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"]
+
+{Checkmate is a check with no way out: the king can't move, the check can't be blocked, and the piece giving
+check can't be taken. Checkmate ends the game, and whoever gives it wins.} {[%csl Rf7,Rg7,Rh7] Look at my king.
+My own pawns stand in front of it, so it can't step forward.} 1. Ra8# {[%ask Find the checkmate.] Rook to a8!
+Check, and my king can't escape past its own pawns. Nothing can block and nothing can take your rook. That's the
+back-rank mate, one of the most common mates of all.}
+
+[Event "First Moves: Checkmate, queen and king"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1"]
+
+{A queen can't mate on her own, but with her king's help she can. [%csl Gg7,Gh7] Your king already guards g7 and
+h7.} 1. Qb8# {[%ask Mate in one.] Queen to b8: check along the back rank. Your king covers the squares in front of
+mine. Checkmate.}
+
+[Event "First Moves: Checkmate or not?"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4R1k1/5pp1/7p/8/8/8/8/6K1 b - - 0 1"]
+
+{Not every check is mate. Here your rook checks my king, just like before. But one thing is different: my h-pawn
+has already moved.} 1... Kh7 {So my king escapes to h7. No checkmate. Before you call it mate, check all three
+ways out.}

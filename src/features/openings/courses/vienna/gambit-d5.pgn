@@ -1,0 +1,41 @@
+[Event "The Vienna Game: Vienna Gambit, 3...d5"]
+[Annotator "Castle Vision"]
+
+{In this lesson I strike back at once with pawn to d5. About one player in nine does this. It's my most balanced
+answer: the computer calls the game level.} {You take on e5, I grab your e4 pawn with my knight, and the fight is
+sharp. You develop quickly, keep your e5 pawn, castle, and use the open f-file.} {One warning for the whole lesson:
+don't trade knights on e4. It helps my pawns.} 1. e4 {Start with your king's pawn.} e5 2. Nc3 {Knight to c3.} Nf6 3.
+f4 $5 {And the gambit: pawn to f4.} d5 {[%cal Rd5e4] I strike back in the centre with pawn to d5. About one player in
+nine does this.} 4. fxe5 {[%cal Re5f6] Take on e5. Your pawn hits my knight on f6. Eight players in ten choose this,
+and it's the computer's choice too.} Nxe4 {My knight jumps forward and takes your e4 pawn. Nearly every player does
+this.} (4... d4 {[%cal Rd4c3] I push my d-pawn and hit your knight. That's rare, about three games in a hundred.} 5.
+exf6 {[%ask My pawn attacks your knight, but your e5 pawn attacks mine. Take it.] Pawn takes f6. Your knight falls
+next, and you take back.} dxc3 {I take your knight.} 6. bxc3 {Take back with your b-pawn.} Qxf6 {I win back a pawn
+with my queen.} 7. Nf3 {Develop your knight. You're a pawn up, and you're winning.}) (4... Ng4 {My knight jumps to g4.
+That's rare, about one game in forty.} 5. d4 {[%cal Rc8g4,Bd1g4] Don't take my knight with your queen: my bishop on c8
+guards g4, and you'd lose your queen.} {Take the centre with your d-pawn instead. You're a pawn up, my knight on g4 is
+out of play, and the computer says you're winning.}) (4... Bg4 {[%cal Rg4d1] My bishop attacks your queen. That's a
+rare mistake.} 5. Be2 {Block with your bishop and offer a trade. If I take, take back with your queen. Your e5 pawn
+still hits my knight, and you're winning.}) (4... dxe4 {I take your pawn with my pawn. That's a rare mistake.} 5. exf6
+{[%ask My knight on f6 is still attacked. Take it.] Pawn takes f6. Then win back the e4 pawn too. You're a piece up.})
+5. Nf3 {[%cal Bc3e4,Yd5e4] The most popular move here is queen to f3. That's fine too. But a quarter of players take
+my knight on e4. Don't: my pawn takes back, cramps your kingside, and I get the better game.} {[%cal Bf3e5] Develop
+your knight to f3. It guards e5 and gets you ready to castle.} Bg4 {[%cal Rg4d1] I pin your knight to your queen.
+About three players in ten do this.} (5... Nxc3 {I trade knights on c3. About a quarter of players do this.} 6. bxc3
+{[%cal Bd2d4,Bf1d3] Take back with your b-pawn. Next, pawn to d4, bishop to d3 or e2, and castle. Your e5 pawn cramps
+my kingside, and your rook will love the f-file. You have a small edge.}) (5... Bc5 {[%cal Rc5f2] I aim my bishop at
+f2. Almost one player in five does this.} 6. d4 {[%cal Rd4c5] [%ask Kick my bishop with a pawn, and take the centre at
+the same time.] Pawn to d4.} Bb4 {[%cal Rb4e1] My bishop goes to b4 and pins your knight. Seven players in ten choose
+this.} {If my bishop goes back to b6 instead, check with your bishop on b5. If my knight takes on c3, take back with
+your pawn.} 7. Bd2 {Unpin your knight with your bishop on d2. If my knight takes it, take back with your queen. If I
+push my c-pawn, develop your bishop to d3. The game is level and sharp.} {Bishop to d2.}) (5... Nc6 {I develop my
+knight. About one player in nine does this.} 6. Bb5 {[%cal Rb5e8] [%ask Pin my knight with your bishop, as you've done
+before.] Bishop to b5 pins my knight to my king. Castle next. The game is level.}) 6. Qe2 {Many players block with
+bishop to e2. That's fine, but the queen does more.} {[%cal Re2e4,Rc3e4,Yd5e4] Bring your queen to e2. Together with
+your knight on c3, it attacks my knight on e4 twice, and only my d5 pawn guards it.} Nxc3 {I trade knights. About four
+players in ten do this.} (6... Bxf3 {I take your knight on f3. A quarter of players do this.} 7. Qxf3
+{[%cal Rf3e4,Rc3e4,Yd5e4] [%ask Take back, so that two of your pieces hit my knight on e4.] Queen takes f3. Your queen
+and your knight both hit my knight on e4, and only my d5 pawn guards it. You'll win a pawn, and you're clearly
+better.}) 7. bxc3 $5 {The computer slightly prefers taking with the d-pawn. The b-pawn keeps your pawns near the
+centre, and it scores better at your level.} {Take back with your b-pawn. Next, pawn to d4, castle, and use the
+f-file. The game is level, and you have the easier plans.} *

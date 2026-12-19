@@ -1,0 +1,36 @@
+[Event "Middlegame: Real games: attack: the pinned pawn"]
+[Site "https://lichess.org/j3tf8lTn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b2rk1/pp3pp1/2p1pb1p/7q/3P1Q2/1P1PBNR1/P2K1P1P/7R w - - 4 18"]
+
+{Four moments from games between players rated 800 to 1400, with a king in the firing line.} {Players rated about 1100 and 1350. Your rook on g3 looks at
+my pawn on g7, and my king stands behind it.} 18. Qxf6 {[%ask My bishop looks guarded by that pawn. Is it?] [%cal Gg3g7,Gf4f6] Queen takes f6. My g-pawn is
+pinned, so it can't take back. In the real game, White brought the other rook to g1.}
+
+[Event "Middlegame: Real games: attack: pinned again"]
+[Site "https://lichess.org/aaOy2eGT"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/pp1q1ppp/2pb1n2/3p4/7n/2QBP3/PPPN1P1P/R1B3RK w - - 8 14"]
+
+{Players rated about 1260 and 1390. Again a rook on the g-file, and again my king behind a pawn.} 14. Qxf6 {[%ask Count what guards f6, and what can really
+take.] [%cal Gg1g7,Gc3f6] Queen takes f6. My pawn on g7 can't take, and your queen now bears down on g7 and my knight on h4. In the real game, the queen went to d4.}
+
+[Event "Middlegame: Real games: attack: the bishop on f5"]
+[Site "https://lichess.org/ylO2TCV5"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2q1rk1/b1p2pp1/1p6/pP1n1bN1/P1B2Q2/N1PP3P/5P2/R3K2R w KQ - 0 21"]
+
+{Players rated about 1390 and 1290. The h-file is open and your pieces are close. Scan your captures first.} 21. Qxf5 {[%ask A free piece, right next to my king.]
+Queen takes f5. Your queen also joins the attack on h7 and f7. In the real game, the queen went to h4.}
+
+[Event "Middlegame: Real games: attack: take the defender"]
+[Site "https://lichess.org/q0v7YHcU"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/6p1/pq2p1np/2p2p1N/R2pPPQb/3P3P/2P3P1/1N3RK1 w - - 0 27"]
+
+{Last one, from players rated about 1380 and 1360. My f-pawn attacks your queen. My knight on g6 is my king's best defender. Take it.} 27. Qxg6 {[%ask Remove the
+defender.] Queen takes g6. My king has lost its best guard, and your queen and knight both bear on g7. In the real game, White took on f5.}

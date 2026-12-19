@@ -1,0 +1,86 @@
+{
+  "set": "develop",
+  "title": "Develop",
+  "exercises": [
+    {
+      "id": "develop-VcPffTYI-2",
+      "moves": "e4 e5",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/VcPffTYI"
+      },
+      "note": "missed-development: played Qh5, best Nf3"
+    },
+    {
+      "id": "develop-guTpzA72-2",
+      "moves": "e4 d6",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/guTpzA72"
+      },
+      "note": "missed-development: played d3, best d4"
+    },
+    {
+      "id": "develop-36VK8vfd-3",
+      "moves": "e3 d6 Nh3",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/36VK8vfd"
+      },
+      "note": "missed-development: played f6, best d5"
+    },
+    {
+      "id": "develop-AtQ5IdHX-3",
+      "moves": "d3 e5 e3",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/AtQ5IdHX"
+      },
+      "note": "missed-development: played Qf6, best d5"
+    },
+    {
+      "id": "develop-KAxbZAWH-2",
+      "moves": "e4 a6",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KAxbZAWH"
+      },
+      "note": "missed-development: played f4, best d4"
+    },
+    {
+      "id": "develop-szoEQuUc-3",
+      "moves": "e4 e5 Nf3",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/szoEQuUc"
+      },
+      "note": "missed-development: played f6, best Nf6"
+    },
+    {
+      "id": "develop-LGiVW6or-3",
+      "moves": "e4 e5 Bc4",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/LGiVW6or"
+      },
+      "note": "missed-development: played a6, best Nf6"
+    },
+    {
+      "id": "develop-ERfei9ex-2",
+      "moves": "h4 Nf6",
+      "principles": ["develop"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ERfei9ex"
+      },
+      "note": "missed-development: played f4, best d4"
+    }
+  ]
+}

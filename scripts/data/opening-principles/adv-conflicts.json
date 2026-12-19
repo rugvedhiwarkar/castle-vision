@@ -1,0 +1,106 @@
+{
+  "set": "adv-conflicts",
+  "title": "Rules in conflict",
+  "exercises": [
+    {
+      "id": "adv-conflicts-WBrSvEcJ-7",
+      "moves": "e4 d5 Nc3 dxe4 Nxe4 Qd6 Nf3",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/WBrSvEcJ"
+      },
+      "note": "Scandinavian Defense (B01); played Bg4 (-728), best Qe6 (-57)"
+    },
+    {
+      "id": "adv-conflicts-1WAX9e3d-9",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 f6 d4 d6 d5",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1WAX9e3d"
+      },
+      "note": "Ruy Lopez: Nuernberg Variation (C60); played Bd7 (-603), best a6 (-82)"
+    },
+    {
+      "id": "adv-conflicts-3b0jEYVc-9",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3b0jEYVc"
+      },
+      "note": "Russian Game: Cozio (Lasker) Attack (C42); played Bf5 (-483), best Qe7 (-22)"
+    },
+    {
+      "id": "adv-conflicts-rPHSpKDr-9",
+      "moves": "e4 e5 Nf3 f5 Bc4 fxe4 Nxe5 d5 Bb3",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/rPHSpKDr"
+      },
+      "note": "Latvian Gambit: Mayet Attack, Polerio-Svedenborg Variation (C40); played Nf6 (-43), best Qg5 (230)"
+    },
+    {
+      "id": "adv-conflicts-evHI6f4g-6",
+      "moves": "e4 e5 b3 Bc5 Bb2 Qh4",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/evHI6f4g"
+      },
+      "note": "King's Pawn Opening: 2.b3 (C20); played Nh3 (-229), best Qe2 (23)"
+    },
+    {
+      "id": "adv-conflicts-lbaYh0uU-10",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qe5+ Nge2 Bg4 d4 Qd6",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lbaYh0uU"
+      },
+      "note": "Scandinavian Defense: Mieses-Kotroc Variation (B01); played Bf4 (34), best f3 (210)"
+    },
+    {
+      "id": "adv-conflicts-2lA5Gksf-9",
+      "moves": "e4 e5 Bc4 Nc6 d3 Nf6 a3 Bc5 Ne2",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2lA5Gksf"
+      },
+      "note": "Bishop's Opening (C23); played O-O (-5), best Ng4 (136)"
+    },
+    {
+      "id": "adv-conflicts-nWhTM11F-9",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/nWhTM11F"
+      },
+      "note": "Scotch Game (C45); played Nf6 (-192), best Qf6 (-64)"
+    },
+    {
+      "id": "adv-conflicts-9RAcm3S2-8",
+      "moves": "e4 c5 Bc4 Nc6 Qh5 e6 e5 Qc7",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9RAcm3S2"
+      },
+      "note": "Sicilian Defense: Bowdler Attack (B20); played Nf3 (-246), best f4 (-130)"
+    },
+    {
+      "id": "adv-conflicts-KZ3lhrZk-7",
+      "moves": "g3 e5 Bg2 d5 Nc3 Be6 Nf3",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KZ3lhrZk"
+      },
+      "note": "Hungarian Opening (A00); played Nd7 (-53), best f6 (60)"
+    }
+  ]
+}

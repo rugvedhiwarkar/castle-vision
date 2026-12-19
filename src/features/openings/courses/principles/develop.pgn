@@ -1,0 +1,47 @@
+[Event "Opening Principles: Develop, knights first"]
+[Annotator "Castle Vision"]
+
+{The second rule: bring out your knights and bishops, towards the centre. Bringing a piece out is called developing
+it. Lasker gave a simple order: knights first, then bishops. A knight knows where it belongs early on. A bishop can
+wait to see which diagonal is best.} {Why hurry? A piece at home does nothing. In the opening, the side with more
+pieces out usually gets the first attack. You're White again.} 1. e4 {Pawn to e4: a centre pawn, and the bishop on
+f1 can now come out.} e5 2. Nf3 {[%ask First piece out. Bring out a knight towards the centre.] Knight to f3. It
+attacks my pawn on e5.} Nc6 {My knight guards it.} 3. Nc3 {[%ask Now your other knight.] Knight to c3. It guards
+e4 and looks at d5. Both knights are out after three moves.} Nf6 {I do the same.} 4. Bb5 {[%cal Gb5c6] Now a bishop.
+It aims through my knight at the centre. This opening has a fitting name: the Four Knights.} Bb4 {[%cal Yb4c3] My
+bishop copies yours.} 5. O-O {Castle. Your king is safe, and your rook moves closer to the centre.} O-O {Me too.}
+6. d3 {Pawn to d3. It guards e4 and opens the way for your other bishop.} d6 {I mirror you again.} {Count the
+pieces. Two knights and a bishop each, and both kings castled. Nobody made a wasted move, so the position is level.
+That's what happens when both sides follow the rules.}
+
+[Event "Opening Principles: Develop, a knight on the rim"]
+[Annotator "Castle Vision"]
+
+{There's an old saying: a knight on the rim is dim. On the edge, a knight reaches half the squares it reaches in the
+centre. Here's my mistake of the lesson: I'll put a knight on the edge.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 {Bishop to c4,
+aiming at f7.} Nh6 {[%cal Yh6g4,Yh6f5] Knight to h6. It reaches only four squares from there: f5, g4, g8 and f7.
+From f6 it would have attacked your pawn on e4 too.} 4. d4 {[%ask My knight is on the rim, not helping in the centre.
+Strike in the centre with a pawn.] Pawn to d4! You open lines while my knight sits on the edge.} exd4 {I take.} 5.
+O-O {[%ask Don't rush to take back. Make your king safe first.] Castle. You'll win the pawn back later, and Stockfish
+gives you a clear plus. My knight on h6 still does nothing.}
+
+[Event "Opening Principles: Develop, the Opera Game"]
+[Site "Paris"]
+[Date "1858.??.??"]
+[White "Paul Morphy"]
+[Black "Duke Karl of Brunswick and Count Isouard"]
+[Annotator "Castle Vision"]
+
+{Our master game is the most famous lesson in development ever played. Paris, 1858. Paul Morphy, the best player in
+the world, played two noblemen in their box at the opera. You play Morphy. Watch how every move brings a new piece
+into the game.} 1. e4 e5 2. Nf3 d6 3. d4 {Pawn to d4: the centre.} Bg4 4. dxe5 Bxf3 {Black gives up a bishop for a
+knight, to keep the pawn.} 5. Qxf3 {The queen takes back. Moving her this early is fine: she took a piece.} dxe5 6.
+Bc4!? {[%cal Gf3f7,Gc4f7] Bishop to c4. Now the queen and bishop both aim at f7. Morphy threatens mate.} Nf6 {Black
+blocks with the knight.} 7. Qb3 {[%cal Gb3f7,Gb3b7] Queen to b3. She attacks f7 and b7 at once.} Qe7 8. Nc3
+{[%ask Morphy doesn't grab the pawn on b7. He brings out another piece. Which one?] Knight to c3. Morphy said
+development comes before pawns.} c6 9. Bg5!? {[%ask Bring out the last minor piece, with a pin.] Bishop to g5. It pins
+the knight to the queen. All four minor pieces are out. Black has one knight out.} b5 {Black attacks the bishop.}
+10. Nxb5 {Knight takes b5! Morphy gives a knight to open lines.} cxb5 11. Bxb5+ Nbd7 12. O-O-O {Castle queenside: the
+rook lands on the open d-file.} Rd8 13. Rxd7 Rxd7 14. Rd1 {The other rook joins in.} Qe6 15. Bxd7+ Nxd7 16. Qb8+
+{[%ask Morphy gives his queen. Check with her!] Queen to b8, check! The knight must take her.} Nxb8 17. Rd8# {Rook to
+d8. Checkmate! Black still has a queen and a rook at home, but they never came out. Developed pieces win games.}

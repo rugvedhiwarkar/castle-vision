@@ -1,0 +1,27 @@
+[Event "First Moves: The board"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4k3/8/8/8/8/8/8/4K3 w - - 0 1"]
+
+{Here's the board: sixty-four squares in eight rows of eight, light and dark in turn. We call them light and
+dark, whatever their real colours.} {[%csl Ge1,Ge2,Ge3,Ge4,Ge5,Ge6,Ge7,Ge8] The lines of squares that run up the
+board are called files. They're named with letters, from a on White's left to h on the right. This is the
+e-file.} {[%csl Ga4,Gb4,Gc4,Gd4,Ge4,Gf4,Gg4,Gh4] The lines that run across are called ranks. They're numbered
+from 1, on White's side, to 8, on Black's. This is the fourth rank.} {[%csl Ge4] So every square has a name: its
+file, then its rank. This square is e4.} {[%csl Ga1,Gb2,Gc3,Gd4,Ge5,Gf6,Gg7,Gh8] Slanting lines of squares, all of
+one colour, are called diagonals. This is the longest one, from a1 to h8.} {Only the two kings are on the board
+now. Let's use yours to practise the names. You're White, at the bottom, and you move first.} 1. Kd2 {[%ask Move
+your king one step, to d2.] King to d2: the d-file, the second rank.} Kd7 {I copy you, to d7.} 2. Ke3 {[%ask Now
+to e3.] That's it: e3.} Ke6 {And I go to e6.} 3. Kf4 {[%ask And now to f4.] Right again. You can read the
+board.} Kf6 {Mine goes to f6. Enough walking for now.}
+
+[Event "First Moves: The board, setting up"]
+[Annotator "Castle Vision"]
+
+{Now the start of every game. Two rules help you set the board up.} {[%csl Gh1,Ga8] First, turn the board so
+that each player has a light square in the right-hand corner: h1 for White, a8 for Black.} {[%csl Gd1,Gd8]
+Second, the queens start on their own colour: White's queen on the light square d1, Black's on the dark square
+d8. The kings stand beside them, on e1 and e8.} {The rooks go in the corners, the knights next to them, then the
+bishops. A row of pawns stands in front.} 1. e4 {Most games start like this. Push your pawn from e2 to e4. You'll
+learn all about pawns in chapter 8.} e5 {I answer the same way, pawn to e5. Now you know the board. Next come the
+pieces, one at a time, starting with the rook.}

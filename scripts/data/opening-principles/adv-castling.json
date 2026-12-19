@@ -1,0 +1,106 @@
+{
+  "set": "adv-castling",
+  "title": "Where to castle",
+  "exercises": [
+    {
+      "id": "adv-castling-wTAz3Cys-13",
+      "moves": "e4 e5 Nc3 g6 Nf3 Nc6 Bc4 Bg7 d3 Nf6 O-O b6 Ng5",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/wTAz3Cys"
+      },
+      "note": "Three Knights Opening: Steinitz Defense (C46); played Bb7 (-617), best O-O (-107)"
+    },
+    {
+      "id": "adv-castling-gBCGpgpz-9",
+      "moves": "e4 e5 Qf3 Bc5 Bd3 d6 Bc4 Nf6 Qb3",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/gBCGpgpz"
+      },
+      "note": "King's Pawn Game: Napoleon Attack (C20); played b6 (-12), best O-O (248)"
+    },
+    {
+      "id": "adv-castling-81qiuFhW-11",
+      "moves": "e4 c5 e5 Nc6 f4 Qc7 g3 b6 Bg2 Bb7 Nh3",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/81qiuFhW"
+      },
+      "note": "Sicilian Defense (B20); played O-O-O (3), best Nxe5 (232)"
+    },
+    {
+      "id": "adv-castling-pHgkDTYR-8",
+      "moves": "e4 e5 Nf3 Nf6 Bc4 d5 exd5 Bd6",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/pHgkDTYR"
+      },
+      "note": "Russian Game: Urusov Gambit (C42); played O-O (-75), best d3 (75)"
+    },
+    {
+      "id": "adv-castling-YUncyUoq-8",
+      "moves": "e4 e5 f4 exf4 Nf3 d6 Bc4 Nc6",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/YUncyUoq"
+      },
+      "note": "King's Gambit Accepted, Fischer Defense (C34); played O-O (-129), best d4 (7)"
+    },
+    {
+      "id": "adv-castling-4dbudKtp-7",
+      "moves": "e4 e6 d4 Nf6 Nc3 Bb4 Ne2",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4dbudKtp"
+      },
+      "note": "French Defense: Mediterranean Defense (C01); played O-O (-45), best Nxe4 (84)"
+    },
+    {
+      "id": "adv-castling-qsjiKanD-12",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 d5 exd5 Nd4 Nxe5 c6",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qsjiKanD"
+      },
+      "note": "Four Knights Game: Italian Variation (C46); played O-O (134), best dxc6 (257)"
+    },
+    {
+      "id": "adv-castling-dthRxxAX-11",
+      "moves": "e4 e5 d4 exd4 Qxd4 Nc6 Qd1 Nf6 Bg5 Be7 Nc3",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/dthRxxAX"
+      },
+      "note": "Center Game: Normal Variation (C22); played O-O (34), best Nxe4 (148)"
+    },
+    {
+      "id": "adv-castling-Dq6oDhmt-14",
+      "moves": "e4 e6 Nf3 d5 e5 c5 d4 Qb6 c3 Nc6 a3 a6 Be2 Na5",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Dq6oDhmt"
+      },
+      "note": "French Defense: Advance Variation, Main Line (C02); played O-O (37), best b4 (144)"
+    },
+    {
+      "id": "adv-castling-GcsfKlp0-14",
+      "moves": "d4 e6 e3 Nf6 Bd3 a6 f4 b6 c3 Bb7 Nf3 Bxf3 Qxf3 c6",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GcsfKlp0"
+      },
+      "note": "Horwitz Defense (A40); played O-O (181), best e4 (286)"
+    }
+  ]
+}

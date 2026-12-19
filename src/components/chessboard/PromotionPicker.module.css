@@ -1,0 +1,35 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.45);
+}
+
+.dialog {
+  composes: glass from global;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+
+.piece {
+  width: clamp(48px, 12vw, 72px);
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: var(--board-light);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 85%;
+  transition: transform 120ms var(--ease-out);
+}
+
+.piece:hover {
+  transform: scale(1.06);
+}

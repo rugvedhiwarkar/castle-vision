@@ -1,0 +1,47 @@
+[Event "Opening Principles: Advanced, Where to castle, opposite sides"]
+[Annotator "Castle Vision"]
+
+{The rule: castle on opposite sides only if your attack is faster. When both kings castle on the same side, the pawns
+in front of your own king can't attack the other one. When they castle on opposite sides, each side can throw its pawns
+at the other king without weakening its own. Then it's a race. Vladimir Vuković, in The Art of Attack in Chess,
+described these races; here we take the first steps. The full pawn storm waits for Middlegame: Advanced.} {You play
+White in the Pirc Defence. I've castled kingside early.} 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O {I castle
+into the side where your bishop and queen are already aimed.} 6. O-O-O {[%ask Castle on the side away from my king.]
+Castle queenside! Now your kingside pawns are free to attack: they guard nothing of yours.} c6 7. Bh6 {[%ask Trade the
+bishop that guards my king.] Bishop to h6, as in the chapter on the fianchetto.} b5 {I race on the other side. Next comes pawn to b4, chasing your knight away from e4.} 8. f3 {[%ask Before you
+storm, guard your e-pawn: my b-pawn is coming for the knight that defends it.] Pawn to f3! Now pawn to b4 wins
+nothing, and your g-pawn can join the storm later.} Qa5 {My queen joins the attack on your king.} 9. h4 {[%ask Start
+the storm. Which pawn opens a file at my king?] Pawn to h4! It heads for h5, to open the h-file.} {Count the race. Your
+h-pawn is two moves from opening a file. My pawns need more to reach your king. Stockfish gives you about a pawn: your
+attack is faster.}
+
+[Event "Opening Principles: Advanced, Where to castle, the English Attack"]
+[Annotator "Castle Vision"]
+
+{Now a famous race, from the Sicilian Najdorf: White castles queenside and storms with the g- and h-pawns. You play
+White.} 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O {I've castled
+kingside.} 10. O-O-O {[%ask Choose the side for your king that lets your pawns attack.] Castle queenside.} Nbd7 11. g4
+{[%ask Start the storm.] Pawn to g4! It heads for g5, to chase my knight from f6.} b5 {My own storm starts on the
+queenside.} 12. g5 Nh5 13. Kb1 {[%ask Before going on, give your king one useful move of safety.] King to b1, off the
+c-file and away from checks. A tempo spent on defence can win the race.} {Both sides are attacking. Who is faster? At
+your level, count the moves each pawn needs to open a file. Here Stockfish calls it about level: the race is on.}
+
+[Event "Opening Principles: Advanced, Where to castle, not yet"]
+[Annotator "Castle Vision"]
+
+{Last, sometimes the right decision is to wait. If you don't know where the attack will come from, castling early
+tells your opponent where to aim. In the Caro-Kann Advance, White often keeps the king in the middle for a while. You
+play White.} 1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. Be3 {Bishop to e3. You guard d4 before thinking about
+castling.} Nd7 7. O-O {Castle now. Black's pieces have shown where they're going, the queenside, so your king's side
+is the safe one.} {The decision: castle when you know which side is safe. Not before, and not too late.}
+
+[Event "Opening Principles: Advanced, Where to castle, a real game"]
+[Site "https://lichess.org/8h2ZdnIt"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2kr3r/ppp2ppp/2nbqn2/3N4/4P3/5B1P/PPP2PP1/R1BQK2R w KQ - 3 11"]
+
+{Last, a real game at your level: a blitz game from January 2015, players rated about 1500 and 1600. I've
+castled queenside, and my rook on d8 looks down the d-file at your queen. In the game, White took on f6, and my bishop
+check on b4 won the queen on d1.} 11. O-O {[%ask Get your king out of the line of fire first.] Castle! Your king leaves
+the e-file, the check on b4 means nothing, and the kings sit on opposite sides. Stockfish calls it about level.}

@@ -1,0 +1,2202 @@
+{
+  "source": "Lichess opening explorer (explorer.lichess.ovh), Lichess database, CC0",
+  "filter": "speeds rapid, classical; rating groups 1200, 1400, 1600 (players about 1200–1800)",
+  "facts": [
+    {
+      "id": "scandi-qxd5-nc3",
+      "name": "Scandinavian Defence, 2...Qxd5 3.Nc3",
+      "moves": "e4 d5 exd5 Qxd5 Nc3",
+      "chapter": "tempi",
+      "fetchedAt": "2026-11-21",
+      "games": 16200369,
+      "white": 54.7,
+      "draws": 4.3,
+      "black": 41.1,
+      "replies": [
+        {
+          "san": "Qd8",
+          "share": 29.6,
+          "white": 53.5,
+          "draws": 4.7,
+          "black": 41.8,
+          "games": 4788254
+        },
+        {
+          "san": "Qa5",
+          "share": 28.1,
+          "white": 49.9,
+          "draws": 4,
+          "black": 46.2,
+          "games": 4545533
+        },
+        {
+          "san": "Qe6+",
+          "share": 17.1,
+          "white": 57.2,
+          "draws": 4.3,
+          "black": 38.6,
+          "games": 2770382
+        },
+        {
+          "san": "Qe5+",
+          "share": 15.1,
+          "white": 58.8,
+          "draws": 4.4,
+          "black": 36.7,
+          "games": 2448799
+        },
+        {
+          "san": "Qd6",
+          "share": 5.6,
+          "white": 53.1,
+          "draws": 4.2,
+          "black": 42.7,
+          "games": 903102
+        },
+        {
+          "san": "Qd7",
+          "share": 1.1,
+          "white": 60.4,
+          "draws": 3.9,
+          "black": 35.7,
+          "games": 176098
+        }
+      ]
+    },
+    {
+      "id": "scandi-start",
+      "name": "Scandinavian Defence",
+      "moves": "e4 d5",
+      "chapter": "tempi",
+      "fetchedAt": "2026-11-21",
+      "games": 42081632,
+      "white": 50.5,
+      "draws": 4.2,
+      "black": 45.3,
+      "replies": [
+        {
+          "san": "exd5",
+          "share": 62.6,
+          "white": 53,
+          "draws": 4.3,
+          "black": 42.8,
+          "games": 26343956
+        },
+        {
+          "san": "e5",
+          "share": 18.6,
+          "white": 49.6,
+          "draws": 4,
+          "black": 46.5,
+          "games": 7814966
+        },
+        {
+          "san": "Nc3",
+          "share": 5.4,
+          "white": 42.9,
+          "draws": 4.2,
+          "black": 53,
+          "games": 2258991
+        },
+        {
+          "san": "Nf3",
+          "share": 3.9,
+          "white": 45.5,
+          "draws": 3.6,
+          "black": 50.9,
+          "games": 1658720
+        },
+        {
+          "san": "d3",
+          "share": 2.4,
+          "white": 40.2,
+          "draws": 5.5,
+          "black": 54.3,
+          "games": 996563
+        },
+        {
+          "san": "d4",
+          "share": 1.9,
+          "white": 46.7,
+          "draws": 3.8,
+          "black": 49.4,
+          "games": 792201
+        }
+      ]
+    },
+    {
+      "id": "after-e4",
+      "name": "1.e4",
+      "moves": "e4",
+      "chapter": "tempi",
+      "fetchedAt": "2026-11-21",
+      "games": 539846338,
+      "white": 49.9,
+      "draws": 4.1,
+      "black": 46,
+      "replies": [
+        {
+          "san": "e5",
+          "share": 55.9,
+          "white": 51.1,
+          "draws": 4.1,
+          "black": 44.8,
+          "games": 301811495
+        },
+        {
+          "san": "c5",
+          "share": 13.3,
+          "white": 46.4,
+          "draws": 4,
+          "black": 49.6,
+          "games": 71738818
+        },
+        {
+          "san": "e6",
+          "share": 7.9,
+          "white": 47.8,
+          "draws": 4.2,
+          "black": 48,
+          "games": 42394381
+        },
+        {
+          "san": "d5",
+          "share": 7.8,
+          "white": 50.4,
+          "draws": 4.2,
+          "black": 45.4,
+          "games": 42188111
+        },
+        {
+          "san": "c6",
+          "share": 5.6,
+          "white": 46.7,
+          "draws": 4.3,
+          "black": 49,
+          "games": 30290989
+        },
+        {
+          "san": "d6",
+          "share": 2.7,
+          "white": 49.9,
+          "draws": 4.3,
+          "black": 45.8,
+          "games": 14841898
+        }
+      ]
+    },
+    {
+      "id": "qgd-rc1",
+      "name": "Queen's Gambit Declined, 7.Rc1",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1",
+      "chapter": "tempi",
+      "fetchedAt": "2026-11-21",
+      "games": 3299,
+      "white": 55.1,
+      "draws": 5.9,
+      "black": 39,
+      "replies": [
+        {
+          "san": "c6",
+          "share": 24.2,
+          "white": 55.3,
+          "draws": 7.5,
+          "black": 37.2,
+          "games": 798
+        },
+        {
+          "san": "b6",
+          "share": 23.4,
+          "white": 53.2,
+          "draws": 5.3,
+          "black": 41.5,
+          "games": 773
+        },
+        {
+          "san": "c5",
+          "share": 18.2,
+          "white": 57.8,
+          "draws": 5.5,
+          "black": 36.7,
+          "games": 599
+        },
+        {
+          "san": "h6",
+          "share": 14.7,
+          "white": 51.1,
+          "draws": 5.8,
+          "black": 43.1,
+          "games": 485
+        },
+        {
+          "san": "a6",
+          "share": 7.6,
+          "white": 52,
+          "draws": 5.2,
+          "black": 42.8,
+          "games": 250
+        },
+        {
+          "san": "dxc4",
+          "share": 3.2,
+          "white": 49.5,
+          "draws": 10.3,
+          "black": 40.2,
+          "games": 107
+        }
+      ]
+    },
+    {
+      "id": "two-knights-ng5",
+      "name": "Two Knights Defence, 4.Ng5",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 7108013,
+      "white": 54.8,
+      "draws": 3.1,
+      "black": 42.1,
+      "replies": [
+        {
+          "san": "d5",
+          "share": 75.6,
+          "white": 53.9,
+          "draws": 3.2,
+          "black": 42.9,
+          "games": 5374708
+        },
+        {
+          "san": "Bc5",
+          "share": 10.8,
+          "white": 49.2,
+          "draws": 2.5,
+          "black": 48.3,
+          "games": 768771
+        },
+        {
+          "san": "Nxe4",
+          "share": 5.2,
+          "white": 46.1,
+          "draws": 2.9,
+          "black": 51,
+          "games": 367591
+        },
+        {
+          "san": "Qe7",
+          "share": 4,
+          "white": 70.4,
+          "draws": 3.3,
+          "black": 26.3,
+          "games": 285105
+        },
+        {
+          "san": "h6",
+          "share": 1.2,
+          "white": 83.6,
+          "draws": 2,
+          "black": 14.4,
+          "games": 82805
+        },
+        {
+          "san": "Rg8",
+          "share": 0.7,
+          "white": 80.6,
+          "draws": 2.8,
+          "black": 16.6,
+          "games": 51516
+        }
+      ]
+    },
+    {
+      "id": "two-knights-na5",
+      "name": "Two Knights Defence, 5...Na5",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 1577589,
+      "white": 44.8,
+      "draws": 3.6,
+      "black": 51.6,
+      "replies": [
+        {
+          "san": "Bb5+",
+          "share": 68.6,
+          "white": 46.6,
+          "draws": 3.6,
+          "black": 49.8,
+          "games": 1081664
+        },
+        {
+          "san": "Qe2",
+          "share": 7.7,
+          "white": 46,
+          "draws": 3.8,
+          "black": 50.2,
+          "games": 121126
+        },
+        {
+          "san": "Bb3",
+          "share": 7.4,
+          "white": 38.4,
+          "draws": 4.1,
+          "black": 57.5,
+          "games": 116252
+        },
+        {
+          "san": "d3",
+          "share": 6.9,
+          "white": 45.8,
+          "draws": 4.1,
+          "black": 50.1,
+          "games": 108363
+        },
+        {
+          "san": "Bd3",
+          "share": 2.1,
+          "white": 36.5,
+          "draws": 3,
+          "black": 60.5,
+          "games": 33714
+        },
+        {
+          "san": "b3",
+          "share": 2.1,
+          "white": 39.7,
+          "draws": 3.7,
+          "black": 56.6,
+          "games": 33216
+        }
+      ]
+    },
+    {
+      "id": "two-knights-nxd5",
+      "name": "Two Knights Defence, 5...Nxd5",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 2926701,
+      "white": 62.7,
+      "draws": 3.1,
+      "black": 34.3,
+      "replies": [
+        {
+          "san": "Nxf7",
+          "share": 50,
+          "white": 71,
+          "draws": 2.6,
+          "black": 26.4,
+          "games": 1464289
+        },
+        {
+          "san": "Qf3",
+          "share": 21.1,
+          "white": 57.9,
+          "draws": 3.2,
+          "black": 38.9,
+          "games": 616151
+        },
+        {
+          "san": "d3",
+          "share": 15,
+          "white": 54.8,
+          "draws": 3.7,
+          "black": 41.4,
+          "games": 439895
+        },
+        {
+          "san": "d4",
+          "share": 4.4,
+          "white": 56.9,
+          "draws": 3.3,
+          "black": 39.8,
+          "games": 128168
+        },
+        {
+          "san": "Bxd5",
+          "share": 4.3,
+          "white": 40.2,
+          "draws": 4.6,
+          "black": 55.2,
+          "games": 124476
+        },
+        {
+          "san": "Nc3",
+          "share": 1.6,
+          "white": 47.8,
+          "draws": 3.6,
+          "black": 48.5,
+          "games": 48092
+        }
+      ]
+    },
+    {
+      "id": "italian-c3-nf6",
+      "name": "Italian Game, 4.c3 Nf6",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6",
+      "chapter": "lead",
+      "fetchedAt": "2026-11-21",
+      "games": 3100064,
+      "white": 52.2,
+      "draws": 4.2,
+      "black": 43.7,
+      "replies": [
+        {
+          "san": "d4",
+          "share": 56.2,
+          "white": 54.5,
+          "draws": 4.2,
+          "black": 41.3,
+          "games": 1742685
+        },
+        {
+          "san": "d3",
+          "share": 27.5,
+          "white": 50.8,
+          "draws": 4.4,
+          "black": 44.8,
+          "games": 853686
+        },
+        {
+          "san": "O-O",
+          "share": 5.2,
+          "white": 50.6,
+          "draws": 3.6,
+          "black": 45.8,
+          "games": 162715
+        },
+        {
+          "san": "b4",
+          "share": 3.5,
+          "white": 45.9,
+          "draws": 3.6,
+          "black": 50.5,
+          "games": 108733
+        },
+        {
+          "san": "Ng5",
+          "share": 3.3,
+          "white": 44.2,
+          "draws": 3.5,
+          "black": 52.3,
+          "games": 101923
+        },
+        {
+          "san": "Qe2",
+          "share": 1,
+          "white": 44.1,
+          "draws": 3.9,
+          "black": 52.1,
+          "games": 31041
+        }
+      ]
+    },
+    {
+      "id": "italian-d4-cxd4",
+      "name": "Italian Game, 6.cxd4",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4",
+      "chapter": "lead",
+      "fetchedAt": "2026-11-21",
+      "games": 1351517,
+      "white": 52.7,
+      "draws": 4.4,
+      "black": 42.9,
+      "replies": [
+        {
+          "san": "Bb4+",
+          "share": 75.1,
+          "white": 50.5,
+          "draws": 4.7,
+          "black": 44.8,
+          "games": 1015064
+        },
+        {
+          "san": "Bb6",
+          "share": 16.7,
+          "white": 55.7,
+          "draws": 3.5,
+          "black": 40.8,
+          "games": 225416
+        },
+        {
+          "san": "Nxd4",
+          "share": 3.5,
+          "white": 65.2,
+          "draws": 3.3,
+          "black": 31.5,
+          "games": 47604
+        },
+        {
+          "san": "Bxd4",
+          "share": 1.6,
+          "white": 74.5,
+          "draws": 3.1,
+          "black": 22.4,
+          "games": 22075
+        },
+        {
+          "san": "Be7",
+          "share": 1.2,
+          "white": 56.9,
+          "draws": 4,
+          "black": 39.1,
+          "games": 15702
+        },
+        {
+          "san": "Nxe4",
+          "share": 0.5,
+          "white": 72.5,
+          "draws": 2.9,
+          "black": 24.6,
+          "games": 6701
+        }
+      ]
+    },
+    {
+      "id": "kings-gambit",
+      "name": "King's Gambit",
+      "moves": "e4 e5 f4",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 12272154,
+      "white": 54.7,
+      "draws": 3.2,
+      "black": 42.1,
+      "replies": [
+        {
+          "san": "exf4",
+          "share": 48.7,
+          "white": 54.7,
+          "draws": 3.2,
+          "black": 42.1,
+          "games": 5981313
+        },
+        {
+          "san": "Nc6",
+          "share": 19.9,
+          "white": 54.1,
+          "draws": 3.3,
+          "black": 42.7,
+          "games": 2445313
+        },
+        {
+          "san": "d6",
+          "share": 13.4,
+          "white": 54.3,
+          "draws": 3.6,
+          "black": 42.1,
+          "games": 1642739
+        },
+        {
+          "san": "d5",
+          "share": 5.7,
+          "white": 48.8,
+          "draws": 3.4,
+          "black": 47.8,
+          "games": 696094
+        },
+        {
+          "san": "f6",
+          "share": 2.9,
+          "white": 64.9,
+          "draws": 2.8,
+          "black": 32.3,
+          "games": 358671
+        },
+        {
+          "san": "Qh4+",
+          "share": 2.3,
+          "white": 57.5,
+          "draws": 3,
+          "black": 39.5,
+          "games": 286636
+        }
+      ]
+    },
+    {
+      "id": "queens-gambit",
+      "name": "Queen's Gambit",
+      "moves": "d4 d5 c4",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 32841288,
+      "white": 54,
+      "draws": 4.3,
+      "black": 41.7,
+      "replies": [
+        {
+          "san": "dxc4",
+          "share": 32.8,
+          "white": 56.7,
+          "draws": 4.1,
+          "black": 39.2,
+          "games": 10762854
+        },
+        {
+          "san": "e6",
+          "share": 22.4,
+          "white": 51.6,
+          "draws": 4.6,
+          "black": 43.8,
+          "games": 7359484
+        },
+        {
+          "san": "Nf6",
+          "share": 16,
+          "white": 54.2,
+          "draws": 4.1,
+          "black": 41.7,
+          "games": 5269373
+        },
+        {
+          "san": "c6",
+          "share": 16,
+          "white": 51.3,
+          "draws": 4.6,
+          "black": 44.1,
+          "games": 5269155
+        },
+        {
+          "san": "e5",
+          "share": 3.4,
+          "white": 51.4,
+          "draws": 4.1,
+          "black": 44.5,
+          "games": 1115614
+        },
+        {
+          "san": "Bf5",
+          "share": 2.9,
+          "white": 53.4,
+          "draws": 3.9,
+          "black": 42.7,
+          "games": 940111
+        }
+      ]
+    },
+    {
+      "id": "qga-dxc4",
+      "name": "Queen's Gambit Accepted",
+      "moves": "d4 d5 c4 dxc4",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 10755963,
+      "white": 56.7,
+      "draws": 4.1,
+      "black": 39.2,
+      "replies": [
+        {
+          "san": "e4",
+          "share": 31.3,
+          "white": 55.7,
+          "draws": 4.1,
+          "black": 40.2,
+          "games": 3371396
+        },
+        {
+          "san": "e3",
+          "share": 29.5,
+          "white": 58.5,
+          "draws": 4.1,
+          "black": 37.5,
+          "games": 3176686
+        },
+        {
+          "san": "Nc3",
+          "share": 26.6,
+          "white": 56.8,
+          "draws": 4,
+          "black": 39.2,
+          "games": 2860906
+        },
+        {
+          "san": "Nf3",
+          "share": 6.4,
+          "white": 59.6,
+          "draws": 4,
+          "black": 36.4,
+          "games": 692079
+        },
+        {
+          "san": "Qa4+",
+          "share": 3.7,
+          "white": 49.2,
+          "draws": 4.2,
+          "black": 46.6,
+          "games": 400773
+        },
+        {
+          "san": "Bf4",
+          "share": 1,
+          "white": 54.7,
+          "draws": 4.3,
+          "black": 41,
+          "games": 104676
+        }
+      ]
+    },
+    {
+      "id": "danish",
+      "name": "Danish Gambit",
+      "moves": "e4 e5 d4 exd4 c3",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 3208371,
+      "white": 54.1,
+      "draws": 3.2,
+      "black": 42.6,
+      "replies": [
+        {
+          "san": "dxc3",
+          "share": 76.3,
+          "white": 55.5,
+          "draws": 3.2,
+          "black": 41.4,
+          "games": 2449172
+        },
+        {
+          "san": "Nc6",
+          "share": 9.4,
+          "white": 51.7,
+          "draws": 3.4,
+          "black": 44.8,
+          "games": 300802
+        },
+        {
+          "san": "Nf6",
+          "share": 3.2,
+          "white": 49.7,
+          "draws": 3.5,
+          "black": 46.8,
+          "games": 101384
+        },
+        {
+          "san": "d5",
+          "share": 3.1,
+          "white": 42.4,
+          "draws": 3.9,
+          "black": 53.7,
+          "games": 98833
+        },
+        {
+          "san": "c5",
+          "share": 2.1,
+          "white": 52.7,
+          "draws": 3.3,
+          "black": 44.1,
+          "games": 68236
+        },
+        {
+          "san": "d6",
+          "share": 1.9,
+          "white": 50.1,
+          "draws": 3.9,
+          "black": 46,
+          "games": 60623
+        }
+      ]
+    },
+    {
+      "id": "smith-morra",
+      "name": "Smith-Morra Gambit",
+      "moves": "e4 c5 d4 cxd4 c3",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 1359289,
+      "white": 50.8,
+      "draws": 3.6,
+      "black": 45.6,
+      "replies": [
+        {
+          "san": "dxc3",
+          "share": 73.4,
+          "white": 51.2,
+          "draws": 3.5,
+          "black": 45.3,
+          "games": 997882
+        },
+        {
+          "san": "Nc6",
+          "share": 9.7,
+          "white": 52.5,
+          "draws": 3.6,
+          "black": 43.9,
+          "games": 131590
+        },
+        {
+          "san": "e5",
+          "share": 4.2,
+          "white": 50.5,
+          "draws": 3.8,
+          "black": 45.7,
+          "games": 57265
+        },
+        {
+          "san": "Nf6",
+          "share": 3.2,
+          "white": 46.3,
+          "draws": 3.9,
+          "black": 49.9,
+          "games": 43637
+        },
+        {
+          "san": "d3",
+          "share": 3.1,
+          "white": 45,
+          "draws": 4.5,
+          "black": 50.6,
+          "games": 42743
+        },
+        {
+          "san": "d6",
+          "share": 1.8,
+          "white": 50.1,
+          "draws": 4.3,
+          "black": 45.6,
+          "games": 23825
+        }
+      ]
+    },
+    {
+      "id": "scotch-gambit",
+      "name": "Scotch Gambit",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Bc4",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 2834114,
+      "white": 56.2,
+      "draws": 3.6,
+      "black": 40.1,
+      "replies": [
+        {
+          "san": "h6",
+          "share": 23.5,
+          "white": 57,
+          "draws": 3.9,
+          "black": 39.1,
+          "games": 666271
+        },
+        {
+          "san": "Bc5",
+          "share": 22.9,
+          "white": 58.4,
+          "draws": 3.4,
+          "black": 38.3,
+          "games": 648958
+        },
+        {
+          "san": "Nf6",
+          "share": 20.8,
+          "white": 54.5,
+          "draws": 3.5,
+          "black": 42,
+          "games": 590794
+        },
+        {
+          "san": "Bb4+",
+          "share": 8.6,
+          "white": 54.8,
+          "draws": 3.5,
+          "black": 41.7,
+          "games": 242386
+        },
+        {
+          "san": "d6",
+          "share": 8.4,
+          "white": 51.1,
+          "draws": 4.4,
+          "black": 44.5,
+          "games": 237044
+        },
+        {
+          "san": "Be7",
+          "share": 5.5,
+          "white": 53.9,
+          "draws": 3.8,
+          "black": 42.3,
+          "games": 155223
+        }
+      ]
+    },
+    {
+      "id": "evans",
+      "name": "Evans Gambit",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4",
+      "chapter": "gambits",
+      "fetchedAt": "2026-11-21",
+      "games": 986705,
+      "white": 54,
+      "draws": 3.2,
+      "black": 42.7,
+      "replies": [
+        {
+          "san": "Bxb4",
+          "share": 70.8,
+          "white": 54.5,
+          "draws": 3.3,
+          "black": 42.2,
+          "games": 698268
+        },
+        {
+          "san": "Bb6",
+          "share": 15.4,
+          "white": 47.6,
+          "draws": 3.2,
+          "black": 49.2,
+          "games": 151930
+        },
+        {
+          "san": "Nxb4",
+          "share": 7.8,
+          "white": 57.1,
+          "draws": 3.1,
+          "black": 39.8,
+          "games": 76796
+        },
+        {
+          "san": "Bd4",
+          "share": 2.7,
+          "white": 56.6,
+          "draws": 3.3,
+          "black": 40.1,
+          "games": 26261
+        },
+        {
+          "san": "Be7",
+          "share": 0.7,
+          "white": 52.4,
+          "draws": 4.1,
+          "black": 43.5,
+          "games": 6660
+        },
+        {
+          "san": "Bd6",
+          "share": 0.6,
+          "white": 55.5,
+          "draws": 3.4,
+          "black": 41.1,
+          "games": 6136
+        }
+      ]
+    },
+    {
+      "id": "french-advance-qb6",
+      "name": "French Defence, Advance, 5...Qb6",
+      "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",
+      "chapter": "pawn-grabs",
+      "fetchedAt": "2026-11-21",
+      "games": 1273995,
+      "white": 42.7,
+      "draws": 4.2,
+      "black": 53.1,
+      "replies": [
+        {
+          "san": "Be2",
+          "share": 20.4,
+          "white": 43.7,
+          "draws": 4.3,
+          "black": 52,
+          "games": 260251
+        },
+        {
+          "san": "Bd3",
+          "share": 16.4,
+          "white": 49.9,
+          "draws": 3.8,
+          "black": 46.4,
+          "games": 209024
+        },
+        {
+          "san": "Be3",
+          "share": 14.4,
+          "white": 36.6,
+          "draws": 3.5,
+          "black": 59.9,
+          "games": 183669
+        },
+        {
+          "san": "b3",
+          "share": 9.6,
+          "white": 38.8,
+          "draws": 4.2,
+          "black": 57,
+          "games": 122474
+        },
+        {
+          "san": "a3",
+          "share": 8,
+          "white": 49.9,
+          "draws": 4.5,
+          "black": 45.7,
+          "games": 101896
+        },
+        {
+          "san": "Na3",
+          "share": 7.4,
+          "white": 42.1,
+          "draws": 4.2,
+          "black": 53.7,
+          "games": 94778
+        }
+      ]
+    },
+    {
+      "id": "sicilian-poisoned",
+      "name": "Sicilian Najdorf, 7...Qb6",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6",
+      "chapter": "pawn-grabs",
+      "fetchedAt": "2026-11-21",
+      "games": 2376,
+      "white": 43.1,
+      "draws": 5.2,
+      "black": 51.7,
+      "replies": [
+        {
+          "san": "Qd2",
+          "share": 38.6,
+          "white": 49.7,
+          "draws": 6.9,
+          "black": 43.5,
+          "games": 918
+        },
+        {
+          "san": "Nb3",
+          "share": 18.1,
+          "white": 47.8,
+          "draws": 4.2,
+          "black": 48,
+          "games": 431
+        },
+        {
+          "san": "Bxf6",
+          "share": 14.1,
+          "white": 37.1,
+          "draws": 3.6,
+          "black": 59.3,
+          "games": 334
+        },
+        {
+          "san": "e5",
+          "share": 5.7,
+          "white": 32.4,
+          "draws": 2.9,
+          "black": 64.7,
+          "games": 136
+        },
+        {
+          "san": "a3",
+          "share": 5.6,
+          "white": 52.3,
+          "draws": 5.3,
+          "black": 42.4,
+          "games": 132
+        },
+        {
+          "san": "b3",
+          "share": 4.8,
+          "white": 29.8,
+          "draws": 5.3,
+          "black": 64.9,
+          "games": 114
+        }
+      ]
+    },
+    {
+      "id": "london-qb6",
+      "name": "London System, 2...c5 3.e3 Qb6",
+      "moves": "d4 d5 Bf4 c5 e3 Qb6",
+      "chapter": "pawn-grabs",
+      "fetchedAt": "2026-11-21",
+      "games": 11368,
+      "white": 48,
+      "draws": 3.6,
+      "black": 48.4,
+      "replies": [
+        {
+          "san": "b3",
+          "share": 46.6,
+          "white": 43.8,
+          "draws": 3.9,
+          "black": 52.3,
+          "games": 5293
+        },
+        {
+          "san": "Nc3",
+          "share": 21.4,
+          "white": 62.6,
+          "draws": 3.2,
+          "black": 34.3,
+          "games": 2435
+        },
+        {
+          "san": "Qc1",
+          "share": 12,
+          "white": 44.5,
+          "draws": 3.9,
+          "black": 51.6,
+          "games": 1360
+        },
+        {
+          "san": "c3",
+          "share": 4.9,
+          "white": 42.1,
+          "draws": 2.5,
+          "black": 55.4,
+          "games": 556
+        },
+        {
+          "san": "dxc5",
+          "share": 4.7,
+          "white": 48.2,
+          "draws": 4,
+          "black": 47.8,
+          "games": 529
+        },
+        {
+          "san": "Nd2",
+          "share": 3.2,
+          "white": 43.1,
+          "draws": 2.8,
+          "black": 54.1,
+          "games": 362
+        }
+      ]
+    },
+    {
+      "id": "caro-advance",
+      "name": "Caro-Kann, Advance",
+      "moves": "e4 c6 d4 d5 e5",
+      "chapter": "centre-types",
+      "fetchedAt": "2026-11-21",
+      "games": 6622931,
+      "white": 47.7,
+      "draws": 4.3,
+      "black": 48,
+      "replies": [
+        {
+          "san": "Bf5",
+          "share": 60.2,
+          "white": 47.2,
+          "draws": 4.3,
+          "black": 48.5,
+          "games": 3985155
+        },
+        {
+          "san": "c5",
+          "share": 25.7,
+          "white": 45.2,
+          "draws": 4.2,
+          "black": 50.6,
+          "games": 1704367
+        },
+        {
+          "san": "e6",
+          "share": 7.2,
+          "white": 53.2,
+          "draws": 4.1,
+          "black": 42.7,
+          "games": 480025
+        },
+        {
+          "san": "f6",
+          "share": 3,
+          "white": 57.1,
+          "draws": 3.6,
+          "black": 39.3,
+          "games": 199685
+        },
+        {
+          "san": "Nd7",
+          "share": 0.9,
+          "white": 59.6,
+          "draws": 3.5,
+          "black": 36.9,
+          "games": 58356
+        },
+        {
+          "san": "g6",
+          "share": 0.7,
+          "white": 50.8,
+          "draws": 4.5,
+          "black": 44.7,
+          "games": 46262
+        }
+      ]
+    },
+    {
+      "id": "french-advance",
+      "name": "French Defence, Advance",
+      "moves": "e4 e6 d4 d5 e5",
+      "chapter": "centre-types",
+      "fetchedAt": "2026-11-21",
+      "games": 8340731,
+      "white": 46.1,
+      "draws": 4.1,
+      "black": 49.7,
+      "replies": [
+        {
+          "san": "c5",
+          "share": 71.4,
+          "white": 43.2,
+          "draws": 4.2,
+          "black": 52.7,
+          "games": 5953011
+        },
+        {
+          "san": "Nc6",
+          "share": 11.1,
+          "white": 54.6,
+          "draws": 4,
+          "black": 41.4,
+          "games": 929018
+        },
+        {
+          "san": "f6",
+          "share": 4.2,
+          "white": 54.1,
+          "draws": 3.9,
+          "black": 42,
+          "games": 347318
+        },
+        {
+          "san": "a6",
+          "share": 2.6,
+          "white": 47.7,
+          "draws": 4.1,
+          "black": 48.2,
+          "games": 213122
+        },
+        {
+          "san": "Ne7",
+          "share": 2.2,
+          "white": 48.6,
+          "draws": 4.2,
+          "black": 47.2,
+          "games": 179667
+        },
+        {
+          "san": "Bb4+",
+          "share": 1.8,
+          "white": 60,
+          "draws": 4,
+          "black": 36,
+          "games": 153041
+        }
+      ]
+    },
+    {
+      "id": "alekhine",
+      "name": "Alekhine's Defence",
+      "moves": "e4 Nf6",
+      "chapter": "pawn-centres",
+      "fetchedAt": "2026-11-21",
+      "games": 5377591,
+      "white": 52.5,
+      "draws": 4,
+      "black": 43.5,
+      "replies": [
+        {
+          "san": "Nc3",
+          "share": 42,
+          "white": 52.6,
+          "draws": 4.3,
+          "black": 43.2,
+          "games": 2256523
+        },
+        {
+          "san": "e5",
+          "share": 35.8,
+          "white": 55.6,
+          "draws": 3.7,
+          "black": 40.7,
+          "games": 1926019
+        },
+        {
+          "san": "d3",
+          "share": 7.1,
+          "white": 48.9,
+          "draws": 4.6,
+          "black": 46.5,
+          "games": 382698
+        },
+        {
+          "san": "Nf3",
+          "share": 5.6,
+          "white": 45.9,
+          "draws": 3.8,
+          "black": 50.2,
+          "games": 298824
+        },
+        {
+          "san": "Bc4",
+          "share": 2.9,
+          "white": 47.9,
+          "draws": 3.8,
+          "black": 48.3,
+          "games": 158247
+        },
+        {
+          "san": "Qf3",
+          "share": 2.4,
+          "white": 51.2,
+          "draws": 3.9,
+          "black": 44.9,
+          "games": 131069
+        }
+      ]
+    },
+    {
+      "id": "alekhine-4pawns",
+      "name": "Alekhine's Defence, Four Pawns Attack",
+      "moves": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4",
+      "chapter": "pawn-centres",
+      "fetchedAt": "2026-11-21",
+      "games": 47598,
+      "white": 51.1,
+      "draws": 3.6,
+      "black": 45.3,
+      "replies": [
+        {
+          "san": "dxe5",
+          "share": 54.4,
+          "white": 49.2,
+          "draws": 3.8,
+          "black": 46.9,
+          "games": 25884
+        },
+        {
+          "san": "Bf5",
+          "share": 16.6,
+          "white": 50.6,
+          "draws": 3,
+          "black": 46.3,
+          "games": 7883
+        },
+        {
+          "san": "g6",
+          "share": 11,
+          "white": 48.5,
+          "draws": 3.8,
+          "black": 47.8,
+          "games": 5235
+        },
+        {
+          "san": "Nc6",
+          "share": 6.1,
+          "white": 53.5,
+          "draws": 3,
+          "black": 43.5,
+          "games": 2894
+        },
+        {
+          "san": "e6",
+          "share": 3.8,
+          "white": 61.7,
+          "draws": 3.9,
+          "black": 34.4,
+          "games": 1786
+        },
+        {
+          "san": "g5",
+          "share": 1.7,
+          "white": 52.4,
+          "draws": 4.4,
+          "black": 43.1,
+          "games": 809
+        }
+      ]
+    },
+    {
+      "id": "pirc",
+      "name": "Pirc Defence",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6",
+      "chapter": "pawn-centres",
+      "fetchedAt": "2026-11-21",
+      "games": 2213457,
+      "white": 49.5,
+      "draws": 4.4,
+      "black": 46,
+      "replies": [
+        {
+          "san": "Nf3",
+          "share": 35.2,
+          "white": 49.1,
+          "draws": 4.8,
+          "black": 46.2,
+          "games": 779929
+        },
+        {
+          "san": "Bg5",
+          "share": 17.5,
+          "white": 51.1,
+          "draws": 4.2,
+          "black": 44.6,
+          "games": 388331
+        },
+        {
+          "san": "Bc4",
+          "share": 7.5,
+          "white": 49.4,
+          "draws": 4.1,
+          "black": 46.5,
+          "games": 165968
+        },
+        {
+          "san": "f4",
+          "share": 6.6,
+          "white": 53.2,
+          "draws": 3.9,
+          "black": 42.9,
+          "games": 146434
+        },
+        {
+          "san": "e5",
+          "share": 5.9,
+          "white": 44.2,
+          "draws": 5.9,
+          "black": 49.9,
+          "games": 129592
+        },
+        {
+          "san": "Be3",
+          "share": 5.4,
+          "white": 54.2,
+          "draws": 3.7,
+          "black": 42.1,
+          "games": 120300
+        }
+      ]
+    },
+    {
+      "id": "kid",
+      "name": "King's Indian Defence",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6",
+      "chapter": "fianchetto",
+      "fetchedAt": "2026-11-21",
+      "games": 1083865,
+      "white": 49.1,
+      "draws": 4.4,
+      "black": 46.5,
+      "replies": [
+        {
+          "san": "Nf3",
+          "share": 41.8,
+          "white": 48.8,
+          "draws": 4.7,
+          "black": 46.6,
+          "games": 452918
+        },
+        {
+          "san": "f4",
+          "share": 9.5,
+          "white": 51.9,
+          "draws": 3.9,
+          "black": 44.1,
+          "games": 102621
+        },
+        {
+          "san": "h3",
+          "share": 8,
+          "white": 51.1,
+          "draws": 4.2,
+          "black": 44.7,
+          "games": 86704
+        },
+        {
+          "san": "Bg5",
+          "share": 7.7,
+          "white": 47.8,
+          "draws": 4.2,
+          "black": 47.9,
+          "games": 83264
+        },
+        {
+          "san": "Bd3",
+          "share": 7,
+          "white": 48.7,
+          "draws": 3.9,
+          "black": 47.5,
+          "games": 75924
+        },
+        {
+          "san": "f3",
+          "share": 5.9,
+          "white": 53.5,
+          "draws": 4.6,
+          "black": 42,
+          "games": 63833
+        }
+      ]
+    },
+    {
+      "id": "dragon",
+      "name": "Sicilian Dragon",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6",
+      "chapter": "fianchetto",
+      "fetchedAt": "2026-11-21",
+      "games": 559924,
+      "white": 46.1,
+      "draws": 4.7,
+      "black": 49.2,
+      "replies": [
+        {
+          "san": "Be3",
+          "share": 25.1,
+          "white": 50.8,
+          "draws": 4.7,
+          "black": 44.5,
+          "games": 140481
+        },
+        {
+          "san": "Bg5",
+          "share": 17.3,
+          "white": 43.8,
+          "draws": 4.5,
+          "black": 51.7,
+          "games": 96789
+        },
+        {
+          "san": "Bc4",
+          "share": 16.9,
+          "white": 45,
+          "draws": 4.6,
+          "black": 50.4,
+          "games": 94731
+        },
+        {
+          "san": "Bb5+",
+          "share": 11.1,
+          "white": 42.1,
+          "draws": 5.2,
+          "black": 52.7,
+          "games": 61917
+        },
+        {
+          "san": "Bd3",
+          "share": 7.6,
+          "white": 41.7,
+          "draws": 5.1,
+          "black": 53.3,
+          "games": 42312
+        },
+        {
+          "san": "Be2",
+          "share": 5,
+          "white": 48.5,
+          "draws": 5.2,
+          "black": 46.3,
+          "games": 28263
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London System",
+      "moves": "d4 d5 Bf4",
+      "chapter": "move-orders",
+      "fetchedAt": "2026-11-21",
+      "games": 20478067,
+      "white": 52.2,
+      "draws": 4.4,
+      "black": 43.4,
+      "replies": [
+        {
+          "san": "Nc6",
+          "share": 32,
+          "white": 53.8,
+          "draws": 4.3,
+          "black": 42,
+          "games": 6552399
+        },
+        {
+          "san": "Nf6",
+          "share": 22.2,
+          "white": 51.2,
+          "draws": 4.5,
+          "black": 44.3,
+          "games": 4547247
+        },
+        {
+          "san": "e6",
+          "share": 15.4,
+          "white": 51.7,
+          "draws": 4.5,
+          "black": 43.7,
+          "games": 3150588
+        },
+        {
+          "san": "Bf5",
+          "share": 15.2,
+          "white": 51.1,
+          "draws": 4.6,
+          "black": 44.3,
+          "games": 3106809
+        },
+        {
+          "san": "c5",
+          "share": 4.3,
+          "white": 48,
+          "draws": 4,
+          "black": 48,
+          "games": 877887
+        },
+        {
+          "san": "c6",
+          "share": 3,
+          "white": 51.6,
+          "draws": 4.8,
+          "black": 43.6,
+          "games": 610175
+        }
+      ]
+    },
+    {
+      "id": "ruy-lopez",
+      "name": "Ruy Lopez",
+      "moves": "e4 e5 Nf3 Nc6 Bb5",
+      "chapter": "open-games",
+      "fetchedAt": "2026-11-21",
+      "games": 27391641,
+      "white": 51.9,
+      "draws": 4.4,
+      "black": 43.6,
+      "replies": [
+        {
+          "san": "a6",
+          "share": 21.8,
+          "white": 51.4,
+          "draws": 4.5,
+          "black": 44,
+          "games": 5981679
+        },
+        {
+          "san": "d6",
+          "share": 21.4,
+          "white": 51.3,
+          "draws": 5.1,
+          "black": 43.6,
+          "games": 5867258
+        },
+        {
+          "san": "Nf6",
+          "share": 20.3,
+          "white": 53.1,
+          "draws": 4.3,
+          "black": 42.6,
+          "games": 5571034
+        },
+        {
+          "san": "Bc5",
+          "share": 10,
+          "white": 49.9,
+          "draws": 4.1,
+          "black": 46,
+          "games": 2734028
+        },
+        {
+          "san": "Nd4",
+          "share": 7.2,
+          "white": 51.3,
+          "draws": 3.8,
+          "black": 44.9,
+          "games": 1978504
+        },
+        {
+          "san": "Nge7",
+          "share": 6.5,
+          "white": 51.5,
+          "draws": 4.4,
+          "black": 44.1,
+          "games": 1793463
+        }
+      ]
+    },
+    {
+      "id": "italian",
+      "name": "Italian Game",
+      "moves": "e4 e5 Nf3 Nc6 Bc4",
+      "chapter": "open-games",
+      "fetchedAt": "2026-11-21",
+      "games": 59070892,
+      "white": 51.1,
+      "draws": 4,
+      "black": 44.9,
+      "replies": [
+        {
+          "san": "Nf6",
+          "share": 30.3,
+          "white": 52.6,
+          "draws": 3.7,
+          "black": 43.7,
+          "games": 17901774
+        },
+        {
+          "san": "Bc5",
+          "share": 29.7,
+          "white": 48.9,
+          "draws": 4.2,
+          "black": 46.9,
+          "games": 17536039
+        },
+        {
+          "san": "h6",
+          "share": 19,
+          "white": 51.9,
+          "draws": 4.3,
+          "black": 43.8,
+          "games": 11221493
+        },
+        {
+          "san": "Nd4",
+          "share": 5.6,
+          "white": 45.5,
+          "draws": 3.5,
+          "black": 51,
+          "games": 3300025
+        },
+        {
+          "san": "d6",
+          "share": 5.4,
+          "white": 52.7,
+          "draws": 4.3,
+          "black": 43,
+          "games": 3176334
+        },
+        {
+          "san": "Be7",
+          "share": 2.4,
+          "white": 47,
+          "draws": 4.5,
+          "black": 48.5,
+          "games": 1391159
+        }
+      ]
+    },
+    {
+      "id": "sicilian",
+      "name": "Sicilian Defence",
+      "moves": "e4 c5",
+      "chapter": "semi-open",
+      "fetchedAt": "2026-11-21",
+      "games": 71588686,
+      "white": 46.4,
+      "draws": 4,
+      "black": 49.5,
+      "replies": [
+        {
+          "san": "Nf3",
+          "share": 47,
+          "white": 47.9,
+          "draws": 4.2,
+          "black": 47.9,
+          "games": 33661007
+        },
+        {
+          "san": "Bc4",
+          "share": 17.8,
+          "white": 44.6,
+          "draws": 3.8,
+          "black": 51.7,
+          "games": 12778556
+        },
+        {
+          "san": "d4",
+          "share": 8.7,
+          "white": 45.7,
+          "draws": 3.8,
+          "black": 50.5,
+          "games": 6217032
+        },
+        {
+          "san": "Nc3",
+          "share": 7.2,
+          "white": 45.7,
+          "draws": 4.1,
+          "black": 50.3,
+          "games": 5175828
+        },
+        {
+          "san": "c3",
+          "share": 4.9,
+          "white": 49.4,
+          "draws": 4.2,
+          "black": 46.4,
+          "games": 3474946
+        },
+        {
+          "san": "f4",
+          "share": 3.2,
+          "white": 48,
+          "draws": 3.5,
+          "black": 48.5,
+          "games": 2281456
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": "French Defence",
+      "moves": "e4 e6",
+      "chapter": "semi-open",
+      "fetchedAt": "2026-11-21",
+      "games": 42298148,
+      "white": 47.8,
+      "draws": 4.2,
+      "black": 48,
+      "replies": [
+        {
+          "san": "d4",
+          "share": 42.4,
+          "white": 49.3,
+          "draws": 4.2,
+          "black": 46.4,
+          "games": 17941352
+        },
+        {
+          "san": "Nf3",
+          "share": 30.5,
+          "white": 47.6,
+          "draws": 4.3,
+          "black": 48.2,
+          "games": 12881950
+        },
+        {
+          "san": "Bc4",
+          "share": 5.7,
+          "white": 44.6,
+          "draws": 4.1,
+          "black": 51.3,
+          "games": 2392423
+        },
+        {
+          "san": "Nc3",
+          "share": 5.4,
+          "white": 46.7,
+          "draws": 4.2,
+          "black": 49.1,
+          "games": 2271868
+        },
+        {
+          "san": "e5",
+          "share": 5.2,
+          "white": 45.8,
+          "draws": 4,
+          "black": 50.1,
+          "games": 2202126
+        },
+        {
+          "san": "f4",
+          "share": 2.9,
+          "white": 48.7,
+          "draws": 3.6,
+          "black": 47.7,
+          "games": 1208781
+        }
+      ]
+    },
+    {
+      "id": "caro",
+      "name": "Caro-Kann Defence",
+      "moves": "e4 c6",
+      "chapter": "semi-open",
+      "fetchedAt": "2026-11-21",
+      "games": 30231070,
+      "white": 46.8,
+      "draws": 4.3,
+      "black": 48.9,
+      "replies": [
+        {
+          "san": "d4",
+          "share": 40.8,
+          "white": 48.7,
+          "draws": 4.4,
+          "black": 46.9,
+          "games": 12333757
+        },
+        {
+          "san": "Nf3",
+          "share": 29.8,
+          "white": 46.2,
+          "draws": 4.4,
+          "black": 49.4,
+          "games": 9014325
+        },
+        {
+          "san": "Bc4",
+          "share": 10.7,
+          "white": 42.9,
+          "draws": 4.1,
+          "black": 53,
+          "games": 3231597
+        },
+        {
+          "san": "Nc3",
+          "share": 6.3,
+          "white": 45.6,
+          "draws": 4.3,
+          "black": 50.1,
+          "games": 1895647
+        },
+        {
+          "san": "f4",
+          "share": 2.6,
+          "white": 47.8,
+          "draws": 3.7,
+          "black": 48.5,
+          "games": 783953
+        },
+        {
+          "san": "d3",
+          "share": 1.9,
+          "white": 44.3,
+          "draws": 4.5,
+          "black": 51.2,
+          "games": 568093
+        }
+      ]
+    },
+    {
+      "id": "qgd",
+      "name": "Queen's Gambit Declined",
+      "moves": "d4 d5 c4 e6",
+      "chapter": "closed-games",
+      "fetchedAt": "2026-11-21",
+      "games": 8889725,
+      "white": 51.9,
+      "draws": 4.5,
+      "black": 43.5,
+      "replies": [
+        {
+          "san": "Nc3",
+          "share": 48.2,
+          "white": 53,
+          "draws": 4.6,
+          "black": 42.5,
+          "games": 4286354
+        },
+        {
+          "san": "Nf3",
+          "share": 16.6,
+          "white": 53,
+          "draws": 4.5,
+          "black": 42.5,
+          "games": 1473019
+        },
+        {
+          "san": "cxd5",
+          "share": 11.5,
+          "white": 49.9,
+          "draws": 4.6,
+          "black": 45.5,
+          "games": 1017982
+        },
+        {
+          "san": "e3",
+          "share": 10.3,
+          "white": 50.5,
+          "draws": 4.8,
+          "black": 44.7,
+          "games": 915713
+        },
+        {
+          "san": "a3",
+          "share": 5.1,
+          "white": 51.2,
+          "draws": 4.2,
+          "black": 44.6,
+          "games": 452065
+        },
+        {
+          "san": "c5",
+          "share": 3.8,
+          "white": 48.5,
+          "draws": 4.2,
+          "black": 47.2,
+          "games": 334498
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English Opening",
+      "moves": "c4",
+      "chapter": "closed-games",
+      "fetchedAt": "2026-11-21",
+      "games": 19881415,
+      "white": 51.2,
+      "draws": 4.3,
+      "black": 44.5,
+      "replies": [
+        {
+          "san": "e5",
+          "share": 46.6,
+          "white": 51.3,
+          "draws": 4.1,
+          "black": 44.6,
+          "games": 9265592
+        },
+        {
+          "san": "Nf6",
+          "share": 10.2,
+          "white": 48.1,
+          "draws": 4.5,
+          "black": 47.5,
+          "games": 2020570
+        },
+        {
+          "san": "c5",
+          "share": 10.1,
+          "white": 51.3,
+          "draws": 4.7,
+          "black": 44.1,
+          "games": 2011538
+        },
+        {
+          "san": "d5",
+          "share": 9,
+          "white": 54.3,
+          "draws": 4.2,
+          "black": 41.5,
+          "games": 1797381
+        },
+        {
+          "san": "e6",
+          "share": 7.9,
+          "white": 51,
+          "draws": 4.4,
+          "black": 44.7,
+          "games": 1575664
+        },
+        {
+          "san": "g6",
+          "share": 4.1,
+          "white": 49,
+          "draws": 4.4,
+          "black": 46.5,
+          "games": 806874
+        }
+      ]
+    },
+    {
+      "id": "reti",
+      "name": "1.Nf3",
+      "moves": "Nf3",
+      "chapter": "closed-games",
+      "fetchedAt": "2026-11-21",
+      "games": 18742915,
+      "white": 50,
+      "draws": 4.4,
+      "black": 45.5,
+      "replies": [
+        {
+          "san": "d5",
+          "share": 39.3,
+          "white": 49.8,
+          "draws": 4.4,
+          "black": 45.9,
+          "games": 7374645
+        },
+        {
+          "san": "Nc6",
+          "share": 14.5,
+          "white": 49.6,
+          "draws": 4.5,
+          "black": 45.9,
+          "games": 2722357
+        },
+        {
+          "san": "Nf6",
+          "share": 10,
+          "white": 47.8,
+          "draws": 4.8,
+          "black": 47.4,
+          "games": 1879937
+        },
+        {
+          "san": "e6",
+          "share": 8.4,
+          "white": 51.5,
+          "draws": 4.4,
+          "black": 44.1,
+          "games": 1581595
+        },
+        {
+          "san": "c5",
+          "share": 6.9,
+          "white": 47.7,
+          "draws": 4.3,
+          "black": 48,
+          "games": 1291450
+        },
+        {
+          "san": "d6",
+          "share": 5.4,
+          "white": 50.7,
+          "draws": 4.5,
+          "black": 44.9,
+          "games": 1015589
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "name": "The starting position",
+      "moves": "",
+      "chapter": "repertoire",
+      "fetchedAt": "2026-11-21",
+      "games": 803237323,
+      "white": 49.9,
+      "draws": 4.2,
+      "black": 45.9,
+      "replies": [
+        {
+          "san": "e4",
+          "share": 67.2,
+          "white": 49.9,
+          "draws": 4.1,
+          "black": 46,
+          "games": 539846333
+        },
+        {
+          "san": "d4",
+          "share": 22,
+          "white": 50.7,
+          "draws": 4.3,
+          "black": 45,
+          "games": 176403370
+        },
+        {
+          "san": "c4",
+          "share": 2.5,
+          "white": 51.2,
+          "draws": 4.3,
+          "black": 44.5,
+          "games": 19881413
+        },
+        {
+          "san": "Nf3",
+          "share": 2.3,
+          "white": 50,
+          "draws": 4.4,
+          "black": 45.5,
+          "games": 18742706
+        },
+        {
+          "san": "e3",
+          "share": 1.7,
+          "white": 44.8,
+          "draws": 4.2,
+          "black": 51,
+          "games": 13963911
+        },
+        {
+          "san": "g3",
+          "share": 0.9,
+          "white": 47.6,
+          "draws": 4.5,
+          "black": 47.9,
+          "games": 7580921
+        }
+      ]
+    }
+  ]
+}

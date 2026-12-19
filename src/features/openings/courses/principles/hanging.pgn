@@ -1,0 +1,26 @@
+[Event "Opening Principles: Hanging pieces, the double attack"]
+[Annotator "Castle Vision"]
+
+{At your level, most games are not won by clever plans. They're won by a piece left loose. A loose piece is one that
+nothing guards. A hanging piece is one your opponent can simply take. The rule: before every move, ask what is loose,
+and what my opponent threatens.} {Here's how to count. Count the attackers of a square, then its defenders. More
+attackers than defenders, and the piece there can be won. Let's see a loose pawn and a weak square at once. You're
+White.} 1. e4 e5 2. Nf3 d6 3. d4 {Pawn to d4. It attacks my pawn on e5.} Bg4 {I pin your knight to your queen.} 4.
+dxe5 {[%ask Take on e5. My pawn has only one defender.] Pawn takes e5.} Bxf3 {I take your knight, to keep the pawns
+even.} 5. Qxf3 dxe5 6. Bc4!? {[%cal Gf3f7,Gc4f7] Bishop to c4, as Morphy played in the Opera Game. Two attackers on f7, one defender: my king. I have to
+do something about f7.} Nf6 {Knight to f6 blocks the queen.} 7. Qb3 {[%ask Find a queen move that attacks
+two things at once: f7 and a loose pawn.] Queen to b3! She attacks f7 together with the bishop, and the pawn on b7,
+which is loose.} Qe7 {I guard f7. I can't guard both.} 8. Qxb7 {[%ask Take the loose pawn.] Queen takes b7. Loose
+pieces drop off.} Qb4+ {I offer a queen trade, with check.} 9. Qxb4 Bxb4+ 10. c3 {[%ask Block the check with a pawn,
+attacking my bishop.] Pawn to c3. You're a pawn up, with the better position.}
+
+[Event "Opening Principles: Hanging pieces, a real game at your level"]
+[Site "https://lichess.org/bOUzW86u"]
+[Annotator "Castle Vision"]
+
+{A real blitz game from January 2015, between two players rated about 1250 on Lichess. Black pushes pawns and brings
+the rook out on the edge. Ask the question before each of your moves: what is loose?} 1. e4 f6 2. Bc4!? {Bishop to c4,
+aiming at g8 and f7.} g5 3. d3!? {Pawn to d3, as White played.} h5 {Look back one move: queen to h5 was already checkmate
+there! Both players missed it. Before every move, look for checks first.} 4. h3!? h4 5. Nc3!? {Knight to c3. Calm development.} Rh5 {[%cal Yh5g5] The rook comes
+out to h5. What guards it? Nothing.} 6. Qxh5# {[%ask Is anything loose? And look at the diagonal to Black's king.]
+Queen takes h5. It's checkmate as well! The rook was loose, and the f-pawn had opened the king's diagonal.}

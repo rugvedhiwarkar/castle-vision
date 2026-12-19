@@ -1,0 +1,366 @@
+{
+  "set": "scan-review",
+  "title": "Checks, captures, threats: fresh positions for review",
+  "exercises": [
+    {
+      "id": "scan-0uyuGmqe-48",
+      "fen": "4k2r/1b2npp1/pn5p/4PB2/2p4N/7P/1P2KP2/R5R1 w k - 2 25",
+      "lastMove": "g8e7",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0uyuGmqe"
+      },
+      "note": "best Rxg7 (396), second 143; played Bc2 (164); players 1180/1394"
+    },
+    {
+      "id": "scan-1TeTK6AJ-26",
+      "fen": "rnkq3r/p4Qp1/bpp1pn1p/3pP1B1/8/1BP5/PP3PPP/RN2K2R w KQ - 4 14",
+      "lastMove": "d7c8",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1TeTK6AJ"
+      },
+      "note": "best exf6 (344), second 82; played Qxe6+ (37); players 1259/1183"
+    },
+    {
+      "id": "scan-2dggtko2-23",
+      "fen": "r2k3r/pppn1p1p/5n1b/3p3b/1P6/2NPP3/P4P2/R2QKBN1 b Q - 0 12",
+      "lastMove": "e2e3",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2dggtko2"
+      },
+      "note": "best Bxd1 (636), second 18; played Re8 (-177); players 1117/1204"
+    },
+    {
+      "id": "scan-3arHvlbR-31",
+      "fen": "1r3rk1/p2q1pp1/1p2p2p/3pPb2/3P4/P1P2N2/5PPP/1R1Q1RK1 b - - 1 16",
+      "lastMove": "a1b1",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3arHvlbR"
+      },
+      "note": "best Bxb1 (483), second 133; played Rbc8 (132); players 1307/1279"
+    },
+    {
+      "id": "scan-3daibIca-44",
+      "fen": "4r1k1/p1p2ppp/6q1/8/2Q2b2/1P3bP1/PBP1NP1P/3R2K1 w - - 7 23",
+      "lastMove": "e4f3",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3daibIca"
+      },
+      "note": "best Nxf4 (522), second 33; played Qxf4 (30); players 1383/1380"
+    },
+    {
+      "id": "scan-4tMsF02e-31",
+      "fen": "1r1k1b1r/p4ppp/5n2/4p3/2Pn4/4NP2/PB1P2PP/R3K1NR b KQ - 5 16",
+      "lastMove": "c1b2",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4tMsF02e"
+      },
+      "note": "best Rxb2 (571), second 24; played Bc5 (-29); players 1348/1247"
+    },
+    {
+      "id": "scan-5AGyfKOA-22",
+      "fen": "r1bqk1nr/p2p2pp/3bp3/1pp5/8/P1N1PN2/2P2PPP/R1BQ1RK1 w kq - 0 12",
+      "lastMove": "a6b5",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5AGyfKOA"
+      },
+      "note": "best Qxd6 (611), second 96; played Nxb5 (95); players 1300/1271"
+    },
+    {
+      "id": "scan-6aJBu6yc-24",
+      "fen": "r3kb1r/nppb2pp/3pqp2/Pp1Npn2/1R6/3PBN2/2P1PPPP/3QKB1R w Kkq - 4 13",
+      "lastMove": "e7e6",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6aJBu6yc"
+      },
+      "note": "best Nxc7+ (701), second -50; played c4 (-61); players 1165/1296"
+    },
+    {
+      "id": "scan-6jHzZQNg-20",
+      "fen": "r2qk1nr/pb1pb3/npp1pp2/7p/3PP2p/1PN2NP1/P1P2PB1/R1BQ1RK1 w kq - 0 11",
+      "lastMove": "g5h4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6jHzZQNg"
+      },
+      "note": "best Nxh4 (296), second 128; played gxh4 (82); players 1245/1343"
+    },
+    {
+      "id": "scan-7kss7VPc-58",
+      "fen": "8/Q2p1p2/bpk1r3/2p3P1/6P1/3P4/1q1B1K1P/5B1R w - - 1 30",
+      "lastMove": "c7c6",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7kss7VPc"
+      },
+      "note": "best Bg2+ (412), second 55; played Qxa6 (0); players 1234/1252"
+    },
+    {
+      "id": "scan-802eGwNS-21",
+      "fen": "rnb1kbnr/pp2pp1p/4P1p1/2p3Q1/3N1B2/3P4/q1PN1PPP/1R2KB1R b Kkq - 0 11",
+      "lastMove": "e5e6",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/802eGwNS"
+      },
+      "note": "best cxd4 (370), second 34; played Bh6 (-19); players 1203/1201"
+    },
+    {
+      "id": "scan-8MXdRAJN-23",
+      "fen": "r2qk2r/p3b2p/b1p1p2n/2Pp1pp1/P2P1P2/4P1N1/6PP/RNBQ1RK1 b kq - 1 12",
+      "lastMove": "e2g3",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8MXdRAJN"
+      },
+      "note": "best Bxf1 (290), second 68; played g4 (59); players 1276/1355"
+    },
+    {
+      "id": "scan-8z6sOYLU-43",
+      "fen": "1n4k1/4n1pp/5r2/3p4/1Pp1N3/5N2/rP3PPP/3RK2R b K - 1 22",
+      "lastMove": "d2e4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8z6sOYLU"
+      },
+      "note": "best dxe4 (428), second 133; played Re6 (149); players 1391/1371"
+    },
+    {
+      "id": "scan-b1QVRisr-28",
+      "fen": "rnb4r/pp2kNp1/3b3p/3q3Q/3P1p2/8/PPP2PPP/R1B1K2R w KQ - 5 15",
+      "lastMove": "d8e7",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/b1QVRisr"
+      },
+      "note": "best Qxd5 (931), second -313; played Nxh8 (-776); players 1374/1356"
+    },
+    {
+      "id": "scan-bK0z0rXO-26",
+      "fen": "r4rk1/2p1ppbp/p2qb1p1/1p2N3/3Pn3/P3P3/1PQBBPPP/R4RK1 w - - 3 14",
+      "lastMove": "f6e4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/bK0z0rXO"
+      },
+      "note": "best Qxe4 (438), second 95; played Bb4 (11); players 1291/1037"
+    },
+    {
+      "id": "scan-buD5AWVD-29",
+      "fen": "rn2kb1r/p3p1pp/1p1q1p2/2pP4/2P1PN2/2B2P2/6PP/R2QK2R b KQkq - 3 15",
+      "lastMove": "e2f4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/buD5AWVD"
+      },
+      "note": "best Qxf4 (283), second -286; played e5 (-330); players 1386/1342"
+    },
+    {
+      "id": "scan-C8AL6X7h-32",
+      "fen": "r1b2rk1/pppn2p1/4p2p/2Pp1p2/3P1P2/4PqP1/PP1N3P/R1B1KB1R w KQ - 3 17",
+      "lastMove": "g4f3",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/C8AL6X7h"
+      },
+      "note": "best Nxf3 (666), second -695; played Rg1 (-1158); players 1215/1249"
+    },
+    {
+      "id": "scan-Cf0IKCeE-22",
+      "fen": "r2qkb1r/p1p1n1pp/1p1pbp2/nP1Np3/Q1B1P3/P1PP1N2/5PPP/R1B1K2R w KQkq - 0 12",
+      "lastMove": "b7b6",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Cf0IKCeE"
+      },
+      "note": "best Nxf6+ (551), second 56; played h3 (-37); players 1274/1195"
+    },
+    {
+      "id": "scan-cLXSGiya-28",
+      "fen": "r2qr1k1/1bp2p1p/p1n1p1p1/1p4N1/3Pn3/B1PB4/P4PPP/RQ3RK1 w - - 0 15",
+      "lastMove": "f6e4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cLXSGiya"
+      },
+      "note": "best Nxe4 (547), second 7; played Bxe4 (-7); players 1215/1053"
+    },
+    {
+      "id": "scan-D5BNuAfy-58",
+      "fen": "r7/2p1b1k1/2p2N2/pp2Pb2/3P1p1p/P1P2Pp1/1P4P1/R3R2K w - - 0 30",
+      "lastMove": "h5h4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/D5BNuAfy"
+      },
+      "note": "best Nh5+ (256), second 24; played Kg1 (19); players 1380/1385"
+    },
+    {
+      "id": "scan-dewzYgHU-30",
+      "fen": "r4rk1/ppp4p/2n2p2/3R3b/4p3/2B1P2P/PPP2PP1/4K2R w K - 1 16",
+      "lastMove": "g4h5",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/dewzYgHU"
+      },
+      "note": "best Rxh5 (374), second -228; played g4 (-379); players 1293/1351"
+    },
+    {
+      "id": "scan-DYFNlYu1-63",
+      "fen": "r1b1R3/ppn2qpk/2p4p/3pQ3/P7/8/1BP2PPP/5RK1 b - - 3 32",
+      "lastMove": "e2e5",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/DYFNlYu1"
+      },
+      "note": "best Nxe8 (514), second 44; played Ne6 (29); players 1316/1303"
+    },
+    {
+      "id": "scan-EUIBvA2b-44",
+      "fen": "2k2bnr/ppp1pppp/8/1PN5/P2r2P1/8/3BQK1P/q4R2 w - - 0 23",
+      "lastMove": "d8d4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/EUIBvA2b"
+      },
+      "note": "best Rxa1 (472), second -221; played Qf3 (-1205); players 1170/1389"
+    },
+    {
+      "id": "scan-FDjEWKx5-38",
+      "fen": "2k2r2/p1p4p/1bpr4/3p1pp1/3P4/2P1B1P1/PP2RP1P/2K3R1 w - - 0 20",
+      "lastMove": "g7g5",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FDjEWKx5"
+      },
+      "note": "best Bxg5 (290), second 106; played Rge1 (34); players 1066/1109"
+    },
+    {
+      "id": "scan-FLCq7HSm-34",
+      "fen": "r4rk1/1bpq1ppp/p3pn2/1p6/1P1n1B2/P1P2BN1/2Q2PPP/R4RK1 w - - 0 18",
+      "lastMove": "c6d4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FLCq7HSm"
+      },
+      "note": "best cxd4 (402), second -427; played Bxb7 (-530); players 1259/1287"
+    },
+    {
+      "id": "scan-fVqmGP3x-34",
+      "fen": "r1b2rk1/1p1n1ppp/2q3n1/3N4/1bpPp1P1/4P2P/1B1N1PB1/1R1QK2R w K - 2 18",
+      "lastMove": "d6b4",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fVqmGP3x"
+      },
+      "note": "best Nxb4 (333), second 92; played Nc3 (-223); players 1361/1234"
+    },
+    {
+      "id": "scan-GmZ9TSUb-24",
+      "fen": "r4rk1/ppp2ppp/2pq4/2b5/4P1n1/P1NPB3/1PP2PPP/R2Q1RK1 w - - 5 13",
+      "lastMove": "d7d6",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GmZ9TSUb"
+      },
+      "note": "best Qxg4 (673), second 12; played Bxc5 (-9999); players 1218/1246"
+    },
+    {
+      "id": "scan-gsmRkFRE-38",
+      "fen": "r1bq1rk1/5pp1/p1n4p/1pb4P/3p1nP1/5P2/PP1NPB2/2QRKBNR w K - 0 20",
+      "lastMove": "e7c5",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/gsmRkFRE"
+      },
+      "note": "best Qxc5 (276), second -124; played Nb3 (-613); players 1389/1317"
+    },
+    {
+      "id": "scan-GSR8fcf0-28",
+      "fen": "r3k2r/ppp5/2np1qp1/3n3p/3Pp3/P3N2P/1PP2PP1/R2QKB1R w KQkq - 2 15",
+      "lastMove": "g5f6",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GSR8fcf0"
+      },
+      "note": "best Nxd5 (596), second -26; played c3 (-99); players 1257/1252"
+    },
+    {
+      "id": "scan-HVld1UgI-39",
+      "fen": "r4rk1/pp3ppp/2p5/4N3/3qPQ2/3p1P2/PP4PP/R1KR4 b - - 4 20",
+      "lastMove": "c4e5",
+      "idea": "forcing",
+      "card": "scan",
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HVld1UgI"
+      },
+      "note": "best Qc5+ (1040), second 14; played f6 (-341); players 1341/1283"
+    }
+  ]
+}

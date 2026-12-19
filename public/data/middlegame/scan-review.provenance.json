@@ -1,0 +1,192 @@
+{
+  "set": "scan-review",
+  "title": "Checks, captures, threats: fresh positions for review",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "scan-0uyuGmqe-48",
+      "source": "https://lichess.org/0uyuGmqe",
+      "idea": "forcing",
+      "position": "4k2r/1b2npp1/pn5p/4PB2/2p4N/7P/1P2KP2/R5R1 w k - 2 25"
+    },
+    {
+      "id": "scan-1TeTK6AJ-26",
+      "source": "https://lichess.org/1TeTK6AJ",
+      "idea": "forcing",
+      "position": "rnkq3r/p4Qp1/bpp1pn1p/3pP1B1/8/1BP5/PP3PPP/RN2K2R w KQ - 4 14"
+    },
+    {
+      "id": "scan-2dggtko2-23",
+      "source": "https://lichess.org/2dggtko2",
+      "idea": "forcing",
+      "position": "r2k3r/pppn1p1p/5n1b/3p3b/1P6/2NPP3/P4P2/R2QKBN1 b Q - 0 12"
+    },
+    {
+      "id": "scan-3arHvlbR-31",
+      "source": "https://lichess.org/3arHvlbR",
+      "idea": "forcing",
+      "position": "1r3rk1/p2q1pp1/1p2p2p/3pPb2/3P4/P1P2N2/5PPP/1R1Q1RK1 b - - 1 16"
+    },
+    {
+      "id": "scan-3daibIca-44",
+      "source": "https://lichess.org/3daibIca",
+      "idea": "forcing",
+      "position": "4r1k1/p1p2ppp/6q1/8/2Q2b2/1P3bP1/PBP1NP1P/3R2K1 w - - 7 23"
+    },
+    {
+      "id": "scan-4tMsF02e-31",
+      "source": "https://lichess.org/4tMsF02e",
+      "idea": "forcing",
+      "position": "1r1k1b1r/p4ppp/5n2/4p3/2Pn4/4NP2/PB1P2PP/R3K1NR b KQ - 5 16"
+    },
+    {
+      "id": "scan-5AGyfKOA-22",
+      "source": "https://lichess.org/5AGyfKOA",
+      "idea": "forcing",
+      "position": "r1bqk1nr/p2p2pp/3bp3/1pp5/8/P1N1PN2/2P2PPP/R1BQ1RK1 w kq - 0 12"
+    },
+    {
+      "id": "scan-6aJBu6yc-24",
+      "source": "https://lichess.org/6aJBu6yc",
+      "idea": "forcing",
+      "position": "r3kb1r/nppb2pp/3pqp2/Pp1Npn2/1R6/3PBN2/2P1PPPP/3QKB1R w Kkq - 4 13"
+    },
+    {
+      "id": "scan-6jHzZQNg-20",
+      "source": "https://lichess.org/6jHzZQNg",
+      "idea": "forcing",
+      "position": "r2qk1nr/pb1pb3/npp1pp2/7p/3PP2p/1PN2NP1/P1P2PB1/R1BQ1RK1 w kq - 0 11"
+    },
+    {
+      "id": "scan-7kss7VPc-58",
+      "source": "https://lichess.org/7kss7VPc",
+      "idea": "forcing",
+      "position": "8/Q2p1p2/bpk1r3/2p3P1/6P1/3P4/1q1B1K1P/5B1R w - - 1 30"
+    },
+    {
+      "id": "scan-802eGwNS-21",
+      "source": "https://lichess.org/802eGwNS",
+      "idea": "forcing",
+      "position": "rnb1kbnr/pp2pp1p/4P1p1/2p3Q1/3N1B2/3P4/q1PN1PPP/1R2KB1R b Kkq - 0 11"
+    },
+    {
+      "id": "scan-8MXdRAJN-23",
+      "source": "https://lichess.org/8MXdRAJN",
+      "idea": "forcing",
+      "position": "r2qk2r/p3b2p/b1p1p2n/2Pp1pp1/P2P1P2/4P1N1/6PP/RNBQ1RK1 b kq - 1 12"
+    },
+    {
+      "id": "scan-8z6sOYLU-43",
+      "source": "https://lichess.org/8z6sOYLU",
+      "idea": "forcing",
+      "position": "1n4k1/4n1pp/5r2/3p4/1Pp1N3/5N2/rP3PPP/3RK2R b K - 1 22"
+    },
+    {
+      "id": "scan-b1QVRisr-28",
+      "source": "https://lichess.org/b1QVRisr",
+      "idea": "forcing",
+      "position": "rnb4r/pp2kNp1/3b3p/3q3Q/3P1p2/8/PPP2PPP/R1B1K2R w KQ - 5 15"
+    },
+    {
+      "id": "scan-bK0z0rXO-26",
+      "source": "https://lichess.org/bK0z0rXO",
+      "idea": "forcing",
+      "position": "r4rk1/2p1ppbp/p2qb1p1/1p2N3/3Pn3/P3P3/1PQBBPPP/R4RK1 w - - 3 14"
+    },
+    {
+      "id": "scan-buD5AWVD-29",
+      "source": "https://lichess.org/buD5AWVD",
+      "idea": "forcing",
+      "position": "rn2kb1r/p3p1pp/1p1q1p2/2pP4/2P1PN2/2B2P2/6PP/R2QK2R b KQkq - 3 15"
+    },
+    {
+      "id": "scan-C8AL6X7h-32",
+      "source": "https://lichess.org/C8AL6X7h",
+      "idea": "forcing",
+      "position": "r1b2rk1/pppn2p1/4p2p/2Pp1p2/3P1P2/4PqP1/PP1N3P/R1B1KB1R w KQ - 3 17"
+    },
+    {
+      "id": "scan-Cf0IKCeE-22",
+      "source": "https://lichess.org/Cf0IKCeE",
+      "idea": "forcing",
+      "position": "r2qkb1r/p1p1n1pp/1p1pbp2/nP1Np3/Q1B1P3/P1PP1N2/5PPP/R1B1K2R w KQkq - 0 12"
+    },
+    {
+      "id": "scan-cLXSGiya-28",
+      "source": "https://lichess.org/cLXSGiya",
+      "idea": "forcing",
+      "position": "r2qr1k1/1bp2p1p/p1n1p1p1/1p4N1/3Pn3/B1PB4/P4PPP/RQ3RK1 w - - 0 15"
+    },
+    {
+      "id": "scan-D5BNuAfy-58",
+      "source": "https://lichess.org/D5BNuAfy",
+      "idea": "forcing",
+      "position": "r7/2p1b1k1/2p2N2/pp2Pb2/3P1p1p/P1P2Pp1/1P4P1/R3R2K w - - 0 30"
+    },
+    {
+      "id": "scan-dewzYgHU-30",
+      "source": "https://lichess.org/dewzYgHU",
+      "idea": "forcing",
+      "position": "r4rk1/ppp4p/2n2p2/3R3b/4p3/2B1P2P/PPP2PP1/4K2R w K - 1 16"
+    },
+    {
+      "id": "scan-DYFNlYu1-63",
+      "source": "https://lichess.org/DYFNlYu1",
+      "idea": "forcing",
+      "position": "r1b1R3/ppn2qpk/2p4p/3pQ3/P7/8/1BP2PPP/5RK1 b - - 3 32"
+    },
+    {
+      "id": "scan-EUIBvA2b-44",
+      "source": "https://lichess.org/EUIBvA2b",
+      "idea": "forcing",
+      "position": "2k2bnr/ppp1pppp/8/1PN5/P2r2P1/8/3BQK1P/q4R2 w - - 0 23"
+    },
+    {
+      "id": "scan-FDjEWKx5-38",
+      "source": "https://lichess.org/FDjEWKx5",
+      "idea": "forcing",
+      "position": "2k2r2/p1p4p/1bpr4/3p1pp1/3P4/2P1B1P1/PP2RP1P/2K3R1 w - - 0 20"
+    },
+    {
+      "id": "scan-FLCq7HSm-34",
+      "source": "https://lichess.org/FLCq7HSm",
+      "idea": "forcing",
+      "position": "r4rk1/1bpq1ppp/p3pn2/1p6/1P1n1B2/P1P2BN1/2Q2PPP/R4RK1 w - - 0 18"
+    },
+    {
+      "id": "scan-fVqmGP3x-34",
+      "source": "https://lichess.org/fVqmGP3x",
+      "idea": "forcing",
+      "position": "r1b2rk1/1p1n1ppp/2q3n1/3N4/1bpPp1P1/4P2P/1B1N1PB1/1R1QK2R w K - 2 18"
+    },
+    {
+      "id": "scan-GmZ9TSUb-24",
+      "source": "https://lichess.org/GmZ9TSUb",
+      "idea": "forcing",
+      "position": "r4rk1/ppp2ppp/2pq4/2b5/4P1n1/P1NPB3/1PP2PPP/R2Q1RK1 w - - 5 13"
+    },
+    {
+      "id": "scan-gsmRkFRE-38",
+      "source": "https://lichess.org/gsmRkFRE",
+      "idea": "forcing",
+      "position": "r1bq1rk1/5pp1/p1n4p/1pb4P/3p1nP1/5P2/PP1NPB2/2QRKBNR w K - 0 20"
+    },
+    {
+      "id": "scan-GSR8fcf0-28",
+      "source": "https://lichess.org/GSR8fcf0",
+      "idea": "forcing",
+      "position": "r3k2r/ppp5/2np1qp1/3n3p/3Pp3/P3N2P/1PP2PP1/R2QKB1R w KQkq - 2 15"
+    },
+    {
+      "id": "scan-HVld1UgI-39",
+      "source": "https://lichess.org/HVld1UgI",
+      "idea": "forcing",
+      "position": "r4rk1/pp3ppp/2p5/4N3/3qPQ2/3p1P2/PP4PP/R1KR4 b - - 4 20"
+    }
+  ]
+}

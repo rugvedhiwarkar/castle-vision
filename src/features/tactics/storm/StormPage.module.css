@@ -1,0 +1,294 @@
+/* ---------- Intro ---------- */
+.intro {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 520px;
+  margin: var(--space-6) auto;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.introIcon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.records {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(90px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.kbd {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: rgb(0 0 0 / 0.15);
+  font: 600 0.72rem var(--font-mono);
+  opacity: 0.8;
+}
+
+/* ---------- Run ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  /* On phones the clock and score sit above the board, where the eye already is. */
+  .panel {
+    order: -1;
+  }
+}
+
+.stage {
+  width: min(100%, var(--board-size, 640px), max(300px, 100dvh - var(--shell-block, 0px) - 106px));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.clock {
+  composes: glass from global;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.clockValue {
+  font: 700 3rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.clockLow .clockValue {
+  color: var(--color-danger);
+}
+
+.clockChange {
+  position: absolute;
+  right: var(--space-4);
+  font: 700 1.1rem var(--font-mono);
+  animation: clock-change 1.2s var(--ease-out) forwards;
+}
+
+@keyframes clock-change {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clockChange {
+    animation: none;
+  }
+}
+
+.gain {
+  color: var(--color-success);
+}
+
+.loss {
+  color: var(--color-danger);
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scoreValue {
+  font: 700 3.4rem/1 var(--font-mono);
+  color: var(--color-accent);
+}
+
+.scoreLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.combo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.comboHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.comboValue {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+.comboNext {
+  color: var(--color-text-muted);
+}
+
+.comboTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+}
+
+.comboFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 160ms var(--ease-out);
+}
+
+/* One mark per puzzle; in the summary each shows the puzzle's rating and links to it. */
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: block;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+button.result {
+  height: auto;
+  padding: 2px 6px;
+  border: none;
+  font: 600 0.75rem var(--font-mono);
+  color: var(--color-bg);
+}
+
+button.result:hover {
+  filter: brightness(1.12);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.reviewHint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.win {
+  background: var(--color-success);
+}
+
+.miss {
+  background: var(--color-danger);
+}
+
+/* ---------- Summary ---------- */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 720px;
+  margin: var(--space-5) auto;
+}
+
+.summaryHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summaryHeader p {
+  margin: 0;
+}
+
+.summaryHeader .record {
+  margin-bottom: var(--space-2);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  font-weight: 600;
+  color: var(--color-accent-contrast);
+}
+
+.summaryScore {
+  font: 700 5rem/1 var(--font-mono);
+  color: var(--color-accent);
+}
+
+.summaryStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.summaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

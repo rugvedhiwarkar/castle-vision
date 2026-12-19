@@ -1,0 +1,22 @@
+[Event "Opening Principles: Advanced, Move orders, keeping a set-up out"]
+[Annotator "Castle Vision"]
+
+{The rule: choose the move order that leaves your opponent the fewest good set-ups. The same position can be reached
+by different orders of moves: a transposition. But on the way, each order allows different answers. Masters choose
+the order that keeps out the set-ups they like least.} {You play White, starting with pawn to d4.} 1. d4 Nf6 2. c4 e6
+3. Nf3 {[%cal Yf8b4] Knight to f3, not c3. With knight to c3, I could pin it with bishop to b4: the Nimzo-Indian
+Defence, one of Black's best set-ups. With knight to f3 first, that pin pins nothing.} b6 {Pawn to b6: the Queen's
+Indian Defence. I'll put my bishop on b7.} 4. g3 {[%ask Answer my long diagonal with one of your own.] Pawn to g3. Your
+bishop goes to g2 and meets mine.} Bb7 5. Bg2 Be7 6. O-O O-O 7. Nc3 {Now the knight comes to c3, when bishop to b4
+would cost me a tempo.} {You reached the same kind of game, minus one of my best options. That's a move order at work.}
+
+[Event "Opening Principles: Advanced, Move orders, the waiting move"]
+[Annotator "Castle Vision"]
+
+{Now the waiting move. Foundation told you to move only the pawns you need. A pawn to h3 or a3 can be worth a tempo
+when it stops something specific. In the Spanish Game, the famous one is pawn to h3. You play White.} 1. e4 e5 2. Nf3
+Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O {Now you want pawn to d4. But if you play it at
+once, my bishop goes to g4, pins your knight, and puts pressure on d4.} 9. h3 {[%ask Stop my bishop from coming to g4
+first.] Pawn to h3! A waiting move with a purpose: next comes pawn to d4, and your centre stays firm.} Na5 10. Bc2 c5
+11. d4 {Pawn to d4, now that bishop to g4 is gone. Your centre is big and solid.} {Masters have played pawn to h3 here
+for over a hundred years. A waiting move is a good move when it takes away your opponent's best idea.}

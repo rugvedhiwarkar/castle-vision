@@ -1,0 +1,135 @@
+{
+  "chapter": "in-between",
+  "title": "The in-between move",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/VpuW2"
+      },
+      {
+        "source": "https://lichess.org/training/j1jC8"
+      },
+      {
+        "source": "https://lichess.org/training/xgsLm"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "in-between/1",
+      "start": "3rr1k1/ppp1q1p1/5p1p/2n1pN2/8/2P1R3/PP3PPP/3RQ1K1 b - - 5 21",
+      "moves": [
+        {
+          "san": "Rxd1",
+          "uci": "d8d1",
+          "by": "coach",
+          "score": -606,
+          "best": "Qe6",
+          "bestScore": 308
+        },
+        {
+          "san": "Nxe7+",
+          "uci": "f5e7",
+          "by": "player",
+          "score": 618,
+          "best": "Nxe7+",
+          "bestScore": 608
+        },
+        {
+          "san": "Rxe7",
+          "uci": "e8e7",
+          "by": "coach",
+          "score": -632,
+          "best": "Rxe7",
+          "bestScore": -644
+        },
+        {
+          "san": "Qxd1",
+          "uci": "e1d1",
+          "by": "player",
+          "score": 644,
+          "best": "Qxd1",
+          "bestScore": 649
+        }
+      ]
+    },
+    {
+      "line": "in-between/2",
+      "start": "2kr1b1r/ppp1qppp/8/3NPb2/3nQP2/3B4/PPP3PP/R1B1K2R b KQ - 8 12",
+      "moves": [
+        {
+          "san": "Bxe4",
+          "uci": "f5e4",
+          "by": "coach",
+          "score": -247,
+          "best": "Qh4+",
+          "bestScore": 681
+        },
+        {
+          "san": "Nxe7+",
+          "uci": "d5e7",
+          "by": "player",
+          "score": 284,
+          "best": "Nxe7+",
+          "bestScore": 264
+        },
+        {
+          "san": "Bxe7",
+          "uci": "f8e7",
+          "by": "coach",
+          "score": -277,
+          "best": "Bxe7",
+          "bestScore": -283
+        },
+        {
+          "san": "Bxe4",
+          "uci": "d3e4",
+          "by": "player",
+          "score": 245,
+          "best": "Bxe4",
+          "bestScore": 273
+        }
+      ]
+    },
+    {
+      "line": "in-between/3",
+      "start": "8/1R1r3k/4p3/2Pp1pBq/b2P1P2/r2B2pP/6P1/1Q4K1 b - - 0 44",
+      "moves": [
+        {
+          "san": "Rxd3",
+          "uci": "a3d3",
+          "by": "coach",
+          "score": -454,
+          "best": "Rxb7",
+          "bestScore": 252
+        },
+        {
+          "san": "Rxd7+",
+          "uci": "b7d7",
+          "by": "player",
+          "score": 500,
+          "best": "Rxd7+",
+          "bestScore": 453
+        },
+        {
+          "san": "Bxd7",
+          "uci": "a4d7",
+          "by": "coach",
+          "score": -500,
+          "best": "Bxd7",
+          "bestScore": -515
+        },
+        {
+          "san": "Qxd3",
+          "uci": "b1d3",
+          "by": "player",
+          "score": 553,
+          "best": "Qxd3",
+          "bestScore": 534
+        }
+      ]
+    }
+  ]
+}

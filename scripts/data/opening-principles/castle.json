@@ -1,0 +1,106 @@
+{
+  "set": "castle",
+  "title": "Castle",
+  "exercises": [
+    {
+      "id": "castle-GH8AjdaV-7",
+      "moves": "e4 e5 Qh5 Nf6 Qxe5+ Be7 c3",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GH8AjdaV"
+      },
+      "note": "missed-castling: played d6, best d5"
+    },
+    {
+      "id": "castle-Sv3s8u6J-6",
+      "moves": "e4 e5 Nf3 Bd6 Bc4 Qe7",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Sv3s8u6J"
+      },
+      "note": "missed-castling: played d3, best O-O"
+    },
+    {
+      "id": "castle-JgnvrXDI-6",
+      "moves": "e4 h6 Nf3 e5 Bc4 Qf6",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/JgnvrXDI"
+      },
+      "note": "missed-castling: played d3, best d4"
+    },
+    {
+      "id": "castle-2xnZG8Q0-7",
+      "moves": "e4 e5 Nf3 Nf6 Nc3 Bc5 Bd3",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2xnZG8Q0"
+      },
+      "note": "missed-castling: played Ng4, best d6"
+    },
+    {
+      "id": "castle-eSOdCT3s-7",
+      "moves": "e4 e5 Nf3 Nf6 Nc3 Bc5 Nxe5",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/eSOdCT3s"
+      },
+      "note": "missed-castling: played d6, best Bd4"
+    },
+    {
+      "id": "castle-4kXEd6Gt-8",
+      "moves": "e4 e6 Nf3 f5 exf5 exf5 Bc4 Nc6",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4kXEd6Gt"
+      },
+      "note": "missed-castling: played Ne5, best O-O"
+    },
+    {
+      "id": "castle-P7sCWTzp-8",
+      "moves": "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Qe7",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/P7sCWTzp"
+      },
+      "note": "missed-castling: played d3, best O-O"
+    },
+    {
+      "id": "castle-IP9GMKkc-8",
+      "moves": "e4 e5 Nf3 Bd6 Bc4 Nf6 Qe2 O-O",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IP9GMKkc"
+      },
+      "note": "missed-castling: played h3, best c3"
+    },
+    {
+      "id": "castle-3iyU5Slb-8",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Bc5 Bc4 h6",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3iyU5Slb"
+      },
+      "note": "missed-castling: played b4, best Nd5"
+    },
+    {
+      "id": "castle-un3pKQOj-8",
+      "moves": "e4 e5 Nf3 Nf6 Nc3 Bc5 Bc4 d6",
+      "principles": ["castle"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/un3pKQOj"
+      },
+      "note": "missed-castling: played Ng5, best d4"
+    }
+  ]
+}

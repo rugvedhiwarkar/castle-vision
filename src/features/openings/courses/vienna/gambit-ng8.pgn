@@ -1,0 +1,75 @@
+[Event "The Vienna Game: Gambit accepted, 4...Ng8"]
+[Annotator "Castle Vision"]
+
+{In this lesson I take your gambit pawn. It's my most common answer: players at your level do it in about four games
+out of ten.} {Don't rush to win the pawn back. First you push your e-pawn and chase my knight. Then you build a centre
+with your d-pawn, and the f4 pawn falls later.} {One thing to watch all lesson: my queen check from h4. Check every
+check, mine and yours.} 1. e4 {Start with your king's pawn to e4.} e5 2. Nc3 {Bring your knight to c3. That's the
+Vienna Game.} Nf6 {I bring out my knight too. It eyes your pawn on e4.} 3. f4 $5 {Now the gambit: push your f-pawn two
+squares. You offer it to open the f-file and take the centre. This is the Vienna Gambit.} exf4 {I take it. Thank you
+very much.} 4. e5 {[%cal Yf6g4,Yf6h5,Yf6d5,Yf6e4,Rd1h5,Rc3d5,Rc3e4] Push your pawn to e5. It hits my knight on f6, and that knight has no good square: on g4, h5, d5 or e4 it drops to your queen or your knight.} Ng8 {So I go all the way back home to g8. More than half of players do
+this. It's safe, but my only developed piece has gone home.} {The other common answer, queen to e7, gets its own
+lesson.} 5. Nf3 {Bring your knight to f3. It develops, and it covers h4, so my queen can't check you from there. If
+you push your d-pawn first, my queen checks from h4 and your king has to walk.} d6 {[%cal Rd6e5] I play pawn to d6. I'm attacking
+your pawn on e5, the one that's cramping me. About four players in ten choose this.} {Sometimes I try something rarer
+here: a bishop to b4 or c5, or a pawn to f6, g5 or d5. Against all of them, keep the same plan: pawn to d4, develop,
+and go after my f4 pawn.} (5... Nc6 {I develop my knight instead. One player in five chooses this.} 6. d4 {[%cal Bc1f4] Same idea
+as before. Take the centre with your d-pawn, and open the way for your bishop.} d6 {[%cal Rd6e5] I hit your e5 pawn. About a third
+of players do this.} (6... Bb4 {[%cal Rb4e1] I pin your knight on c3 to your king. Nearly three players in ten do this.} 7. d5
+{Most players at your level simply take back on f4 here. That's fine, but there's something stronger.} {[%cal Rd5c6] Push your
+d-pawn to d5 and kick my knight first. You can win back f4 later.} Bxc3+ {I take your knight with check. Almost half
+of players do this.} (7... Nce7 {I retreat my knight to e7. A third of players do this.} 8. Qd4 {[%cal Rd4b4,Rd4f4] [%ask One queen move
+attacks my bishop on b4 and my pawn on f4 at the same time. Find it.] Queen to d4. It's a double attack: my bishop and
+my f4 pawn. I can't save both, and you're clearly better.} {One more reply to know. If my knight jumps into e5 instead
+of retreating, take it: you're a piece up for a pawn. If my queen then checks from h4, step your king to d2. It's safe
+there.}) 8. bxc3 {[%cal Rd5c6,Bc1f4] Your pawns end up doubled, but you keep both bishops, and my knight on c6 is still attacked. After
+it moves, win back f4 with your bishop. You're clearly better.} {Take back with your b-pawn.}) (6... d5 {I push my
+d-pawn to d5 and lock the centre. About one player in seven chooses this.} 7. Bxf4 {[%ask Your gambit pawn is still
+missing. Win it back.] Bishop takes f4. The centre is locked now, and your e5 pawn cramps my kingside. You're clearly
+better.} {Develop next: bishop to d3 or b5, queen to d2, then castle. Don't take my d-pawn en passant. That frees my
+pieces, and I get the easier game.}) 7. Bxf4 {Win back your pawn with the bishop. Now it also guards e5.} dxe5 {I take
+on e5. Two players in three do.} (7... Bg4 {I pin your knight to your queen. One player in five does this.} 8. Bb5
+{[%cal Rb5e8] [%ask You've reached this exact position before, by a different road. What did you play?] Bishop to b5, pinning my
+knight. Same position, same plan: castle, and push your h-pawn to ask my bishop what it wants.}) 8. Nxe5 {[%cal Re5f7,Re5c6] Take back
+with your knight. It wins the pawn back and lands on a great square, eyeing f7 and my knight on c6.} Nxe5 {I trade
+knights. Six players in ten do this.} (8... Nxd4 {I grab your d-pawn instead. About one player in six does this.} 9.
+Bc4 {[%cal Rc4f7,Re5f7] [%ask My knight grabbed a pawn. But what is left undefended in my camp? Find the bishop move.] Bishop to c4. Now
+your bishop and your knight both hit f7, and only my king guards it.} {[%cal Bc4f7,Be5f7,Rf7d8,Rf7h8] You threaten bishop takes f7 with check. You
+also threaten knight takes f7, forking my queen and rook. I have to defend, and the computer says you're winning, even
+a pawn down.} {Don't grab my knight with your queen, by the way. My queen is waiting on d8.}) 9. Qe2 $5 {[%cal Re2e8,Rf4e5,Rd4e5] [%ask My
+knight on e5 stands right in front of my king. Find the queen move that freezes it.] Queen to e2 pins my knight. Your
+bishop, your queen and your d-pawn all attack it, and it can't run.} {The computer gives a hair's preference to taking
+with the bishop at once. The pin is just as strong in practice. Don't take with your d-pawn, though: I'd trade
+queens.}) 6. d4 {[%cal Bc1f4] Defend it with your d-pawn. This also opens the way for your dark-squared bishop, and that bishop
+wants my pawn on f4.} dxe5 {[%cal Re5d4] I take on e5 anyway, as two players in three do here. Now my pawn attacks yours on d4.}
+(6... Bg4 {[%cal Rg4d1] I pin your knight to your queen first. Almost one player in five does this.} 7. Bxf4 {Ignore the pin and
+take back your pawn with the bishop. Material is level again, and your bishop also guards e5.} dxe5 {[%cal Re5f4,Re5d4] I take on e5
+anyway. My pawn now attacks your bishop and your d-pawn at the same time.} (7... Bxf3 {I take your knight straight
+away. One player in four does this.} 8. Qxf3 {[%cal Rf3a8] [%ask Take back, with the piece that also attacks my pawn on b7.] Queen
+takes f3. Your queen now hits b7, and behind it my rook on a8. And your e5 pawn is still cramping me.} {I can't cover
+everything. The computer says you're already winning.}) (7... Nc6 {I bring out my knight. About one player in five
+does this.} 8. Bb5 {[%cal Rb5e8] My knight stands in front of my king. A bishop on b5 pins it, so it can't move freely.} {Pin it
+now with your bishop on b5. Next, castle, and push your h-pawn to ask my bishop what it wants. You're clearly
+better.}) 8. Qe2 $5 {[%cal Re2e8] [%ask My pawn attacks your bishop and your d-pawn. Use the same trick as before to freeze it.]
+Queen to e2 pins my pawn to my king, so it can't take anything.} {The computer gives a tiny preference to taking on e5
+with your bishop. Queen to e2 is just as natural, and it scores a little better at your level.} Bxf3 {I take your
+knight, hoping to pull your queen away from e2.} 9. gxf3 {[%cal Re2e8,Ye5f4] Take back with the pawn, not the queen. Your queen must stay
+on e2 to keep my e5 pawn pinned. If it leaves, my pawn takes your bishop.} {So take with your g-pawn. Then win my e5
+pawn, castle queenside, and use the open g-file. The computer says you're winning.}) 7. Bb5+ {Before you take back,
+think about the checks. If your knight takes e5, my queen checks from h4 and your king is in trouble. If your pawn
+takes e5, I trade queens and the game is level.} {Many players at your level play queen to e2 here. That's fine too,
+but the check is a touch stronger.} {[%cal Rb5e8] So first give a check with your bishop on b5.} c6 {I block with my c-pawn. Eight
+players in ten do this. Now my knight can't use c6.} (7... Bd7 {I block with my bishop instead. That happens in about
+one game in six.} 8. Qe2 {[%cal Re2e8] Look at the e-file. My e5 pawn stands in front of my king, so a queen on e2 pins it. It
+can't take your d-pawn.} {[%cal Re2e5,Rf3e5,Rd4e5] Bring your queen to e2. Your queen, your knight and your d-pawn all attack e5, and nothing
+defends it. You'll win it back next. If I swap bishops on b5, take back with your knight.}) 8. Bc4 {[%cal Rc4f7,Ye8f7] Step back to c4.
+Your bishop aims straight at f7, the weakest square in my camp. Only my king defends it.} exd4 {[%cal Rd4c3] I grab a third pawn.
+Greedy, I know. Notice that my pawn now attacks your knight on c3.} (8... Bg4 {[%cal Rg4d1] I pin your knight to your queen with my
+bishop. One player in seven tries this.} 9. Bxf7+ {[%cal Ye8f7,Bf3e5,Re5g4] [%ask Remember the weakest square in my camp. Find the move that
+wins material.] Bishop takes f7, check! If my king takes, your knight jumps to e5 with check and hits my bishop on g4.
+Then your queen takes it.} {If my king steps to e7 instead, pull your bishop back to b3. My king is stuck in the
+middle, and you're clearly better.}) 9. O-O $5 {You're three pawns down, yet the computer gives you a small edge. Your
+pieces are out, and mine are still at home.} {[%cal Yd4c3,Bc4f7,Ye8f7,Bd1d8] The computer slightly prefers taking on f4 with your bishop first.
+Castling is simpler, and it sets a trap. If I take your knight on c3, your bishop takes f7 with check. When my king
+takes it, your queen takes mine on d8. Development before dessert.} {If I don't fall for it, win back my f4 and d4
+pawns. Then bring your knight to e4 and aim everything at f7. Castle now.} *

@@ -1,0 +1,60 @@
+{
+  "set": "adv-pawn-grabs-review",
+  "title": "Pawn grabs and poisoned pawns: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-pawn-grabs-review-sGA8jWRU-7",
+      "source": "https://lichess.org/sGA8jWRU",
+      "principles": [
+        "count-grab"
+      ],
+      "position": "rnbqkb1r/pppp1p1p/5np1/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4"
+    },
+    {
+      "id": "adv-pawn-grabs-review-Lg8XRVBP-8",
+      "source": "https://lichess.org/Lg8XRVBP",
+      "principles": [
+        "count-grab"
+      ],
+      "position": "rnbqk2r/ppp1bppp/3p1n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5"
+    },
+    {
+      "id": "adv-pawn-grabs-review-e89KoFbl-7",
+      "source": "https://lichess.org/e89KoFbl",
+      "principles": [
+        "count-grab"
+      ],
+      "position": "rnbqkbnr/pp3ppp/2p1p3/3p4/2PP1B2/2N5/PP2PPPP/R2QKBNR b KQkq - 1 4"
+    },
+    {
+      "id": "adv-pawn-grabs-review-nHuvPZZl-7",
+      "source": "https://lichess.org/nHuvPZZl",
+      "principles": [
+        "count-grab"
+      ],
+      "position": "rnbqkbnr/pp3ppp/2p1p3/3p4/2PP1B2/2N5/PP2PPPP/R2QKBNR b KQkq - 1 4"
+    },
+    {
+      "id": "adv-pawn-grabs-review-AuIVJffU-7",
+      "source": "https://lichess.org/AuIVJffU",
+      "principles": [
+        "count-grab"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/5q2/2b1p3/3PP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 4"
+    },
+    {
+      "id": "adv-pawn-grabs-review-S5ziZ2Hp-7",
+      "source": "https://lichess.org/S5ziZ2Hp",
+      "principles": [
+        "count-grab"
+      ],
+      "position": "r1bqkbnr/pp1p1ppp/2n1p3/2p5/3PPB2/5N2/PPP2PPP/RN1QKB1R b KQkq - 2 4"
+    }
+  ]
+}

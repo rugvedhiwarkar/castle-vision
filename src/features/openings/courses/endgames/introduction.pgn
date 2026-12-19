@@ -1,0 +1,36 @@
+[Event "Endgame Fundamentals: Introduction, the race"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/8/p7/8/8/4K3/1P6/8 b - - 0 1"]
+
+{Welcome to Endgame Fundamentals. Endgames are where games are won, saved or thrown away, and at club level plenty of
+won games slip away in the last few moves, simply because nobody ever showed the player the handful of positions that
+keep coming back. This course shows you those positions, one at a time.}
+{In the middlegame your king hides. It castles and tucks itself behind its pawns, and with queens on the board that's
+wise: one open line, and it gets mated. But once the queens come off, mating attacks mostly disappear, and the king
+becomes a fighter. It attacks pawns, it guards them, and it walks to wherever the game is being decided.}
+{[%cal Ge3b6,Rg8c7] Here's a pawn ending. One pawn each, both on the queenside. My king is still on g8, where it
+castled. Yours has already stepped up to e3. It's even my move. Both kings race for the queenside: yours to win my
+pawn, mine to protect it. Watch.} 1... Kf7 {My king sets off towards the queenside.} 2. Kd4 {Your king heads the same
+way, straight through the centre.} Ke7 3. Kc5 {Your king is already close to my pawn.} Kd7 {[%cal Rd7c7] I want c7
+next. From there my king would keep yours out of b6, and my pawn would be safe.} 4. Kb6 {[%cal Gb6a6] But your king
+gets there first. Kb6 is the only winning move here: anything slower, and my king reaches c7, and it's a draw.} a5 {My pawn tries to run away, but it can't escape.} 5. Kxa5 {Your king takes it. Now yours is the
+only pawn left, and your king stands in front of it, ready to escort it. That's a win, and in Part 2 you'll learn
+exactly how to bring the pawn home.}
+
+[Event "Endgame Fundamentals: Introduction, the same race from home"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/8/p7/8/8/8/1P6/4K3 b - - 0 1"]
+
+{Now the same position, but with your king back on e1, where it started the game. Just two moves slower.} 1... Kf7
+2. Kd2 Ke6 3. Kc3 Kd5 {This time my king reaches the centre first.} 4. Kb4 Kc6 5. Ka5 Kb7 {And my king guards my
+pawn in time. It's a draw. Two king moves made the difference between a win and a draw.}
+{That's what this course is about: knowing what to do with the few pieces that are left, and knowing it quickly.}
+{Here's how it works. Each chapter starts with a lesson like this one, except that from now on you play the moves,
+and I'll ask you questions along the way. Then come the drills: positions from the chapter's ending, most of them new
+each time, where you find the best move. Then you play the position out against me, to the very end. When few pieces are
+left, I defend perfectly, because every move I make is checked against a tablebase, a database that knows the true
+result of every such position. Each part ends with a test, and the course ends with a final test. And the ideas come
+back on the Endgames page for review, just before you'd forget them.}
+{Let's begin with the mates, starting with the ladder.}

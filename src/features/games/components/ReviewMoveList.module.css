@@ -1,0 +1,94 @@
+.root {
+  composes: glass from global;
+  position: relative;
+  block-size: clamp(140px, 30dvh, 320px);
+  padding: var(--space-2) 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3rem 1fr 1fr;
+  align-items: center;
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.number {
+  padding-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.move,
+.empty {
+  padding: 3px var(--space-2);
+  text-align: left;
+}
+
+.move {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.move:hover:not(.current) {
+  background: var(--color-surface-raised);
+}
+
+.current {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 700;
+}
+
+/* The player's own line, under the game move it branches from. */
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-1);
+  margin: 2px var(--space-2) 4px 3rem;
+  padding: 2px var(--space-2);
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.branch {
+  color: var(--color-text-muted);
+}
+
+.sideMove {
+  padding: 1px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+}
+
+.sideMove:hover:not(.current) {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.sideMove.current {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 700;
+}
+
+/* The game move a shown side line branches from: marked, but quieter than the move on the board. */
+.branchFrom {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}

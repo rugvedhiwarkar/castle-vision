@@ -1,0 +1,60 @@
+{
+  "set": "adv-move-orders-review",
+  "title": "Move orders and transpositions: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-move-orders-review-E8ns3EV9-26",
+      "source": "https://lichess.org/E8ns3EV9",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r4rk1/ppQ1ppbp/2b2np1/8/1q6/2N1BN2/PPP2PPP/2KR3R w - - 6 14"
+    },
+    {
+      "id": "adv-move-orders-review-pBgImboU-27",
+      "source": "https://lichess.org/pBgImboU",
+      "principles": [
+        "move-order"
+      ],
+      "position": "3r1rk1/2p1qpbp/p1n1bnp1/1p1pp1B1/4P3/1PPP1Q1P/P1BNNPP1/R3K2R b KQ - 1 14"
+    },
+    {
+      "id": "adv-move-orders-review-qY63E37o-27",
+      "source": "https://lichess.org/qY63E37o",
+      "principles": [
+        "move-order"
+      ],
+      "position": "rn2kb1r/1bpq1ppp/p3p3/3pP1BP/3P2P1/2NQ1N2/1PP2P2/R3K2R b KQkq - 0 14"
+    },
+    {
+      "id": "adv-move-orders-review-IPCst0EH-25",
+      "source": "https://lichess.org/IPCst0EH",
+      "principles": [
+        "move-order"
+      ],
+      "position": "2kr1bnr/1bppqpp1/1p2p3/8/P2P3p/3QP3/4NPPP/RNB1K2R b KQ - 0 13"
+    },
+    {
+      "id": "adv-move-orders-review-E9GYHLYv-25",
+      "source": "https://lichess.org/E9GYHLYv",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r4rk1/1pqbbppp/p2p1n2/2p1pP2/P2nP1P1/2NP2NP/1PP3B1/R1BQ1RK1 b - - 2 13"
+    },
+    {
+      "id": "adv-move-orders-review-T55R2y7l-26",
+      "source": "https://lichess.org/T55R2y7l",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r6r/pbpnkppp/np2p3/4P3/1PP5/5N2/P3BPPP/R2NK2R w KQ - 1 14"
+    }
+  ]
+}

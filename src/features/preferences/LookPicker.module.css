@@ -1,0 +1,58 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.more:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.flipped {
+  transform: rotate(180deg);
+}
+
+/* Two squares by two: the board image spans eight, so it is shown at four times the tile. */
+.swatch {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.board {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 400%;
+  height: 400%;
+  max-width: none;
+}
+
+.piece {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+}
+
+.topRight {
+  inset: 0 0 auto auto;
+}
+
+.bottomLeft {
+  inset: auto auto 0 0;
+}

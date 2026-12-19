@@ -1,0 +1,236 @@
+{
+  "chapter": "scan",
+  "title": "Checks, captures, threats",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "idea": "The scan of checks, captures and threats, after Dan Heisman's thinking habits (idea only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "set up by us"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/rpcV3ti1",
+        "note": "Lichess database, January 2015 (CC0); the coach's 17...Qa8 is the move played in the game"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/f904YCUZ",
+        "note": "Lichess database, January 2015 (CC0); the coach's 13...c6 is the move played in the game"
+      }
+    ],
+    "masterGame": {
+      "game": "Steinitz v von Bardeleben, Hastings, 17 August 1895, from move 20 (moves only)",
+      "checkedAgainst": [
+        "https://www.irlchess.com/hastings/hastings1895_allfiles_v1.1/games_hastings1895/g106.htm",
+        "https://chesshistory.com/winter/extra/steinitzvonbardeleben.html"
+      ],
+      "ending": "Edward Winter's article: von Bardeleben allowed his time to run out"
+    },
+    "fact": "One position in about sixty: 275 moments among 16,000 sampled positions; 137 of them a check, mate or a capture that wins material (public/data/middlegame/moments.provenance.json)"
+  },
+  "lines": [
+    {
+      "line": "scan/1",
+      "start": "r1b2rk1/pp3ppp/2q5/n2Np3/4P3/5N2/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "moves": [
+        {
+          "san": "Ne7+",
+          "uci": "d5e7",
+          "by": "player",
+          "score": 684,
+          "best": "Ne7+",
+          "bestScore": 728
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -695,
+          "best": "Kh8",
+          "bestScore": -683
+        },
+        {
+          "san": "Nxc6",
+          "uci": "e7c6",
+          "by": "player",
+          "score": 657,
+          "best": "Nxc6",
+          "bestScore": 670
+        },
+        {
+          "san": "Nxc6",
+          "uci": "a5c6",
+          "by": "coach",
+          "score": -666,
+          "best": "Nxc6",
+          "bestScore": -663
+        }
+      ]
+    },
+    {
+      "line": "scan/2",
+      "start": "3q1rk1/Q2n1p1p/4pbp1/1N1p4/3P4/6PN/P4P1P/2R3K1 b - - 0 17",
+      "moves": [
+        {
+          "san": "Qa8",
+          "uci": "d8a8",
+          "by": "coach",
+          "score": -336,
+          "best": "Nb6",
+          "bestScore": 43
+        },
+        {
+          "san": "Qxd7",
+          "uci": "a7d7",
+          "by": "player",
+          "score": 364,
+          "best": "Qxd7",
+          "bestScore": 370
+        },
+        {
+          "san": "Qxa2",
+          "uci": "a8a2",
+          "by": "coach",
+          "score": -393,
+          "best": "Qxa2",
+          "bestScore": -386
+        }
+      ]
+    },
+    {
+      "line": "scan/3",
+      "start": "r3k2r/ppp2ppp/5n2/1BbPp3/4P1b1/2N2N2/PqPQ2PP/R3K2R b KQkq - 0 13",
+      "moves": [
+        {
+          "san": "c6",
+          "uci": "c7c6",
+          "by": "coach",
+          "score": 3,
+          "best": "c6",
+          "bestScore": 30
+        },
+        {
+          "san": "Rb1",
+          "uci": "a1b1",
+          "by": "player",
+          "score": -2,
+          "best": "Rb1",
+          "bestScore": 0
+        },
+        {
+          "san": "Qa3",
+          "uci": "b2a3",
+          "by": "coach",
+          "score": 0,
+          "best": "Qa3",
+          "bestScore": 2
+        },
+        {
+          "san": "dxc6",
+          "uci": "d5c6",
+          "by": "player",
+          "score": -2,
+          "best": "dxc6",
+          "bestScore": 0
+        }
+      ]
+    },
+    {
+      "line": "scan/4",
+      "start": "r1r5/pp1qnkpp/4Np2/3p4/8/8/PP2QPPP/2R1R1K1 w - - 4 20",
+      "moves": [
+        {
+          "san": "Qg4",
+          "uci": "e2g4",
+          "by": "player",
+          "score": 521,
+          "best": "Qg4",
+          "bestScore": 497
+        },
+        {
+          "san": "g6",
+          "uci": "g7g6",
+          "by": "coach",
+          "score": -536,
+          "best": "g6",
+          "bestScore": -518
+        },
+        {
+          "san": "Ng5+",
+          "uci": "e6g5",
+          "by": "player",
+          "score": 570,
+          "best": "Ng5+",
+          "bestScore": 545
+        },
+        {
+          "san": "Ke8",
+          "uci": "f7e8",
+          "by": "coach",
+          "score": -575,
+          "best": "Ke8",
+          "bestScore": -571
+        },
+        {
+          "san": "Rxe7+",
+          "uci": "e1e7",
+          "by": "player",
+          "score": 582,
+          "best": "Rxe7+",
+          "bestScore": 576
+        },
+        {
+          "san": "Kf8",
+          "uci": "e8f8",
+          "by": "coach",
+          "score": -604,
+          "best": "Qxe7",
+          "bestScore": -580
+        },
+        {
+          "san": "Rf7+",
+          "uci": "e7f7",
+          "by": "player",
+          "score": 611,
+          "best": "Rf7+",
+          "bestScore": 612
+        },
+        {
+          "san": "Kg8",
+          "uci": "f8g8",
+          "by": "coach",
+          "score": -600,
+          "best": "Kg8",
+          "bestScore": -606
+        },
+        {
+          "san": "Rg7+",
+          "uci": "f7g7",
+          "by": "player",
+          "score": 611,
+          "best": "Rg7+",
+          "bestScore": 631
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -657,
+          "best": "Qxg7",
+          "bestScore": -610
+        },
+        {
+          "san": "Rxh7+",
+          "uci": "g7h7",
+          "by": "player",
+          "score": 655,
+          "best": "Rxh7+",
+          "bestScore": 657
+        }
+      ]
+    }
+  ]
+}

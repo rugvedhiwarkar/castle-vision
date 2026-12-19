@@ -1,0 +1,106 @@
+{
+  "set": "f7",
+  "title": "The weak f7 square",
+  "exercises": [
+    {
+      "id": "guard-f7-scholars-mate-mistake-DeVCdVBZ",
+      "moves": "e4 d5 a4 d4 Bc4 e6 Ba2 c6 Qh5 g6 Qe5 Na6 Qxh8 Nh6 Qxh7 Ng4 h3 Ne5 f4 Nd7 f5",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/DeVCdVBZ"
+      },
+      "note": "scholars-mate mistake: game played exf5"
+    },
+    {
+      "id": "guard-f7-scholars-mate-mistake-VUJf2ZYN",
+      "moves": "e4 e5 Bc4 c6 Qf3",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/VUJf2ZYN"
+      },
+      "note": "scholars-mate mistake: game played b5"
+    },
+    {
+      "id": "guard-f7-wayward-queen-g6-mistake-AaeLNPx4",
+      "moves": "e3 e5 Qh5",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/AaeLNPx4"
+      },
+      "note": "wayward-queen-g6 mistake: game played g6"
+    },
+    {
+      "id": "guard-f7-scholars-mate-mistake-bDus1ljQ",
+      "moves": "e3 d6 Qf3 c5 Bc4",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/bDus1ljQ"
+      },
+      "note": "scholars-mate mistake: game played e5"
+    },
+    {
+      "id": "guard-f7-scholars-mate-mistake-0SBjQRLz",
+      "moves": "d4 e6 e4 Qf6 e5 Qg6 f4 c5 Bd3 f5 Nf3 cxd4 Nxd4 Qxg2 Rf1 Bc5 Rf2 Qg1+ Rf1 Qxh2 Nf3 Qg3+",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0SBjQRLz"
+      },
+      "note": "scholars-mate mistake: game played Rf2"
+    },
+    {
+      "id": "guard-f7-scholars-mate-mistake-zOq8AhlC",
+      "moves": "e4 c6 Nc3 e5 Nf3 Bd6 Bc4 Qf6 d3 Bc5",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/zOq8AhlC"
+      },
+      "note": "scholars-mate mistake: game played Ng5"
+    },
+    {
+      "id": "guard-f7-wayward-queen-g6-mistake-2M1jGEpE",
+      "moves": "e4 e5 Bc4 Bb4 Qh5",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2M1jGEpE"
+      },
+      "note": "wayward-queen-g6 mistake: game played g6"
+    },
+    {
+      "id": "guard-f7-wayward-queen-g6-mistake-cQt6CT1H",
+      "moves": "e4 e5 Qh5 Qf6 Nf3",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cQt6CT1H"
+      },
+      "note": "wayward-queen-g6 mistake: game played g6"
+    },
+    {
+      "id": "guard-f7-scholars-mate-mistake-RET98waf",
+      "moves": "e4 e5 Qh5 d6 Bc4 Be6 Bxe6",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/RET98waf"
+      },
+      "note": "scholars-mate mistake: game played Nf6"
+    },
+    {
+      "id": "guard-f7-wayward-queen-g6-mistake-2Brg1rxo",
+      "moves": "e4 e5 Bc4 h6 Qh5",
+      "principles": ["guard-f7"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2Brg1rxo"
+      },
+      "note": "wayward-queen-g6 mistake: game played g6"
+    }
+  ]
+}

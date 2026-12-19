@@ -1,0 +1,106 @@
+{
+  "set": "tempo",
+  "title": "One move per piece",
+  "exercises": [
+    {
+      "id": "one-move-per-piece-jDn0jcwM-4",
+      "moves": "e4 e5 Nf3 Nc6",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/jDn0jcwM"
+      },
+      "note": "same-piece-twice: played Ng5, best Nc3"
+    },
+    {
+      "id": "one-move-per-piece-fwpuoN1X-4",
+      "moves": "Nf3 Nc6 d4 e6",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fwpuoN1X"
+      },
+      "note": "same-piece-twice: played Ng5, best Nbd2"
+    },
+    {
+      "id": "one-move-per-piece-0mPi75Ca-6",
+      "moves": "e4 e5 Qf3 Bc5 Nh3 d6",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0mPi75Ca"
+      },
+      "note": "same-piece-twice: played Ng5, best c3"
+    },
+    {
+      "id": "one-move-per-piece-wirVGYlJ-7",
+      "moves": "d4 d5 Nc3 Nf6 Nf3 Nc6 Bf4",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/wirVGYlJ"
+      },
+      "note": "same-piece-twice: played Nb4, best Bf5"
+    },
+    {
+      "id": "one-move-per-piece-w1dEiEio-3",
+      "moves": "e4 Nc6 c3",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/w1dEiEio"
+      },
+      "note": "same-piece-twice: played Ne5, best d5"
+    },
+    {
+      "id": "one-move-per-piece-x0a4XFdd-7",
+      "moves": "g3 e5 Bg2 Nf6 e4 Nc6 Na3",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/x0a4XFdd"
+      },
+      "note": "same-piece-twice: played Nd4, best Bxa3"
+    },
+    {
+      "id": "one-move-per-piece-Gullohxx-7",
+      "moves": "d4 e6 Nf3 Qf6 Nc3 Nc6 e4",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Gullohxx"
+      },
+      "note": "same-piece-twice: played Nb4, best a6"
+    },
+    {
+      "id": "one-move-per-piece-a0kaYqLH-4",
+      "moves": "Nf3 Nf6 Rg1 d6",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/a0kaYqLH"
+      },
+      "note": "same-piece-twice: played Ng5, best d4"
+    },
+    {
+      "id": "one-move-per-piece-ohmWpbwe-6",
+      "moves": "e4 d5 Nf3 dxe4 Ng5 f5",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ohmWpbwe"
+      },
+      "note": "same-piece-twice: played Nf7, best Bc4"
+    },
+    {
+      "id": "one-move-per-piece-LXt8E9ca-7",
+      "moves": "e4 e5 Qh5 Qf6 Nf3 Bc5 a3",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/LXt8E9ca"
+      },
+      "note": "same-piece-twice: played Qf4, best d6"
+    }
+  ]
+}

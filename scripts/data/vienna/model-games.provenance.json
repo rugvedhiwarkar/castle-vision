@@ -1,0 +1,38 @@
+{
+  "source": {
+    "file": "lichess_db_standard_rated_2015-01.pgn.zst",
+    "sha256": "9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "licence": "CC0 (database.lichess.org)"
+  },
+  "filters": {
+    "speeds": "rated blitz, rapid or classical",
+    "result": "White won on the board (Termination Normal)",
+    "e5": {
+      "minRating": 1300,
+      "maxRating": 2200,
+      "minBookPlies": 8,
+      "minPlies": 25,
+      "maxPlies": 90
+    },
+    "other": {
+      "minRating": 1500,
+      "maxRating": 2200,
+      "minBookPlies": 10,
+      "minPlies": 39,
+      "maxPlies": 90
+    },
+    "engine": "Stockfish lite, depth 12; no White move after the book loses more than 120 centipawns"
+  },
+  "counts": {
+    "games": 1497237,
+    "candidates": {
+      "e5": 69,
+      "other": 493
+    },
+    "checked": 319,
+    "clean": {
+      "e5": 4,
+      "other": 61
+    }
+  }
+}

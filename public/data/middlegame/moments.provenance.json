@@ -1,0 +1,41 @@
+{
+  "source": "lichess_db_standard_rated_2015-01.pgn.zst",
+  "sha256": "9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+  "licence": "CC0 (database.lichess.org)",
+  "filter": "rated blitz, rapid and classical, both players 800–1400, plies 20–80, 2 positions per game",
+  "engine": "Stockfish 19 lite (stockfish.js), scan depth 10, confirmed at depth 14, MultiPV 2",
+  "seed": 1836019045,
+  "date": "2026-11-18",
+  "games": 1497237,
+  "atLevel": 117436,
+  "positionsSeen": 165848,
+  "positionsSearched": 16000,
+  "moments": 275,
+  "byPart": {
+    "think": 137,
+    "tactics": 77,
+    "plans": 74,
+    "attack": 20,
+    "defence": 73
+  },
+  "byTag": {
+    "capture": 166,
+    "wins-material": 101,
+    "check": 71,
+    "pin": 24,
+    "removes-threat": 94,
+    "worst-piece": 16,
+    "trades-attacker": 46,
+    "threat": 104,
+    "mate": 9,
+    "seventh-rank": 24,
+    "luft": 2,
+    "discovered": 21,
+    "weak-pawn": 43,
+    "open-file": 13,
+    "fork": 34,
+    "outpost": 5,
+    "mate-threat": 5,
+    "skewer": 10
+  }
+}

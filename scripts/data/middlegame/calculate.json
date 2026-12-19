@@ -1,0 +1,166 @@
+{
+  "set": "calculate",
+  "title": "Calculating to the end",
+  "exercises": [
+    {
+      "id": "calculate-84JGyjjA-56",
+      "fen": "1Qb1k2r/4n2p/p4p2/2p5/1p1p4/P2P4/1P1B3q/R3K3 w Qk - 0 29",
+      "lastMove": "h5h2",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "a3b4",
+        "reply": "h2b8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/84JGyjjA"
+      },
+      "note": "best Qxh2 (569), second -693; played axb4 (-1549); players 1186/1226"
+    },
+    {
+      "id": "calculate-2a1g1qUS-36",
+      "fen": "r4rk1/1p3ppp/1q2p3/3pPn2/Np6/P7/2P1Q1PP/2R2R1K w - - 0 19",
+      "lastMove": "a5b4",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "a3b4",
+        "reply": "a8a4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2a1g1qUS"
+      },
+      "note": "best Nxb6 (594), second -480; played axb4 (-642); players 1361/1297"
+    },
+    {
+      "id": "calculate-4qoIPL8n-20",
+      "fen": "r2qk2r/1pp2ppp/p1p5/4p2b/1P1bP1n1/P1N2N1P/2PP1P2/R1BQ1RK1 w kq - 0 11",
+      "lastMove": "f6g4",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "h3g4",
+        "reply": "h5g4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4qoIPL8n"
+      },
+      "note": "best Nxd4 (155), second -317; played hxg4 (-384); players 1168/1314"
+    },
+    {
+      "id": "calculate-APRzYCS7-50",
+      "fen": "r3r1k1/2pq2p1/p1n2p2/1pNb3p/6P1/Q1P1B2P/PP3P2/R3K1R1 w Q - 8 26",
+      "lastMove": "d8d7",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "c5a6",
+        "reply": "d5c4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/APRzYCS7"
+      },
+      "note": "best Nxd7 (698), second 248; played Nxa6 (-547); players 1129/953"
+    },
+    {
+      "id": "calculate-3yFttzDc-39",
+      "fen": "2k4r/p3n1p1/1pB5/1b3pqp/8/1P6/P1PP1PPP/R2QR1K1 b - - 0 20",
+      "lastMove": "f3c6",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "e7c6",
+        "reply": "c2c4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3yFttzDc"
+      },
+      "note": "best Bxc6 (145), second -251; played Nxc6 (-282); players 1392/1252"
+    },
+    {
+      "id": "calculate-2QchZpuW-26",
+      "fen": "r1bqkb1r/p4p2/4pn1p/n1p3p1/3P4/B3P1PP/4NPB1/RN1QK2R w KQkq - 0 14",
+      "lastMove": "b6c5",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "a3c5",
+        "reply": "c8b7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2QchZpuW"
+      },
+      "note": "best Bxa8 (565), second 172; played Bxc5 (62); players 1243/1259"
+    },
+    {
+      "id": "calculate-51yGlrco-44",
+      "fen": "r4rk1/p1b5/1p2p2p/1Pp2Pp1/4b1Q1/6N1/Pq4PP/R4RK1 w - - 0 23",
+      "lastMove": "b7e4",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "g3e4",
+        "reply": "e6f5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/51yGlrco"
+      },
+      "note": "best Qxe4 (-33), second -343; played Nxe4 (-360); players 1308/1384"
+    },
+    {
+      "id": "calculate-4Msd6gxI-25",
+      "fen": "r1bq1rk1/pp2bppp/4p3/3pP3/1P1p4/2N4Q/1PPN1PPP/2KR1B1R b - - 0 13",
+      "lastMove": "a3b4",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "e7b4",
+        "reply": "c3a2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4Msd6gxI"
+      },
+      "note": "best dxc3 (272), second -28; played Bxb4 (-314); players 1287/1291"
+    },
+    {
+      "id": "calculate-8S75uBqR-22",
+      "fen": "rnb1k2r/ppp2ppp/1q3n2/3pP3/2BP4/5R2/1PPB1PPP/3QK2R w Kkq d6 0 12",
+      "lastMove": "d7d5",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "e5d6",
+        "reply": "b6d6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8S75uBqR"
+      },
+      "note": "best exf6 (146), second -120; played exd6 (-214); players 1195/1294"
+    },
+    {
+      "id": "calculate-2AMZs51i-36",
+      "fen": "2r1k2r/5p1p/1pbRp1p1/4P3/4n3/P1N2N2/1P3PPP/5RK1 w k - 1 19",
+      "lastMove": "f6e4",
+      "idea": "calculate",
+      "card": "calculate",
+      "trap": {
+        "move": "c3e4",
+        "reply": "c6e4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2AMZs51i"
+      },
+      "note": "best Rxc6 (507), second 283; played Nxe4 (277); players 1308/1311"
+    }
+  ]
+}

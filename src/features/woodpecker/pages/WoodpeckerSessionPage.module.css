@@ -1,0 +1,151 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.stage {
+  /* Fit the board within the viewport height, leaving room for the status bar above it. */
+  /* The player's size (resize handle) never makes the board taller than the screen. */
+  width: min(100%, var(--board-size, 640px), max(300px, 100dvh - var(--shell-block, 0px) - 106px));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.back {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.result {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.result p {
+  margin: 0;
+}
+
+.solved {
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.failed {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.accuracy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Where the puzzle board puts Hint and Show solution, at the start of the action bar. */
+.assists {
+  display: contents;
+}
+
+.missing {
+  max-width: 560px;
+  margin: var(--space-6) auto;
+}
+
+.loading {
+  margin: var(--space-6) auto;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.today {
+  composes: glass from global;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.today p {
+  margin: 0;
+}
+
+.todayCount {
+  font-weight: 700;
+}
+
+.goal {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  aspect-ratio: 1;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.goal p {
+  margin: 0;
+}
+
+.goalTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-success);
+}

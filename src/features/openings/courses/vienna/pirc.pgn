@@ -1,0 +1,33 @@
+[Event "The Vienna Game: Pirc, 1...d6"]
+[Annotator "Castle Vision"]
+
+{Against pawn to d6, you take the whole centre with pawn to d4. When my knight hits e4, your knight guards it from
+c3.} {Then your f-pawn comes to f4, just as in the Vienna Gambit. Three pawns stand side by side in the centre, and
+pawn to e5 is always in the air.}
+1. e4 {Start with your king's pawn.} d6 {I play pawn to d6. It's called the Pirc.} 2. d4 {[%cal Bd4d5,Be4d5] Take the
+whole centre with your d-pawn.} Nf6 {I hit your e4 pawn with my knight. Half of players do this.} (2... g6 {I prepare
+my bishop on g7 first. About one player in eight does this.} 3. Be3 {Develop your bishop to e3.} Bg7 {My bishop comes
+to g7. Most players do this.} 4. Nc3 {Develop your knight to c3. Next, queen to d2, and castle on the queen's side.
+You have a small edge.}) (2... e6 {I play pawn to e6. About one player in ten does this.} 3. Bd3 {Develop your bishop
+to d3. If my d-pawn comes to d5, it's like the French. You're clearly better.}) (2... c6 {I play pawn to c6. About one
+player in thirteen does this.} 3. Nc3 {Develop your knight to c3. It guards e4. You have a small edge.}) (2... e5 {I
+hit your centre with pawn to e5. About one player in sixteen does this.} 3. Nf3 {[%cal Rf3e5] Develop your knight and
+hit my e5 pawn. If I take on d4, your knight takes back. You have a small edge.}) (2... Nd7 {I play my knight to d7.
+About one player in twenty-five does this.} 3. f4 {[%cal Bf4e5] Push your f-pawn to f4. Your pawns take even more of
+the centre. You have a small edge.}) 3. Nc3 {[%cal Bc3e4] Guard e4 with your knight.} g6 {I prepare to bring my
+bishop to g7. Six players in ten do this.} (3... c6 {I play pawn to c6. About one player in six does this.} 4. f4
+{[%cal Bf4e5] Push your f-pawn to f4. You have a small edge.} Qa5 {My queen comes to a5 and pins your knight. More
+than half of players do this.} 5. Bd3 {Develop your bishop to d3. It guards your e4 pawn, so my pin does no harm.
+Next, knight to f3, and castle. You're clearly better.}) (3... Nbd7 {I bring my other knight to d7. About one player
+in thirteen does this.} 4. f4 {[%cal Bf4e5] Push your f-pawn to f4. You're clearly better.} e5 {I hit your centre
+with pawn to e5. Two players in three do this.} 5. Nf3 {[%cal Rf3e5] Develop your knight. Next, bishop to d3 or c4,
+and castle. You're clearly better.}) (3... e5 {I hit your centre with pawn to e5. About one player in twenty-three
+does this.} 4. Nge2 {Develop your knight to e2. It's the same position as in the 2...d6 lesson. You have a small
+edge.}) 4. f4 $5 {[%cal Bf4e5] The computer prefers bishop to e3. Pawn to f4 fits the Vienna's plan: now three of your pawns
+stand side by side in the centre. This is the Austrian Attack.} {Pawn to f4. You have a small edge.} Bg7 {My bishop comes to g7. Most players do this.} (4...
+Bg4 {I bring my bishop to g4 early. That's rare.} 5. Be2 {Develop your bishop to e2. If my bishop takes it, take back
+with your queen. You're clearly better.}) (4... e5 {I hit your centre with pawn to e5. That's rare, and a mistake.} 5.
+dxe5 {Take on e5.} dxe5 {I take back. Three players in four do this.} 6. Qxd8+ {Trade queens, with check.} Kxd8 {My
+king takes back. It can't castle any more.} 7. fxe5 {[%ask Your f-pawn can take a pawn and hit my knight. Find it.]
+Pawn takes e5. You're a pawn up, and you're winning.}) 5. Nf3 {[%cal Rf3e5] Develop your knight to f3. Next, bishop
+to d3, and castle. When the moment comes, push your e-pawn to e5. You have a small edge.} *

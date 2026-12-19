@@ -1,0 +1,15 @@
+// The community server's database for `npm run api` only, so Wrangler can apply `migrations/` to the local copy.
+// Deliberately not named wrangler.jsonc: that name would become the Pages project's configuration on every deploy,
+// replacing the bindings set in the Cloudflare dashboard (docs/plans/community-and-coach.md, Part 5).
+{
+  "name": "castle-vision",
+  "compatibility_date": "2026-11-16",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "castle-vision",
+      "database_id": "59bf0a28-9d62-45ef-9c5f-b66529dd67cd",
+      "migrations_dir": "migrations",
+    },
+  ],
+}

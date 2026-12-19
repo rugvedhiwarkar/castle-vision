@@ -1,0 +1,102 @@
+{
+  "set": "calculate-review",
+  "title": "Calculating to the end: fresh positions for review",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "calculate-AFsQBRLl-61",
+      "source": "https://lichess.org/AFsQBRLl",
+      "idea": "calculate",
+      "position": "4r1k1/p3PR2/1p3Br1/8/8/2P5/P1P3P1/2K1R3 b - - 0 31"
+    },
+    {
+      "id": "calculate-8pYGYz1E-47",
+      "source": "https://lichess.org/8pYGYz1E",
+      "idea": "calculate",
+      "position": "r4R2/1pp1k1p1/p2p3p/3Pp3/2P1q1n1/1P2B1P1/P3Q2P/R3K3 b - - 0 24"
+    },
+    {
+      "id": "calculate-2L6OEn4B-36",
+      "source": "https://lichess.org/2L6OEn4B",
+      "idea": "calculate",
+      "position": "r2k1b1r/1pp4p/p1n1p3/2Pp1n2/1P1q4/P1N1Q3/3N1PPP/R1B2RK1 w - - 0 19"
+    },
+    {
+      "id": "calculate-9ZfAZcmK-43",
+      "source": "https://lichess.org/9ZfAZcmK",
+      "idea": "calculate",
+      "position": "k1br3r/b1p2n1p/B3p1pB/P2p4/8/2N1P3/5PPP/1RR3K1 b - - 6 22"
+    },
+    {
+      "id": "calculate-AVN3ClPY-21",
+      "source": "https://lichess.org/AVN3ClPY",
+      "idea": "calculate",
+      "position": "r2qkb1r/1Qpn1ppp/p3p3/1B3b2/3P4/P1N1PN2/1Pn2PPP/R1BK3R b kq - 2 11"
+    },
+    {
+      "id": "calculate-AhCtRYjt-21",
+      "source": "https://lichess.org/AhCtRYjt",
+      "idea": "calculate",
+      "position": "2kr1b1r/pppq2p1/2npbB1p/3Np3/4P3/P4N2/1PP1BPPP/R2Q1RK1 b - - 0 11"
+    },
+    {
+      "id": "calculate-1NTK1SyP-38",
+      "source": "https://lichess.org/1NTK1SyP",
+      "idea": "calculate",
+      "position": "r7/ppkn2Bp/2p1p3/2N5/8/1P6/P1P2rPP/2KR4 w - - 3 20"
+    },
+    {
+      "id": "calculate-7TjdZVzp-39",
+      "source": "https://lichess.org/7TjdZVzp",
+      "idea": "calculate",
+      "position": "r4rk1/pp2pp1p/5n2/2pp4/3B1P2/P1N5/1PP3Pq/R2Q1KR1 b - - 0 20"
+    },
+    {
+      "id": "calculate-7RJ0Z3Wt-29",
+      "source": "https://lichess.org/7RJ0Z3Wt",
+      "idea": "calculate",
+      "position": "2kr3r/pbp1qNQp/1p2pn2/1N1p4/1P1n4/P5P1/2P1PPBP/R3K2R b KQ - 0 15"
+    },
+    {
+      "id": "calculate-2vVAiQlx-32",
+      "source": "https://lichess.org/2vVAiQlx",
+      "idea": "calculate",
+      "position": "2r2rk1/1p1q1ppp/p2pN3/3nn3/8/1QB5/PP3PPP/3RK2R w K - 0 17"
+    },
+    {
+      "id": "calculate-6nwaOQC6-40",
+      "source": "https://lichess.org/6nwaOQC6",
+      "idea": "calculate",
+      "position": "r4qk1/p1N4p/Bpnpp1p1/8/4P3/7P/P1PB2P1/b2Q2K1 w - - 0 21"
+    },
+    {
+      "id": "calculate-8X01Xmu8-40",
+      "source": "https://lichess.org/8X01Xmu8",
+      "idea": "calculate",
+      "position": "Q4rk1/p2qn3/b3p2p/1p1pP1p1/3N1pP1/1B5P/PPP2P2/2KR3R w - - 5 21"
+    },
+    {
+      "id": "calculate-4PQUV8pe-28",
+      "source": "https://lichess.org/4PQUV8pe",
+      "idea": "calculate",
+      "position": "b2qkb1r/3npppp/2p5/4N3/2pP4/1pP3P1/4PPBP/2BQ1RK1 w k - 1 15"
+    },
+    {
+      "id": "calculate-2TdCjdk1-32",
+      "source": "https://lichess.org/2TdCjdk1",
+      "idea": "calculate",
+      "position": "r4rk1/p3bppp/3qp3/3pN3/3pn3/1Q2PP2/PP4PP/R1B2RK1 w - - 0 17"
+    },
+    {
+      "id": "calculate-6cs0Sb8w-31",
+      "source": "https://lichess.org/6cs0Sb8w",
+      "idea": "calculate",
+      "position": "1rb1k2r/pp3ppp/2Pp1n2/2b1q1B1/2P1B3/P1N4P/1P2QPP1/R3K2R b KQk - 0 16"
+    }
+  ]
+}

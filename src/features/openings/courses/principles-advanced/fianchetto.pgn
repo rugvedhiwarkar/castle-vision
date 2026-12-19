@@ -1,0 +1,32 @@
+[Event "Opening Principles: Advanced, The fianchetto, the bishop that guards the king"]
+[Annotator "Castle Vision"]
+
+{The rule: keep the pawns in front of a fianchettoed bishop. A fianchetto puts a bishop on g2 or b2 (g7 or b7), on
+the long diagonal. From there it hits the centre from afar, as the hypermoderns liked, and it guards the king. The pawns
+on f2, g3 and h2 make its home. Move them, and holes appear that only the bishop could guard.} {So against a fianchetto
+there are two plans: trade the bishop, or lure its pawns forward. You play White against the Pirc Defence, where Black
+puts his bishop on g7.} 1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 {[%cal Ye3h6] Queen to d2. Bishop and queen line
+up on the dark squares. Your idea: bishop to h6, trading off my fianchetto bishop.} c6 6. Bh6 {[%ask Carry out the
+plan.] Bishop to h6! You offer to trade the bishop that guards my king.} Bxh6 7. Qxh6 {The queen takes back. Now f6, g7
+and h6 are holes, and only my pawns are left to guard them.} Qa5 {I start counterplay at once.} 8. Bd3 {Develop. You
+can castle either side and push your h-pawn later. Stockfish gives you nearly a pawn.}
+
+[Event "Opening Principles: Advanced, The fianchetto, Karpov against the Dragon"]
+[Site "Moscow"]
+[Date "1974.??.??"]
+[White "Anatoly Karpov"]
+[Black "Viktor Korchnoi"]
+[Annotator "Castle Vision"]
+
+{The famous example: game 2 of the 1974 Candidates final, Karpov against Korchnoi, in Moscow. Korchnoi plays the
+Sicilian Dragon, with his bishop on g7. You play White, Karpov's side. Guess his moves at the key moments.} 1. e4 c5 2.
+Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 Nc6 8. Qd2 O-O 9. Bc4 Bd7 10. h4 Rc8 11. Bb3 Ne5 12. O-O-O
+{The kings castle on opposite sides: a race. We'll come back to that in Part 3.} Nc4 13. Bxc4 Rxc4 14. h5 {[%guess
+Black's king hides behind the fianchetto. Find Karpov's move.] [%near g2g4] Pawn to h5! The h-pawn goes for the pawns in front of
+the bishop.} Nxh5 15. g4 {[%guess The knight took your pawn. Chase it.] Pawn to g4! The knight must leave, and the
+h-file opens.} Nf6 16. Nde2 Qa5 17. Bh6 {[%guess Now take the fianchetto bishop away.] Bishop to h6! The trade of the
+bishop that guards Black's king.} Bxh6 18. Qxh6 Rfc8 19. Rd3 R4c5 20. g5 {[%guess Chase the last defender.] Pawn to
+g5! The knight on f6 is the only piece guarding h7.} Rxg5 21. Rd5 Rxd5 22. Nxd5 Re8 23. Nef4 Bc6 24. e5 {[%guess Block
+the long diagonal and hit the knight once more.] Pawn to e5! Black's bishop on c6 can't cover f6 for long.} Bxd5 25.
+exf6 exf6 26. Qxh7+ Kf8 27. Qh8+ {Korchnoi resigned. After king to e7, the knight takes on d5 with check, and the attack wins more material.} {Without its bishop and with
+its h-pawn gone, Black's fianchetto was just a set of holes.}

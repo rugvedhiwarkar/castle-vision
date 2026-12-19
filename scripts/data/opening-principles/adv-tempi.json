@@ -1,0 +1,106 @@
+{
+  "set": "adv-tempi",
+  "title": "Counting tempi",
+  "exercises": [
+    {
+      "id": "adv-tempi-6I0RIVWu-8",
+      "moves": "e4 e5 Nf3 d5 Nxe5 dxe4 Bc4 Be6",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6I0RIVWu"
+      },
+      "note": "Elephant Gambit (C40); played Qf3 (-795), best Bxe6 (283)"
+    },
+    {
+      "id": "adv-tempi-KgJoFmAY-5",
+      "moves": "b4 e5 Bb2 Bxb4 Bxe5",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KgJoFmAY"
+      },
+      "note": "Polish Opening (A00); played Qe7 (-593), best Nf6 (37)"
+    },
+    {
+      "id": "adv-tempi-1c0EJ867-7",
+      "moves": "e4 e5 Bc4 Nf6 Nf3 Nc6 Ng5",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1c0EJ867"
+      },
+      "note": "Italian Game: Two Knights Defense, Knight Attack (C57); played Qe7 (-232), best d5 (-8)"
+    },
+    {
+      "id": "adv-tempi-SS8T8N9a-6",
+      "moves": "b3 d5 Bb2 c5 e3 b5",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/SS8T8N9a"
+      },
+      "note": "Nimzo-Larsen Attack: Classical Variation (A01); played Qe2 (6), best Bxb5+ (216)"
+    },
+    {
+      "id": "adv-tempi-InXzSjcM-6",
+      "moves": "e3 e5 Nc3 Bc5 Nf3 d6",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/InXzSjcM"
+      },
+      "note": "Van't Kruijs Opening (A00); played Nd5 (-44), best d4 (84)"
+    },
+    {
+      "id": "adv-tempi-cHQ9lwgK-8",
+      "moves": "e4 e5 Nf3 Qf6 Bc4 Bc5 d4 exd4",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cHQ9lwgK"
+      },
+      "note": "King's Pawn Game: McConnell Defense (C40); played Ng5 (-14), best e5 (108)"
+    },
+    {
+      "id": "adv-tempi-d43Xcxwe-5",
+      "moves": "e4 e5 Nf3 Nc6 d4",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/d43Xcxwe"
+      },
+      "note": "Scotch Game (C44); played Qe7 (-139), best exd4 (-20)"
+    },
+    {
+      "id": "adv-tempi-EdqdbsA5-5",
+      "moves": "e4 e5 f4 d5 exd5",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/EdqdbsA5"
+      },
+      "note": "King's Gambit, Falkbeer Countergambit Accepted (C31); played Qxd5 (-64), best exf4 (50)"
+    },
+    {
+      "id": "adv-tempi-Haw1IX92-6",
+      "moves": "e4 d6 Nf3 h5 Nc3 h4",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Haw1IX92"
+      },
+      "note": "Pirc Defense #4 (B07); played Ng5 (48), best d4 (160)"
+    },
+    {
+      "id": "adv-tempi-8a0oz5Se-8",
+      "moves": "e4 c6 d4 d5 f3 dxe4 fxe4 Nf6",
+      "principles": ["count-tempi"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8a0oz5Se"
+      },
+      "note": "Caro-Kann Defense: Maroczy Variation (B12); played Qd3 (14), best e5 (119)"
+    }
+  ]
+}

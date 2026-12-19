@@ -1,0 +1,54 @@
+[Event "The Vienna Game: Traps"]
+[Annotator "Castle Vision"]
+
+{This chapter collects the traps from the whole course. Each line plays quickly up to the moment of my mistake,
+then asks you to find the move that punishes it.} {These are mistakes players at your level really make. Learn to
+spot them, and you'll collect free points in your own games.}
+1. e4 {Start with your king's pawn.} e5 (1... c6 {I play the Caro-Kann.} 2. Nc3 {Knight to c3.} d5 {Pawn to d5.} 3.
+Nf3 {Knight to f3.} dxe4 {I take your pawn.} (3... Bg4 {I pin your knight.} 4. Be2 {Break the pin with your
+bishop.} d4 {I push my d-pawn and hit your knight.} 5. Nxd4 {[%ask Your bishop has unpinned your knight on f3. Take
+my pawn.] Knight takes d4. If my queen takes it, your bishop takes mine on g4. You've won a pawn.}) 4. Nxe4 {Take
+back.} Nd7 {My knight goes to d7.} 5. Qe2 {Bring your queen to e2.} Ngf6 {I bring out my other knight.} 6. Nd6#
+{[%ask My king is surrounded by my own pieces. Find checkmate.] Knight to d6. Checkmate! The pawn on e7 can't take,
+because your queen pins it.}) (1... d5 {I play the Scandinavian.} 2. exd5 {Take my pawn.} Qxd5 {My queen takes
+back.} 3. Nc3 {Hit my queen with your knight.} Qc6 {My queen goes to c6.} (3... Qe6+ {My queen checks you.} 4. Be2
+{Block with your bishop.} Qg6 {My queen eyes your g2 pawn.} 5. Nf3 {Develop your knight.} Qxg2 {I grab your g2
+pawn.} 6. Rg1 {[%ask Attack my greedy queen.] Rook to g1. My queen has to run, and you're winning.}) (3... Qd8 {My
+queen goes home.} 4. d4 {Take the centre.} Bf5 {My bishop comes to f5.} 5. Qf3 {[%ask One queen move hits my bishop
+on f5 and my pawn on b7 at the same time. Find it.] Queen to f3. I can't guard both.}) 4. Bb5 {[%ask My queen and my
+king share a diagonal. Find the pin.] Bishop to b5. My queen is pinned, and you win it for your bishop.}) (1... e6 {I play the French.} 2. d4 {Take the centre.} d5 {I hit your e4 pawn.} 3. Nc3 {Guard it with your
+knight.} c5 {I hit your centre with my c-pawn.} (3... Bb4 {I pin your knight.} 4. e5 {Push to e5.} f6 {I hit your
+pawn with my f-pawn.} 5. Bd3 {Develop your bishop.} fxe5 {I take on e5.} 6. Qh5+ {[%ask My king is open. Find the
+check.] Queen to h5, check. If I block with pawn to g6, your bishop takes it with check. If my h-pawn takes back, your
+queen takes my rook on h8.}) (3... Nc6 {I develop my knight to c6.} 4. e5 {Push to e5.} Qh4 {My queen jumps out.} 5.
+Nf3 {Hit it with your knight.} Qg4 {My queen goes to g4.} 6. h3 {[%ask Hit my queen again.] Pawn to h3. My queen is
+nearly trapped, and you're winning.}) 4. exd5 {Take on d5.} exd5 {I take back.} 5. dxc5 {Take on c5.} Bxc5 {I take
+back with my bishop.} 6. Qxd5 {[%ask My d5 pawn has lost its guard. Take it.] Queen takes d5, and it hits my bishop
+too. You're a clean pawn up.}) 2. Nc3
+{Knight to c3.} Nf6 (2... Nc6 {I bring my other knight out first.} 3. Bc4 $5 {Bishop to c4.} Bc5 {I mirror you.} 4. Qg4 {Queen to g4,
+hitting my g7 pawn.} Nf6 {I hit your queen with my knight.} 5. Qxg7 {[%ask My g7 pawn is unguarded. Take it.] Queen
+takes g7, hitting my rook.} Rg8 {My rook hits your queen.} 6. Qxf7# {[%ask Your queen and bishop both aim at f7.
+Finish the game.] Queen takes f7. Checkmate!}) (2... Bb4 {I bring my bishop to b4.} 3. Nd5 {Jump to d5 and hit it.}
+Qh4 {My queen comes out to h4.} 4. Nxc7+ {[%ask Find the fork.] Knight takes c7, check. It forks my king and my
+rook.}) (2... d6 {I play pawn to d6.} 3. d4 {Open the centre.} exd4 {I take.} 4. Qxd4 {Take back with your queen.}
+Be7 {I develop my bishop to e7.} 5. Qxg7 {[%ask My bishop has left f8. Find the free pawn.] Queen takes g7, hitting
+my rook on h8.}) (2... c6 {I play pawn to c6.} 3. d4 {Push your d-pawn.} f6 {I guard e5 with my f-pawn.} 4. dxe5
+{Take on e5.} fxe5 {I take back.} 5. Qh5+ {[%ask My king is open. Find the check.] Queen to h5, check. If I block
+with pawn to g6, your queen takes e5 with check, and then my rook on h8.}) 3. f4 $5 {The gambit: pawn to f4.} exf4 {I take it.} (3... Bc5 {I aim my bishop at f2.} 4. fxe5
+{Take on e5.} Nxe4 {My knight grabs your e4 pawn.} 5. Nxe4 {Take it.} Qh4+ {I check you from h4.} 6. Ng3 {[%ask
+Check every check. Only one block is safe: on f2 it's checkmate, and the g-pawn loses your rook. Find it.] Knight
+to g3. You're a piece up and winning.}) (3... Bb4 {I pin your knight.} 4. fxe5 {Take on e5.} Bxc3 {I take your
+knight.} 5. bxc3 {Take back with your b-pawn.} Nxe4 {I grab your e4 pawn.} 6. Qg4 {[%ask One queen move attacks my
+knight on e4 and my g7 pawn. Find it.] Queen to g4. I can't hold everything, and you're winning.}) 4. e5 {Push to e5
+and kick my knight.} Nh5 {My knight goes to the edge, to h5.} (4... Ng4 {My knight jumps to g4.} 5. Qxg4 {[%ask Find
+the capture.] Queen takes g4. A free knight.}) (4... Nd5 {My knight jumps to d5.} 5. Nxd5 {[%ask Find the capture.]
+Knight takes d5. A free knight. If my queen then checks from h4, step your king to e2.}) (4... Qe7 {My queen pins
+your e5 pawn.} 5. Qe2 {Block with your queen.} Ng8 {My knight goes home.} 6. Nf3 {Develop your knight.} d6 {I hit
+your e5 pawn.} 7. Nd5 {Jump to d5 and hit my queen.} Qe6 {My queen steps to e6.} 8. Nxc7+ {[%ask Your knight can
+fork three of my pieces. Find it.] Knight takes c7, check. It forks my king, my queen and my rook, and my queen is
+lost.}) (4... Ng8 {My knight goes home.} 5. Nf3 {Develop your knight.} d6 {I hit your e5 pawn.} 6. d4 {Defend it with
+your d-pawn.} dxe5 {I take on e5.} 7. Bb5+ {Check with your bishop.} c6 {I block with my c-pawn.} 8. Bc4 {Step back
+to c4, aiming at f7.} Bg4 {I pin your knight to your queen.} 9. Bxf7+ {[%ask Remember the weakest square in my camp.
+Find the move that wins material.] Bishop takes f7, check. If my king takes, your knight jumps to e5 with check and
+hits my bishop on g4.}) 5. Qxh5 {[%ask A knight on the rim is dim. Find the move that wins it.] Queen takes h5. A
+free knight.} *

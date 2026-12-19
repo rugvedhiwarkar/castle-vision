@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Castle Vision</title>
+  <rect width="512" height="512" rx="112" fill="#2a100a"/>
+  <g fill="#fbeedc">
+    <path d="M135 82H191V125H228V82H284V125H321V82H377V136Q377 150 368 160L349 184Q256 138 163 184L144 160Q135 150 135 136Z"/>
+    <path d="M168 193Q256 151 344 193L337 206Q344 340 364 400H148Q168 340 175 206Z"/>
+    <path d="M116 432V422Q116 398 140 398H372Q396 398 396 422V432Z"/>
+  </g>
+</svg>

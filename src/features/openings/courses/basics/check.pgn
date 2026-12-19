@@ -1,0 +1,35 @@
+[Event "First Moves: Check"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4k3/8/8/8/8/8/8/R5K1 w - - 0 1"]
+
+{When a piece attacks the king, the king is in check. The player in check must get out of it at once, with their
+very next move. Nothing else matters until they do.} 1. Re1+ {Rook to e1. It attacks my king up the e-file:
+check.} Kd7 {I must answer the check, so I step off the e-file.} {There are exactly three ways out of check: move
+the king, block the line, or take the piece that gives check. Let's try each one. This time I'll give the
+checks.}
+
+[Event "First Moves: Check, block it"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4r2k/8/8/8/8/8/R7/4K3 w - - 0 1"]
+
+{[%cal Re8e1] My rook on e8 checks your king. You could step aside, but there's another way.} 1. Re2 {[%ask Block
+the check: put a piece between my rook and your king.] Rook to e2 stands in the way. Your king is safe.} Kg8
+
+[Event "First Moves: Check, take the checker"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/4r3/8/2B5/8/4K3 w - - 0 1"]
+
+{[%cal Re5e1] Now my rook checks you from e5. Look at your bishop.} 1. Bxe5 {[%ask Take the piece that gives
+check.] Bishop takes e5. The check is gone, and so is my rook. When you can, this is often the best way out.} Kg8
+
+[Event "First Moves: Check, move the king"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/8/8/r3K3 w - - 0 1"]
+
+{[%cal Ra1e1] My rook checks you along the first rank. Nothing can block it and nothing can take it, so the king
+must move.} 1. Ke2 {Step up to e2, off the first rank.} Kg8 {You're out of check. Any square off the first rank
+would have done.}

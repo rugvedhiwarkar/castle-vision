@@ -1,0 +1,20 @@
+[Event "First Moves: What pieces are worth"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/5ppp/8/1r6/4p3/2N5/5PPP/6K1 w - - 0 1"]
+
+{Pieces aren't all worth the same. Players count them in points: a pawn is 1, a knight 3, a bishop 3, a rook 5
+and a queen 9.} {The king has no number. It can never be traded, because losing it loses the game.} {Use the
+numbers whenever you can take something. Your knight can take my pawn on e4, or my rook on b5.} 1. Nxb5 {[%ask
+Take the piece that's worth more.] Knight takes the rook: 5 points, for nothing.} h6 {I've lost a rook. Now
+you're ahead.}
+
+[Event "First Moves: What pieces are worth, trades"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/6pp/5p2/4r3/8/2B5/5PPP/6K1 w - - 0 1"]
+
+{Sometimes a capture costs a piece back. Then count both sides: that's called a trade.} 1. Bxe5 {[%ask My rook
+on e5 is guarded by a pawn. Take it anyway, and count.] Bishop takes the rook.} fxe5 {I take back. You gave a
+bishop, worth 3, for my rook, worth 5. You're 2 points up: a good trade.} {The other way round would be a bad
+trade: giving a rook for a bishop loses 2 points.}

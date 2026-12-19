@@ -1,0 +1,106 @@
+{
+  "set": "traps",
+  "title": "Classic traps",
+  "exercises": [
+    {
+      "id": "why-free-blackburne-shilling-mistake-TJvrpYoF",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Bc5 Bc4 Nd4",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/TJvrpYoF"
+      },
+      "note": "blackburne-shilling mistake: game played Nxe5"
+    },
+    {
+      "id": "why-free-blackburne-shilling-mistake-zzWJacpg",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nd4",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/zzWJacpg"
+      },
+      "note": "blackburne-shilling mistake: game played Nxe5"
+    },
+    {
+      "id": "why-free-fishing-pole-mistake-w7wAvg9Z",
+      "moves": "e4 e6 Nf3 d6 h3 Bd7 Bd3 Be7 Nc3 Nf6 O-O Nc6 a3 h5 Qe2 e5 Bc4 Ng4",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/w7wAvg9Z"
+      },
+      "note": "fishing-pole mistake: game played hxg4"
+    },
+    {
+      "id": "why-free-petrov-mistake-MXBeDPnn",
+      "moves": "e4 e5 Nf3 Bd6 d4 Nf6 dxe5 Bxe5 Nxe5",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/MXBeDPnn"
+      },
+      "note": "petrov mistake: game played Nxe4"
+    },
+    {
+      "id": "why-free-blackburne-shilling-mistake-4hZgEYWJ",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nc3 Bb4",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4hZgEYWJ"
+      },
+      "note": "blackburne-shilling mistake: game played Nxe5"
+    },
+    {
+      "id": "why-free-noahs-ark-mistake-8NhKW7Me",
+      "moves": "e4 e5 Nc3 d6 Nf3 a6 Bc4 b5 Bb3 c5",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8NhKW7Me"
+      },
+      "note": "noahs-ark mistake: game played O-O"
+    },
+    {
+      "id": "why-free-fishing-pole-mistake-UzKLfElv",
+      "moves": "d4 d5 e3 Nf6 Bd3 Qd6 f4 Ng4 Nf3 Nc6 c3 h5 h3 f6",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/UzKLfElv"
+      },
+      "note": "fishing-pole mistake: game played hxg4"
+    },
+    {
+      "id": "why-free-petrov-mistake-IawSsr5L",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IawSsr5L"
+      },
+      "note": "petrov mistake: game played Nxe4"
+    },
+    {
+      "id": "why-free-noahs-ark-mistake-Olqott7w",
+      "moves": "e4 c5 Bc4 a6 Qh5 e6 f4 Nf6 Qe5 Nc6 Qg5 h6 Qh4 b5",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Olqott7w"
+      },
+      "note": "noahs-ark mistake: game played Bb3"
+    },
+    {
+      "id": "why-free-legals-mate-mistake-G1Au3VVi",
+      "moves": "e4 e5 f4 d6 Nf3 exf4 Bc4 Bg4 Nc3 Nd7 Ne5",
+      "principles": ["why-free"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/G1Au3VVi"
+      },
+      "note": "legals-mate mistake: game played Bxd1"
+    }
+  ]
+}

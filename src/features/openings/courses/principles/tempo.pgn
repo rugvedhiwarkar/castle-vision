@@ -1,0 +1,29 @@
+[Event "Opening Principles: One move per piece, counting time"]
+[Annotator "Castle Vision"]
+
+{Part 2 of the course is about time. The rule: move each piece once before you move one twice. Lasker put it simply: don't move a piece twice in the opening without a good reason.} {In the opening, each move is
+a chance to bring a new piece into play. One move of time is called a tempo. Moving the same piece again gives that
+tempo away, and your opponent gets a free move.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 {[%cal Yd4f3] Here's my knight again,
+jumping to d4. It's the second move for that piece, and it can be taken.} 4. Nxd4 {[%ask Take my knight.] Knight
+takes d4. Your knight moved twice too, but it took a piece, and that's a good reason.} exd4 {My pawn takes back. It
+has moved twice as well, away from the centre.} 5. O-O {[%ask Count your pieces, then use your free move: get your
+king safe.] Castle.} {Now count. You have a bishop out and a castled king. I have no piece out at all, and my king is
+still at home. Stockfish gives you about a pawn's worth for that time alone.}
+
+[Event "Opening Principles: One move per piece, a good reason"]
+[Annotator "Castle Vision"]
+
+{Sometimes a piece must move again. If it's attacked, you save it. If it can take something, you take. Those moves
+don't waste time: the opponent spent a move chasing you, or lost material.} 1. e4 e5 2. Nf3 Nc6 3. Bb5 {Bishop to b5.
+This is the Spanish Game, also called the Ruy Lopez.} a6 {[%cal Ya6b5] I attack your bishop with a pawn.} 4. Ba4
+{[%ask Your bishop is attacked. Keep it, and keep the pin on my knight.] Bishop back to a4. A second move, but I spent
+a move on a6 to make it happen, so we're even.} Nf6 5. O-O {Castle. The opening goes on, and nobody lost time.}
+
+[Event "Opening Principles: One move per piece, the knight that wouldn't sit still"]
+[Annotator "Castle Vision"]
+
+{Here's my mistake of the lesson. I'll move one knight again and again, hoping to scare you.} 1. e4 e5 2. Nf3 Nc6 3.
+Bc4 Nf6 4. Nc3 {Knight to c3: your third piece out.} Ng4 {[%cal Yg4f2] My knight jumps
+to g4, its second move. It attacks f2, next to your king.} 5. O-O!? {[%ask Don't panic. One calm developing move guards
+f2. Which one?] Castle! The rook now guards f2. Pawn to h3, chasing my knight at once, is even stronger.} Nxf2 {I take on f2 anyway: my knight's third move.} 6. Rxf2 {[%ask
+Take it.] Rook takes f2. My knight moved three times and then disappeared. You're a whole piece up for a pawn.}

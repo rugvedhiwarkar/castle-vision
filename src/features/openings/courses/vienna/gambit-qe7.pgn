@@ -1,0 +1,55 @@
+[Event "The Vienna Game: Gambit accepted, 4...Qe7 and the knight blunders"]
+[Annotator "Castle Vision"]
+
+{In this lesson I take your pawn again. But when you push to e5, I don't send my knight home.} {Three players in ten
+pin your pawn with my queen on e7. A few others jump the knight to a square where it simply gets lost.} {Against the
+queen move, you block with your own queen, develop, and look for a knight jump to d5. Check every check: my queen
+likes h4.} 1. e4 {Start with your king's pawn, as always.} e5 2. Nc3 {Knight to c3.} Nf6 3. f4 $5 {And the gambit: pawn
+to f4.} exf4 {I take it.} 4. e5 {Push to e5 and kick my knight, just like last time.} Qe7 {This time I don't retreat.
+I put my queen on e7. Three players in ten do this.} {[%cal Re7e1] Look at the e-file. My queen, your e5 pawn and your king stand
+in one line. Your pawn is pinned: it can't take my knight, because that would expose your king.} (4... Ng4 {My knight
+jumps to g4 instead. That's rare: under four games in a hundred.} 5. Qxg4 {[%ask Remember what I said in the last
+lesson about the knight on g4. Find the capture.] Queen takes g4. A free knight.} {Next, take back my f4 pawn with
+your queen too. You're a piece up and winning.} {If I develop my knight to c6 instead of kicking your queen, bring
+your knight out to f3.}) (4... Nd5 {My knight jumps to d5. That happens in about one game in forty.} 5. Nxd5 {Take it
+with your knight. It's a free piece.} Qh4+ {[%cal Rh4e1] I check you from h4. Four players in ten try this, hoping to win something
+back.} (5... c6 {[%cal Rc6d5] I attack your knight with my c-pawn. One player in five does this.} 6. Nxf4 {[%ask Your knight is
+attacked. Retreat it, and win back a pawn at the same time.] Knight takes f4. Your knight is safe, your gambit pawn is
+back, and you're a piece up.} {And if I play pawn to d6 instead, bring your queen to e2. It protects your e5 pawn, and
+you stay a piece up.}) 6. Ke2 {[%cal Bg2g3,Yf4g3] Check every check. If you block with your g-pawn, my f-pawn takes it, and my attack
+gets going. The computer then calls the game level.} {Step your king to e2 instead. It looks odd, but it's safe, and
+you stay a piece up. If my f-pawn then checks you, step up to e3.}) (4... Nh5 {My knight goes to h5. That happens in
+about one game in forty.} 5. Qxh5 {[%ask A knight on the rim is dim. Find the move that wins it.] Queen takes h5. A
+free knight.} g6 {[%cal Rg6h5] I kick your queen with my g-pawn. Six players in ten do this.} 6. Qf3 {[%cal Rf3f4] Step back to f3. Your queen
+is safe there, and it hits my f4 pawn. You're a piece up and winning.}) (4... Ne4 {My knight jumps to e4. That happens
+in about one game in a hundred.} 5. Nxe4 {Take it with your knight. Another free piece.} Qh4+ {[%cal Rh4e1] I check you from h4.
+Almost half of players try this.} 6. Nf2 {Block with your knight on f2. It's safe there, next to your king, and you're
+a piece up. Blocking with your g-pawn also wins, but the knight is simplest. If I push my pawn to d5 instead of
+checking, the same retreat to f2 works.}) 5. Qe2 {[%cal Re5f6] Block the e-file with your own queen. Your pawn is free again, and
+it threatens to take my knight. The computer rates this far above any other move.} Ng8 {So my knight goes home after
+all. Three players in four do this.} {[%cal Yf4f3,Bg1f3] Notice that my queen now blocks my own bishop on f8. If I push my f-pawn to f3
+instead of retreating, take it with your knight.} 6. Nf3 $5 {The computer rates pawn to d4 a hair higher. The knight
+move is simpler, and it scores better at your level.} {[%cal Bf3h4,Ye7h4] Bring your knight to f3. It develops, and it covers h4, where
+my queen could otherwise check you.} d6 {[%cal Rd6e5] I play pawn to d6 to challenge your e5 pawn. About a third of players do
+this.} {But look at my queen on e7, and at c7 behind it. One square for your knight hits my queen and eyes c7.} (6...
+Nc6 {I develop my knight instead. Four players in ten do this.} 7. d4 {Take the centre with your d-pawn. Your e5 pawn
+is now protected, and your dark-squared bishop can come out.} d6 {I hit your e5 pawn. Half of players do this.}
+{Sometimes I push a pawn to g5 or f6 here instead. The same knight jump to d5 is your answer.} 8. Nd5 {[%cal Rd5e7,Bd5c7,Be5d6] [%ask My queen
+and my c7 pawn again. You know the jump.] Knight to d5, hitting my queen. Wherever it goes, look for knight takes c7,
+and pawn takes d6 with a discovered check.} {You're winning.}) 7. Nd5 {[%cal Rd5e7,Bd5c7,Rc7e8,Rc7a8] [%ask One knight jump attacks my queen and eyes
+c7. Find it.] Knight to d5. My queen must move. From d5, your knight eyes c7, where it would fork my king and my
+rook.} {Many players push the d-pawn here instead. That's fine, but the knight jump wins at once.} Qd7 {My queen steps
+to d7. More than half of players choose this square.} {[%cal Re2e8] But my queen has left the e-file. Now only your e5 pawn stands
+between your queen and my king.} (7... Qd8 {My queen goes back to d8 to guard c7. About one player in five does this.}
+8. Nxc7+ {[%cal Yd8c7,Be5d6,Re2e8,Rd6c7] [%ask Is c7 really safe? Count what your knight would attack there.] Knight takes c7 anyway, with check! If
+my queen takes it, take my d-pawn with your e-pawn. That uncovers a check from your queen, and your pawn attacks my
+queen too.} {If my king steps aside instead, your knight takes my rook on a8.}) (7... Qe6 {My queen goes to e6. About
+one player in five does this.} 8. Nxc7+ {[%cal Rc7e8,Rc7e6,Rc7a8] [%ask You've seen this fork already. Find it.] Knight takes c7, check. It
+forks my king, my queen and my rook, and my queen is lost.}) 8. exd6+ {[%cal Re2e8] Take my d-pawn with your e-pawn. Your pawn
+moves away, so your queen checks my king along the e-file. That's called a discovered check.} Kd8 {I step my king to
+d8. Six players in ten do this.} (8... Qe6 {I block the check with my queen instead. One player in four tries this.}
+9. Nxc7+ {[%cal Rc7e8,Rc7e6,Rc7a8] [%ask Your knight can fork three of my pieces. Find it.] Knight takes c7, check. It forks my king, my queen
+on e6 and my rook on a8. My king must move, and your knight takes my queen.}) 9. dxc7+ {[%cal Rc7d8,Rc7b8] Take on c7 with check. Your
+pawn now attacks my king and my knight on b8.} Qxc7 {I have to take your pawn with my queen.} 10. Nxc7 {My king will
+take back, but you've won my queen for a knight. You're completely winning.} {Take my queen with your knight. Then
+bring out your pieces and keep it simple: with a queen extra, simple chess wins.} *

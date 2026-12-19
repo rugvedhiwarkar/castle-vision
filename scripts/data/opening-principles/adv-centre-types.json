@@ -1,0 +1,106 @@
+{
+  "set": "adv-centre-types",
+  "title": "Open, closed and fixed centres",
+  "exercises": [
+    {
+      "id": "adv-centre-types-P0nJkBSu-13",
+      "moves": "d4 d5 Nf3 Nf6 e3 e6 Nbd2 c5 c3 c4 b3 b5 a4",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/P0nJkBSu"
+      },
+      "note": "Colle System (D05); played Bd7 (-395), best b4 (-55)"
+    },
+    {
+      "id": "adv-centre-types-sntsigJr-15",
+      "moves": "e4 e5 Nf3 d6 Bc4 Be7 d3 Nf6 Be3 O-O Nc3 c6 h4 h6 Qd2",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/sntsigJr"
+      },
+      "note": "Philidor Defense #4 (C41); played Nh7 (-49), best d5 (242)"
+    },
+    {
+      "id": "adv-centre-types-cIMmbCBQ-11",
+      "moves": "d4 e6 Nf3 Qf6 e4 c5 e5 Qd8 d5 f6 c4",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cIMmbCBQ"
+      },
+      "note": "Horwitz Defense (A40); played f5 (-406), best d6 (-127)"
+    },
+    {
+      "id": "adv-centre-types-aNVaB2oB-15",
+      "moves": "g4 d5 g5 e5 d4 e4 h4 Nd7 c3 Nb6 Bf4 Ne7 e3 Ng6 Bg3",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aNVaB2oB"
+      },
+      "note": "Grob Opening (A00); played Nc4 (-121), best h6 (109)"
+    },
+    {
+      "id": "adv-centre-types-idvV9hlB-15",
+      "moves": "e4 e6 e5 d6 Nf3 b6 d4 Bb7 Ng5 Be7 Nh3 c5 Qg4 g6 Bg5",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/idvV9hlB"
+      },
+      "note": "French Defense: Steinitz Attack (C00); played Bxg5 (11), best cxd4 (231)"
+    },
+    {
+      "id": "adv-centre-types-9utuYVc5-15",
+      "moves": "d4 d5 e3 Nf6 Bb5+ Bd7 Bxd7+ Qxd7 Nf3 Ne4 Ne5 Qe6 Nd2 f6 Nxe4",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9utuYVc5"
+      },
+      "note": "Queen's Pawn Game #3 (D00); played dxe4 (-345), best fxe5 (-140)"
+    },
+    {
+      "id": "adv-centre-types-lZIXS0PB-13",
+      "moves": "d4 f6 e3 e6 a3 Be7 c4 c5 d5 exd5 cxd5 d6 e4",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lZIXS0PB"
+      },
+      "note": "Queen's Pawn (A40); played Nh6 (-299), best f5 (-117)"
+    },
+    {
+      "id": "adv-centre-types-EkCByOuq-13",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 f6 Bxg8 Rxg8 O-O d6 Ne1 Be6 d3",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/EkCByOuq"
+      },
+      "note": "Italian Game (C50); played Be7 (-12), best d5 (128)"
+    },
+    {
+      "id": "adv-centre-types-SaBET8Yb-8",
+      "moves": "e4 e6 e5 d5 d4 c5 Nf3 c4",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/SaBET8Yb"
+      },
+      "note": "French Defense: Advance Variation, Nimzowitsch System (C02); played a3 (66), best b3 (179)"
+    },
+    {
+      "id": "adv-centre-types-b3enXucl-10",
+      "moves": "d4 e6 e4 c5 c3 d5 e5 c4 Nf3 f6",
+      "principles": ["pawns-point"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/b3enXucl"
+      },
+      "note": "French Defense: Advance Variation #2 (C02); played Bf4 (43), best b3 (155)"
+    }
+  ]
+}

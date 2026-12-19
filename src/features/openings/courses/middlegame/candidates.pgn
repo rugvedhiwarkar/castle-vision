@@ -1,0 +1,53 @@
+[Event "Middlegame: Candidate moves: three choices"]
+[Site "https://lichess.org/rV5vgxdV"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1r2k2r/p5pp/2p1p3/1N1p4/1b6/2P2P1P/P4P2/R3KB1R b KQk - 0 18"]
+
+{The scan gives you a list of moves worth a look. Those moves have a name: candidates. The Russian
+grandmaster Alexander Kotov made the idea famous. Our rule is short: find two candidates before you
+choose.} {Why two? The first move you see feels right, simply because you saw it first. A second move
+makes you compare. Comparing is what catches mistakes.} {Here's the routine. Scan checks, captures and
+threats. Add any move that saves something of yours. Keep the best two or three. Then ask of each one:
+what is my opponent's best answer?} {This comes from a real game between players rated about 1130 and
+1300. You're Black. My pawn on c3 attacks your bishop. Your pawn and your rook both attack my knight on
+b5.} 18... Ba5 {[%ask Three candidates: bishop takes c3 with check, pawn takes b5, or bishop to a5. Which
+is best?] [%cal Gc6b5,Gb8b5] Bishop to a5! Your bishop is safe, and my knight is still attacked twice.
+Bishop takes c3 is a check, but my knight simply takes the bishop. Pawn takes b5 lets my pawn take your
+bishop. In the real game, Black took on c3.} 19. Rb1 {Rook to b1. I back up my knight.} cxb5 {[%ask Now
+collect.] Pawn takes b5. You've won the knight.} 20. Bxb5+ {I take back, with check. That's one pawn for
+my knight.} Kf7 {King to f7, out of the way. Comparing three moves was worth a whole piece.}
+
+[Event "Middlegame: Candidate moves: don't trade on autopilot"]
+[Site "https://lichess.org/Qx0wqibT"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r1rk1/pp3p1b/2q4p/1Q2p2P/3pN1P1/P3PP2/2P5/1R3RK1 b - - 4 23"]
+
+{Here's a harder one, from a game between players rated about 1340 and 990. My queen on b5 attacks your
+queen. Most players trade at once, without a thought. Stop, and list your candidates.} 23... Bxe4 {[%ask
+Queen takes b5, queen takes c2, or bishop takes e4. Compare them.] Bishop takes e4! If my queen takes
+yours now, your bishop takes back, and you've won my knight for nothing. Queen takes b5 is only a trade.
+In the real game, Black took the pawn on c2, and that lets my knight jump to f6 with check.} 24. fxe4 {I
+take your bishop.} Qxe4 {[%ask Your queen is still attacked. Move her with a capture.] Queen takes e4.
+You've swapped a bishop for my knight and won a pawn. My king is bare too.}
+
+[Event "Middlegame: Candidate moves: Bernstein v Capablanca"]
+[Site "Moscow"]
+[Date "1914.??.??"]
+[White "Bernstein, Ossip"]
+[Black "Capablanca, Jose Raul"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r2k1/p4ppp/1q6/1Nrn4/8/2p1P3/P1R1QPPP/2R3K1 w - - 8 27"]
+
+{Now a master game. Ossip Bernstein played José Raúl Capablanca in Moscow in 1914. You are Capablanca,
+who later became world champion. I'm Bernstein. Your pawn on c3 is under attack.} 27. Nxc3? {[%cal
+Rb5c3,Rc2c3] I take it. I've counted my attackers and your defenders, and I think it's a free pawn.} Nxc3
+{Knight takes back.} 28. Rxc3 {Rook takes.} Rxc3 {Rook takes.} 29. Rxc3 {I take again. I'm a pawn up, and I
+feel clever. If you check me on b1, my queen blocks on f1.} Qb2 {[%ask Two candidates: queen to b1 with
+check, or queen to b2. Compare them.] [%cal Gb2e2,Gb2c3,Gd8d1] Queen to b2! Queen to b1 is the check
+everyone sees, but my queen blocks and the game is level. Queen to b2 attacks my queen and my rook together.
+If my queen takes yours, your rook goes to d1, and that's mate. I can't save everything.
+
+Bernstein resigned. He had looked at the check. Capablanca looked for a second move.}

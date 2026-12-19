@@ -1,0 +1,45 @@
+[Event "Middlegame: Real games: defence: guard the pawn"]
+[Site "https://lichess.org/HQy4b5Yi"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bq1rk1/2p2ppp/1pn1p3/1N1p4/p2Pn3/P3PNP1/1PPQ1PBP/2KR3R w - - 2 12"]
+
+{Five moments from games between players rated 800 to 1400, where one move would have held. Each time, ask what my last move wants.} {Players rated about 1130 and 1290. My knight has just come to e4. It
+attacks your queen, and it also looks at f2.} 12. Qe1 {[%ask Move the queen so that she guards f2.] [%cal Ge1f2,Ge4f2] Queen to e1. In the real game, the queen went to d3. Then my knight takes f2 and forks your queen
+and both rooks.}
+
+[Event "Middlegame: Real games: defence: the knight under attack"]
+[Site "https://lichess.org/fbRsdUp3"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3r1k1/2p2ppp/1bP5/8/pP2pq2/P4N2/1P3PPP/RB2QNK1 w - - 4 24"]
+
+{Players rated about 1190 and 1080. My pawn on e4 attacks your knight on f3. You have two knights that could go to d2. Only one of them solves the problem.} 24. N3d2 {[%ask Which knight?] Knight from f3 to d2. In the real
+game, White moved the other knight to d2, and my pawn took the knight on f3.}
+
+[Event "Middlegame: Real games: defence: keep the knight guarded"]
+[Site "https://lichess.org/i7nmRqSh"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3kbnr/1b1n1pp1/p2qp2p/1pppN3/Q7/2PP1N2/PP2BPPP/R1B2RK1 w kq - 0 15"]
+
+{Players rated about 1350 each. My pawn has attacked your queen. But your knight on e5 is attacked twice and guarded only once. Your queen must help it as she moves.} 15. Qf4 {[%ask Find the square.] [%cal Gf4e5] Queen to f4.
+She guards the knight. In the real game, she went to h4, and my knight took on e5.}
+
+[Event "Middlegame: Real games: defence: the only square"]
+[Site "https://lichess.org/iUJxmC2J"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b1k2r/pp2bp2/1q2pQnp/3p2p1/3N4/3B4/PPP2PPP/2KR2NR w kq - 4 15"]
+
+{Players rated about 1290 and 1090. My bishop has just attacked your queen. Before you play a clever check, count her squares.} 15. Qg7 {[%ask She has one safe square.] Queen to g7. In the real game, White gave a check on b5
+first. My king stepped to f8, and your queen was still attacked with nowhere good to go.}
+
+[Event "Middlegame: Real games: defence: the attacked queen"]
+[Site "https://lichess.org/IRRXd9GF"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "bn3bnr/3pkppp/pq6/1p1Q4/2p1P3/P4P2/1PP3PP/R3KBNR w KQ - 0 13"]
+
+{Last one, from players rated about 1100 and 1270. My bishop on a8 attacks your queen. A check looks attractive. But the bishop can simply be taken.} 13. Qxa8 {[%ask Take the attacker.] Queen takes a8. In the real game, White gave
+a check on e5 instead. When an attacker can be taken, take it.}

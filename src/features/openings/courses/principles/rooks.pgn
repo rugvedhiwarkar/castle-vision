@@ -1,0 +1,26 @@
+[Event "Opening Principles: Connect the rooks, a quiet opening"]
+[Annotator "Castle Vision"]
+
+{When is the opening over? When your rooks are connected: nothing stands between them on the back rank, so each
+guards the other. For that, the knights and bishops must be out, the king castled and the queen moved off the back
+rank. Then your rooks are ready for the open files.} {This chapter puts all the rules together, in a calm opening
+called the Italian Game. You're White.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 {Pawn to c3, ready for d4 or d3.} Nf6 5.
+d3 {Pawn to d3: a calm centre this time. It guards e4.} d6 6. O-O {[%ask Two pieces out. Make your king safe.]
+Castle.} O-O 7. Nbd2 {Knight to d2. It will go round to the kingside.} a6 8. Bb3 {Bishop back to b3, before my pawn
+can chase it.} Ba7 9. h3 {[%cal Gh3g4] Pawn to h3. This edge pawn has a good reason: it stops my bishop coming to g4
+to pin your knight.} h6 10. Re1 {Rook to e1. It supports your e-pawn.} Re8 11. Nf1 {Knight to f1, on its way to g3
+or e3.} Be6 12. Be3 {[%ask One minor piece is still at home. Bring it out.] Bishop to e3. Now all four minor pieces
+are out.} Bxe3 {I offer a trade.} 13. Nxe3 {Knight takes back.} Qd7 14. Qc2!? {[%ask Only your queen stands between
+your rooks. Move her, and connect them.] Queen to c2. The rooks see each other now. The opening is over.}
+
+[Event "Opening Principles: Connect the rooks, the checklist"]
+[Annotator "Castle Vision"]
+
+{Now the whole checklist. Before every move in the opening, ask four questions. One: is anything loose? Two: what
+does my opponent threaten? Three: can I develop a piece? Four: can I castle? Let's use it.} 1. e4 e5 2. Nf3 Nc6 3.
+Bc4 Nf6 4. Nc3 {Knight to c3.} Ng4 {[%cal Yg4f2,Yc4f7] My knight jumps to g4. Use the checklist. Is anything loose?
+Your bishop on c4 is guarded by nothing, but nothing attacks it. What do I threaten? Knight takes f2, forking your
+queen and rook.} 5. O-O!? {[%ask Question four: can you castle? It answers my threat too.] Castle! The rook now guards
+f2. One move answers two questions. Pawn to h3, chasing my knight at once, is even stronger.} Nxf2 6. Rxf2 {Rook takes, and you're a piece up for a pawn.} {Notice the order:
+first look at what's loose and what's threatened, then think about your own plans. Strong players do this on every
+move, and it becomes a habit quickly.}

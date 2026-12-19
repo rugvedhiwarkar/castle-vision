@@ -1,0 +1,82 @@
+[Event "Opening Principles: Advanced, Counting tempi, the Scandinavian"]
+[Annotator "Castle Vision"]
+
+{Welcome to Part 1, time and material. Here's the rule: count the tempi. A pawn is worth about three moves. Nobody
+knows who said it first; it's an old rule of thumb, and you'll find it in many books. Wilhelm Steinitz, the first
+world champion, taught why it matters: small advantages add up, and an extra move is one of them.} {A tempo is one
+move of time. In the opening, every useful move brings a piece into play. So we count: how many useful moves has each
+side made? You take Black today. I'll play an opening where Black spends time with the queen, and we'll count.}
+1. e4 d5!? {Pawn to d5: the Scandinavian Defence. You hit my e-pawn at once.} 2. exd5 {I take.} Qxd5 {Your queen takes
+back. She's in the centre, but she's out early.} 3. Nc3 {[%cal Yc3d5] Knight to c3. It develops and attacks your
+queen in one move. That's a tempo for me: my move did two jobs.} Qa5 {Queen to a5. She moves again, but she's safe
+there, out of the way, and she pins nothing yet. At your level, queen checks on e5 or e6 are popular here. They cost
+another tempo: White scores about 58 per cent after them, and 50 per cent after queen to a5.} 4. d4 (4. Bc4 {Bishop
+to c4. Fine so far.} Nf6 5. Qf3 {Here's my mistake of the lesson. Queen to f3, threatening nothing much. I've brought
+my queen out early too.} Nc6! {[%ask My queen came out without a reason. Develop a piece with a threat.] Knight to c6!
+Next comes knight to d4 or e5, hitting my queen again. Every move I spend saving her is a move you spend developing.}
+6. Nge2 {I bring a knight out to cover d4.} Ne5 {[%ask Now hit my queen with the knight.] Knight to e5. It attacks my
+queen and my bishop.} 7. Qf4 {My queen moves for the third time.} Nxc4 {[%ask Take something.] Knight takes my bishop.}
+8. Qxc4 e5 {[%ask Take the centre while my queen is busy.] Pawn to e5.} {Now count. My queen has moved three times,
+and I have one knight out. You have the bishop pair, a pawn in the centre, and the move. Stockfish gives you a small
+edge. You moved your queen early too, but your moves did something; mine did not.}) Nf6 {Knight to f6. Develop.} 5. Nf3
+c6 {Pawn to c6. It makes a home for your queen on c7 and guards d5.} 6. Bc4 Bf5 {Bishop out to f5, before the pawn on e6
+shuts it in.} 7. Bd2 {Bishop to d2. It breaks the pin on my knight.} e6 {Pawn to e6.} {Let's count. I have four pieces
+out: two knights and two bishops. You have three: a knight, a bishop and the queen, and a queen out early counts for
+little. I'm about one tempo ahead. Stockfish gives me about half a pawn. That fits the rule: a tempo is worth about a
+third of a pawn.}
+
+[Event "Opening Principles: Advanced, Counting tempi, the fight for the tempo"]
+[Annotator "Castle Vision"]
+
+{Now a quieter opening, the Queen's Gambit Declined. You're Black again. Here both sides know the count, and they
+fight over a single tempo. Watch which piece moves twice.} 1. d4 d5 {Pawn to d5.} 2. c4 {The Queen's Gambit: I offer
+my c-pawn.} e6 {You decline it with pawn to e6, and keep a pawn in the centre.} 3. Nc3 Nf6 {Knight out.} 4. Bg5 Be7
+{Bishop to e7, breaking the pin.} 5. e3 O-O {Castle.} 6. Nf3 Nbd7 {Knight to d7.} 7. Rc1 {[%cal Yc1c8] Rook to c1. A
+useful waiting move. I want to play bishop to d3, but not yet.} c6 {Pawn to c6. A useful waiting move of your own.}
+{Here's the fight. You'd like to take my pawn on c4. If you take now, my bishop takes back from f1 in one move. If you
+wait until my bishop has gone to d3, it has to move again to take back: two moves to reach c4. So we both wait with
+useful moves. At your level this position is rare, and pawn to c6 is the most common answer.} 8. Bd3 {My bishop comes
+to d3. I've run out of waiting moves.} dxc4 {[%ask Now my bishop has moved. Win the tempo.] Pawn takes on c4! My bishop
+must move again to take back. You've won a tempo.} 9. Bxc4 Nd5 {Knight to d5. This idea is Capablanca's: trade pieces
+to free your position.} 10. Bxe7 Qxe7 {Queen takes back, and comes out at the same time.} 11. O-O Nxc3 {Knight takes.}
+12. Rxc3 e5 {[%ask Your pieces are free now. Strike at my centre.] Pawn to e5! Your bishop on c8 can breathe, and the
+position is about level.} {That tempo was not worth a pawn. But masters fight over it, because tempi add up.}
+
+[Event "Opening Principles: Advanced, Counting tempi, Rubinstein's game"]
+[Site "Łódź"]
+[Date "1907.??.??"]
+[White "Gersz Rotlewi"]
+[Black "Akiba Rubinstein"]
+[Annotator "Castle Vision"]
+
+{To finish, one of the most famous games ever played: Rotlewi against Akiba Rubinstein, in Łódź, Poland, in 1907.
+You play Black, Rubinstein's side. At the key moments I'll ask you to guess his move. His move scores full points, a
+move Stockfish rates nearly as good scores half, and either way we go on with his.} 1. d4 d5 2. Nf3 e6 3. e3 c5 4. c4
+Nc6 5. Nc3 Nf6 6. dxc5 Bxc5 7. a3 a6 8. b4 Bd6 {White gains a tempo by chasing the bishop. Fair enough: his pawns
+come forward with threats.} 9. Bb2 O-O 10. Qd2 Qe7 11. Bd3 {[%cal Yf1d3] White's light bishop comes to d3. Remember
+the Queen's Gambit.} dxc4 {[%guess You know this idea. Find Rubinstein's move.] Pawn takes on c4! The bishop on d3 must
+move again to take back.} 12. Bxc4 b5 {Pawn to b5, with tempo. The bishop moves a third time.} 13. Bd3 Rd8 14. Qe2
+{The queen moves again: d1, d2, e2. Count the tempi: White's bishop has made three moves to reach d3, and his queen
+two. White still hasn't castled.} Bb7 15. O-O {White castles on move 15. You castled on move 9.} Ne5 16. Nxe5 Bxe5
+17. f4 {Pawn to f4 chases your bishop, but it loosens White's king. Stockfish doesn't like it.} Bc7 18. e4 Rac8 19. e5
+{Another pawn move. White's pawns have moved forward, and his pieces are behind them.} Bb6+ 20. Kh1 Ng4 {[%guess Your
+pieces are all out and aimed at White's king. Find Rubinstein's move.] Knight to g4! It eyes h2, next to the king.}
+21. Be4 Qh4 {Queen to h4, threatening mate on h2.} 22. g3 {White blocks the queen with a pawn, attacking her.}
+Rxc3 {[%guess Your queen is attacked. Don't save her. Find the move that changes everything.] Rook takes on c3! Leave
+the queen.} 23. gxh4 Rd2 {[%guess White took your queen. Find the second rook move.] Rook to d2!! It attacks White's
+queen and opens the long diagonal for your bishop on b7.} 24. Qxd2 Bxe4+ {[%guess White took the rook. Now give
+check.] Bishop takes on e4, with check.} 25. Qg2 Rh3 {Rook to h3, and mate on h2 can't be stopped. White resigned.}
+{Count again where it began. On move 15, White castled while you had everything out. Every tempo White lost turned
+into one more piece for Rubinstein's attack.}
+
+[Event "Opening Principles: Advanced, Counting tempi, a real game"]
+[Site "https://lichess.org/ig3FuENr"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rnbq1rk1/ppp1bppp/5n2/3PN1B1/8/3P4/PPP2PPP/RN1QKB1R b KQ - 0 6"]
+
+{Last, a real game at your level: a classical game from January 2015, both players rated about 1500 to
+1650. White has taken on d5, and you must take back. In the game, Black took with the queen, and White's knight came to
+c3 with tempo.} 6... Nxd5 {[%ask Take back with a piece that develops, not with the queen.] Knight takes on d5! The
+knight stands in the centre, and your bishop on e7 now attacks my bishop on g5, which has lost its guard. You've won
+the tempo instead of losing it. Stockfish gives you about a pawn.}

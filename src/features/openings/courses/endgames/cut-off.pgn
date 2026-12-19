@@ -1,0 +1,26 @@
+[Event "Endgame Fundamentals: Rook against a pawn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/K7/8/4k3/2p5/8/8/7R w - - 0 1"]
+
+{A rook against a pawn usually wins, if your rook keeps my king away from its pawn while your king comes to collect
+it. Keeping the king away is called cutting it off.} {[%csl Rc4,Ye5] Here my pawn on c4 has my king close by, and
+your king is far away on a7. Your rook has to buy time.} 1. Rh4 {[%cal Bh4c4] [%ask Find the rook move that attacks my
+pawn and keeps my king off the fourth rank.] Rook to h4. It attacks my pawn along the fourth rank, and my king can't
+cross that rank to help it from in front. Rook to d1 would look like a cut-off too, but my king just walks round it, to
+e4 and d3, and it's a draw.} Kd5 {I guard my pawn from d5.} 2. Kb6 {Now your king sets off. Every step brings it closer
+to my pawn.} c3 {I push, away from your rook.} 3. Kb5 {Closer again. Your king is nearly in touch with the pawn.} Kd6
+{I have to step back: your rook still holds the fourth rank, and your king covers c4.} 4. Rh3 {[%cal Bh3c3] Rook to h3. It attacks my pawn again, from
+the side.} Kd5 {I can't hold it. My king can't reach c4 or d4 in time to guard it.} 5. Rxc3 {[%ask Win the pawn.]
+Rook takes c3. A rook against a lone king: the rook mate you already know.}
+
+[Event "Endgame Fundamentals: Rook against a pawn, from a real game"]
+[Site "https://lichess.org/TGXPwBip"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/8/5RK1/4k3/5p2/8 w - - 0 88"]
+
+{This position comes from a real game on Lichess, between two players rated about 1,200. Your rook is behind my pawn,
+and your king is close by.} {[%csl Rf3] In the game White checked with rook to f3. It looks active, but my king stepped
+to e2, guarding f1, and the pawn promoted: the game was drawn.} 1. Kg3 {[%ask Bring your king.] King to g3. Your king attacks my pawn and guards g2, and your rook waits behind the pawn, ready for whatever lands on f1.} f1=Q {Nothing saves me, so I promote.} 2. Rxf1 {[%ask Take the new
+queen.] Rook takes f1. Rook against a lone king: the mate you already know.}

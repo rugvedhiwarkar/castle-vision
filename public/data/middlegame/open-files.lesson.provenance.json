@@ -1,0 +1,135 @@
+{
+  "chapter": "open-files",
+  "title": "Open files and the seventh rank",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/QoKK9Ow3"
+      },
+      {
+        "source": "https://lichess.org/602MDfZv"
+      },
+      {
+        "source": "https://lichess.org/P0kwYjMH"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "open-files/1",
+      "start": "r1b1k2r/pp1p1ppp/2p5/2n1q3/8/5B2/PPP2PPP/RN1Q1RK1 w kq - 1 12",
+      "moves": [
+        {
+          "san": "Re1",
+          "uci": "f1e1",
+          "by": "player",
+          "score": 639,
+          "best": "Re1",
+          "bestScore": 663
+        },
+        {
+          "san": "d6",
+          "uci": "d7d6",
+          "by": "coach",
+          "score": -739,
+          "best": "Qxe1+",
+          "bestScore": -645
+        },
+        {
+          "san": "Rxe5+",
+          "uci": "e1e5",
+          "by": "player",
+          "score": 729,
+          "best": "Rxe5+",
+          "bestScore": 741
+        },
+        {
+          "san": "dxe5",
+          "uci": "d6e5",
+          "by": "coach",
+          "score": -737,
+          "best": "dxe5",
+          "bestScore": -729
+        }
+      ]
+    },
+    {
+      "line": "open-files/2",
+      "start": "3rr1k1/1q4pp/1p2pp2/p2pB3/4n1Q1/7P/PP3PP1/2R1R1K1 w - - 0 28",
+      "moves": [
+        {
+          "san": "Rc7",
+          "uci": "c1c7",
+          "by": "player",
+          "score": 575,
+          "best": "Rc7",
+          "bestScore": 551
+        },
+        {
+          "san": "Qxc7",
+          "uci": "b7c7",
+          "by": "coach",
+          "score": -573,
+          "best": "Qxc7",
+          "bestScore": -568
+        },
+        {
+          "san": "Bxc7",
+          "uci": "e5c7",
+          "by": "player",
+          "score": 569,
+          "best": "Bxc7",
+          "bestScore": 565
+        }
+      ]
+    },
+    {
+      "line": "open-files/3",
+      "start": "r6r/2p2pk1/np2p1p1/pN4Np/4PPn1/8/PPPR2PP/2KR4 w - - 6 17",
+      "moves": [
+        {
+          "san": "Rd7",
+          "uci": "d2d7",
+          "by": "player",
+          "score": 584,
+          "best": "Rd7",
+          "bestScore": 558
+        },
+        {
+          "san": "Rhf8",
+          "uci": "h8f8",
+          "by": "coach",
+          "score": -566,
+          "best": "Rhf8",
+          "bestScore": -560
+        },
+        {
+          "san": "Nxe6+",
+          "uci": "g5e6",
+          "by": "player",
+          "score": 571,
+          "best": "Nxe6+",
+          "bestScore": 581
+        },
+        {
+          "san": "Kg8",
+          "uci": "g7g8",
+          "by": "coach",
+          "score": -567,
+          "best": "Kh6",
+          "bestScore": -559
+        },
+        {
+          "san": "Nxf8",
+          "uci": "e6f8",
+          "by": "player",
+          "score": 568,
+          "best": "Nxf8",
+          "bestScore": 596
+        }
+      ]
+    }
+  ]
+}

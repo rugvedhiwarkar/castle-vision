@@ -1,0 +1,142 @@
+{
+  "chapter": "solving",
+  "title": "How to solve puzzles",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/training/LURQW"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/training/xQUuC"
+      }
+    ],
+    "masterGame": {
+      "game": "Levitsky v Marshall, Breslau, 20 July 1912, from move 22 (moves only)",
+      "checkedAgainst": [
+        "https://rookvanwinkle.blogspot.com/2007/08/celebrated-chess-games-from-history.html",
+        "https://chessdot.blogspot.com"
+      ],
+      "date": "https://www.thearticle.com/bullion-in-breslau and https://chesshistory.com/winter/extra/marshall1.html"
+    }
+  },
+  "lines": [
+    {
+      "line": "solving/1",
+      "start": "5r2/1pp3k1/5p1p/P3pr1q/8/2PB2Pb/2Q2P1P/4R1RK w - - 0 31",
+      "moves": [
+        {
+          "san": "Bxf5",
+          "uci": "d3f5",
+          "by": "coach",
+          "score": -9998,
+          "best": "g4",
+          "bestScore": 744
+        },
+        {
+          "san": "Qf3+",
+          "uci": "h5f3",
+          "by": "player",
+          "score": 9999,
+          "best": "Qf3+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Rg2",
+          "uci": "g1g2",
+          "by": "coach",
+          "score": -9999,
+          "best": "Rg2",
+          "bestScore": -9999
+        },
+        {
+          "san": "Qxg2#",
+          "uci": "f3g2",
+          "by": "player",
+          "score": 9999,
+          "best": "Qxg2#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "solving/2",
+      "start": "5rk1/3pqppp/1p1Rp3/p3n3/2r5/2N2P2/3QBP1P/4K2R w K - 0 21",
+      "moves": [
+        {
+          "san": "Bxc4",
+          "uci": "e2c4",
+          "by": "coach",
+          "score": -738,
+          "best": "Ne4",
+          "bestScore": -64
+        },
+        {
+          "san": "Nxf3+",
+          "uci": "e5f3",
+          "by": "player",
+          "score": 764,
+          "best": "Nxf3+",
+          "bestScore": 746
+        },
+        {
+          "san": "Ke2",
+          "uci": "e1e2",
+          "by": "coach",
+          "score": -756,
+          "best": "Kf1",
+          "bestScore": -768
+        },
+        {
+          "san": "Nxd2",
+          "uci": "f3d2",
+          "by": "player",
+          "score": 745,
+          "best": "Nxd2",
+          "bestScore": 772
+        }
+      ]
+    },
+    {
+      "line": "solving/3",
+      "start": "5rk1/pp4pp/4p2r/4R2Q/3n4/2q4B/P1P2PPP/5RK1 w - - 5 22",
+      "moves": [
+        {
+          "san": "Qg5",
+          "uci": "h5g5",
+          "by": "coach",
+          "score": -546,
+          "best": "Qd1",
+          "bestScore": -510
+        },
+        {
+          "san": "Rxh3",
+          "uci": "h6h3",
+          "by": "player",
+          "score": 557,
+          "best": "Rxh3",
+          "bestScore": 569
+        },
+        {
+          "san": "Rc5",
+          "uci": "e5c5",
+          "by": "coach",
+          "score": -586,
+          "best": "Re4",
+          "bestScore": -557
+        },
+        {
+          "san": "Qg3",
+          "uci": "c3g3",
+          "by": "player",
+          "score": 628,
+          "best": "Qb4",
+          "bestScore": 561
+        }
+      ]
+    }
+  ]
+}

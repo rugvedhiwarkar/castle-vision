@@ -1,0 +1,153 @@
+{
+  "chapter": "save-lost",
+  "title": "Saving lost positions",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/G3iAHMwj"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "save-lost/1",
+      "start": "1r6/b4k2/p3NN2/Pp2p3/6P1/5q2/5P2/3RK3 w - - 10 40",
+      "moves": [
+        {
+          "san": "Ng5+",
+          "uci": "e6g5",
+          "by": "player",
+          "score": 0,
+          "best": "Ng5+",
+          "bestScore": 0
+        },
+        {
+          "san": "Kxf6",
+          "uci": "f7f6",
+          "by": "coach",
+          "score": 0,
+          "best": "Kxf6",
+          "bestScore": 0
+        },
+        {
+          "san": "Nxf3",
+          "uci": "g5f3",
+          "by": "player",
+          "score": 0,
+          "best": "Nxf3",
+          "bestScore": 0
+        }
+      ]
+    },
+    {
+      "line": "save-lost/2",
+      "start": "6k1/6p1/7p/8/8/5Q2/rr4PP/6K1 w - - 0 1",
+      "moves": [
+        {
+          "san": "Qd5+",
+          "uci": "f3d5",
+          "by": "player",
+          "score": 0,
+          "best": "Qd5+",
+          "bestScore": 0
+        },
+        {
+          "san": "Kh7",
+          "uci": "g8h7",
+          "by": "coach",
+          "score": 0,
+          "best": "Kh8",
+          "bestScore": 0
+        },
+        {
+          "san": "Qf5+",
+          "uci": "d5f5",
+          "by": "player",
+          "score": 0,
+          "best": "Qe4+",
+          "bestScore": 0
+        },
+        {
+          "san": "g6",
+          "uci": "g7g6",
+          "by": "coach",
+          "score": 0,
+          "best": "Kh8",
+          "bestScore": 0
+        },
+        {
+          "san": "Qf7+",
+          "uci": "f5f7",
+          "by": "player",
+          "score": 0,
+          "best": "Qf7+",
+          "bestScore": 0
+        },
+        {
+          "san": "Kh8",
+          "uci": "h7h8",
+          "by": "coach",
+          "score": 0,
+          "best": "Kh8",
+          "bestScore": 0
+        },
+        {
+          "san": "Qf8+",
+          "uci": "f7f8",
+          "by": "player",
+          "score": 0,
+          "best": "Qf8+",
+          "bestScore": 0
+        },
+        {
+          "san": "Kh7",
+          "uci": "h8h7",
+          "by": "coach",
+          "score": 0,
+          "best": "Kh7",
+          "bestScore": 0
+        },
+        {
+          "san": "Qf7+",
+          "uci": "f8f7",
+          "by": "player",
+          "score": 0,
+          "best": "Qf7+",
+          "bestScore": 0
+        }
+      ]
+    },
+    {
+      "line": "save-lost/3",
+      "start": "6k1/4R3/8/8/8/7p/5q1P/7K w - - 0 1",
+      "moves": [
+        {
+          "san": "Re8+",
+          "uci": "e7e8",
+          "by": "player",
+          "score": 0,
+          "best": "Re8+",
+          "bestScore": 0
+        },
+        {
+          "san": "Kf7",
+          "uci": "g8f7",
+          "by": "coach",
+          "score": 0,
+          "best": "Kh7",
+          "bestScore": 0
+        },
+        {
+          "san": "Re7+",
+          "uci": "e8e7",
+          "by": "player",
+          "score": 0,
+          "best": "Rf8+",
+          "bestScore": 0
+        }
+      ]
+    }
+  ]
+}

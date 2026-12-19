@@ -1,0 +1,63 @@
+{
+  "chapter": "blunder-check",
+  "title": "The blunder check",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/IfiQBoQP"
+      },
+      {
+        "source": "https://lichess.org/IWIsxEal"
+      },
+      {
+        "source": "https://lichess.org/training/tJRII"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "blunder-check/1",
+      "start": "r2q1rk1/p1p1bppp/3p1n2/3b4/8/4P3/PPPP1PQP/RNB1KB1R w KQ - 1 12",
+      "moves": [
+        {
+          "san": "f3",
+          "uci": "f2f3",
+          "by": "player",
+          "score": -8,
+          "best": "f3",
+          "bestScore": 1
+        }
+      ]
+    },
+    {
+      "line": "blunder-check/2",
+      "start": "r1bq4/ppp2p1k/3p1p1p/4p3/1PBnP3/1Q1P3P/PP3Pr1/RN2K1NR w KQ - 2 14",
+      "moves": [
+        {
+          "san": "Qd1",
+          "uci": "b3d1",
+          "by": "player",
+          "score": 259,
+          "best": "Qd1",
+          "bestScore": 224
+        }
+      ]
+    },
+    {
+      "line": "blunder-check/3",
+      "start": "5rk1/1p1b1p1p/p2p1qp1/4n3/1N1QP3/1P3P2/P3B1PP/2R3K1 w - - 1 23",
+      "moves": [
+        {
+          "san": "Rd1",
+          "uci": "c1d1",
+          "by": "player",
+          "score": 226,
+          "best": "Rd1",
+          "bestScore": 222
+        }
+      ]
+    }
+  ]
+}

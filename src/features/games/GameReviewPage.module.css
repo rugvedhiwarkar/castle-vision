@@ -1,0 +1,279 @@
+/*
+ * The review fits the window: board and panel side by side, both as tall as the space the
+ * shell leaves (never under 460px, below which the page scrolls instead of shrinking the
+ * text). The board takes what height allows; the panel's move list absorbs the rest.
+ */
+.layout {
+  --fit-height: max(460px, 100dvh - var(--shell-block, 0px));
+  --graph-height: 76px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* As wide as the board can be tall: the fit height less the graph under it. */
+.stage {
+  --eval-graph-height: var(--graph-height);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(100%, var(--board-size, 640px), var(--fit-height) - var(--graph-height) - var(--space-3));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Back, the players, and the game's details with its link in two compact lines. */
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+}
+
+.back {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+}
+
+.back:hover,
+.link:hover {
+  color: var(--color-accent);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-muted);
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vs {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.meta {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The move buttons and the Analyse button share one row. */
+.controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.controls > :first-child {
+  flex: 1;
+}
+
+.analyse {
+  padding-block: var(--space-2);
+}
+
+.pending {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.85rem;
+}
+
+.pending p {
+  margin: 0;
+}
+
+/* Stockfish's line while Explain plays it out; each move can be jumped to. */
+.line {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line button {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.line button.lineCurrent {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  font-weight: 700;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.nav {
+  composes: glass from global;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.nav button {
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.nav button:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+}
+
+.nav button:disabled {
+  opacity: 0.35;
+}
+
+/* A follow-up inside the coach's bubble (Try again, Ask why), kept clear of the button bar. */
+.inlineAction {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.85rem;
+}
+
+/* Side by side. After the base rules above, which it overrides. */
+@media (min-width: 640px) {
+  /* The board first, as large as the height allows; the panel takes the rest, 290–440px. */
+  .layout {
+    --panel-min: 290px;
+
+    grid-template-columns:
+      min(
+        var(--board-size, 640px),
+        var(--fit-height) - var(--graph-height) - var(--space-3),
+        100% - var(--panel-min) - var(--space-4)
+      )
+      minmax(var(--panel-min), 440px);
+    justify-content: center;
+    block-size: var(--fit-height);
+  }
+
+  .stage {
+    width: 100%;
+  }
+
+  .panel {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The move list fills what the panel has left, scrolling within; at least three rows. */
+  .moves {
+    flex: 1 1 0;
+    min-block-size: 80px;
+    block-size: auto;
+  }
+}
+
+/*
+ * Three columns on wide screens (GameReviewPage's THREE_COLUMNS): the moves, the board with
+ * its evaluation bar as large as the height allows, and the coach. Every column is the
+ * window's height; the move list and a long summary scroll inside their column.
+ */
+.three {
+  --side-moves: 260px;
+  --side-coach: 360px;
+  --bar-room: calc(22px + var(--space-2));
+
+  grid-template-columns:
+    var(--side-moves)
+    min(
+      var(--board-size, 640px) + var(--bar-room),
+      var(--fit-height) + var(--bar-room),
+      100% - var(--side-moves) - var(--side-coach) - 2 * var(--space-4)
+    )
+    var(--side-coach);
+  justify-content: center;
+  block-size: var(--fit-height);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.three .moves {
+  flex: 1 1 0;
+  min-block-size: 80px;
+  block-size: auto;
+}
+
+/* The board, square, with the evaluation bar along its side. */
+.boardWithBar {
+  display: flex;
+  gap: var(--space-2);
+  align-self: start;
+}
+
+.boardBox {
+  flex: 1;
+  min-width: 0;
+}
+
+.three .side > * {
+  flex-shrink: 0;
+}
+
+.three .side > .moves {
+  flex-shrink: 1;
+}

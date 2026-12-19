@@ -1,0 +1,35 @@
+[Event "Middlegame: Attacking the castled king: queen and bishop"]
+[Site "https://lichess.org/training/iI8ea"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/pb2qppp/1p2pN2/n3N2Q/3P1n2/3B4/PP3PPP/2R3K1 b - - 2 18"]
+
+{A castled king is safe only while it has enough defenders. Before you attack, count. How many of your pieces can reach the squares around
+my king? How many of mine guard them? Vladimir Vuković wrote the classic book on this, The Art of Attack in Chess. Our rule: count attackers and defenders around the king.} {The weak squares are h7, g7 and f7, guarded by little more than the
+king. A queen and bishop on one line make a battery, and h7 is its favourite target. You're White.} 18... Qxf6 {I take your knight. A free piece!} 19. Qxh7# {[%ask Queen and bishop both aim at h7.] [%cal Gd3h7,Gh5h7] Queen takes h7, backed by your bishop. Checkmate. I took a knight and forgot my king.}
+
+[Event "Middlegame: Attacking the castled king: h7, then h8"]
+[Site "https://lichess.org/training/X5LSe"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2r2rk1/pb3ppp/1p2pb2/2qN4/2P1Q3/3B4/P4PPP/2R2RK1 b - - 1 17"]
+
+{The same battery, with your queen in front of your bishop this time.} 17... Rfd8 {I bring a rook to the centre. That leaves f8 empty.} 18. Qxh7+
+{[%ask Count: two attackers on h7, and only my king defends.] Queen takes h7, check.} Kf8 {I run to the square my rook has left.} 19. Qh8# {[%ask Find the mate.] Queen to h8. Checkmate. My own pawn on g7 shuts out my bishop, and your knight covers e7.}
+
+[Event "Middlegame: Attacking the castled king: Zukertort v Blackburne"]
+[Site "London"]
+[Date "1883.??.??"]
+[White "Zukertort, Johannes"]
+[Black "Blackburne, Joseph"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2r4k/pb2q2P/1p6/3Pp3/4p3/1P2R3/PBrQ2PP/5RK1 w - - 0 28"]
+
+{Now one of the finest attacks ever played. Johannes Zukertort met Joseph Blackburne at London in 1883. You are Zukertort. I'm Blackburne. My rook on c2
+attacks your queen. Your rooks and your bishop on b2 all point towards my king.} 28. Qb4 {[%ask Don't defend. Your queen has a far stronger square.]
+[%cal Gb4e7,Gb2e5,Gf1f8] Queen to b4! If my queen takes her, your bishop takes e5, check, and I'm mated.} R8c5 {I block the line to my queen.} 29. Rf8+
+{[%ask Now the rook.] Rook to f8, check! If my queen takes it, your bishop takes e5, check, with mate again.} Kxh7 {I take your pawn instead.} 30. Qxe4+
+{[%ask Keep checking.] Queen takes e4, check.} Kg7 31. Bxe5+!? {Bishop takes e5, check. Stockfish finds an even faster finish with rook to g8, but this wins too.} Kxf8 32. Bg7+ {[%ask A last check
+clears the way.] Bishop to g7, check! It uncovers your queen against mine.} Kg8 33. Qxe7 {[%ask Take.] Queen takes my queen. Black resigned. Every white
+piece was in the attack, and my rooks on the c-file were far away.}

@@ -1,0 +1,127 @@
+{
+  "chapter": "active-pieces",
+  "title": "Active pieces",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 14",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/roolmrPt"
+      },
+      {
+        "source": "https://lichess.org/1lPJ6HLu"
+      },
+      {
+        "source": "https://lichess.org/RfKGSL1t"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "active-pieces/1",
+      "start": "3r1rk1/5p1p/6p1/N2n1b2/P7/5B2/6PP/2R1R1K1 w - - 7 31",
+      "moves": [
+        {
+          "san": "Nc6",
+          "uci": "a5c6",
+          "by": "player",
+          "score": 493,
+          "best": "Nc6",
+          "bestScore": 495
+        },
+        {
+          "san": "Rde8",
+          "uci": "d8e8",
+          "by": "coach",
+          "score": -564,
+          "best": "Rd6",
+          "bestScore": -487
+        },
+        {
+          "san": "Bxd5",
+          "uci": "f3d5",
+          "by": "player",
+          "score": 588,
+          "best": "Bxd5",
+          "bestScore": 602
+        }
+      ]
+    },
+    {
+      "line": "active-pieces/2",
+      "start": "5rk1/3n2p1/rBp1b1p1/P2pPq2/1p6/6QP/4NPP1/R4RK1 w - - 1 24",
+      "moves": [
+        {
+          "san": "Nd4",
+          "uci": "e2d4",
+          "by": "player",
+          "score": 363,
+          "best": "Nd4",
+          "bestScore": 338
+        },
+        {
+          "san": "Qf7",
+          "uci": "f5f7",
+          "by": "coach",
+          "score": -370,
+          "best": "Qf7",
+          "bestScore": -370
+        },
+        {
+          "san": "Nxc6",
+          "uci": "d4c6",
+          "by": "player",
+          "score": 381,
+          "best": "Nxc6",
+          "bestScore": 370
+        },
+        {
+          "san": "Nxb6",
+          "uci": "d7b6",
+          "by": "coach",
+          "score": -372,
+          "best": "Nxb6",
+          "bestScore": -394
+        },
+        {
+          "san": "Nxb4",
+          "uci": "c6b4",
+          "by": "player",
+          "score": 360,
+          "best": "Nxb4",
+          "bestScore": 360
+        }
+      ]
+    },
+    {
+      "line": "active-pieces/3",
+      "start": "r1b2rk1/p1qnnpb1/1p4pp/2p5/2B1P3/2NQBN2/P1P2PPP/1R1R2K1 w - - 4 14",
+      "moves": [
+        {
+          "san": "Nb5",
+          "uci": "c3b5",
+          "by": "player",
+          "score": 423,
+          "best": "Nb5",
+          "bestScore": 371
+        },
+        {
+          "san": "Qb8",
+          "uci": "c7b8",
+          "by": "coach",
+          "score": -439,
+          "best": "Qd8",
+          "bestScore": -409
+        },
+        {
+          "san": "Nd6",
+          "uci": "b5d6",
+          "by": "player",
+          "score": 465,
+          "best": "Nd6",
+          "bestScore": 468
+        }
+      ]
+    }
+  ]
+}

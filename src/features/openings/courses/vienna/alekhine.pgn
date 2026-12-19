@@ -1,0 +1,29 @@
+[Event "The Vienna Game: Alekhine, 1...Nf6"]
+[Annotator "Castle Vision"]
+
+{Against the Alekhine, knight to f6, you don't push your e-pawn at once. Your knight comes to c3 and guards e4, as
+always. Many of my replies then lead to positions you already know. Pawn to e5 is the Vienna, and pawn to d6 is
+the Pirc.} {When my d-pawn hits e4, push your e-pawn to e5 and kick my knight.}
+1. e4 {Start with your king's pawn.} Nf6 {I play the Alekhine, knight to f6. It hits your e4 pawn.} 2. Nc3 $5 {[%cal
+Bc3e4] The computer prefers kicking my knight with pawn to e5 at once. Knight to c3 keeps you in the positions of
+this course. Guard e4 with your knight, as in the Vienna.} d5 {I hit e4 again with pawn to d5. About three players in ten
+do this.} (2... e5 {I play pawn to e5. About three players in ten do this. Now it's the Vienna: 1.e4 e5 2.Nc3 Nf6.} 3.
+f4 $5 {[%cal Bf4e5] So play the Vienna Gambit, pawn to f4. The gambit lessons cover my replies.}) (2... d6 {I play
+pawn to d6. About one player in eight does this.} 3. d4 {Take the centre with your d-pawn. Now it's the Pirc, from
+its own lesson. You have a small edge.}) (2... Nc6 {I bring out my other knight. About one player in eleven does
+this.} 3. d4 {Take the centre with your d-pawn. The 1...Nc6 lesson shows what comes next. You have a small edge.})
+(2... e6 {I play pawn to e6. About one player in sixteen does this.} 3. d4 {Take the centre with your d-pawn. If my
+d-pawn comes to d5, it's the French: pin my knight with bishop to g5. You have a small edge.}) (2... g6 {I play pawn
+to g6. About one player in eighteen does this.} 3. e5 {[%ask My knight has no pawn on d5 to lean on. Kick it.] Pawn to
+e5. You're clearly better.} Nh5 {My knight goes to h5. Six players in ten do this.} (3... Ng8 {My knight goes home.
+About one player in four does this.} 4. d4 {Take the centre with your d-pawn. You're clearly better.}) 4. d4 {Take the
+centre with your d-pawn. My knight on h5 is far from the action, and you're clearly better.}) 3. e5 {[%cal Re5f6]
+Push your e-pawn to e5 and kick my knight.} {Pawn to e5. The game is level.} Nfd7 {My knight goes back to d7. About a
+third of players do this.} (3... d4 {I hit your knight with my d-pawn. Almost three players in ten do this.} 4. exf6
+{Take my knight first.} dxc3 {I take your knight.} 5. fxg7 {Take on g7. Your pawn now hits my rook.} cxd2+ {I take on
+d2, with check.} 6. Bxd2 {Take back with your bishop.} Bxg7 {I take your pawn on g7.} 7. Nf3 {Develop your knight.
+Everything was traded evenly, and the game is level.}) (3... Ne4 {My knight jumps forward to e4. About a quarter of
+players do this.} 4. Nce2 {[%cal Bd2d3] Step your knight to e2, out of the way. Next, pawn to d3 chases my knight.
+You have a small edge.}) (3... Ng4 {My knight jumps to g4. About one player in thirteen does this.} 4. d4 {Take the
+centre with your d-pawn. Next, pawn to h3 chases my knight. You're clearly better.}) 4. d4 {Take the centre with your
+d-pawn. It looks like the French. Next, pawn to f4, and knight to f3. The game is level.} *

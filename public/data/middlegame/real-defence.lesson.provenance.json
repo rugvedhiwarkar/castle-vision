@@ -1,0 +1,97 @@
+{
+  "chapter": "real-defence",
+  "title": "Real games: defence",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/HQy4b5Yi"
+      },
+      {
+        "source": "https://lichess.org/fbRsdUp3"
+      },
+      {
+        "source": "https://lichess.org/i7nmRqSh"
+      },
+      {
+        "source": "https://lichess.org/iUJxmC2J"
+      },
+      {
+        "source": "https://lichess.org/IRRXd9GF"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "real-defence/1",
+      "start": "r1bq1rk1/2p2ppp/1pn1p3/1N1p4/p2Pn3/P3PNP1/1PPQ1PBP/2KR3R w - - 2 12",
+      "moves": [
+        {
+          "san": "Qe1",
+          "uci": "d2e1",
+          "by": "player",
+          "score": -40,
+          "best": "Qe1",
+          "bestScore": -50
+        }
+      ]
+    },
+    {
+      "line": "real-defence/2",
+      "start": "r3r1k1/2p2ppp/1bP5/8/pP2pq2/P4N2/1P3PPP/RB2QNK1 w - - 4 24",
+      "moves": [
+        {
+          "san": "N3d2",
+          "uci": "f3d2",
+          "by": "player",
+          "score": -1,
+          "best": "N3d2",
+          "bestScore": 5
+        }
+      ]
+    },
+    {
+      "line": "real-defence/3",
+      "start": "r3kbnr/1b1n1pp1/p2qp2p/1pppN3/Q7/2PP1N2/PP2BPPP/R1B2RK1 w kq - 0 15",
+      "moves": [
+        {
+          "san": "Qf4",
+          "uci": "a4f4",
+          "by": "player",
+          "score": -27,
+          "best": "Qf4",
+          "bestScore": -28
+        }
+      ]
+    },
+    {
+      "line": "real-defence/4",
+      "start": "r1b1k2r/pp2bp2/1q2pQnp/3p2p1/3N4/3B4/PPP2PPP/2KR2NR w kq - 4 15",
+      "moves": [
+        {
+          "san": "Qg7",
+          "uci": "f6g7",
+          "by": "player",
+          "score": -84,
+          "best": "Qg7",
+          "bestScore": -45
+        }
+      ]
+    },
+    {
+      "line": "real-defence/5",
+      "start": "bn3bnr/3pkppp/pq6/1p1Q4/2p1P3/P4P2/1PP3PP/R3KBNR w KQ - 0 13",
+      "moves": [
+        {
+          "san": "Qxa8",
+          "uci": "d5a8",
+          "by": "player",
+          "score": 0,
+          "best": "Qxa8",
+          "bestScore": -10
+        }
+      ]
+    }
+  ]
+}

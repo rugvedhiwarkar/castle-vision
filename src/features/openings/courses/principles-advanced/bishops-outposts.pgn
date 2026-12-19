@@ -1,0 +1,38 @@
+[Event "Opening Principles: Advanced, Good and bad bishops, the French bishop"]
+[Annotator "Castle Vision"]
+
+{The rule: put your pawns on the other colour from your bishop. A bishop moves on one colour. If your pawns stand on
+that colour, they block it: a bad bishop. On the other colour they leave it free, and they guard the squares it can't.
+Capablanca taught this in Chess Fundamentals, and Nimzowitsch added the outpost: a square your pawn guards and no enemy
+pawn can ever attack, the perfect home for a knight.} {You play Black in the French Defence. Your pawns on e6 and d5
+stand on light squares, and so does your bishop on c8.} 1. e4 e6 2. d4 d5 3. e5 {[%quiz Which of your bishops is the
+bad one?|*The bishop on c8: your pawns on e6 and d5 block it.|The bishop on f8: it has no squares yet.|Neither: bishops
+are always good.] [%why The bishop on c8. It moves on light squares, the same colour as your centre pawns, so they shut
+it in. Your other bishop runs on dark squares, free of your pawns.]} b6!? {Pawn to b6. Your bishop will come to a6, to trade
+itself for my good bishop. Stockfish prefers pawn to c5 first, by about half a pawn: this plan costs time. But it
+solves the bad bishop for good.} 4. c3 Qd7 {Queen to d7, so that a bishop on a6 is guarded.} 5. Nf3
+Ba6 {[%ask Offer the trade.] Bishop to a6. It offers itself for my good bishop on f1.} 6. Bxa6 Nxa6 {Knight takes back.
+Your problem bishop is gone, and my best one with it.} 7. O-O Nb8 {The knight goes back to c6, its natural square.}
+{Stockfish gives me about three quarters of a pawn here: you spent moves on the trade. But your worst piece has left
+the board.}
+
+[Event "Opening Principles: Advanced, Good and bad bishops, Kasparov's knight"]
+[Site "Moscow"]
+[Date "1985.10.15"]
+[White "Anatoly Karpov"]
+[Black "Garry Kasparov"]
+[Annotator "Castle Vision"]
+
+{Now the outpost. This is game 16 of the 1985 world championship match in Moscow, Karpov against Kasparov. You play
+Black, Kasparov's side. White wins a pawn in the opening, but Kasparov gets a knight on a square no White pawn can ever
+attack. Guess his moves.} 1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nb5 d6 6. c4 Nf6 7. N1c3 a6 8. Na3 d5 9. cxd5
+exd5 10. exd5 Nb4 {Black has given a pawn on purpose, a gambit.} 11. Be2 Bc5 12. O-O O-O 13. Bf3 Bf5 14. Bg5 Re8 15.
+Qd2 b5 16. Rad1 Nd3 {[%guess Find the square for your knight.] [%near h7h6 a8c8 d8d6 a8b8 c5d6 d8b6 h7h5 a8a7] Knight to d3! No White pawn can ever attack it there:
+White's e- and c-pawns are gone. It's an outpost deep in White's camp.} 17. Nab1 h6 18. Bh4 b4 {[%guess White's knights
+are tied up. Find Kasparov's pawn move.] Pawn to b4! It chases the knight on c3, and White's knights end up on the edge
+and on b1.} 19. Na4 Bd6 20. Bg3 Rc8 21. b3 g5 {[%guess Take a square from White's bishop.] [%near d6e5 a6a5 f6h7] Pawn to g5! The bishop on
+g3 is shut in, and the knight on d3 stays the boss.} 22. Bxd6 Qxd6 23. g3 Nd7 24. Bg2 Qf6 25. a3 a5 26. axb4 axb4 27.
+Qa2 Bg6 28. d6 g4 29. Qd2 Kg7 30. f3 Qxd6 31. fxg4 Qd4+ 32. Kh1 Nf6 33. Rf4 Ne4 {[%guess Your queen and knight are
+close to White's king. Find the knight move.] [%near d4e5 e8e4 d4d8 d4a7] Knight to e4! It hits White's queen and eyes f2.} 34. Qxd3 Nf2+ 35. Rxf2
+Bxd3 36. Rfd2 Qe3 37. Rxd3 Rc1 38. Nb2 Qf2 39. Nd2 Rxd1+ 40. Nxd1 Re1+ {Karpov resigned. White's knights had sat on
+b1 and a4 for most of the game, while Black's knight ruled from d3.}

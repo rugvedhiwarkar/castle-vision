@@ -1,0 +1,66 @@
+{
+  "set": "adv-pawn-centres-review",
+  "title": "Pawn centres: review",
+  "exercises": [
+    {
+      "id": "adv-pawn-centres-review-eExjfD6d-9",
+      "moves": "d4 e6 c4 c5 e3 Nc6 Nf3 Nf6 Nc3",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/eExjfD6d"
+      },
+      "note": "Horwitz Defense (A40); played Be7 (-301), best d5 (-14)"
+    },
+    {
+      "id": "adv-pawn-centres-review-urRaBWOC-8",
+      "moves": "e4 e5 c3 Bc5 Nf3 Nc6 d4 exd4",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/urRaBWOC"
+      },
+      "note": "King's Pawn Game: Macleod Attack (C20); played Nxd4 (-40), best cxd4 (112)"
+    },
+    {
+      "id": "adv-pawn-centres-review-cnsPdCyM-9",
+      "moves": "e4 g5 d4 g4 Qxg4 h5 Qd1 Bg7 e5",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cnsPdCyM"
+      },
+      "note": "Borg Defense (B00); played d5 (-251), best d6 (-101)"
+    },
+    {
+      "id": "adv-pawn-centres-review-kzacKuHS-8",
+      "moves": "e4 e5 Nf3 f6 Bc4 Bc5 Nc3 Ne7",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/kzacKuHS"
+      },
+      "note": "King's Pawn Game: Damiano Defense (C40); played O-O (77), best d4 (225)"
+    },
+    {
+      "id": "adv-pawn-centres-review-YSmwYqMW-7",
+      "moves": "e4 e5 f4 Nc6 f5 Nf6 Nc3",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/YSmwYqMW"
+      },
+      "note": "King's Gambit Declined, Queen's Knight Defense (C30); played Bb4 (100), best d5 (233)"
+    },
+    {
+      "id": "adv-pawn-centres-review-zmkt6fQA-7",
+      "moves": "d4 d5 c4 dxc4 Nc3 c6 a4",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/zmkt6fQA"
+      },
+      "note": "Slav Defense #3 (D10); played a6 (-80), best e5 (24)"
+    }
+  ]
+}

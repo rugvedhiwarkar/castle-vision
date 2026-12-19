@@ -1,0 +1,52 @@
+[Event "Opening Principles: A tour of the openings, the open games"]
+[Annotator "Castle Vision"]
+
+{To finish, a tour of the openings you'll meet. You don't need to learn their moves. Just recognise them, and see how
+each follows the rules you now know. I'll play both sides.} {First, the open games: both sides push the king's pawn
+two squares.} 1. e4 e5 {Both sides take the centre at once.} 2. Nf3 Nc6 {Knights out, towards the centre.} 3. Bc4
+{This is the Italian Game, our friend from this course. Bishop to b5 instead would be the Spanish Game, the Ruy Lopez.
+Both develop and aim at the centre, and the king castles soon.}
+
+[Event "Opening Principles: A tour of the openings, the Sicilian"]
+[Annotator "Castle Vision"]
+
+{The Sicilian Defence: Black answers with the c-pawn. It's the most popular reply to 1.e4 among strong players.} 1. e4
+c5 {Pawn to c5 fights for d4 from the side. Black gives White the centre for now, and plans to swap the c-pawn for
+White's d-pawn.} 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 {Black has a centre pawn more, and attacks e4. Both sides develop
+fast. Sharp games follow.}
+
+[Event "Opening Principles: A tour of the openings, the French"]
+[Annotator "Castle Vision"]
+
+{Two solid defences. In the French, Black plays pawn to e6, then d5.} 1. e4 e6 2. d4 d5 {Black strikes at the centre
+on move two, with the e6 pawn guarding d5. The French is solid, but the bishop on c8 can be stuck behind the pawns.}
+
+[Event "Opening Principles: A tour of the openings, the Caro-Kann"]
+[Annotator "Castle Vision"]
+
+{The Caro-Kann is the French's cousin: pawn to c6, then d5.} 1. e4 c6 2. d4 d5 {The c6 pawn guards d5, and the bishop
+on c8 stays free to come out.}
+
+[Event "Opening Principles: A tour of the openings, the Queen's Gambit"]
+[Annotator "Castle Vision"]
+
+{Now the queen's pawn. The Queen's Gambit, which you met in the centre chapter.} 1. d4 d5 2. c4 {White offers the c-pawn to
+draw Black's d-pawn away from the centre.} e6 {Black declines with pawn to e6, guarding d5. The game is slower and
+more about pawn structure.}
+
+[Event "Opening Principles: A tour of the openings, the Indian defences"]
+[Annotator "Castle Vision"]
+
+{The Indian defences start with a knight.} 1. d4 Nf6 {Knight to f6 controls e4 and d5 without a pawn.} 2. c4 g6 {Pawn
+to g6 makes room for the bishop on g7. That's a fianchetto: a bishop on the long diagonal, aiming at the centre from
+afar. This is the King's Indian. It bends the rule about pawns in the centre: Black controls the centre with pieces
+first, and strikes with pawns later.}
+
+[Event "Opening Principles: A tour of the openings, the flank openings"]
+[Annotator "Castle Vision"]
+
+{Last, the flank openings, which start away from the centre.} 1. c4 {The English Opening: pawn to c4 controls d5 from
+the side.} e5 2. Nc3 Nf6 3. g3 {White plans a fianchetto, bishop to g2, aiming at the centre from the corner.} {So
+every opening, even the quiet ones, is about the centre, development and the king. Now you know why the moves are
+played. When you want to learn one opening deeply, try the Vienna Game course. It follows all the rules from this
+one. Well done for finishing Opening Principles.}

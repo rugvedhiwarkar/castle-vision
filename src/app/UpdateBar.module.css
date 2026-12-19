@@ -1,0 +1,25 @@
+.bar {
+  composes: glass from global;
+  position: fixed;
+  /* Above a page's action bar, when one is shown (AppLayout's --action-bar-block). */
+  inset-block-end: calc(var(--space-4) + var(--action-bar-block, 0px));
+  inset-inline: 50% auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 560px) {
+  .bar {
+    inset-inline: var(--space-3);
+    transform: none;
+  }
+}

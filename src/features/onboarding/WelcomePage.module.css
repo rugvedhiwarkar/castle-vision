@@ -1,0 +1,224 @@
+.page {
+  display: grid;
+  place-items: start center;
+  min-height: 100dvh;
+  padding: var(--space-6) var(--space-4);
+}
+
+.loading {
+  color: var(--color-text-muted);
+}
+
+.card {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  inline-size: min(100%, 680px);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mark {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.progressText {
+  flex: none;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.progressBar {
+  flex: 1;
+  block-size: 6px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  overflow: hidden;
+  appearance: none;
+}
+
+.progressBar::-webkit-progress-bar {
+  background: var(--color-surface-raised);
+}
+
+.progressBar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.progressBar::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.coach {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.portrait {
+  flex: none;
+  inline-size: 64px;
+  block-size: 64px;
+}
+
+.bubble {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+.coachName {
+  margin: 0 0 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.coachText {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.voice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.body:empty {
+  display: none;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.nameRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.input {
+  max-inline-size: 320px;
+  padding: 8px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.suggestionTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.footer:empty {
+  display: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+@media (width < 520px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .portrait {
+    inline-size: 48px;
+    block-size: 48px;
+  }
+
+  .voice {
+    flex-direction: row;
+  }
+
+  .coach {
+    flex-wrap: wrap;
+  }
+}

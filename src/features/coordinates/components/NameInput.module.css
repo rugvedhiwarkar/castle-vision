@@ -1,0 +1,32 @@
+.input {
+  width: 100%;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: 700 1.5rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.input:disabled {
+  opacity: 0.5;
+}
+
+/* On touch screens a pop-up keyboard would cover the board, so the buttons are used instead. */
+@media (pointer: coarse) {
+  .input {
+    display: none;
+  }
+}

@@ -1,0 +1,36 @@
+[Event "Endgame Fundamentals: Rook ending rules, behind the passed pawn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r7/6k1/6p1/P7/8/6P1/6K1/R7 w - - 0 1"]
+
+{Rook endings are the most common endings of all, and three rules will carry you through most of them. Rooks belong
+behind passed pawns. An active rook is worth more than a passive one. And a rook on the seventh rank is a monster.}
+{[%cal Ba1a5] Here your rook stands behind your passed a-pawn, and mine stands in front of it. Your rook pushes the pawn
+forward and guards it from behind. Mine can only wait in front of it, doing nothing else.} 1. a6 {[%cal Ba1a6] Push the
+pawn. It's guarded from behind: if my rook takes it, yours takes back.} Rxa6 {My stubbornest try is to give my rook for
+your pawn at once. If I wait, your pawn goes to a7, my rook is stuck on a8 for good, and your king walks over to win.}
+2. Rxa6 {Rook takes a6. You're a whole rook up: an easy win. That's the power of a rook behind a passed pawn.}
+
+[Event "Endgame Fundamentals: Rook ending rules, the passive rook"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "R7/6k1/6p1/P7/8/6P1/r7/6K1 w - - 0 1"]
+
+{Same pawns, but the rooks have swapped places. Now your rook is in front of your pawn, and mine is behind it. Watch how
+little your rook can do.} 1. a6 {Push the pawn, and see what happens.} Ra3 {My rook keeps an eye on your pawn from
+behind, and waits.} 2. a7 {The pawn reaches a7. Your rook is stuck on a8, in front of it.} Kh7 {I keep my king on g7 or
+h7. If I went to f7, your rook would go to h8: if I then took the pawn, rook to h7, check, would win my rook.}
+3. Rb8 {Your rook steps aside to free the pawn's path.} Rxa7 {And I simply take the pawn. A draw. Your rook in front of
+the pawn was passive; mine behind it was active.}
+
+[Event "Endgame Fundamentals: Rook ending rules, the seventh rank"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1"]
+
+{Equal pawns, and your rook has the open file. A rook on the seventh rank attacks pawns from the side, where they can't
+protect each other, and it keeps my king shut in on the back rank.} 1. Rd7 {[%cal Bd7b7,Bd7f7] [%ask Take the open file
+to the seventh rank.] Rook to d7. It attacks my pawn on b7, and my king can't come out to help.} Rb8 {I have to guard
+the pawn with my rook. Now my rook is passive, tied to b7. If I'd pushed a pawn instead, say b5 or a5, you'd take one
+of them, and you'd be a pawn up.} 2. Kf1 {Bring your king. Your rook is active, mine is tied down: you have the easier
+game.}

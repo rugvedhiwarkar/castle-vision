@@ -1,0 +1,90 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.portrait {
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.empty {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.remarks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-block-size: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.remark {
+  line-height: 1.5;
+}
+
+.remarkButton {
+  inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.remarkButton:hover,
+.remarkButton:focus-visible {
+  background: var(--color-surface-raised);
+}
+
+.later {
+  opacity: 0.5;
+}
+
+.ending {
+  padding: var(--space-1) var(--space-2);
+  font-weight: 600;
+}
+
+.fill {
+  flex: 1 1 0;
+  min-height: 120px;
+}
+
+.fill .remarks {
+  flex: 1;
+  min-height: 0;
+  max-block-size: none;
+}

@@ -1,0 +1,406 @@
+{
+  "set": "plans-test",
+  "title": "Plans: test positions",
+  "exercises": [
+    {
+      "id": "plans-test-eH1vhttB-27",
+      "fen": "rn2kb1r/pppb3p/4p3/7P/2BP4/2P1P3/P1PK1nP1/R1BQ3R b kq - 1 14",
+      "lastMove": "d3d2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "e6e5",
+        "reply": "d1f3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/eH1vhttB"
+      },
+      "note": "best Nxd1 (387), second -407; played e5 (-692); players 939/977"
+    },
+    {
+      "id": "plans-test-f9uG8k5Y-70",
+      "fen": "8/pp3kq1/2p1b3/3rR3/4Q3/8/PPP2KP1/8 w - - 9 36",
+      "lastMove": "d1d5",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "e4f3",
+        "reply": "g7f6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/f9uG8k5Y"
+      },
+      "note": "best Rxe6 (138), second -517; played Qf3+ (-496); players 1389/1385"
+    },
+    {
+      "id": "plans-test-2xu4GjL4-35",
+      "fen": "r3kb2/2p2p1p/p3p2p/8/2Bp4/3P1q2/PP3PQP/R6K b q - 1 18",
+      "lastMove": "g1g2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "f3f5",
+        "reply": "g2a8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2xu4GjL4"
+      },
+      "note": "best Qxg2+ (125), second -526; played Qf5 (-567); players 1268/1192"
+    },
+    {
+      "id": "plans-test-czhdBLyN-23",
+      "fen": "r1bqk2r/2p1bppp/p1n1p3/1p2P3/1P6/2nB1N2/P1QN1PPP/R1B2RK1 b kq - 0 12",
+      "lastMove": "d4e5",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "e7b4",
+        "reply": "c1b2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/czhdBLyN"
+      },
+      "note": "best Nxb4 (330), second -247; played Bxb4 (-350); players 1368/1326"
+    },
+    {
+      "id": "plans-test-2aTlOkBt-27",
+      "fen": "r2q1rk1/2pbnpbp/p3p1p1/1p1pN3/1P1P1P2/P1nBPN2/1B4PP/R2Q1RK1 b - - 1 14",
+      "lastMove": "c1b2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "c3e4",
+        "reply": "d1c2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2aTlOkBt"
+      },
+      "note": "best Nxd1 (631), second 110; played Ne4 (77); players 1336/1174"
+    },
+    {
+      "id": "plans-test-1p6jXAcn-25",
+      "fen": "rn3rk1/ppp3pp/2q2n2/3p4/3Pp3/PPb1P2P/2PBN1P1/1R1QK2R b K - 3 13",
+      "lastMove": "g1e2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "f6h5",
+        "reply": "d2c3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1p6jXAcn"
+      },
+      "note": "best Bxd2+ (603), second 116; played Nh5 (106); players 1126/1080"
+    },
+    {
+      "id": "plans-test-87ID8b03-31",
+      "fen": "r3r1k1/p1p2ppp/2n1q3/1p1p4/3P4/2P2Q2/PP2NPPP/R4RK1 b - - 1 16",
+      "lastMove": "e1g1",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "b5b4",
+        "reply": "e2f4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/87ID8b03"
+      },
+      "note": "best Qxe2 (448), second -12; played b4 (-78); players 1275/1184"
+    },
+    {
+      "id": "plans-test-fR4Llxvp-37",
+      "fen": "r4r2/pp5p/2kp2p1/1Np5/2BpP1nb/3P2P1/PP2KP1P/R6R b - - 3 19",
+      "lastMove": "e1e2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "g4f2",
+        "reply": "h1f1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fR4Llxvp"
+      },
+      "note": "best Rxf2+ (581), second 193; played Nxf2 (-158); players 1114/1145"
+    },
+    {
+      "id": "plans-test-FpWtTHwZ-33",
+      "fen": "3qkb1r/3b1pp1/rNnp1n1p/p3p3/4P3/1BPPB1Q1/5PPP/RN3RK1 b k - 0 17",
+      "lastMove": "b2c3",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "c6b8",
+        "reply": "b6d7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FpWtTHwZ"
+      },
+      "note": "best Rxb6 (144), second -229; played Nb8 (-305); players 1238/1317"
+    },
+    {
+      "id": "plans-test-1mlq2leu-22",
+      "fen": "rn1q1b1r/p3k3/b1pp1p1p/1p2p1pQ/4P2P/2NP4/PPP2PP1/R1B1NRK1 w - - 2 12",
+      "lastMove": "e8e7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "h5d1",
+        "reply": "a6c8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1mlq2leu"
+      },
+      "note": "best hxg5 (472), second 100; played Qd1 (87); players 1274/1336"
+    },
+    {
+      "id": "plans-test-3J2HNxj1-48",
+      "fen": "r5k1/p1p2pp1/p4n1p/2bR4/5r2/PK3B2/1P5P/RNB5 w - - 0 25",
+      "lastMove": "b7a6",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "b3a2",
+        "reply": "c5e3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3J2HNxj1"
+      },
+      "note": "best Bxf4 (573), second 238; played Ka2 (161); players 1302/1295"
+    },
+    {
+      "id": "plans-test-7uHZ8fny-33",
+      "fen": "r1b1k2r/1p3ppp/p3p3/3Pn3/4Q3/2qB4/P4PPP/2R2RK1 b kq - 1 17",
+      "lastMove": "a1c1",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "c3b2",
+        "reply": "d3c2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7uHZ8fny"
+      },
+      "note": "best Qxd3 (522), second 188; played Qb2 (244); players 1381/1395"
+    },
+    {
+      "id": "plans-test-BSg9Eoez-70",
+      "fen": "r7/bppk1p2/p3p3/P2pP3/1P1P1QRr/2q4p/5P1K/6R1 w - - 0 36",
+      "lastMove": "c2c3",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "g4h4",
+        "reply": "a8f8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BSg9Eoez"
+      },
+      "note": "best Qxf7+ (542), second 218; played Rxh4 (217); players 1172/1206"
+    },
+    {
+      "id": "plans-test-7geYPqSQ-56",
+      "fen": "r4r2/p2q2pk/Rb3p1N/1Pp1p2P/2PpPnQ1/8/1B3PP1/5RK1 w - - 1 29",
+      "lastMove": "g8h7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "b2c1",
+        "reply": "d7g4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7geYPqSQ"
+      },
+      "note": "best Qxd7 (492), second 191; played Bc1 (-240); players 1345/1322"
+    },
+    {
+      "id": "plans-test-aXqLgNby-29",
+      "fen": "2kr3r/1pp1qp1p/p1n2n1b/3pNbP1/1P1Pp1P1/N1P4P/P7/1RBQKB1R b K - 0 15",
+      "lastMove": "f4g5",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "h6g5",
+        "reply": "c1g5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aXqLgNby"
+      },
+      "note": "best Nxe5 (193), second -105; played Bxg5 (-174); players 987/1184"
+    },
+    {
+      "id": "plans-test-3MetS2dG-59",
+      "fen": "7k/1p2B1p1/3pN2p/4p3/P1B2r2/2KP1b1q/1P5P/Q7 b - - 4 30",
+      "lastMove": "c7e6",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "f4f5",
+        "reply": "a1g1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3MetS2dG"
+      },
+      "note": "best Rxc4+ (316), second 28; played Rf5 (-262); players 1022/1258"
+    },
+    {
+      "id": "plans-test-6kOOmt02-30",
+      "fen": "r3k1r1/pp2npQp/2n5/qN6/1p2P3/8/P4PPP/R1B1K1NR w KQq - 1 16",
+      "lastMove": "h8g8",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "g7f6",
+        "reply": "a5b5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6kOOmt02"
+      },
+      "note": "best Nd6+ (185), second -96; played Qf6 (-207); players 929/1136"
+    },
+    {
+      "id": "plans-test-7cnqptGr-35",
+      "fen": "3r2k1/1Bp2ppp/p3p3/2b1P3/2b2B2/1PP1p1P1/P3P2P/5RK1 b - - 0 18",
+      "lastMove": "b2b3",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "c4d3",
+        "reply": "f1d1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7cnqptGr"
+      },
+      "note": "best Bxe2 (310), second 36; played Bd3 (-321); players 1160/1257"
+    },
+    {
+      "id": "plans-test-2HYdVGsn-43",
+      "fen": "2rqk2r/p4pbp/1p1pb2n/1PpNn3/P1P1P3/8/1B4PP/R2QKBNR b KQk - 0 22",
+      "lastMove": "a3a4",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "h8g8",
+        "reply": "g2g3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2HYdVGsn"
+      },
+      "note": "best Qh4+ (487), second 240; played Rg8 (172); players 1160/1381"
+    },
+    {
+      "id": "plans-test-c8Y60JtK-55",
+      "fen": "1r1qrk2/5pbQ/3p3p/2pN2p1/6P1/2P2P1P/P4K2/R5NR b - - 2 28",
+      "lastMove": "d3h7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "d8a5",
+        "reply": "h7c2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/c8Y60JtK"
+      },
+      "note": "best Rb2+ (298), second 56; played Qa5 (-171); players 1271/1357"
+    },
+    {
+      "id": "plans-test-BUdmoQ07-41",
+      "fen": "r3k2r/2pb3p/1p2p1p1/5p2/1P1N4/3nRP1P/P5P1/RN4K1 b kq - 2 21",
+      "lastMove": "e1e3",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "d3f4",
+        "reply": "b1c3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BUdmoQ07"
+      },
+      "note": "best Nxb4 (372), second 135; played Nf4 (137); players 1352/1350"
+    },
+    {
+      "id": "plans-test-CQf7YCV4-54",
+      "fen": "1k5r/pp2q2p/2p3p1/2P5/1P2pp2/P1P3P1/3Q1P1P/3R2K1 w - - 2 28",
+      "lastMove": "e5e7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "d2d6",
+        "reply": "e7d6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/CQf7YCV4"
+      },
+      "note": "best Qxf4+ (261), second 24; played Qd6+ (38); players 1257/1207"
+    },
+    {
+      "id": "plans-test-EB8LwdfY-62",
+      "fen": "8/5k2/4p1rp/2b3pQ/2P2p2/7P/1qP2PPB/5RK1 w - - 3 32",
+      "lastMove": "b7b2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "h5e2",
+        "reply": "e6e5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/EB8LwdfY"
+      },
+      "note": "best Bxf4 (282), second 45; played Qe2 (46); players 1314/1259"
+    },
+    {
+      "id": "plans-test-1i9KFIEC-22",
+      "fen": "r2q1rk1/1bpn1p1p/p5p1/2bPp3/Q3N3/8/PPPP1PPP/R1B1K1NR w KQ - 2 12",
+      "lastMove": "e8g8",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "d2d3",
+        "reply": "c5e7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1i9KFIEC"
+      },
+      "note": "best Qxd7 (273), second 56; played d3 (39); players 1330/1328"
+    },
+    {
+      "id": "plans-test-ARtqNZbs-40",
+      "fen": "2kr1bnr/pq4p1/Qp5p/n1p4P/5BP1/2NN4/PPP2P2/2K1R2R w - - 3 21",
+      "lastMove": "d7b7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "a6b5",
+        "reply": "a7a6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ARtqNZbs"
+      },
+      "note": "best Qxb7+ (436), second 251; played Qb5 (230); players 1222/1166"
+    }
+  ]
+}

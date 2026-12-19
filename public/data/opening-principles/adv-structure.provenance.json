@@ -1,0 +1,92 @@
+{
+  "set": "adv-structure",
+  "title": "The structure tells you the plan",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-structure-VkmXkopc-10",
+      "source": "https://lichess.org/VkmXkopc",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn1qkbnr/ppp2p1p/3pb3/6p1/2BPPp2/5N2/PPP3PP/RNBQK2R w KQkq - 2 6"
+    },
+    {
+      "id": "adv-structure-h6kxuz8R-11",
+      "source": "https://lichess.org/h6kxuz8R",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1b1kb1r/ppppqppp/2n2n2/8/4P3/2NB4/PPP2PPP/R1BQK1NR b KQkq - 6 6"
+    },
+    {
+      "id": "adv-structure-FKniUI0s-10",
+      "source": "https://lichess.org/FKniUI0s",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6"
+    },
+    {
+      "id": "adv-structure-nK8DbWJb-13",
+      "source": "https://lichess.org/nK8DbWJb",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbq1rk1/pppp1ppp/8/4N3/2B1n3/P1P5/2PP1PPP/R1BQK2R b KQ - 0 7"
+    },
+    {
+      "id": "adv-structure-ldIu7d99-11",
+      "source": "https://lichess.org/ldIu7d99",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/pp1p1ppp/2p5/3nP3/2B2p2/5N2/PPPP2PP/RNBQ1RK1 b kq - 1 6"
+    },
+    {
+      "id": "adv-structure-yntPC1MA-10",
+      "source": "https://lichess.org/yntPC1MA",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqk1nr/1pp2ppp/2p5/p1b1p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6"
+    },
+    {
+      "id": "adv-structure-Oynfa2o4-12",
+      "source": "https://lichess.org/Oynfa2o4",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkb1r/pp3ppp/2n2n2/2pp4/4P3/3Q1N2/PPP2PPP/RNB1KB1R w KQkq - 0 7"
+    },
+    {
+      "id": "adv-structure-asp3Q03t-13",
+      "source": "https://lichess.org/asp3Q03t",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnb1kb1r/pp1pqppp/5n2/2p2Q2/2B1P3/2p5/PP2NPPP/RNB1K2R b KQkq - 5 7"
+    },
+    {
+      "id": "adv-structure-YrdEAhrQ-11",
+      "source": "https://lichess.org/YrdEAhrQ",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqkb1r/pp2pppp/5n2/8/4B3/8/PP1PQPPP/RNB1K1NR b KQkq - 2 6"
+    },
+    {
+      "id": "adv-structure-XvFbhbQq-12",
+      "source": "https://lichess.org/XvFbhbQq",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rnbqk2r/1p1p1ppp/p4n2/2b1p3/8/3BPN2/PPP2PPP/RNBQK2R w KQkq - 0 7"
+    }
+  ]
+}

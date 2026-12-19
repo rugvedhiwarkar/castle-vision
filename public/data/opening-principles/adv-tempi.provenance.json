@@ -1,0 +1,92 @@
+{
+  "set": "adv-tempi",
+  "title": "Counting tempi",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-tempi-6I0RIVWu-8",
+      "source": "https://lichess.org/6I0RIVWu",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rn1qkbnr/ppp2ppp/4b3/4N3/2B1p3/8/PPPP1PPP/RNBQK2R w KQkq - 2 5"
+    },
+    {
+      "id": "adv-tempi-KgJoFmAY-5",
+      "source": "https://lichess.org/KgJoFmAY",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnbqk1nr/pppp1ppp/8/4B3/1b6/8/P1PPPPPP/RN1QKBNR b KQkq - 0 3"
+    },
+    {
+      "id": "adv-tempi-1c0EJ867-7",
+      "source": "https://lichess.org/1c0EJ867",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4"
+    },
+    {
+      "id": "adv-tempi-SS8T8N9a-6",
+      "source": "https://lichess.org/SS8T8N9a",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnbqkbnr/p3pppp/8/1ppp4/8/1P2P3/PBPP1PPP/RN1QKBNR w KQkq - 0 4"
+    },
+    {
+      "id": "adv-tempi-InXzSjcM-6",
+      "source": "https://lichess.org/InXzSjcM",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnbqk1nr/ppp2ppp/3p4/2b1p3/8/2N1PN2/PPPP1PPP/R1BQKB1R w KQkq - 0 4"
+    },
+    {
+      "id": "adv-tempi-cHQ9lwgK-8",
+      "source": "https://lichess.org/cHQ9lwgK",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/5q2/2b5/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq - 0 5"
+    },
+    {
+      "id": "adv-tempi-d43Xcxwe-5",
+      "source": "https://lichess.org/d43Xcxwe",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+    },
+    {
+      "id": "adv-tempi-EdqdbsA5-5",
+      "source": "https://lichess.org/EdqdbsA5",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnbqkbnr/ppp2ppp/8/3Pp3/5P2/8/PPPP2PP/RNBQKBNR b KQkq - 0 3"
+    },
+    {
+      "id": "adv-tempi-Haw1IX92-6",
+      "source": "https://lichess.org/Haw1IX92",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnbqkbnr/ppp1ppp1/3p4/8/4P2p/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4"
+    },
+    {
+      "id": "adv-tempi-8a0oz5Se-8",
+      "source": "https://lichess.org/8a0oz5Se",
+      "principles": [
+        "count-tempi"
+      ],
+      "position": "rnbqkb1r/pp2pppp/2p2n2/8/3PP3/8/PPP3PP/RNBQKBNR w KQkq - 1 5"
+    }
+  ]
+}

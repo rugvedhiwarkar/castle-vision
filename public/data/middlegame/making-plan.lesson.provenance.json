@@ -1,0 +1,110 @@
+{
+  "chapter": "making-plan",
+  "title": "Making a plan",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/xzu50ZcR"
+      },
+      {
+        "source": "https://lichess.org/jXHHrmp8"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "making-plan/1",
+      "start": "1r2k1nr/2p2pp1/p1Pp1q1p/8/1b6/3P1N2/P4PPP/R1BQ1RK1 w k - 1 16",
+      "moves": [
+        {
+          "san": "Rb1",
+          "uci": "a1b1",
+          "by": "player",
+          "score": 536,
+          "best": "Rb1",
+          "bestScore": 542
+        },
+        {
+          "san": "Ne7",
+          "uci": "g8e7",
+          "by": "coach",
+          "score": -530,
+          "best": "Ne7",
+          "bestScore": -520
+        },
+        {
+          "san": "a3",
+          "uci": "a2a3",
+          "by": "player",
+          "score": 536,
+          "best": "a3",
+          "bestScore": 527
+        },
+        {
+          "san": "a5",
+          "uci": "a6a5",
+          "by": "coach",
+          "score": -534,
+          "best": "O-O",
+          "bestScore": -527
+        },
+        {
+          "san": "axb4",
+          "uci": "a3b4",
+          "by": "player",
+          "score": 543,
+          "best": "axb4",
+          "bestScore": 547
+        }
+      ]
+    },
+    {
+      "line": "making-plan/2",
+      "start": "1rbr2k1/p4pbp/6p1/2NBn3/4Q3/2P1B1P1/Pq3P1P/R4RK1 w - - 5 20",
+      "moves": [
+        {
+          "san": "Rab1",
+          "uci": "a1b1",
+          "by": "player",
+          "score": 465,
+          "best": "Rab1",
+          "bestScore": 411
+        },
+        {
+          "san": "Qxb1",
+          "uci": "b2b1",
+          "by": "coach",
+          "score": -464,
+          "best": "Qxb1",
+          "bestScore": -445
+        },
+        {
+          "san": "Bxf7+",
+          "uci": "d5f7",
+          "by": "player",
+          "score": 471,
+          "best": "Bxf7+",
+          "bestScore": 466
+        },
+        {
+          "san": "Kxf7",
+          "uci": "g8f7",
+          "by": "coach",
+          "score": -479,
+          "best": "Nxf7",
+          "bestScore": -467
+        },
+        {
+          "san": "Rxb1",
+          "uci": "f1b1",
+          "by": "player",
+          "score": 499,
+          "best": "Rxb1",
+          "bestScore": 499
+        }
+      ]
+    }
+  ]
+}

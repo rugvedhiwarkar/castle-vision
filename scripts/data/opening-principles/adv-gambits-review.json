@@ -1,0 +1,66 @@
+{
+  "set": "adv-gambits-review",
+  "title": "Gambits: review",
+  "exercises": [
+    {
+      "id": "adv-gambits-review-CerH7q8S-7",
+      "moves": "e4 e5 f4 exf4 Bc4 f6 d4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/CerH7q8S"
+      },
+      "note": "King's Gambit Accepted, Bishop's Gambit (C33); played g5 (-9995), best d5 (-148)"
+    },
+    {
+      "id": "adv-gambits-review-7L34Q4TS-7",
+      "moves": "d4 d5 c4 dxc4 Nc3 Nc6 Nf3",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7L34Q4TS"
+      },
+      "note": "Queen's Gambit Refused: Chigorin Defense, Janowski Variation (D07); played Bg4 (-233), best Nf6 (-61)"
+    },
+    {
+      "id": "adv-gambits-review-yk7joIPE-6",
+      "moves": "e4 e5 Nf3 Bc5 Bc4 Nf6",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/yk7joIPE"
+      },
+      "note": "King's Pawn Game: Busch-Gass Gambit (C40); played O-O (17), best Nxe5 (156)"
+    },
+    {
+      "id": "adv-gambits-review-qkOwTaWa-6",
+      "moves": "e4 e5 f4 Qh4+ g3 Qf6",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qkOwTaWa"
+      },
+      "note": "King's Gambit Declined: Keene's Defense #2 (C30); played d4 (20), best fxe5 (133)"
+    },
+    {
+      "id": "adv-gambits-review-4pLW4PnA-7",
+      "moves": "e4 c5 d4 cxd4 c3 dxc3 Bc4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4pLW4PnA"
+      },
+      "note": "Sicilian Defense: Smith-Morra Gambit (B21); played g6 (-19), best cxb2 (93)"
+    },
+    {
+      "id": "adv-gambits-review-QfcuEXiB-6",
+      "moves": "d4 d5 c4 Nf6 Nf3 Bg4",
+      "principles": ["gambit-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/QfcuEXiB"
+      },
+      "note": "Queen's Gambit Refused: Marshall Defense (D06); played Bg5 (24), best cxd5 (132)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[Event "Middlegame: Skewers: along the back rank"]
+[Site "https://lichess.org/training/OLKEL"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1br2k1/pp4p1/2n1pq2/2P2p1Q/5P2/2PB4/PP3PP1/2KR3R b - - 2 17"]
+
+{A skewer is a pin turned around. The big piece stands in front, it must move, and the piece behind it falls. The rule
+is the same one: two pieces on one line, so look for an attack along it. You're White.} 17... Ne7 {My knight heads for
+d5. But look at my back rank: king on g8, rook on d8.} 18. Qh8+ {[%ask Your queen and your h-rook aim down the h-file.
+Check my king so that the rook behind it hangs.] [%cal Gh8g8,Gh8d8] Queen to h8, check. Your rook on h1 guards her, so
+my king can't take.} Kf7 {My king has to move.} 19. Qxd8 {[%ask Now the line is open.] Queen takes d8. A whole rook.}
+
+[Event "Middlegame: Skewers: king, then rook"]
+[Site "https://lichess.org/training/ano0M"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4k2r/bp4p1/p4q1p/1r2p3/2Q5/3P1N2/5PPP/R4RK1 b k - 1 23"]
+
+{Same idea, with more on the board. My king is still in the middle. My rook is on h8.} 23... Qf7 {I offer to trade
+queens.} 24. Qc8+ {[%ask Don't trade. Look along my back rank.] [%cal Gc8e8,Gc8h8] Queen to c8, check.} Ke7 {I step
+forward.} 25. Qxh8 {[%ask Take.] Queen takes h8.}
+
+[Event "Middlegame: Skewers: the rook does it too"]
+[Site "https://lichess.org/training/FP2A0"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rn3k1r/p4pp1/1p2p2p/1Bp1Nb2/1B1Pn3/P3P2P/5PP1/2R1K2R b K - 1 17"]
+
+{One more, this time with a rook. Watch what my pawn takes, and what that opens.} 17... cxb4 {My pawn takes your bishop.
+But the c-file is now open.} 18. Rc8+ {[%ask Your rook has a new road.] [%cal Gc8f8,Gc8h8] Rook to c8, check. My knight
+on b8 stops my other rook from taking.} Ke7 {I move my king.} 19. Rxh8 {[%ask Take.] Rook takes h8. Whenever a line
+opens, look at what stands on it.}

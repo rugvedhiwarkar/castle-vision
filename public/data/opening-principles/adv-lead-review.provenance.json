@@ -1,0 +1,60 @@
+{
+  "set": "adv-lead-review",
+  "title": "A lead in development: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-lead-review-biTcRnb8-9",
+      "source": "https://lichess.org/biTcRnb8",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "rnbqkbnr/ppp2ppp/3pP3/8/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 5"
+    },
+    {
+      "id": "adv-lead-review-B9jWS0QN-9",
+      "source": "https://lichess.org/B9jWS0QN",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "rnbqk1nr/ppp1b1pp/3pp3/5p2/3PPB2/2N5/PPPQ1PPP/R3KBNR b KQkq - 0 5"
+    },
+    {
+      "id": "adv-lead-review-LRUCPoLT-9",
+      "source": "https://lichess.org/LRUCPoLT",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "r2qkb1r/pppbpppp/2n2n2/3p4/5P2/2PPP2P/PP4P1/RNBQKBNR b KQkq - 0 5"
+    },
+    {
+      "id": "adv-lead-review-2QjJ8Xxl-9",
+      "source": "https://lichess.org/2QjJ8Xxl",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "rnb1k2r/pppp1ppp/5q1n/2b1p3/2BPP3/5N2/PPP2PPP/RNBQ1RK1 b kq - 0 5"
+    },
+    {
+      "id": "adv-lead-review-XqJShjHA-8",
+      "source": "https://lichess.org/XqJShjHA",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "r1bqkbnr/1ppp1pp1/p1n4p/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5"
+    },
+    {
+      "id": "adv-lead-review-QSCeRdSO-8",
+      "source": "https://lichess.org/QSCeRdSO",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "rnbqkbnr/1pp2ppp/p3p3/8/3PpB2/2N5/PPP2PPP/R2QKBNR w KQkq - 0 5"
+    }
+  ]
+}

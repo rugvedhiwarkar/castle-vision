@@ -1,0 +1,60 @@
+{
+  "set": "adv-structure-review",
+  "title": "The structure tells you the plan: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-structure-review-b4ABtIOB-15",
+      "source": "https://lichess.org/b4ABtIOB",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkb1r/pp3ppp/3p1n2/2p5/2B1P3/1Q6/PPP2PPP/RNB1K2R b KQkq - 1 8"
+    },
+    {
+      "id": "adv-structure-review-3n0ge6l9-15",
+      "source": "https://lichess.org/3n0ge6l9",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1b1k1nr/pppp1ppp/5q2/1P6/3p4/5N2/P1PPBPPP/RN1QK2R b KQkq - 3 8"
+    },
+    {
+      "id": "adv-structure-review-lRhIb5NU-14",
+      "source": "https://lichess.org/lRhIb5NU",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r3kbnr/ppp2ppp/3p1q2/4p3/2BnP3/1Q5P/PPP2PP1/RNB1K2R w KQkq - 0 8"
+    },
+    {
+      "id": "adv-structure-review-Zl3PxBp8-13",
+      "source": "https://lichess.org/Zl3PxBp8",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqk1nr/ppp1bppp/8/3pn3/6P1/2P2P2/PP2PB1P/RN1QKBNR b KQkq - 0 7"
+    },
+    {
+      "id": "adv-structure-review-Sno5vx8N-16",
+      "source": "https://lichess.org/Sno5vx8N",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn1qk2r/p1pp1ppp/1p3n2/3p4/4b3/2BB1N2/PPP2PPP/R2QK2R w KQkq - 0 9"
+    },
+    {
+      "id": "adv-structure-review-2yS26xS9-16",
+      "source": "https://lichess.org/2yS26xS9",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn2k2r/ppp2ppp/3b4/q3p3/2P3b1/5N2/PP1PBPPP/R1BQ1RK1 w kq - 1 9"
+    }
+  ]
+}

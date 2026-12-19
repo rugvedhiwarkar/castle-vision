@@ -1,0 +1,92 @@
+{
+  "set": "castle",
+  "title": "Castle",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "castle-GH8AjdaV-7",
+      "source": "https://lichess.org/GH8AjdaV",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnbqk2r/ppppbppp/5n2/4Q3/4P3/2P5/PP1P1PPP/RNB1KBNR b KQkq - 0 4"
+    },
+    {
+      "id": "castle-Sv3s8u6J-6",
+      "source": "https://lichess.org/Sv3s8u6J",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnb1k1nr/ppppqppp/3b4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+    },
+    {
+      "id": "castle-JgnvrXDI-6",
+      "source": "https://lichess.org/JgnvrXDI",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnb1kbnr/pppp1pp1/5q1p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4"
+    },
+    {
+      "id": "castle-2xnZG8Q0-7",
+      "source": "https://lichess.org/2xnZG8Q0",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnbqk2r/pppp1ppp/5n2/2b1p3/4P3/2NB1N2/PPPP1PPP/R1BQK2R b KQkq - 5 4"
+    },
+    {
+      "id": "castle-eSOdCT3s-7",
+      "source": "https://lichess.org/eSOdCT3s",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnbqk2r/pppp1ppp/5n2/2b1N3/4P3/2N5/PPPP1PPP/R1BQKB1R b KQkq - 0 4"
+    },
+    {
+      "id": "castle-4kXEd6Gt-8",
+      "source": "https://lichess.org/4kXEd6Gt",
+      "principles": [
+        "castle"
+      ],
+      "position": "r1bqkbnr/pppp2pp/2n5/5p2/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5"
+    },
+    {
+      "id": "castle-P7sCWTzp-8",
+      "source": "https://lichess.org/P7sCWTzp",
+      "principles": [
+        "castle"
+      ],
+      "position": "r1b1kb1r/ppppqppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5"
+    },
+    {
+      "id": "castle-IP9GMKkc-8",
+      "source": "https://lichess.org/IP9GMKkc",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnbq1rk1/pppp1ppp/3b1n2/4p3/2B1P3/5N2/PPPPQPPP/RNB1K2R w KQ - 6 5"
+    },
+    {
+      "id": "castle-3iyU5Slb-8",
+      "source": "https://lichess.org/3iyU5Slb",
+      "principles": [
+        "castle"
+      ],
+      "position": "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5"
+    },
+    {
+      "id": "castle-un3pKQOj-8",
+      "source": "https://lichess.org/un3pKQOj",
+      "principles": [
+        "castle"
+      ],
+      "position": "rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5"
+    }
+  ]
+}

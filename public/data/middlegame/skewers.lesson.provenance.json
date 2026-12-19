@@ -1,0 +1,135 @@
+{
+  "chapter": "skewers",
+  "title": "Skewers",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/OLKEL"
+      },
+      {
+        "source": "https://lichess.org/training/ano0M"
+      },
+      {
+        "source": "https://lichess.org/training/FP2A0"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "skewers/1",
+      "start": "r1br2k1/pp4p1/2n1pq2/2P2p1Q/5P2/2PB4/PP3PP1/2KR3R b - - 2 17",
+      "moves": [
+        {
+          "san": "Ne7",
+          "uci": "c6e7",
+          "by": "coach",
+          "score": -672,
+          "best": "Bd7",
+          "bestScore": 95
+        },
+        {
+          "san": "Qh8+",
+          "uci": "h5h8",
+          "by": "player",
+          "score": 672,
+          "best": "Qh8+",
+          "bestScore": 650
+        },
+        {
+          "san": "Kf7",
+          "uci": "g8f7",
+          "by": "coach",
+          "score": -669,
+          "best": "Kf7",
+          "bestScore": -659
+        },
+        {
+          "san": "Qxd8",
+          "uci": "h8d8",
+          "by": "player",
+          "score": 680,
+          "best": "Qxd8",
+          "bestScore": 686
+        }
+      ]
+    },
+    {
+      "line": "skewers/2",
+      "start": "4k2r/bp4p1/p4q1p/1r2p3/2Q5/3P1N2/5PPP/R4RK1 b k - 1 23",
+      "moves": [
+        {
+          "san": "Qf7",
+          "uci": "f6f7",
+          "by": "coach",
+          "score": -705,
+          "best": "Rc5",
+          "bestScore": 13
+        },
+        {
+          "san": "Qc8+",
+          "uci": "c4c8",
+          "by": "player",
+          "score": 702,
+          "best": "Qc8+",
+          "bestScore": 698
+        },
+        {
+          "san": "Ke7",
+          "uci": "e8e7",
+          "by": "coach",
+          "score": -700,
+          "best": "Ke7",
+          "bestScore": -686
+        },
+        {
+          "san": "Qxh8",
+          "uci": "c8h8",
+          "by": "player",
+          "score": 692,
+          "best": "Qxh8",
+          "bestScore": 684
+        }
+      ]
+    },
+    {
+      "line": "skewers/3",
+      "start": "rn3k1r/p4pp1/1p2p2p/1Bp1Nb2/1B1Pn3/P3P2P/5PP1/2R1K2R b K - 1 17",
+      "moves": [
+        {
+          "san": "cxb4",
+          "uci": "c5b4",
+          "by": "coach",
+          "score": -359,
+          "best": "a5",
+          "bestScore": -16
+        },
+        {
+          "san": "Rc8+",
+          "uci": "c1c8",
+          "by": "player",
+          "score": 401,
+          "best": "Rc8+",
+          "bestScore": 387
+        },
+        {
+          "san": "Ke7",
+          "uci": "f8e7",
+          "by": "coach",
+          "score": -443,
+          "best": "Ke7",
+          "bestScore": -444
+        },
+        {
+          "san": "Rxh8",
+          "uci": "c8h8",
+          "by": "player",
+          "score": 466,
+          "best": "Rxh8",
+          "bestScore": 440
+        }
+      ]
+    }
+  ]
+}

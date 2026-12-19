@@ -1,0 +1,66 @@
+{
+  "set": "adv-pawn-grabs-review",
+  "title": "Pawn grabs and poisoned pawns: review",
+  "exercises": [
+    {
+      "id": "adv-pawn-grabs-review-sGA8jWRU-7",
+      "moves": "e4 e5 Nf3 Nf6 Nc3 g6 d4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/sGA8jWRU"
+      },
+      "note": "Russian Game: Three Knights Game (C42); played Bg7 (-483), best exd4 (-91)"
+    },
+    {
+      "id": "adv-pawn-grabs-review-Lg8XRVBP-8",
+      "moves": "d4 Nf6 Nc3 d6 e4 e5 Nf3 Be7",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Lg8XRVBP"
+      },
+      "note": "Pirc Defense #2 (B07); played Be3 (47), best dxe5 (248)"
+    },
+    {
+      "id": "adv-pawn-grabs-review-e89KoFbl-7",
+      "moves": "d4 d5 c4 e6 Nc3 c6 Bf4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/e89KoFbl"
+      },
+      "note": "Semi-Slav Defense: Accelerated Move Order (D31); played Bd7 (-90), best dxc4 (30)"
+    },
+    {
+      "id": "adv-pawn-grabs-review-nHuvPZZl-7",
+      "moves": "d4 d5 c4 c6 Nc3 e6 Bf4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/nHuvPZZl"
+      },
+      "note": "Semi-Slav Defense: Accelerated Move Order (D31); played f5 (-104), best dxc4 (9)"
+    },
+    {
+      "id": "adv-pawn-grabs-review-AuIVJffU-7",
+      "moves": "e4 e5 Nf3 Qf6 c3 Bc5 d4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/AuIVJffU"
+      },
+      "note": "King's Pawn Game: McConnell Defense (C40); played Bb6 (-296), best exd4 (-185)"
+    },
+    {
+      "id": "adv-pawn-grabs-review-S5ziZ2Hp-7",
+      "moves": "d4 e6 Bf4 c5 e4 Nc6 Nf3",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/S5ziZ2Hp"
+      },
+      "note": "Horwitz Defense (A40); played Nf6 (-133), best cxd4 (-28)"
+    }
+  ]
+}

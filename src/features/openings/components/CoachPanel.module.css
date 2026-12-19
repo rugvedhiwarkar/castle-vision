@@ -1,0 +1,145 @@
+.panel {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface-raised));
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: min(46dvh, 420px);
+  min-height: 120px;
+  margin: 0;
+  padding: 0 var(--space-1) 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+}
+
+.bubble {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+.latest {
+  opacity: 1;
+}
+
+.coach {
+  border-left-color: var(--color-border);
+}
+
+.prompt {
+  border-left-color: var(--color-accent);
+}
+
+.success {
+  border-left-color: var(--color-success);
+}
+
+.warning {
+  border-left-color: var(--color-danger);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.choice-wrong {
+  border-color: var(--color-danger);
+  opacity: 0.72;
+}
+
+.choice-right {
+  border-color: var(--color-success);
+}
+
+.choice svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Wide enough that its label changing ("Your move…", "Next") never shifts it under the pointer. */
+.next {
+  min-inline-size: 11rem;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .next {
+    min-inline-size: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbles {
+    scroll-behavior: auto;
+  }
+}
+
+.voice {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}

@@ -1,0 +1,32 @@
+[Event "Middlegame: Trapped pieces: the queen with no squares"]
+[Site "https://lichess.org/training/Re40a"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1nqk1nr/2pbb3/p2p1p2/Np1Pp1pp/B3P3/2P2N1P/PP3PPK/R1BQ1R2 b kq - 1 13"]
+
+{A piece doesn't need to be loose to be lost. If it has no safe square, you can simply attack it. Our rule: a piece
+without squares can be trapped. So look at each of my pieces and ask where it could go. You're White.} 13... bxa4 {My pawn
+takes your bishop.} 14. Nb7 {[%ask Look at my queen. How many squares does she have?] [%cal Gb7d8] Knight to b7. My own
+pieces box her in, and your knight attacks her.} Rb8 {I attack your knight, but I can't save her.} 15. Nxd8 {[%ask Take.]
+Knight takes my queen.}
+
+[Event "Middlegame: Trapped pieces: the queen again"]
+[Site "https://lichess.org/training/59Tta"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/3b1ppp/pq2p3/2Np4/3Q4/1R3P2/1PP3PP/5RK1 b - - 6 21"]
+
+{Queens get trapped more often than you'd think. Your rook on b3 attacks my queen on b6.} 21... Qa7 {I step aside.
+My queen lines up against your knight and queen.} 22. Rb7 {[%ask Where can my queen go now?] Rook to b7! My queen has no good
+square, and your knight guards the rook.} Qxb7 {I may as well take a rook for her.} 23. Nxb7 {[%ask Take.] Knight takes b7. A
+rook for a queen.}
+
+[Event "Middlegame: Trapped pieces: the rook in the corner"]
+[Site "https://lichess.org/training/Vzgqr"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rn2kb1r/pppq1ppp/5n2/4p3/6b1/2N2BPP/PPPP1P2/R1BQK1NR b KQkq - 0 7"]
+
+{Rooks in the corner have few squares too, especially early in the game.} 7... Be6 {My bishop retreats. But your bishop on f3
+now sees my pawn on b7.} 8. Bxb7 {[%ask Scan your captures.] Bishop takes b7. It attacks my rook, and my own knight stops the
+rook from moving.} c6 {I try to shut your bishop in.} 9. Bxa8 {[%ask Take first.] Bishop takes a8. You won a rook.}

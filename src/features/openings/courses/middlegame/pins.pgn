@@ -1,0 +1,36 @@
+[Event "Middlegame: Pins: the queen is pinned"]
+[Site "https://lichess.org/training/uuSTS"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3k2r/pp1N1ppp/3qp3/2pp1b2/Q2P4/2P1P3/PP1n1PPP/R3KB1R b KQkq - 0 11"]
+
+{A pin is an attack on a piece that can't safely move, because something bigger stands behind it. If the king stands
+behind it, moving is against the rules.} {Our rule: a pinned piece is a weak defender, so attack it again. And whenever
+two of my pieces stand on one line, look for a way to attack along that line. You're White.} 11... Qxd7 {I take your
+knight with my queen. Now my queen and king stand on one diagonal.} 12. Bb5 {[%ask Which piece can attack along that
+line?] [%cal Gb5d7,Gd7e8] Bishop to b5. My queen is pinned to my king. She can take your bishop, but your queen takes
+her back.} O-O {I tuck my king away, but it's too late for my queen.} 13. Bxd7 {[%ask Finish it.] Bishop takes d7. You
+gave a knight and won a queen.}
+
+[Event "Middlegame: Pins: the pawn that couldn't take"]
+[Site "https://lichess.org/training/akqVD"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r6r/4bpkp/3p1qp1/2pP4/6Q1/6N1/P4PPP/1R2R1K1 b - - 5 25"]
+
+{A pin also takes away a guard. Look at the g-file: your queen, my pawn on g6, my king.} 25... Rxa2 {I take a pawn. My
+queen is safe on f6, I think, because my pawn guards h5.} 26. Nh5+ {[%ask My g-pawn looks as if it guards h5. Does it?]
+[%cal Gg4g7,Gh5f6] Knight to h5, check! My pawn can't take, because it is pinned to my king. Your knight attacks my king
+and my queen.} Kh6 {I move my king.} 27. Nxf6 {[%ask Take.] Knight takes my queen.}
+
+[Event "Middlegame: Pins: a real game"]
+[Site "https://lichess.org/CJjc0coj"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3kbr1/ppp5/n1q1p1pp/3pQp2/3P4/P1N1P3/1PP2PPP/R3KB1R w KQq - 2 14"]
+
+{Players rated about 1400 and 1220. My queen stands on c6 and my king on e8. There's a line between them, and nothing
+on it but one empty square. Do you see it?} 14. Bb5 {[%ask Pin my queen.] [%cal Gb5c6,Gc6e8] Bishop to b5. If my queen
+takes it, your knight takes her. In the real game, White took the knight on a6 and missed this.} Kf7 {I step off the
+line, but my queen is still attacked.} 15. Bxc6 {[%ask Now take.] Bishop takes c6.} bxc6 {I take back. You won a queen
+for a bishop. Two pieces on one line: always look.}

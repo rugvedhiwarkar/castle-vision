@@ -1,0 +1,92 @@
+{
+  "set": "traps",
+  "title": "Classic traps",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "why-free-blackburne-shilling-mistake-TJvrpYoF",
+      "source": "https://lichess.org/TJvrpYoF",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r1bqk1nr/pppp1ppp/8/2b1p3/2BnP3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5"
+    },
+    {
+      "id": "why-free-blackburne-shilling-mistake-zzWJacpg",
+      "source": "https://lichess.org/zzWJacpg",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+    },
+    {
+      "id": "why-free-fishing-pole-mistake-w7wAvg9Z",
+      "source": "https://lichess.org/w7wAvg9Z",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r2qk2r/pppbbpp1/2np4/4p2p/2B1P1n1/P1N2N1P/1PPPQPP1/R1B2RK1 w kq - 2 10"
+    },
+    {
+      "id": "why-free-petrov-mistake-MXBeDPnn",
+      "source": "https://lichess.org/MXBeDPnn",
+      "principles": [
+        "why-free"
+      ],
+      "position": "rnbqk2r/pppp1ppp/5n2/4N3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 0 5"
+    },
+    {
+      "id": "why-free-blackburne-shilling-mistake-4hZgEYWJ",
+      "source": "https://lichess.org/4hZgEYWJ",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r1bqk1nr/pppp1ppp/8/4p3/1bBnP3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5"
+    },
+    {
+      "id": "why-free-noahs-ark-mistake-8NhKW7Me",
+      "source": "https://lichess.org/8NhKW7Me",
+      "principles": [
+        "why-free"
+      ],
+      "position": "rnbqkbnr/5ppp/p2p4/1pp1p3/4P3/1BN2N2/PPPP1PPP/R1BQK2R w KQkq - 0 6"
+    },
+    {
+      "id": "why-free-fishing-pole-mistake-UzKLfElv",
+      "source": "https://lichess.org/UzKLfElv",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r1b1kb1r/ppp1p1p1/2nq1p2/3p3p/3P1Pn1/2PBPN1P/PP4P1/RNBQK2R w KQkq - 0 8"
+    },
+    {
+      "id": "why-free-petrov-mistake-IawSsr5L",
+      "source": "https://lichess.org/IawSsr5L",
+      "principles": [
+        "why-free"
+      ],
+      "position": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3"
+    },
+    {
+      "id": "why-free-noahs-ark-mistake-Olqott7w",
+      "source": "https://lichess.org/Olqott7w",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r1bqkb1r/3p1pp1/p1n1pn1p/1pp5/2B1PP1Q/8/PPPP2PP/RNB1K1NR w KQkq - 0 8"
+    },
+    {
+      "id": "why-free-legals-mate-mistake-G1Au3VVi",
+      "source": "https://lichess.org/G1Au3VVi",
+      "principles": [
+        "why-free"
+      ],
+      "position": "r2qkbnr/pppn1ppp/3p4/4N3/2B1Ppb1/2N5/PPPP2PP/R1BQK2R b KQkq - 5 6"
+    }
+  ]
+}

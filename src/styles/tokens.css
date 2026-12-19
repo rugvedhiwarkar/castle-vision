@@ -1,0 +1,134 @@
+/*
+ * Design tokens. A calm, flat, keyboard-friendly look (in the spirit of Monkeytype):
+ * charcoal surfaces, a single gold accent, muted secondary text, minimal borders.
+ * Colours meet the same contrast minimums as every other theme (themes.ts, MIN_CONTRAST);
+ * keep BUILT_IN_THEMES in themes.ts in sync.
+ *
+ * Dark is the default. Light applies when the player picks it (data-theme="light")
+ * or follows the OS (no data-theme) and the OS is light.
+ */
+:root {
+  --color-bg: #26282b;
+  --surface-solid: #2d2f33;
+  --surface-raised-solid: #35383d;
+  --color-border: #3c3f45;
+  --color-text: #d8d6cc;
+  --color-text-muted: #999ba1;
+  --color-accent: #e2b714;
+  --color-accent-contrast: #26282b;
+  --color-success: #6cbf6f;
+  --color-danger: #d97a84;
+  --color-danger-contrast: #000000;
+
+  --square-correct: rgb(108 191 111 / 0.78);
+  --square-wrong: rgb(202 71 84 / 0.78);
+  --square-target: rgb(226 183 20 / 0.85);
+
+  --font-sans: 'Lexend Deca Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Roboto Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 18px 50px rgb(0 0 0 / 0.45);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /*
+   * Panels are drawn from the theme's solid surface colours. With a background picture
+   * (data-background) they turn partly see-through, as on Lichess.
+   */
+  --surface-opacity: 100%;
+  --color-surface: color-mix(in srgb, var(--surface-solid) var(--surface-opacity), transparent);
+  --color-surface-raised: color-mix(
+    in srgb,
+    var(--surface-raised-solid) var(--surface-raised-opacity, var(--surface-opacity)),
+    transparent
+  );
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-bg: #e9e9eb;
+    --surface-solid: #f3f3f5;
+    --surface-raised-solid: #dddee2;
+    --color-border: #d0d2d7;
+    --color-text: #2d2f33;
+    --color-text-muted: #66696f;
+    --color-accent: #8c7009;
+    --color-accent-contrast: #ffffff;
+    --color-success: #2a8b4a;
+    --color-danger: #c13f4c;
+    --color-danger-contrast: #ffffff;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+    --shadow-lg: 0 18px 50px rgb(0 0 0 / 0.18);
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --color-bg: #e9e9eb;
+  --surface-solid: #f3f3f5;
+  --surface-raised-solid: #dddee2;
+  --color-border: #d0d2d7;
+  --color-text: #2d2f33;
+  --color-text-muted: #66696f;
+  --color-accent: #8c7009;
+  --color-accent-contrast: #ffffff;
+  --color-success: #2a8b4a;
+  --color-danger: #c13f4c;
+  --color-danger-contrast: #ffffff;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 18px 50px rgb(0 0 0 / 0.18);
+
+  color-scheme: light;
+}
+
+/*
+ * Glass (Preferences → glass panels, on by default), after Lichess's transparent theme:
+ * panels are see-through and frosted over the page behind them.
+ */
+:root {
+  --glass-blur: 28px;
+  --glass-saturate: 170%;
+  /* A hairline rim, and a brighter top edge where light catches the glass. */
+  --glass-edge: color-mix(in srgb, var(--color-text) 13%, transparent);
+  --glass-highlight: color-mix(in srgb, white 18%, transparent);
+  --glass-shadow: 0 16px 44px rgb(0 0 0 / 0.22);
+}
+
+/*
+ * See-through panels tinted with the theme's accent, so they belong to the theme. Opacity
+ * (GLASS_OPACITY) and tint (glassTint, set per theme by themes.ts; 10% for both built-in
+ * themes) are tested against every theme: body text keeps WCAG AA contrast over the
+ * brightest part of the backdrop glow. Buttons and chips stay more opaque and untinted
+ * so they read as solid controls on the glass.
+ */
+:root {
+  --glass-tint: 10%;
+}
+
+:root[data-glass] {
+  --surface-opacity: 35%;
+  --surface-raised-opacity: 70%;
+  --color-surface: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--color-accent) var(--glass-tint), var(--surface-solid)) var(--surface-opacity),
+    transparent
+  );
+}
+
+:root[data-background]:not([data-glass]) {
+  --surface-opacity: 80%;
+}

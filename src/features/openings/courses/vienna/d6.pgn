@@ -1,0 +1,38 @@
+[Event "The Vienna Game: 2...d6"]
+[Annotator "Castle Vision"]
+
+{After 2.Nc3, about one player in thirteen guards e5 with pawn to d6. It's solid, but passive. You answer with pawn
+to d4 and open the centre at once.} {If I take on d4, your queen takes back. My knight can chase it, but your bishop
+pins that knight from b5. Your pieces come out fast, and you often castle on the queen's side.}
+1. e4 {Start with your king's pawn.} e5 2. Nc3 {Knight to c3.} d6 {I guard e5 with pawn to d6. About one player in
+thirteen does this.} 3. d4 {[%cal Rd4e5] Push your d-pawn to d4. It hits my e5 pawn and opens lines for your
+bishops.} {Pawn to d4. You have a small edge.} exd4 {I take on d4. About half of players do this.} (3... Nc6 {I guard
+e5 with my knight. About one player in seven does this.} 4. Nge2 {Develop your knight to e2. It guards d4, and your
+f-pawn stays free.} exd4 {I take on d4. About four players in ten do this.} (4... Bg4 {I pin your knight from g4.
+About one player in five does this.} 5. f3 {[%cal Rf3g4] Kick my bishop with your f-pawn. Your centre is solid, and
+you're clearly better.}) 5. Nxd4 {Take back with your knight.} Nxd4 {I trade knights. About four players in ten do
+this.} 6. Qxd4 {Take back with your queen. Next, bishop to f4 or e3, and castle on the queen's side. You're clearly
+better.}) (3... Nf6 {I develop my knight and hit e4. About one player in nine does this.} 4. Nge2 {Develop your
+knight to e2. It guards d4, and your f-pawn stays free.} {Knight to e2. The game is level.} exd4 {I take on d4. Almost
+four players in ten do this.} 5. Nxd4 {Take back with your knight. Next, bishop to f4 or e3, queen to d2, and castle
+on the queen's side. You have a small edge.}) (3... f6 {I guard e5 with my f-pawn. About one player in twenty does
+this. It weakens my king.} 4. Nf3 {Develop your knight to f3. Next, bishop to c4, aiming at my weak king's side.
+You're clearly better.}) (3... Nd7 {I guard e5 with my other knight. About one player in twenty-two does this.} 4.
+f4 {[%cal Rf4e5] Push your f-pawn too. Now three of your pawns fight for the centre. You have a small edge.}) 4. Qxd4
+{[%cal Bd4g7] Take back with your queen. It stands in the centre and aims at my g7 pawn.} {Queen takes d4. You have a
+small edge.} Nc6 {I hit your queen with my knight. About half of players do this.} (4... Nf6 {I develop my knight.
+About one player in five does this.} 5. Be3 {Develop your bishop to e3. It guards your queen. Next, castle on the
+queen's side. You're clearly better.}) (4... c5 {I hit your queen with my c-pawn. About one player in thirteen does
+this. But it leaves a hole on d5, and my d6 pawn is weak.} 5. Qd3 {Step back to d3. Your queen eyes my weak d6 pawn,
+and you're clearly better.}) (4... c6 {I play pawn to c6, to keep your pieces off d5. About one player in twenty-five
+does this.} 5. Bf4 {[%cal Rf4d6] Develop your bishop to f4. It hits my d6 pawn. Next, castle on the queen's side.
+The computer says you're winning.}) (4... a6 {I play pawn to a6. That's rare.} 5. Bd2 {Develop your bishop to d2.
+Next, castle on the queen's side. You have a small edge.}) (4... Qf6 {I offer a queen trade. That's rare.} 5. Qe3
+{Keep the queens: step back to e3. Next, bishop to d2 and castle. You're clearly better.}) (4... Be7 {I develop my
+bishop to e7. That's rare, and a mistake.} 5. Qxg7 {[%ask My bishop has left f8, and my g7 pawn has no guard. Take
+it.] Queen takes g7. It hits my rook on h8 too. The computer says you're winning.}) 5. Bb5 {[%cal Rb5c6,Rc6e8] Develop
+your bishop to b5 and pin my knight to my king. Your queen stays where it is.} {Bishop to b5. You have a small edge.}
+Bd7 {I break the pin with my bishop. Most players do this.} 6. Bxc6 {Take my knight with your bishop. You give up
+the bishop pair, but you develop fast.} Bxc6 {I take back. Almost all players do this.} 7. Bf4 {Develop your other
+bishop to f4. Next, castle on the queen's side, and your rook comes to d1, against my d6 pawn. You have a small edge.}
+*

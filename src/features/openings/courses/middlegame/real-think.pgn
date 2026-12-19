@@ -1,0 +1,64 @@
+[Event "Middlegame: Real games: how to think: a loose bishop"]
+[Site "https://lichess.org/9HLt0GYD"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rn2kbnr/ppp1p1p1/5p2/3P3p/4q3/2P2N1b/PP2BPPP/R1BQ1RK1 w kq - 2 11"]
+
+{Six moments from real games between players rated 800 to 1400. In each one, a forcing move was there, and the
+player missed it. You have the scan now. Use it before every answer.} {The first game was between players rated
+about 1290 and 1160. My bishop has come to h3. Together with my queen, it aims at g2.} 11. gxh3 {[%ask Scan your
+captures.] Pawn takes h3. Nothing guards my bishop, so you win it and end the threat together. In the real game,
+White played rook to e1.}
+
+[Event "Middlegame: Real games: how to think: two gains at once"]
+[Site "https://lichess.org/bvhGVROa"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r5qk/p5pp/np1pN3/3Qp1b1/8/2N5/PPP3PP/R4K2 w - - 0 18"]
+
+{Players rated about 1310 and 1250. My bishop has just come to g5.} 18. Nxg5 {[%ask What can your knight take?]
+[%cal Gd5g8] Knight takes g5. The bishop was loose. And now that the knight has moved, your queen faces mine. In
+the real game, White played king to g1.}
+
+[Event "Middlegame: Real games: how to think: a guarded check"]
+[Site "https://lichess.org/5zSmY9CB"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3rkbnr/pppq2pp/8/3N2p1/5Q2/8/PPP2PPP/R3K1NR w KQk - 0 11"]
+
+{Players rated about 1280 and 1230. Scan my side first. My queen and rook both attack your knight on d5, and
+nothing guards it.} 11. Nxc7+ {[%ask Don't just save the knight. Find its best square.] [%cal Gf4c7] Knight takes
+c7, check. Your queen guards it, so I can't take it. In the real game, White castled and left the knight where
+it was.}
+
+[Event "Middlegame: Real games: how to think: the check gives you time"]
+[Site "https://lichess.org/FuRHbzAA"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r6r/pp1k1pp1/4p2p/2q1P1B1/5Q2/8/P4PPP/5RK1 w - - 0 18"]
+
+{Players rated about 1370 and 1390. My pawn on h6 attacks your bishop. It's tempting to move the bishop or to look
+for something fancy.} 18. Qxf7+ {[%ask Checks first.] Queen takes f7, check. I must answer, so your bishop can wait.
+Next your queen can take g7 and hit my rook. In the real game, White gave a different check, rook to d1.}
+
+[Event "Middlegame: Real games: how to think: what did the rook leave?"]
+[Site "https://lichess.org/6tFxxwnE"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r1k2/1p3p2/4rQp1/p1qp3p/4p3/P1P1P3/1P3PPP/1R3RK1 w - - 0 29"]
+
+{Players rated about 1340 and 1310. My rook has just moved from e8 to e6, and it attacks your queen. Before you
+retreat, ask what that rook used to do.} 29. Qxd8+ {[%ask What did my rook stop guarding?] Queen takes d8, check.
+The rook on e8 was the only guard of my other rook. In the real game, White gave a check on h8 instead, and the
+chance was gone.}
+
+[Event "Middlegame: Real games: how to think: a check down the open file"]
+[Site "https://lichess.org/C6MN213c"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "k4b1r/1p4pp/3p1nb1/3Pp3/1p2P3/1qN1QP2/6PP/5RK1 w - - 0 27"]
+
+{Last one. These players were rated about 1330 and 1280. My pawn attacks your knight, and my queen attacks it too.
+You could easily spend your move saving it. Scan first.} 27. Ra1+ {[%ask My king stands on an open file.] Rook to
+a1, check. The best I can do is block with my queen, and your rook takes her. In the real game, White moved the
+knight to b5. That opened the third rank, so my queen could take yours with check.}

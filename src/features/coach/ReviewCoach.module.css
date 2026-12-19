@@ -1,0 +1,140 @@
+.card {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.portrait {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* A speech bubble pointing up at the portrait. */
+.bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 5.5em;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  line-height: 1.55;
+}
+
+.bubbleBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+/*
+ * Stepping through moves: one height for every move, long comments scrolling within, so
+ * the button bar under it never moves. Sized for a headline and three to four lines of text.
+ */
+.steady {
+  block-size: 8em;
+}
+
+/* Stepping through moves, compactly: the portrait beside the bubble, the buttons beneath. */
+.steadyCard {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+}
+
+.steadyCard > * {
+  grid-column: 1 / -1;
+}
+
+.steadyCard > .header {
+  display: contents;
+}
+
+.steadyCard .portrait {
+  grid-column: 1;
+  align-self: start;
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.steadyCard > .bubble {
+  grid-column: 2;
+}
+
+/* Pointing left at the portrait instead of up. */
+.steadyCard > .bubble::before {
+  inset-block-start: 14px;
+  inset-inline-start: -8px;
+  border-block: 8px solid transparent;
+  border-inline-start: 0;
+  border-inline-end: 8px solid var(--color-surface-raised);
+}
+
+.steady .bubbleBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bubble::before {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: 22px;
+  border-inline: 8px solid transparent;
+  border-block-end: 8px solid var(--color-surface-raised);
+  content: '';
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.headline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.headlineText {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.score {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-danger);
+}

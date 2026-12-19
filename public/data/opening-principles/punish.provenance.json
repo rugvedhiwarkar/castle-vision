@@ -1,0 +1,92 @@
+{
+  "set": "punish",
+  "title": "Punish the rule-breaker",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "punish-puzzle-G5qFG",
+      "source": "https://lichess.org/training/G5qFG",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnb1kb2/ppppqQ1p/5pp1/8/2B5/7N/PPPP1PPP/RNBK3n b q - 1 11"
+    },
+    {
+      "id": "punish-puzzle-jX84A",
+      "source": "https://lichess.org/training/jX84A",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnb3kr/6p1/2pbq2p/p2n4/Pp1P4/1B6/1PP1QPPP/R1B1R1K1 w - - 0 16"
+    },
+    {
+      "id": "punish-puzzle-ivbJc",
+      "source": "https://lichess.org/training/ivbJc",
+      "principles": [
+        "punish"
+      ],
+      "position": "r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P3/2NP4/PPP1QqPP/R1B1K1NR w KQkq - 0 6"
+    },
+    {
+      "id": "punish-puzzle-BWOJS",
+      "source": "https://lichess.org/training/BWOJS",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnb1k1nr/pppp1Qpp/5q2/2b1p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 6"
+    },
+    {
+      "id": "punish-puzzle-it8BD",
+      "source": "https://lichess.org/training/it8BD",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnb1kb1r/ppp1pQp1/5n1p/3q2N1/4p2P/8/PPPP1PP1/RNB1KB1R b KQkq - 0 6"
+    },
+    {
+      "id": "punish-puzzle-DZWzH",
+      "source": "https://lichess.org/training/DZWzH",
+      "principles": [
+        "punish"
+      ],
+      "position": "r1bqr1k1/2p2pp1/1p1p3p/p2P4/PnB5/5NnP/1PP1Q1P1/R2NR1K1 w - - 2 19"
+    },
+    {
+      "id": "punish-puzzle-BUG42",
+      "source": "https://lichess.org/training/BUG42",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P3/5N2/PPPPQqPP/RNB1K2R w KQkq - 0 5"
+    },
+    {
+      "id": "punish-puzzle-cbrOR",
+      "source": "https://lichess.org/training/cbrOR",
+      "principles": [
+        "punish"
+      ],
+      "position": "r2qk1nr/pp2ppbp/2p3p1/8/4P3/2Pn3P/PP1NQPP1/R1B1KB1R w KQkq - 3 11"
+    },
+    {
+      "id": "punish-puzzle-DdtSu",
+      "source": "https://lichess.org/training/DdtSu",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnbk3r/pppp1pp1/1b5p/4N2n/3PP3/8/PPP2PPP/RN2KB1R w KQ - 0 8"
+    },
+    {
+      "id": "punish-puzzle-YZZV1",
+      "source": "https://lichess.org/training/YZZV1",
+      "principles": [
+        "punish"
+      ],
+      "position": "rnb1kbnr/1pppqQpp/p7/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4"
+    }
+  ]
+}

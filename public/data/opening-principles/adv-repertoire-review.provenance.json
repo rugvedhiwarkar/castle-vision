@@ -1,0 +1,60 @@
+{
+  "set": "adv-repertoire-review",
+  "title": "Choosing and learning your repertoire: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-repertoire-review-pnA1qhPQ-14",
+      "source": "https://lichess.org/pnA1qhPQ",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "rnbqk2r/ppp4p/3p1p2/2bNp1p1/2B1P1n1/3P2Q1/PPP2PPP/R1B1K1NR w KQkq - 2 8"
+    },
+    {
+      "id": "adv-repertoire-review-PNh3okUi-14",
+      "source": "https://lichess.org/PNh3okUi",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1bqk1nr/1p1n1ppp/p1p1p3/3p4/1b1PP3/1PN1BN2/P1P1BPPP/R2QK2R w KQkq - 1 8"
+    },
+    {
+      "id": "adv-repertoire-review-o6ktdAje-14",
+      "source": "https://lichess.org/o6ktdAje",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "rnbqk2r/pppp1pp1/4p2p/6N1/2BPn3/2P5/P1P2PPP/R1BQK2R w KQkq - 0 8"
+    },
+    {
+      "id": "adv-repertoire-review-NPM1suhL-14",
+      "source": "https://lichess.org/NPM1suhL",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1bqkb1r/ppp3pp/1nn2p2/4p3/2BP4/5N2/PPP2PPP/RNBQ1RK1 w kq - 1 8"
+    },
+    {
+      "id": "adv-repertoire-review-PXWMIBmz-14",
+      "source": "https://lichess.org/PXWMIBmz",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1b1kb1r/1pp1pppp/p7/3q4/1n1P4/8/PPP1QPPP/R1B1KBNR w KQkq - 0 8"
+    },
+    {
+      "id": "adv-repertoire-review-lVlZAUeG-14",
+      "source": "https://lichess.org/lVlZAUeG",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "2kr1bnr/ppp2ppp/2n1p3/q7/3P2b1/2N2N2/PPP1BPPP/R1BQK2R w KQ - 2 8"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "set": "tempo",
+  "title": "One move per piece",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "one-move-per-piece-jDn0jcwM-4",
+      "source": "https://lichess.org/jDn0jcwM",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+    },
+    {
+      "id": "one-move-per-piece-fwpuoN1X-4",
+      "source": "https://lichess.org/fwpuoN1X",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "r1bqkbnr/pppp1ppp/2n1p3/8/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 0 3"
+    },
+    {
+      "id": "one-move-per-piece-0mPi75Ca-6",
+      "source": "https://lichess.org/0mPi75Ca",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "rnbqk1nr/ppp2ppp/3p4/2b1p3/4P3/5Q1N/PPPP1PPP/RNB1KB1R w KQkq - 0 4"
+    },
+    {
+      "id": "one-move-per-piece-wirVGYlJ-7",
+      "source": "https://lichess.org/wirVGYlJ",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/2N2N2/PPP1PPPP/R2QKB1R b KQkq - 5 4"
+    },
+    {
+      "id": "one-move-per-piece-w1dEiEio-3",
+      "source": "https://lichess.org/w1dEiEio",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "r1bqkbnr/pppppppp/2n5/8/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2"
+    },
+    {
+      "id": "one-move-per-piece-x0a4XFdd-7",
+      "source": "https://lichess.org/x0a4XFdd",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/N5P1/PPPP1PBP/R1BQK1NR b KQkq - 2 4"
+    },
+    {
+      "id": "one-move-per-piece-Gullohxx-7",
+      "source": "https://lichess.org/Gullohxx",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "r1b1kbnr/pppp1ppp/2n1pq2/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq - 0 4"
+    },
+    {
+      "id": "one-move-per-piece-a0kaYqLH-4",
+      "source": "https://lichess.org/a0kaYqLH",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "rnbqkb1r/ppp1pppp/3p1n2/8/8/5N2/PPPPPPPP/RNBQKBR1 w Qkq - 0 3"
+    },
+    {
+      "id": "one-move-per-piece-ohmWpbwe-6",
+      "source": "https://lichess.org/ohmWpbwe",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "rnbqkbnr/ppp1p1pp/8/5pN1/4p3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4"
+    },
+    {
+      "id": "one-move-per-piece-LXt8E9ca-7",
+      "source": "https://lichess.org/LXt8E9ca",
+      "principles": [
+        "one-move-per-piece"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/5q2/2b1p2Q/4P3/P4N2/1PPP1PPP/RNB1KB1R b KQkq - 0 4"
+    }
+  ]
+}

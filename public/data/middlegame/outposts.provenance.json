@@ -1,0 +1,84 @@
+{
+  "set": "outposts",
+  "title": "Outposts and weak squares",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "outposts-KkA57C6F-52",
+      "source": "https://lichess.org/KkA57C6F",
+      "idea": "outpost",
+      "position": "1nk4r/Qp4pp/4p3/1q2P3/3pNPPb/3P4/8/5RK1 w - - 0 27"
+    },
+    {
+      "id": "outposts-h18m6vD3-40",
+      "source": "https://lichess.org/h18m6vD3",
+      "idea": "outpost",
+      "position": "3rr1k1/5ppp/pp6/1N2Pb2/8/8/PP3PPP/2R1R1K1 w - - 0 21"
+    },
+    {
+      "id": "outposts-g0tfZe3R-50",
+      "source": "https://lichess.org/g0tfZe3R",
+      "idea": "outpost",
+      "position": "5rk1/1p4pp/5p2/QN1p4/4n3/4PN1b/4qPP1/5RK1 w - - 0 26"
+    },
+    {
+      "id": "outposts-qclnIAwk-24",
+      "source": "https://lichess.org/qclnIAwk",
+      "idea": "outpost",
+      "position": "r3k2r/pp1n1ppp/2p5/3nPb2/4N2b/3B1N2/PPP2PPP/2KR3R w - - 0 13"
+    },
+    {
+      "id": "outposts-EXzL47lK-25",
+      "source": "https://lichess.org/EXzL47lK",
+      "idea": "outpost",
+      "position": "r3k2r/p4ppp/2n2n2/q1pp1b2/1p1P1P2/5B2/PP1B1PPP/R2QK1NR b KQkq - 0 13"
+    },
+    {
+      "id": "outposts-LYHnzJDO-34",
+      "source": "https://lichess.org/LYHnzJDO",
+      "idea": "outpost",
+      "position": "r4rk1/p3bppb/2p1p2p/1PppN3/3P4/N4PP1/P2KP2P/2R4R w - - 0 18"
+    },
+    {
+      "id": "outposts-Ce0gkv5k-28",
+      "source": "https://lichess.org/Ce0gkv5k",
+      "idea": "outpost",
+      "position": "rn2kbnr/1p6/p1p1pq1p/8/2pP1B2/5P2/PP2NPP1/R2QKB1R w KQkq - 1 15"
+    },
+    {
+      "id": "outposts-hENEGixP-38",
+      "source": "https://lichess.org/hENEGixP",
+      "idea": "outpost",
+      "position": "2rqkb2/p4n2/npp4r/4p2p/1P2P1pN/P1N1Q3/2PB1PPP/R4RK1 w - - 3 20"
+    },
+    {
+      "id": "outposts-AJlBDu3y-50",
+      "source": "https://lichess.org/AJlBDu3y",
+      "idea": "outpost",
+      "position": "4qr2/6kp/p1pp1p1n/2n2Pp1/2P2N2/1B2Q2P/Pr4P1/3R1RK1 w - - 2 26"
+    },
+    {
+      "id": "outposts-6tPjBB4N-22",
+      "source": "https://lichess.org/6tPjBB4N",
+      "idea": "outpost",
+      "position": "r3kb1r/5ppp/p1npB3/1pp5/4P3/4BN2/PqP1QPPP/R3K2R w KQkq - 0 12"
+    },
+    {
+      "id": "outposts-fqE6KdOZ-23",
+      "source": "https://lichess.org/fqE6KdOZ",
+      "idea": "outpost",
+      "position": "2kr2nr/pppb1pp1/4pq1p/8/1n1P4/2B5/P3BPPP/RN1QK2R b KQ - 0 12"
+    },
+    {
+      "id": "outposts-4qO8gnl4-27",
+      "source": "https://lichess.org/4qO8gnl4",
+      "idea": "outpost",
+      "position": "r1bq1rk1/1p3ppp/p4n2/2b3B1/n2pN3/1P3N2/P1P2PPP/R2QR1K1 b - - 0 14"
+    }
+  ]
+}

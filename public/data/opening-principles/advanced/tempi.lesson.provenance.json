@@ -1,0 +1,916 @@
+{
+  "chapter": "tempi",
+  "title": "Counting tempi",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 16; guesses: every legal move at depth 16",
+  "sources": {
+    "idea": "Counting tempi: the old rule of thumb that a pawn is worth about three moves (no known author); Steinitz's accumulation of small advantages; Capablanca's freeing trades in the Queen's Gambit Declined (ideas only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "set up by us"
+      },
+      {
+        "line": 2,
+        "source": "set up by us (the coach's 5.Qf3 is the lesson's deliberate mistake)"
+      },
+      {
+        "line": 3,
+        "source": "set up by us"
+      },
+      {
+        "line": 5,
+        "source": "https://lichess.org/ig3FuENr",
+        "note": "Lichess database, January 2015 (CC0); 6...Qxd5 was played"
+      }
+    ],
+    "masterGame": {
+      "game": "Rotlewi v Rubinstein, Łódź, 1907 (moves only)",
+      "checkedAgainst": [
+        "Edward Lasker, Chess Strategy (1915), game 39 (Project Gutenberg eBook #5614)",
+        "https://en.wikipedia.org/wiki/Rotlewi_versus_Rubinstein"
+      ]
+    },
+    "facts": [
+      "scandi-qxd5-nc3",
+      "qgd-rc1"
+    ]
+  },
+  "lines": [
+    {
+      "line": "tempi/1",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 34,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "player",
+          "score": -73,
+          "best": "e5",
+          "bestScore": -28
+        },
+        {
+          "san": "exd5",
+          "uci": "e4d5",
+          "by": "coach",
+          "score": 60,
+          "best": "exd5",
+          "bestScore": 68
+        },
+        {
+          "san": "Qxd5",
+          "uci": "d8d5",
+          "by": "player",
+          "score": -64,
+          "best": "Nf6",
+          "bestScore": -67
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 68,
+          "best": "Nc3",
+          "bestScore": 60
+        },
+        {
+          "san": "Qa5",
+          "uci": "d5a5",
+          "by": "player",
+          "score": -71,
+          "best": "Qd8",
+          "bestScore": -63
+        },
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "coach",
+          "score": 64,
+          "best": "d4",
+          "bestScore": 66
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -67,
+          "best": "Nf6",
+          "bestScore": -64
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 54,
+          "best": "a3",
+          "bestScore": 59
+        },
+        {
+          "san": "c6",
+          "uci": "c7c6",
+          "by": "player",
+          "score": -65,
+          "best": "Bf5",
+          "bestScore": -54
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 64,
+          "best": "Bd3",
+          "bestScore": 71
+        },
+        {
+          "san": "Bf5",
+          "uci": "c8f5",
+          "by": "player",
+          "score": -69,
+          "best": "Bf5",
+          "bestScore": -69
+        },
+        {
+          "san": "Bd2",
+          "uci": "c1d2",
+          "by": "coach",
+          "score": 48,
+          "best": "Ne5",
+          "bestScore": 75
+        },
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "player",
+          "score": -43,
+          "best": "e6",
+          "bestScore": -43
+        }
+      ]
+    },
+    {
+      "line": "tempi/2",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 34,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "player",
+          "score": -73,
+          "best": "e5",
+          "bestScore": -28
+        },
+        {
+          "san": "exd5",
+          "uci": "e4d5",
+          "by": "coach",
+          "score": 60,
+          "best": "exd5",
+          "bestScore": 68
+        },
+        {
+          "san": "Qxd5",
+          "uci": "d8d5",
+          "by": "player",
+          "score": -64,
+          "best": "Nf6",
+          "bestScore": -67
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 68,
+          "best": "Nc3",
+          "bestScore": 60
+        },
+        {
+          "san": "Qa5",
+          "uci": "d5a5",
+          "by": "player",
+          "score": -71,
+          "best": "Qd8",
+          "bestScore": -63
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 54,
+          "best": "d4",
+          "bestScore": 77
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -44,
+          "best": "Nf6",
+          "bestScore": -48
+        },
+        {
+          "san": "Qf3",
+          "uci": "d1f3",
+          "by": "coach",
+          "score": -47,
+          "best": "Nf3",
+          "bestScore": 40
+        },
+        {
+          "san": "Nc6",
+          "uci": "b8c6",
+          "by": "player",
+          "score": 39,
+          "best": "Nc6",
+          "bestScore": 48
+        },
+        {
+          "san": "Nge2",
+          "uci": "g1e2",
+          "by": "coach",
+          "score": -41,
+          "best": "Nge2",
+          "bestScore": -39
+        },
+        {
+          "san": "Ne5",
+          "uci": "c6e5",
+          "by": "player",
+          "score": 45,
+          "best": "Ne5",
+          "bestScore": 41
+        },
+        {
+          "san": "Qf4",
+          "uci": "f3f4",
+          "by": "coach",
+          "score": -40,
+          "best": "Qf4",
+          "bestScore": -45
+        },
+        {
+          "san": "Nxc4",
+          "uci": "e5c4",
+          "by": "player",
+          "score": 32,
+          "best": "Nxc4",
+          "bestScore": 32
+        },
+        {
+          "san": "Qxc4",
+          "uci": "f4c4",
+          "by": "coach",
+          "score": -39,
+          "best": "Qxc4",
+          "bestScore": -39
+        },
+        {
+          "san": "e5",
+          "uci": "e7e5",
+          "by": "player",
+          "score": 21,
+          "best": "a6",
+          "bestScore": 38
+        }
+      ]
+    },
+    {
+      "line": "tempi/3",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "coach",
+          "score": 26,
+          "best": "e4",
+          "bestScore": 28
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "player",
+          "score": -24,
+          "best": "Nf6",
+          "bestScore": -26
+        },
+        {
+          "san": "c4",
+          "uci": "c2c4",
+          "by": "coach",
+          "score": 30,
+          "best": "c4",
+          "bestScore": 29
+        },
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "player",
+          "score": -29,
+          "best": "e6",
+          "bestScore": -28
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 32,
+          "best": "Nc3",
+          "bestScore": 26
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -29,
+          "best": "Nf6",
+          "bestScore": -32
+        },
+        {
+          "san": "Bg5",
+          "uci": "c1g5",
+          "by": "coach",
+          "score": 24,
+          "best": "cxd5",
+          "bestScore": 26
+        },
+        {
+          "san": "Be7",
+          "uci": "f8e7",
+          "by": "player",
+          "score": -19,
+          "best": "Be7",
+          "bestScore": -22
+        },
+        {
+          "san": "e3",
+          "uci": "e2e3",
+          "by": "coach",
+          "score": 18,
+          "best": "e3",
+          "bestScore": 17
+        },
+        {
+          "san": "O-O",
+          "uci": "e8g8",
+          "by": "player",
+          "score": -23,
+          "best": "O-O",
+          "bestScore": -19
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 19,
+          "best": "Nf3",
+          "bestScore": 23
+        },
+        {
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "by": "player",
+          "score": -22,
+          "best": "h6",
+          "bestScore": -15
+        },
+        {
+          "san": "Rc1",
+          "uci": "a1c1",
+          "by": "coach",
+          "score": 14,
+          "best": "Rc1",
+          "bestScore": 20
+        },
+        {
+          "san": "c6",
+          "uci": "c7c6",
+          "by": "player",
+          "score": -22,
+          "best": "h6",
+          "bestScore": -12
+        },
+        {
+          "san": "Bd3",
+          "uci": "f1d3",
+          "by": "coach",
+          "score": 25,
+          "best": "Bd3",
+          "bestScore": 19
+        },
+        {
+          "san": "dxc4",
+          "uci": "d5c4",
+          "by": "player",
+          "score": -28,
+          "best": "dxc4",
+          "bestScore": -26
+        },
+        {
+          "san": "Bxc4",
+          "uci": "d3c4",
+          "by": "coach",
+          "score": 29,
+          "best": "Bxc4",
+          "bestScore": 27
+        },
+        {
+          "san": "Nd5",
+          "uci": "f6d5",
+          "by": "player",
+          "score": -32,
+          "best": "c5",
+          "bestScore": -28
+        },
+        {
+          "san": "Bxe7",
+          "uci": "g5e7",
+          "by": "coach",
+          "score": 33,
+          "best": "Bxe7",
+          "bestScore": 24
+        },
+        {
+          "san": "Qxe7",
+          "uci": "d8e7",
+          "by": "player",
+          "score": -37,
+          "best": "Qxe7",
+          "bestScore": -29
+        },
+        {
+          "san": "O-O",
+          "uci": "e1g1",
+          "by": "coach",
+          "score": 36,
+          "best": "Ne2",
+          "bestScore": 32
+        },
+        {
+          "san": "Nxc3",
+          "uci": "d5c3",
+          "by": "player",
+          "score": -48,
+          "best": "Nxc3",
+          "bestScore": -38
+        },
+        {
+          "san": "Rxc3",
+          "uci": "c1c3",
+          "by": "coach",
+          "score": 36,
+          "best": "Rxc3",
+          "bestScore": 42
+        },
+        {
+          "san": "e5",
+          "uci": "e6e5",
+          "by": "player",
+          "score": -34,
+          "best": "e5",
+          "bestScore": -41
+        }
+      ]
+    },
+    {
+      "line": "tempi/4",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "coach",
+          "score": 26,
+          "best": "e4",
+          "bestScore": 28
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "player",
+          "score": -24,
+          "best": "Nf6",
+          "bestScore": -26
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 18,
+          "best": "c4",
+          "bestScore": 17
+        },
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "player",
+          "score": -20,
+          "best": "Nf6",
+          "bestScore": -18
+        },
+        {
+          "san": "e3",
+          "uci": "e2e3",
+          "by": "coach",
+          "score": 8,
+          "best": "c4",
+          "bestScore": 25
+        },
+        {
+          "san": "c5",
+          "uci": "c7c5",
+          "by": "player",
+          "score": -9,
+          "best": "Nf6",
+          "bestScore": -11
+        },
+        {
+          "san": "c4",
+          "uci": "c2c4",
+          "by": "coach",
+          "score": 14,
+          "best": "c4",
+          "bestScore": 11
+        },
+        {
+          "san": "Nc6",
+          "uci": "b8c6",
+          "by": "player",
+          "score": -15,
+          "best": "Nf6",
+          "bestScore": -19
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 19,
+          "best": "Nc3",
+          "bestScore": 17
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -19,
+          "best": "Nf6",
+          "bestScore": -13
+        },
+        {
+          "san": "dxc5",
+          "uci": "d4c5",
+          "by": "coach",
+          "score": -2,
+          "best": "a3",
+          "bestScore": 23
+        },
+        {
+          "san": "Bxc5",
+          "uci": "f8c5",
+          "by": "player",
+          "score": -8,
+          "best": "Bxc5",
+          "bestScore": -5
+        },
+        {
+          "san": "a3",
+          "uci": "a2a3",
+          "by": "coach",
+          "score": 8,
+          "best": "a3",
+          "bestScore": 6
+        },
+        {
+          "san": "a6",
+          "uci": "a7a6",
+          "by": "player",
+          "score": -22,
+          "best": "O-O",
+          "bestScore": -9
+        },
+        {
+          "san": "b4",
+          "uci": "b2b4",
+          "by": "coach",
+          "score": 23,
+          "best": "b4",
+          "bestScore": 26
+        },
+        {
+          "san": "Bd6",
+          "uci": "c5d6",
+          "by": "player",
+          "score": -14,
+          "best": "Ba7",
+          "bestScore": -23
+        },
+        {
+          "san": "Bb2",
+          "uci": "c1b2",
+          "by": "coach",
+          "score": 19,
+          "best": "Bb2",
+          "bestScore": 19
+        },
+        {
+          "san": "O-O",
+          "uci": "e8g8",
+          "by": "player",
+          "score": -15,
+          "best": "O-O",
+          "bestScore": -20
+        },
+        {
+          "san": "Qd2",
+          "uci": "d1d2",
+          "by": "coach",
+          "score": -2,
+          "best": "cxd5",
+          "bestScore": 17
+        },
+        {
+          "san": "Qe7",
+          "uci": "d8e7",
+          "by": "player",
+          "score": 0,
+          "best": "dxc4",
+          "bestScore": -2
+        },
+        {
+          "san": "Bd3",
+          "uci": "f1d3",
+          "by": "coach",
+          "score": -57,
+          "best": "cxd5",
+          "bestScore": 16
+        },
+        {
+          "san": "dxc4",
+          "uci": "d5c4",
+          "by": "player",
+          "score": 64,
+          "best": "dxc4",
+          "bestScore": 74,
+          "near": []
+        },
+        {
+          "san": "Bxc4",
+          "uci": "d3c4",
+          "by": "coach",
+          "score": -63,
+          "best": "Bxc4",
+          "bestScore": -60
+        },
+        {
+          "san": "b5",
+          "uci": "b7b5",
+          "by": "player",
+          "score": 58,
+          "best": "Rd8",
+          "bestScore": 59
+        },
+        {
+          "san": "Bd3",
+          "uci": "c4d3",
+          "by": "coach",
+          "score": -47,
+          "best": "Bd3",
+          "bestScore": -54
+        },
+        {
+          "san": "Rd8",
+          "uci": "f8d8",
+          "by": "player",
+          "score": 50,
+          "best": "Bb7",
+          "bestScore": 55
+        },
+        {
+          "san": "Qe2",
+          "uci": "d2e2",
+          "by": "coach",
+          "score": -49,
+          "best": "O-O",
+          "bestScore": -50
+        },
+        {
+          "san": "Bb7",
+          "uci": "c8b7",
+          "by": "player",
+          "score": 54,
+          "best": "Bb7",
+          "bestScore": 52
+        },
+        {
+          "san": "O-O",
+          "uci": "e1g1",
+          "by": "coach",
+          "score": -54,
+          "best": "O-O",
+          "bestScore": -54
+        },
+        {
+          "san": "Ne5",
+          "uci": "c6e5",
+          "by": "player",
+          "score": 56,
+          "best": "Ne5",
+          "bestScore": 53
+        },
+        {
+          "san": "Nxe5",
+          "uci": "f3e5",
+          "by": "coach",
+          "score": -57,
+          "best": "Nxe5",
+          "bestScore": -65
+        },
+        {
+          "san": "Bxe5",
+          "uci": "d6e5",
+          "by": "player",
+          "score": 54,
+          "best": "Bxe5",
+          "bestScore": 57
+        },
+        {
+          "san": "f4",
+          "uci": "f2f4",
+          "by": "coach",
+          "score": -138,
+          "best": "Rfd1",
+          "bestScore": -47
+        },
+        {
+          "san": "Bc7",
+          "uci": "e5c7",
+          "by": "player",
+          "score": 128,
+          "best": "Bc7",
+          "bestScore": 130
+        },
+        {
+          "san": "e4",
+          "uci": "e3e4",
+          "by": "coach",
+          "score": -183,
+          "best": "Rad1",
+          "bestScore": -139
+        },
+        {
+          "san": "Rac8",
+          "uci": "a8c8",
+          "by": "player",
+          "score": 215,
+          "best": "Nh5",
+          "bestScore": 193
+        },
+        {
+          "san": "e5",
+          "uci": "e4e5",
+          "by": "coach",
+          "score": -328,
+          "best": "Rf3",
+          "bestScore": -188
+        },
+        {
+          "san": "Bb6+",
+          "uci": "c7b6",
+          "by": "player",
+          "score": 422,
+          "best": "Ng4",
+          "bestScore": 408
+        },
+        {
+          "san": "Kh1",
+          "uci": "g1h1",
+          "by": "coach",
+          "score": -415,
+          "best": "Kh1",
+          "bestScore": -416
+        },
+        {
+          "san": "Ng4",
+          "uci": "f6g4",
+          "by": "player",
+          "score": 442,
+          "best": "Ng4",
+          "bestScore": 422,
+          "near": []
+        },
+        {
+          "san": "Be4",
+          "uci": "d3e4",
+          "by": "coach",
+          "score": -416,
+          "best": "Be4",
+          "bestScore": -421
+        },
+        {
+          "san": "Qh4",
+          "uci": "e7h4",
+          "by": "player",
+          "score": 374,
+          "best": "Nxh2",
+          "bestScore": 408
+        },
+        {
+          "san": "g3",
+          "uci": "g2g3",
+          "by": "coach",
+          "score": -392,
+          "best": "g3",
+          "bestScore": -397
+        },
+        {
+          "san": "Rxc3",
+          "uci": "c8c3",
+          "by": "player",
+          "score": 706,
+          "best": "Qe7",
+          "bestScore": 400,
+          "near": []
+        },
+        {
+          "san": "gxh4",
+          "uci": "g3h4",
+          "by": "coach",
+          "score": -1280,
+          "best": "Bxb7",
+          "bestScore": -742
+        },
+        {
+          "san": "Rd2",
+          "uci": "d8d2",
+          "by": "player",
+          "score": 1494,
+          "best": "Rd2",
+          "bestScore": 1346,
+          "near": []
+        },
+        {
+          "san": "Qxd2",
+          "uci": "e2d2",
+          "by": "coach",
+          "score": -9992,
+          "best": "Bxb7",
+          "bestScore": -1418
+        },
+        {
+          "san": "Bxe4+",
+          "uci": "b7e4",
+          "by": "player",
+          "score": 9993,
+          "best": "Bxe4+",
+          "bestScore": 9992,
+          "near": []
+        },
+        {
+          "san": "Qg2",
+          "uci": "d2g2",
+          "by": "coach",
+          "score": -9993,
+          "best": "Qg2",
+          "bestScore": -9993
+        },
+        {
+          "san": "Rh3",
+          "uci": "c3h3",
+          "by": "player",
+          "score": 9997,
+          "best": "Rc2",
+          "bestScore": 9993
+        }
+      ]
+    },
+    {
+      "line": "tempi/5",
+      "start": "rnbq1rk1/ppp1bppp/5n2/3PN1B1/8/3P4/PPP2PPP/RN1QKB1R b KQ - 0 6",
+      "moves": [
+        {
+          "san": "Nxd5",
+          "uci": "f6d5",
+          "by": "player",
+          "score": 70,
+          "best": "Nxd5",
+          "bestScore": 40
+        }
+      ]
+    }
+  ]
+}

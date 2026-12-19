@@ -1,0 +1,41 @@
+[Event "Endgame Fundamentals: Key squares"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/4k3/8/8/8/4K3/4P3/8 w - - 0 1"]
+
+{Now you have the king and pawn, and I have only my king. You'll win, if your king leads the way.} {[%csl Bd4,Be4,Bf4]
+Every pawn has key squares. Get your king onto one, and the pawn promotes, whoever is to move. For a pawn on its second,
+third or fourth rank, they're the three squares two ranks in front of it. For your pawn on e2, that's d4, e4 and f4.}
+{One more trick: a spare pawn move. If our kings face each other and it's your move, a pawn move hands the move to me,
+and then my king has to give way.} 1. Ke4 {[%csl Be4] King to e4, a key square already. Lead with the king, not the
+pawn.} Ke6 {[%csl Ye6,Be4] I face your king: the opposition. Now it's your move, so one of our kings has to give way.}
+2. e3 {[%ask Our kings face each other, and it's your move. Use your spare pawn move.] Pawn to e3, one step. Now it's my
+move, and my king has to step aside. If you'd moved your king instead, I'd keep facing it.} Kf6 {I step to f6.} 3. Kd5
+{[%csl Bd5,Be5,Bf5] Your king walks forward: d5. With the pawn on e3, the key squares are d5, e5 and f5, and you're on
+one.} Ke7 {I come back in front of your pawn.} 4. Ke5 {King to e5, facing me. Your king stays in front of the pawn.}
+Kf7 {I step aside.} 5. Kd6 {Forward again: d6. Your king keeps walking ahead of its pawn.} Ke8 {I go back to e8.} 6. e4 {Now the pawn can follow its king.} Kf7 {I wait.} 7. e5 {[%csl Bd6,Be6,Bf6]
+Pawn to e5. Your king on d6 is already on one of its key squares, so the pawn will walk through. The rest is easy.}
+
+[Event "Endgame Fundamentals: Key squares, in front of the pawn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1"]
+
+{[%csl Bd6,Be6,Bf6] Here your king is already on e6, a key square of your pawn on e5, right in front of it. It's my
+move, and there's nothing I can do. Watch how the king clears the way.} 1... Kd8 {I go to d8.} 2. Kf7 {[%ask
+Clear the way for your pawn, and keep my king from coming back in front of it.] King to f7. It guards e8 and e7, so
+your pawn's path is safe.} Kd7 {I come as close as I can.} 3. e6+ {Pawn to e6, check.} Kd6 {I step back.} 4. e7 {Pawn
+to e7. Your king guards e8.} Ke5 {I can't reach it.} 5. e8=Q+ {Promote to a queen, with check. The win is safe.}
+
+[Event "Endgame Fundamentals: Key squares, from a real game"]
+[Site "https://lichess.org/gXl2mJSr"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/5k2/8/4K3/5P2/8 w - - 3 55"]
+
+{This position comes from a real game on Lichess, between two players rated about 1,200. White to move.}
+{[%csl Be4,Bf4,Bg4] The key squares of your pawn on f2 are e4, f4 and g4, and my king guards all three. In the game,
+White pushed the pawn to f4, and it was only a draw. Take the
+opposition first instead.} 1. Kf3 {[%ask Take the opposition.] King to f3. Our kings face each other with one square
+between, and it's my move.} Kg6 {I have to give way. Wherever I step, your king takes one of the key
+squares.} 2. Kg4 {[%ask Step onto a key square.] King to g4, a key square. Now your pawn promotes, whoever is to move.}

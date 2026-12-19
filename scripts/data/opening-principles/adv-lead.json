@@ -1,0 +1,106 @@
+{
+  "set": "adv-lead",
+  "title": "A lead in development",
+  "exercises": [
+    {
+      "id": "adv-lead-kRwWhFe8-8",
+      "moves": "e4 e6 e5 Nc6 f4 g5 g3 gxf4",
+      "principles": ["closed-when-behind"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/kRwWhFe8"
+      },
+      "note": "French Defense: Steinitz Attack (C00); played gxf4 (-490), best d4 (-82)"
+    },
+    {
+      "id": "adv-lead-bzmo0p0S-6",
+      "moves": "e4 e5 Bc4 Nc6 Qf3 Nf6",
+      "principles": ["closed-when-behind"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/bzmo0p0S"
+      },
+      "note": "Bishop's Opening (C23); played d4 (-380), best Ne2 (-18)"
+    },
+    {
+      "id": "adv-lead-aaYsoIpf-6",
+      "moves": "Nc3 d6 d4 Qd7 Bf4 e5",
+      "principles": ["open-when-ahead"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aaYsoIpf"
+      },
+      "note": "Van Geet Opening (A00); played Bg5 (2), best dxe5 (246)"
+    },
+    {
+      "id": "adv-lead-pRwn8pUq-8",
+      "moves": "e4 c5 Nf3 a6 Bc4 h6 O-O g5",
+      "principles": ["open-when-ahead"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/pRwn8pUq"
+      },
+      "note": "Sicilian Defense: O'Kelly Variation (B28); played a3 (53), best Bxf7+ (231)"
+    },
+    {
+      "id": "adv-lead-lm8krNmw-6",
+      "moves": "e4 e5 d3 Nc6 Be3 Nf6",
+      "principles": ["closed-when-behind"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lm8krNmw"
+      },
+      "note": "King's Pawn Game: Leonardis Variation (C20); played f4 (-161), best c4 (-6)"
+    },
+    {
+      "id": "adv-lead-8QQQykh5-7",
+      "moves": "e4 e6 f4 d5 e5 g5 Nf3",
+      "principles": ["closed-when-behind"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8QQQykh5"
+      },
+      "note": "French Defense: La Bourdonnais Variation (C00); played gxf4 (-76), best g4 (73)"
+    },
+    {
+      "id": "adv-lead-jL0lkEPy-6",
+      "moves": "e4 e5 Nf3 Qf6 Nc3 c6",
+      "principles": ["open-when-ahead"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/jL0lkEPy"
+      },
+      "note": "King's Pawn Game: McConnell Defense (C40); played d3 (104), best d4 (248)"
+    },
+    {
+      "id": "adv-lead-0AmRNitl-7",
+      "moves": "e4 e5 d3 Nc6 f4 Nf6 f5",
+      "principles": ["open-when-ahead"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0AmRNitl"
+      },
+      "note": "King's Pawn Game: Leonardis Variation (C20); played Bc5 (98), best d5 (237)"
+    },
+    {
+      "id": "adv-lead-Zth75YwU-6",
+      "moves": "e4 e5 Nf3 d6 Bc4 g6",
+      "principles": ["open-when-ahead"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Zth75YwU"
+      },
+      "note": "Philidor Defense #3 (C41); played d3 (32), best d4 (144)"
+    },
+    {
+      "id": "adv-lead-o4oVTalY-8",
+      "moves": "e4 c5 Nf3 Nc6 Bc4 g6 Nc3 b6",
+      "principles": ["open-when-ahead"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/o4oVTalY"
+      },
+      "note": "Sicilian Defense: Old Sicilian (B30); played a3 (0), best d4 (108)"
+    }
+  ]
+}

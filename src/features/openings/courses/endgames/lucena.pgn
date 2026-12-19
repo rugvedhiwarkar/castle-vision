@@ -1,0 +1,18 @@
+[Event "Endgame Fundamentals: Lucena"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1"]
+
+{Now you have the extra pawn. Your pawn is on the seventh rank, your king stands in front of it, and my king is cut off
+by your rook. This is the Lucena position, named after Luis Ramírez de Lucena, whose book of 1497 is one of the oldest
+chess books we have. It's a win, if you know how to get your king out.} {[%cal Bd1d4] The problem: your king is stuck
+on c8. If it steps out, my rook checks it from behind, and the checks never end. The method: first push my king one
+more file away. Then bring your rook to the fourth rank. Then walk your king out, and when my checks come, your rook
+steps in front of your king and blocks them. That's building a bridge.} 1. Re1+ {[%cal Be1e8] Rook to e1, check. My king
+has to move off the e-file, one more file away from your pawn.} Kf6 {I step to f6.} 2. Re4 {[%ask Bring your rook to
+the fourth rank.] Rook to e4. That's where the bridge will be built.} Rb1 {I wait with my rook on the b-file, ready to
+check.} 3. Kd7 {Now walk your king out: d7.} Rd1+ {Check from behind.} 4. Kc6 {King to c6, staying beside your pawn.} Rc1+ {I
+check again.} 5. Kd6 {King to d6. Keep walking.} Rd1+ {Another check.} 6. Kc5 {King to c5. Now your rook on e4 is
+ready.} Rc1+ {I check once more.} 7. Rc4 {[%ask Block the check with your rook: build the bridge.] Rook to c4. The
+bridge! Your rook blocks the check, and your king guards it.} Rxc4+ {I take it, but there's nothing else to do.} 8.
+Kxc4 {King takes c4. My rook is gone, and your pawn promotes next move.}

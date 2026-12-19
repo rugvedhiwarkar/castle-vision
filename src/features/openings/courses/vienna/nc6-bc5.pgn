@@ -1,0 +1,37 @@
+[Event "The Vienna Game: 2...Nc6 3.Bc4 Bc5"]
+[Annotator "Castle Vision"]
+
+{After 2.Nc3, about three players in ten bring out a knight to c6 instead of f6. Against that you play bishop to c4,
+aiming at my weakest square, f7.} {In this lesson I answer with bishop to c5. Then your queen jumps to g4 and hits my
+g7 pawn. It's an attacking line full of traps, and players at your level fall into them all the time.} {Your king may
+have to walk to d1. Don't panic: it's safe there, and my queen is the one in danger.} 1. e4 {Start with your king's
+pawn.} e5 2. Nc3 {Knight to c3.} Nc6 {I bring out my knight to c6. About three players in ten do this.} 3. Bc4 $5
+{[%cal Bc4f7] The computer rates knight to f3 a hair higher. Bishop to c4 is just as good in practice: it aims at f7
+and sets more traps.} {Develop your bishop to c4.} Bc5 {[%cal Yc5f2] I mirror you and aim my bishop at f2. About a
+quarter of players do this.} 4. Qg4 {[%cal Rg4g7] Bring your queen to g4. It attacks my g7 pawn, and behind it my
+rook. I have to deal with that.} {Queen to g4. You have a small edge.} Qf6 {[%cal Yf6f2] I defend g7 with my queen,
+and now I threaten your f2 pawn. About half of players do this.} (4... g6 {I defend g7 with a pawn. About a quarter of
+players do this.} 5. Qf3 {[%cal Rf3f7,Rc4f7] Step back to f3. Now your queen and bishop both hit f7, so you threaten
+checkmate there.} {Queen to f3. You have a small edge.} Nf6 {I block the threat with my knight. Six players in ten do
+this.} (5... Qf6 {I offer a queen trade on f3. About one player in five does this.} 6. Nd5 {[%cal Rd5f6,Rd5c7] Jump to
+d5. Your knight hits my queen and eyes the c7 square, where it would fork my king and rook. You're clearly better.})
+6. Nge2 {Develop your knight to e2. Next, pawn to d3, and castle. You have a small edge.}) (4... Nf6 {I attack your
+queen with my knight. About one player in eleven does this, and it's a mistake.} 5. Qxg7 {[%ask My g7 pawn is
+unguarded now. Take it.] Queen takes g7, and it hits my rook on h8.} Rf8 {I save my rook. About four players in ten do
+this.} (5... Rg8 {I attack your queen with my rook. Almost four players in ten do this.} 6. Qxf7# {[%ask Your queen
+and your bishop both aim at f7. Finish the game.] Queen takes f7. Checkmate!}) 6. d3 {Open the way for your bishop on
+c1. You're a pawn up, my king is stuck, and you're winning.}) (4... d5 {I counter-attack with pawn to d5. That's
+rare.} 5. Qxg7 {[%ask Take the pawn on g7, as you did before.] Queen takes g7, hitting my rook.} Qf6 {I offer a queen
+trade. About half of players do this.} (5... dxc4 {I take your bishop. About a third of players do this.} 6. Qxh8
+{[%ask Take my rook.] Queen takes h8. A rook for a bishop, and you're winning.}) 6. Qxf6 {Trade queens. You're a pawn
+up, and you're winning.}) (4... Nh6 {I bring my knight to h6 to guard f7. That's a mistake, and rare: it leaves g7
+alone.} 5. Qxg7 {[%ask My g7 pawn is still unguarded. Take it.] Queen takes g7. You're winning.}) 5. Nd5
+{[%cal Rd5f6,Rd5c7] Jump your knight to d5. It hits my queen and eyes c7, where it would fork my king and rook.}
+{Knight to d5. You're clearly better.} Qxf2+ {I grab your f2 pawn with check. Most players do this.} 6. Kd1 {Step your
+king to d1. It looks scary, but your king is safe there, and my queen is far from home. Watch for knight to h3, which
+hits it. You have a small edge.} d6 {I play pawn to d6 to open my bishop. About one player in five does this. But I've
+left g7 alone.} (6... g6 {I play pawn to g6. About one player in six does this.} 7. Nh3 {[%cal Rh3f2,Rc4f7] Bring
+your knight to h3 and hit my queen. It has to run, and you keep hitting f7. The computer says you're winning.}) (6...
+Nf6 {I develop my knight and hit your queen. About one player in seven does this.} 7. Qxg7 {[%ask My queen left g7
+when it grabbed f2. Take it.] Queen takes g7, hitting my rook. You're winning.}) 7. Qxg7 {[%ask My g7 pawn is unguarded. Take
+it.] Queen takes g7, hitting my rook. The computer says you're winning.} *

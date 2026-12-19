@@ -1,0 +1,51 @@
+.week {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.done {
+  background: var(--color-success);
+  color: var(--color-bg);
+}
+
+.partial {
+  background: color-mix(in srgb, var(--color-success) 35%, var(--color-surface-raised));
+  color: var(--color-text);
+}
+
+.missed {
+  background: color-mix(in srgb, var(--color-danger) 45%, var(--color-surface-raised));
+  color: var(--color-text);
+}
+
+.today {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  color: var(--color-accent);
+}
+
+.upcoming {
+  color: var(--color-text);
+}
+
+.rest {
+  opacity: 0.45;
+}
+
+.inactive {
+  opacity: 0.25;
+}

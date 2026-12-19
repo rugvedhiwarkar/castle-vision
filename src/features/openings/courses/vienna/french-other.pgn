@@ -1,0 +1,44 @@
+[Event "The Vienna Game: French, 3...c5 and the rest"]
+[Annotator "Castle Vision"]
+
+{In this lesson I hit your centre at once with my c-pawn, or I play a rarer move. Against pawn to c5, you take on d5
+and then on c5. My d5 pawn is then left alone, and players at your level often drop it.} {At the end: my rarer
+second moves, and a trap with my queen.}
+1. e4 {Start with your king's pawn.} e6 {I play the French.} 2. d4 {Take the centre with your d-pawn.} d5 {I hit your
+e4 pawn. Six players in ten do this.} (2... c5 {I hit your d4 pawn with my c-pawn instead. About one player in
+fourteen does this.} 3. d5 {[%cal Bd5e6] Push past it, to d5. Your pawn cramps my position.} exd5 {I take. About four
+players in ten do this.} (3... d6 {I play pawn to d6. About one player in six does this.} 4. Bd3 {Develop your bishop
+to d3. Then knight to f3, and castle. You have a small edge.}) (3... Nf6 {I hit your e4 pawn with my knight. About
+one player in seven does this.} 4. Nc3 {Guard e4 with your knight. You have a small edge.}) (3... e5 {I lock the centre
+with pawn to e5. About one player in nine does this.} 4. Nf3 {[%cal Rf3e5] Develop your knight. It hits my e5 pawn,
+which has no guard yet. You're clearly better.}) 4. exd5 {Take back. Your pawn on d5 splits my position in two. Next,
+knight to f3, bishop to d3, and castle. You have a small edge.}) (2... d6 {I play pawn to d6. About one player in
+seventeen does this.} 3. Bd3 {Develop your bishop to d3. Then knight to f3, and castle. Your big centre makes you
+clearly better.}) (2... c6 {I play pawn to c6. About one player in twenty does this.} 3. Bd3 {Develop your bishop to
+d3. If my d-pawn comes to d5, knight to c3, as in the main line. You're clearly better.}) (2... b6 {I prepare to bring
+my bishop to b7. About one player in twenty does this.} 3. Bd3 {[%cal Bd3e4] Develop your bishop to d3. It guards e4
+against my bishop. Then knight to f3, and castle. You're clearly better.}) 3. Nc3 {Guard e4 with your knight.} c5
+{I hit your centre with my c-pawn. About one player in five does this.} (3... Nc6 {I develop my knight to c6. About one
+player in thirty does this.} 4. e5 {[%cal Be5d6,Be5f6] Push your e-pawn to e5 and take space. If my bishop pins your
+knight from b4, it's the Winawer from the last lesson. You have a small edge.} f6 {I hit your e5 pawn. About one
+player in six does this.} (4... Qh4 {My queen jumps out to h4. That's rare.} 5. Nf3 {[%cal Rf3h4] Develop your knight
+and hit my queen.} Qg4 {My queen goes to g4. About a third of players do this.} 6. h3 {[%ask My queen is running out
+of squares. Hit it again.] Pawn to h3. My queen is nearly trapped, and you're winning.}) (4... Nxd4 {My knight grabs
+your d4 pawn. That's a blunder.} 5. Qxd4 {[%ask Take my knight.] Queen takes d4. You're a piece up for a pawn, and
+you're winning.}) 5. Bb5 {[%cal Rb5c6] Develop your bishop to b5 and pin my knight. Next, knight to f3, and castle.
+You have a small edge.}) (3... c6 {I play pawn to c6. That's rare: about one player in twenty-three.} 4. Bd3 {[%cal
+Bd3e4] Guard e4 with your bishop. Then knight to f3, and castle. You're clearly better.}) 4. exd5 {[%cal Re4d5] Take
+on d5 first.} exd5 {I take back. Most players do this.} (4... cxd4 {I take on d4 instead. About one player in eight
+does this.} 5. Bb5+ {[%ask Check my king first.] Bishop to b5, check.} Bd7 {I block. Almost all players do this.} 6.
+Qxd4 {Queen takes d4. Your queen stands strong in the centre, and the computer says you're clearly better.}) 5. dxc5
+{[%cal Rd1d5] Take on c5. Now my d5 pawn stands alone.} {Pawn takes c5. You're clearly better.} Bxc5 {I take back with
+my bishop. Seven players in ten do this. But I've left my d5 pawn without a guard.} (5... d4 {I push my d-pawn and
+hit your knight. About one player in seven does this.} 6. Bb5+ {Check with your bishop first.} Nc6 {I block with my
+knight. Most players do this.} 7. Qe2+ {[%cal Re2e8] Queen to e2, check again. You're clearly better.}) (5... Nf6 {I
+develop my knight. About one player in eight does this.} 6. Be3 {Develop your bishop to e3. It guards your c5 pawn.
+You're a pawn up and clearly better.}) 6. Qxd5 {[%ask My d5 pawn has no guard. Take it with your queen.] Queen takes
+d5. It hits my bishop on c5 too.} Qxd5 {I offer a queen trade. About half of players do this.} (6... Qe7+ {I check
+your king from e7. About a quarter of players do this.} 7. Qe4 {Block with your queen. If I trade queens, you stay a
+pawn up. You're clearly better.}) (6... Qb6 {My queen joins my bishop against your f2 pawn. About one player in eight
+does this.} 7. Ne4 {[%cal Re4c5] Knight to e4. It guards f2 and hits my bishop. You're clearly better.}) 7. Nxd5 {Take
+back with your knight. You're a clean pawn up, and the computer says you're winning.} *

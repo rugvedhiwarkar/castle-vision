@@ -1,0 +1,92 @@
+{
+  "set": "rooks",
+  "title": "Connect the rooks",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "connect-rooks-ZeA5aQD1-16",
+      "source": "https://lichess.org/ZeA5aQD1",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r1bq1rk1/1pp2ppp/2n1pn2/p7/1bBP1B2/2N1P3/PP2NPPP/R2Q1RK1 w - - 0 9"
+    },
+    {
+      "id": "connect-rooks-02hnbIvO-18",
+      "source": "https://lichess.org/02hnbIvO",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r3k2r/pppqbpp1/2np1n1p/8/3PPBb1/2PB1N2/PP1N2PP/R2Q1RK1 w kq - 0 10"
+    },
+    {
+      "id": "connect-rooks-YyDhtm68-18",
+      "source": "https://lichess.org/YyDhtm68",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r1bq1rk1/1pp2pp1/p1pb1n1p/8/3NP3/2N1B3/PPP2PPP/R2Q1RK1 w - - 2 10"
+    },
+    {
+      "id": "connect-rooks-OGa1NXdw-23",
+      "source": "https://lichess.org/OGa1NXdw",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r2q1rk1/pp1b1pp1/2n1pb1p/3p4/3P3P/2NBPN2/PPQ2PP1/R3K2R b KQ - 0 12"
+    },
+    {
+      "id": "connect-rooks-qWOYF8Ok-20",
+      "source": "https://lichess.org/qWOYF8Ok",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r1bqk2r/1p3ppp/p1pbpn2/3p2B1/3P4/2NBPN2/PnP2PPP/R2Q1RK1 w kq - 0 11"
+    },
+    {
+      "id": "connect-rooks-s6xzny23-21",
+      "source": "https://lichess.org/s6xzny23",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r2q1rk1/pbpp1ppp/1pnbp3/7n/P4P1P/N1PPP2R/1P1BK1P1/R2Q1BN1 b - - 0 11"
+    },
+    {
+      "id": "connect-rooks-lamLuhpC-19",
+      "source": "https://lichess.org/lamLuhpC",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r2q1rk1/ppp2ppp/2n1pn2/1N6/1bpP4/5BPP/PP2PP2/R1BQ1RK1 b - - 2 10"
+    },
+    {
+      "id": "connect-rooks-yQAodptA-15",
+      "source": "https://lichess.org/yQAodptA",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r2q1rk1/ppp2ppp/2np1n2/2b1p3/2P3b1/PP1PPN2/1B2BPPP/RN1QK2R b KQ - 3 8"
+    },
+    {
+      "id": "connect-rooks-SLwHSpce-21",
+      "source": "https://lichess.org/SLwHSpce",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r2q1rk1/ppp1bppp/2np1n2/8/4PN2/2N4P/PPP2PP1/R1BQ1RK1 b - - 2 11"
+    },
+    {
+      "id": "connect-rooks-fVsnQ4mb-15",
+      "source": "https://lichess.org/fVsnQ4mb",
+      "principles": [
+        "connect-rooks"
+      ],
+      "position": "r2q1rk1/ppp1ppbp/2np1np1/8/2PP2b1/1PN1PN2/PB2BPPP/R2QK2R b KQ - 2 8"
+    }
+  ]
+}

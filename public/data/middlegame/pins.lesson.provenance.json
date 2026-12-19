@@ -1,0 +1,135 @@
+{
+  "chapter": "pins",
+  "title": "Pins",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/uuSTS"
+      },
+      {
+        "source": "https://lichess.org/training/akqVD"
+      },
+      {
+        "source": "https://lichess.org/CJjc0coj"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "pins/1",
+      "start": "r3k2r/pp1N1ppp/3qp3/2pp1b2/Q2P4/2P1P3/PP1n1PPP/R3KB1R b KQkq - 0 11",
+      "moves": [
+        {
+          "san": "Qxd7",
+          "uci": "d6d7",
+          "by": "coach",
+          "score": -616,
+          "best": "Nxf1",
+          "bestScore": -50
+        },
+        {
+          "san": "Bb5",
+          "uci": "f1b5",
+          "by": "player",
+          "score": 614,
+          "best": "Bb5",
+          "bestScore": 621
+        },
+        {
+          "san": "O-O",
+          "uci": "e8g8",
+          "by": "coach",
+          "score": -564,
+          "best": "O-O",
+          "bestScore": -569
+        },
+        {
+          "san": "Bxd7",
+          "uci": "b5d7",
+          "by": "player",
+          "score": 553,
+          "best": "Bxd7",
+          "bestScore": 567
+        }
+      ]
+    },
+    {
+      "line": "pins/2",
+      "start": "r6r/4bpkp/3p1qp1/2pP4/6Q1/6N1/P4PPP/1R2R1K1 b - - 5 25",
+      "moves": [
+        {
+          "san": "Rxa2",
+          "uci": "a8a2",
+          "by": "coach",
+          "score": -594,
+          "best": "h5",
+          "bestScore": 21
+        },
+        {
+          "san": "Nh5+",
+          "uci": "g3h5",
+          "by": "player",
+          "score": 615,
+          "best": "Nh5+",
+          "bestScore": 597
+        },
+        {
+          "san": "Kh6",
+          "uci": "g7h6",
+          "by": "coach",
+          "score": -601,
+          "best": "Kh6",
+          "bestScore": -611
+        },
+        {
+          "san": "Nxf6",
+          "uci": "h5f6",
+          "by": "player",
+          "score": 582,
+          "best": "Nxf6",
+          "bestScore": 596
+        }
+      ]
+    },
+    {
+      "line": "pins/3",
+      "start": "r3kbr1/ppp5/n1q1p1pp/3pQp2/3P4/P1N1P3/1PP2PPP/R3KB1R w KQq - 2 14",
+      "moves": [
+        {
+          "san": "Bb5",
+          "uci": "f1b5",
+          "by": "player",
+          "score": 616,
+          "best": "Bb5",
+          "bestScore": 647
+        },
+        {
+          "san": "Kf7",
+          "uci": "e8f7",
+          "by": "coach",
+          "score": -671,
+          "best": "Kf7",
+          "bestScore": -647
+        },
+        {
+          "san": "Bxc6",
+          "uci": "b5c6",
+          "by": "player",
+          "score": 674,
+          "best": "Bxc6",
+          "bestScore": 678
+        },
+        {
+          "san": "bxc6",
+          "uci": "b7c6",
+          "by": "coach",
+          "score": -658,
+          "best": "bxc6",
+          "bestScore": -674
+        }
+      ]
+    }
+  ]
+}

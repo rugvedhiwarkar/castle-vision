@@ -1,0 +1,19 @@
+[Event "First Moves: The queen"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/8/8/3Q3K w - - 0 1"]
+
+{The queen is the strongest piece. She moves like a rook and a bishop together: straight or diagonally, as far as
+she likes.} {[%cal Gd1d7,Gd1a4,Gd1h5,Gd1a1,Gd1g1] From d1 she can reach all these squares, and more.} 1. Qd7
+{[%ask Move your queen straight up to d7.] Up the d-file to d7.} Kg8 {My king steps aside.} 2. Qa4 {[%ask Now
+diagonally, to a4.] Diagonally down to a4. One piece, two ways of moving.} Kf8 {From the middle of the board a
+queen reaches up to twenty-seven squares.}
+
+[Event "First Moves: The queen, capturing"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/3p4/6p1/8/8/3Q3K w - - 0 1"]
+
+{She captures like the others: she lands on the piece she takes.} 1. Qxg4 {[%ask Take my pawn on g4.] Queen takes
+g4, along the diagonal.} Kh7 {My king can't go to g8 now: your queen controls the whole g-file.} {Because she's
+worth so much, never put your queen where she can be taken. Losing her is like losing three pieces at once.}

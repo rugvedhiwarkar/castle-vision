@@ -1,0 +1,28 @@
+[Event "Middlegame: Saving lost positions: one last fork"]
+[Site "https://lichess.org/G3iAHMwj"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1r6/b4k2/p3NN2/Pp2p3/6P1/5q2/5P2/3RK3 w - - 10 40"]
+
+{Sooner or later you'll stand badly. That's when many players give up inside. Don't. Your opponent is relaxed now, and there are still three rescues to look for: a tactic, a perpetual check and
+stalemate. Our rule: a lost position is not a lost game. Look for checks and stalemate.} {Real game, players rated about 1310 and 1380. Both your knights are attacked, and my queen is close to your
+king.} 40. Ng5+ {[%ask One of your knights has a check that hits something big.] [%cal Gg5f7,Gg5f3] Knight to g5, check. It attacks my king and my queen. In the real game, the other knight went to e4.} Kxf6
+{I take your other knight.} 41. Nxf3 {[%ask Take.] Knight takes my queen. The game is level again.}
+
+[Event "Middlegame: Saving lost positions: perpetual check"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/6p1/7p/8/8/5Q2/rr4PP/6K1 w - - 0 1"]
+
+{Perpetual check means checking for ever. If I can't escape, the game is drawn, however much I am ahead. I set this up. I have two rooks against your queen, and I'm about to mate you on the back
+rank. You have no time for anything but checks.} 1. Qd5+ {[%ask Start.] Queen to d5, check.} Kh7 {I step up.} 2. Qf5+ {[%ask Keep checking.] Queen to f5, check.} g6 {I block.} 3. Qf7+ {[%ask Again.] Queen to f7,
+check.} Kh8 4. Qf8+ {[%ask Again. My king can't get away.] Queen to f8, check.} Kh7 5. Qf7+ {[%ask And again. It's a draw.] Queen to f7, check. The same position will keep coming back, so it's a draw.}
+
+[Event "Middlegame: Saving lost positions: stalemate"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/4R3/8/8/8/7p/5q1P/7K w - - 0 1"]
+
+{Last, stalemate. If you have no legal move and you aren't in check, the game is a draw. Look at your king. It can't move, and your h-pawn is blocked. So your rook is your only piece that can move. If I
+take it, you are stalemated. I set this up too.} 1. Re8+ {[%ask Give your rook away, with check.] Rook to e8, check.} Kf7 {I come closer.} 2. Re7+ {[%ask Offer it again.] Rook to e7, check. If I take it, it's
+stalemate. If I run, the rook follows me. A rook like this is sometimes called a mad rook. Never resign before you've looked for one.}

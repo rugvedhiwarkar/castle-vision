@@ -1,0 +1,198 @@
+{
+  "set": "weak-pawns",
+  "title": "Weak pawns",
+  "exercises": [
+    {
+      "id": "weak-pawns-I0mtmCC8-45",
+      "fen": "1k2B3/ppp1P2p/6p1/8/N3pb2/8/PPP2qPP/3R3K b - - 0 23",
+      "lastMove": "d7e8",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "b7b5",
+        "reply": "e8b5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/I0mtmCC8"
+      },
+      "note": "best Bd6 (418), second -438; played b5 (-1096); players 1290/1307"
+    },
+    {
+      "id": "weak-pawns-HMwqrFe3-22",
+      "fen": "r2qkb1r/p2n1ppp/2p5/n2pp3/1Q1P4/2N1P2P/PPP2PP1/R1B1K1NR w KQkq - 0 12",
+      "lastMove": "e7e5",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "c1d2",
+        "reply": "f8b4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HMwqrFe3"
+      },
+      "note": "best Qa4 (64), second -606; played Bd2 (-786); players 1129/1096"
+    },
+    {
+      "id": "weak-pawns-8SaaMDCA-59",
+      "fen": "3r1rk1/1p4pp/p5n1/np2p1pQ/4N3/q2PP3/2P1K1P1/1R5R b - - 3 30",
+      "lastMove": "f1e2",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "a5c6",
+        "reply": "h5h7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8SaaMDCA"
+      },
+      "note": "best Nh4 (454), second 148; played Nc6 (-80); players 1338/1305"
+    },
+    {
+      "id": "weak-pawns-HDmfQUvu-38",
+      "fen": "r3r1k1/5pp1/2pb1qbp/p1p1N3/3p1PP1/3P3P/PPPBQ3/2KRR3 w - - 0 20",
+      "lastMove": "h7h6",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "e2g2",
+        "reply": "d6e5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HDmfQUvu"
+      },
+      "note": "best Nd7 (271), second -25; played Qg2 (-88); players 1341/1305"
+    },
+    {
+      "id": "weak-pawns-AqEaIvPL-50",
+      "fen": "b4rk1/5ppp/p7/4q3/1Q1rP3/PP1p2P1/3R2BP/3R2K1 w - - 4 26",
+      "lastMove": "d8d4",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "b4b6",
+        "reply": "a8e4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/AqEaIvPL"
+      },
+      "note": "best Qc3 (-9), second -292; played Qb6 (-284); players 1354/1305"
+    },
+    {
+      "id": "weak-pawns-5VBtTEcC-43",
+      "fen": "2rq1rk1/1b1n1p2/pp2pn1p/3p2p1/3P3P/1B3N2/P1PQ1P2/R1B1K2R b KQ - 0 22",
+      "lastMove": "h2h4",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "f6h7",
+        "reply": "h4g5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5VBtTEcC"
+      },
+      "note": "best Ne4 (226), second -30; played Nh7 (-210); players 969/1274"
+    },
+    {
+      "id": "weak-pawns-0EvDl0nm-21",
+      "fen": "r1b1k2r/ppp2ppp/2n2n2/4q3/1P6/P1NPB3/1P3PBP/R2Q1RK1 b kq - 0 11",
+      "lastMove": "a2a3",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "c8g4",
+        "reply": "d1a4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0EvDl0nm"
+      },
+      "note": "best Ng4 (230), second -22; played Bg4 (-74); players 1311/1222"
+    },
+    {
+      "id": "weak-pawns-iSedf4ei-26",
+      "fen": "1r1q1rk1/p4ppp/3pb3/2npn3/1Q1P4/8/PPP2PPP/RNB1KB1R w KQ - 1 14",
+      "lastMove": "a8b8",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "b4d2",
+        "reply": "c5e4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/iSedf4ei"
+      },
+      "note": "best Qa3 (44), second -171; played Qd2 (-293); players 1392/1379"
+    },
+    {
+      "id": "weak-pawns-i7gaRax2-23",
+      "fen": "r2qk2r/1pp2ppp/p1n2n2/3P4/3Pp3/P1N1P2P/1P1BQPP1/R3K2R b KQkq - 0 12",
+      "lastMove": "c4d5",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "f6d5",
+        "reply": "c3e4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/i7gaRax2"
+      },
+      "note": "best Ne7 (-44), second -241; played Nxd5 (-230); players 1396/1290"
+    },
+    {
+      "id": "weak-pawns-HGxZ96Ta-32",
+      "fen": "r4r2/p1p1N1pp/4k3/6q1/5n2/5Q2/PPP2PPP/RN4K1 w - - 0 17",
+      "lastMove": "f7e6",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "g2g3",
+        "reply": "f4h3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HGxZ96Ta"
+      },
+      "note": "best Nc6 (-125), second -308; played g3 (-1277); players 1280/1226"
+    },
+    {
+      "id": "weak-pawns-5hozOAhk-32",
+      "fen": "r3kb1r/ppp1n3/4Pnpp/8/4pB2/7Q/PqP3PP/RN3R1K w - - 0 17",
+      "lastMove": "d4b2",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "b1d2",
+        "reply": "f8g7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5hozOAhk"
+      },
+      "note": "best Nc3 (-140), second -318; played Nd2 (-326); players 1315/1380"
+    },
+    {
+      "id": "weak-pawns-27HmLhc2-33",
+      "fen": "rn2r3/p1Q1bk1p/1p3np1/3p2B1/3P4/2N5/q4PPP/2R2RK1 b - - 1 17",
+      "lastMove": "h6g5",
+      "idea": "weak-pawn",
+      "card": "weak-pawns",
+      "trap": {
+        "move": "a2a4",
+        "reply": "c3a4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/27HmLhc2"
+      },
+      "note": "best Qc4 (238), second 73; played Qa4 (-663); players 1252/1207"
+    }
+  ]
+}

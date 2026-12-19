@@ -1,0 +1,126 @@
+.card {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.portrait {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+/* The conversation scrolls on its own, so asking never makes the page longer. */
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-block-size: min(32dvh, 260px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.question,
+.answer,
+.thinking,
+.credit,
+.note,
+.error {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.question {
+  align-self: flex-end;
+  max-inline-size: 90%;
+  padding: 4px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface-raised));
+}
+
+.answer {
+  padding: 4px var(--space-2);
+  border-left: 3px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+}
+
+.thinking,
+.credit,
+.note {
+  color: var(--color-text-muted);
+}
+
+.credit {
+  font-size: 0.75rem;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chip {
+  padding: 3px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.88rem;
+}

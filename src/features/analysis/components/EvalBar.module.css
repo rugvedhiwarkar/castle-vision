@@ -1,0 +1,70 @@
+/* Fixed light and dark, like the pieces: the bar shows sides, not the app theme. */
+.bar {
+  --bar-white: #f4f4f0;
+  --bar-black: #2a2b2e;
+
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  align-self: stretch;
+  inline-size: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--bar-black);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* With Black at the bottom, White's share grows from the top. */
+.bar[data-orientation='black'] {
+  flex-direction: column;
+}
+
+.white {
+  flex: none;
+  background: var(--bar-white);
+  transition: block-size 0.6s var(--ease-out);
+}
+
+.midline {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 2px;
+  background: rgb(128 128 128 / 0.6);
+}
+
+.labelWhite,
+.labelBlack {
+  position: absolute;
+  inset-inline: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The score sits at the leading side's end of the bar, in the opposite colour. */
+.labelWhite {
+  color: var(--bar-black);
+  inset-block-end: 4px;
+}
+
+.labelBlack {
+  color: var(--bar-white);
+  inset-block-start: 4px;
+}
+
+.bar[data-orientation='black'] .labelWhite {
+  inset-block: 4px auto;
+}
+
+.bar[data-orientation='black'] .labelBlack {
+  inset-block: auto 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .white {
+    transition: none;
+  }
+}

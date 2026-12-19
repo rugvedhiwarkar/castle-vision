@@ -1,0 +1,135 @@
+{
+  "chapter": "trapped",
+  "title": "Trapped pieces",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/Re40a"
+      },
+      {
+        "source": "https://lichess.org/training/59Tta"
+      },
+      {
+        "source": "https://lichess.org/training/Vzgqr"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "trapped/1",
+      "start": "r1nqk1nr/2pbb3/p2p1p2/Np1Pp1pp/B3P3/2P2N1P/PP3PPK/R1BQ1R2 b kq - 1 13",
+      "moves": [
+        {
+          "san": "bxa4",
+          "uci": "b5a4",
+          "by": "coach",
+          "score": -485,
+          "best": "Bf8",
+          "bestScore": -92
+        },
+        {
+          "san": "Nb7",
+          "uci": "a5b7",
+          "by": "player",
+          "score": 490,
+          "best": "Nb7",
+          "bestScore": 491
+        },
+        {
+          "san": "Rb8",
+          "uci": "a8b8",
+          "by": "coach",
+          "score": -504,
+          "best": "Rb8",
+          "bestScore": -499
+        },
+        {
+          "san": "Nxd8",
+          "uci": "b7d8",
+          "by": "player",
+          "score": 483,
+          "best": "Nxd8",
+          "bestScore": 509
+        }
+      ]
+    },
+    {
+      "line": "trapped/2",
+      "start": "r4rk1/3b1ppp/pq2p3/2Np4/3Q4/1R3P2/1PP3PP/5RK1 b - - 6 21",
+      "moves": [
+        {
+          "san": "Qa7",
+          "uci": "b6a7",
+          "by": "coach",
+          "score": -508,
+          "best": "Bb5",
+          "bestScore": 161
+        },
+        {
+          "san": "Rb7",
+          "uci": "b3b7",
+          "by": "player",
+          "score": 531,
+          "best": "Rb7",
+          "bestScore": 540
+        },
+        {
+          "san": "Qxb7",
+          "uci": "a7b7",
+          "by": "coach",
+          "score": -536,
+          "best": "Qxb7",
+          "bestScore": -546
+        },
+        {
+          "san": "Nxb7",
+          "uci": "c5b7",
+          "by": "player",
+          "score": 537,
+          "best": "Nxb7",
+          "bestScore": 531
+        }
+      ]
+    },
+    {
+      "line": "trapped/3",
+      "start": "rn2kb1r/pppq1ppp/5n2/4p3/6b1/2N2BPP/PPPP1P2/R1BQK1NR b KQkq - 0 7",
+      "moves": [
+        {
+          "san": "Be6",
+          "uci": "g4e6",
+          "by": "coach",
+          "score": -376,
+          "best": "Bxf3",
+          "bestScore": 175
+        },
+        {
+          "san": "Bxb7",
+          "uci": "f3b7",
+          "by": "player",
+          "score": 415,
+          "best": "Bxb7",
+          "bestScore": 409
+        },
+        {
+          "san": "c6",
+          "uci": "c7c6",
+          "by": "coach",
+          "score": -414,
+          "best": "c6",
+          "bestScore": -417
+        },
+        {
+          "san": "Bxa8",
+          "uci": "b7a8",
+          "by": "player",
+          "score": 425,
+          "best": "Bxa8",
+          "bestScore": 442
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[Event "Opening Principles: Advanced, The structure tells you the plan, the Carlsbad"]
+[Annotator "Castle Vision"]
+
+{Welcome to Part 4: from opening to plan. The rule: read the pawns; they tell you the plan. Pieces move every turn,
+but pawns change slowly, so the shape they make after the opening lasts the whole middlegame. François-André Danican Philidor taught it in the 1700s: the pawns decide the character of the game. Each shape has a plan that suits it. Learn the shape, and you know what to do in
+a hundred different games.} {You play White in the Queen's Gambit Declined, Exchange Variation. The pawns take a shape
+called the Carlsbad structure.} 1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 {Look at the pawns: you have a, b, d, e, f,
+g and h. I have a, b, c, d, f, g and h. You have two pawns on the queenside against my three.} 5. Bg5 c6 6. e3 Be7 7.
+Bd3 O-O 8. Qc2 Nbd7 9. Nf3 Re8 10. O-O Nf8 {[%quiz Your two queenside pawns face my three. What does the structure ask
+of you?|*The minority attack: push your b-pawn to b5, to leave me with a weak pawn on c6 or d5.|A kingside pawn storm
+with g4 and h4.|Open the centre at once with e4.] [%why The minority attack. Two pawns attack three: when your b-pawn
+reaches b5 and trades on c6, I'm left with a weak pawn on c6 or an isolated one on d5, and your pieces attack it for the
+rest of the game.]} 11. Rab1 {[%guess Play the first move of the plan.] [%near h2h3 a2a4 a2a3 f3e5 a1e1 f1e1 f1b1 a1c1 g5f4 c2b3 f1c1 g1h1 g5h4 c3e2 g5f6 d3e2 f3e1 b2b3 c3a4 c3d1 f3d2 c2b1 c2a4 h2h4 c2c1 c3b1 c2d2] Rook to b1. It stands
+behind the b-pawn, ready for b4 and b5.} Ng6 12. b4 {Pawn to b4. Next comes b5.} {The structure is named after the Carlsbad tournament of 1923, and grandmasters still play this plan. Middlegame: Advanced plays it to the end.}
+
+[Event "Opening Principles: Advanced, The structure tells you the plan, the isolated pawn"]
+[Annotator "Castle Vision"]
+
+{A second shape: the isolated queen's pawn. Your d-pawn has no pawns beside it. It can't be guarded by a pawn, so in
+an ending it's a weakness. But in the middlegame it gives you space, open files and a strong square on e5. You play
+White in the Caro-Kann, Panov Attack.} 1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6 6. Nf3 Be7 7. cxd5 Nxd5 8.
+Bd3 Nc6 9. O-O O-O 10. Re1 Bf6 {[%quiz You have the isolated pawn. What does it ask for?|*Activity: aim your pieces at
+my king and use e5, before an ending makes the pawn weak.|Trades: swap pieces so the game is calm.|Push the pawn to d5
+at once, whatever happens.] [%why Activity. With the isolated pawn, keep the pieces on and attack, aiming at my king
+and using e5 for a knight. Every trade brings you closer to an ending, where the pawn is just weak.]} 11. Be4 {[%guess
+Play a move that keeps your pieces active.] [%near d3b1 a2a3 c3d5 h2h3 d1e2 d3b5] Bishop to e4. It hits my knight on d5 and keeps the
+bishop on the diagonal towards my king.} {Two shapes, two opposite plans. That's why you read the pawns first.}

@@ -1,0 +1,27 @@
+[Event "Opening Principles: Advanced, Introduction"]
+[Site "https://lichess.org/6BrnKP49"]
+[Annotator "Castle Vision"]
+
+{Welcome back. In Opening Principles: Foundation you learnt fourteen rules: take the centre, develop, castle, and the
+rest. They're still true. But stronger players know that the rules argue with each other, and that a move can follow
+one rule and break another. This course is about those arguments, and about how the opening decides the middlegame.}
+{Here's how it works. Each chapter adds a rule to the list, going on from rule fifteen. You'll see each idea in two or
+three named openings, with facts from real games between players rated 1200 to 1800. Then a master game, where you
+guess the master's moves, and in Parts 2 and 4, questions about the pawns and the plan they ask for. After the lesson
+come exercises, judged a little more strictly than before, within a third of a pawn, and a game against Maia from a
+named opening to move fifteen.} {First, a real game from January 2015, between two players rated about 1500. Watch
+what happens when one rule is followed blindly. I'll play both sides.} 1. e4 e6 2. c4 Nf6 3. Nc3 d5 {An unusual start, with pawns to e4 and c4, and Black strikes in the centre.} 4. cxd5 exd5 5. exd5 Nxd5 6. Bc4 {White develops and
+hits the knight on d5.} Be6 {Black guards the knight. Now look along the diagonal from the bishop on e6, through the knight
+on d5, to White's bishop on c4. If the knight moves, the bishop on c4 is attacked, and nothing guards it.} 7. Nf3 {White follows the rule: knights out
+first. It looks perfect. It loses a piece.} Nxc3 {Knight takes on c3, attacking the queen on d1.} 8. bxc3 Bxc4 {And the
+bishop on c4 falls. White is a piece down by move eight.} {What was right? A move that breaks a rule: queen to b3.}
+
+[Event "Opening Principles: Advanced, Introduction, the queen move"]
+[Annotator "Castle Vision"]
+
+{Here's the move White needed, from the same position. It breaks the rule about bringing the queen out early.}
+1. e4 e6 2. c4 Nf6 3. Nc3 d5 4. cxd5 exd5 5. exd5 Nxd5 6. Bc4 Be6 7. Qb3 {Queen to b3. She guards the bishop on c4
+and attacks the pawn on b7. Stockfish calls it level.} Qe7 {Black
+answers, and the game goes on.} {One rule said develop the knight. Another said: before every move, what is loose? The
+second rule mattered more, and only looking at the moves could tell. That's this course: when the rules argue, you
+calculate. Let's begin with time and material.}

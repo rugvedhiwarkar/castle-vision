@@ -1,0 +1,41 @@
+.run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.count {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Small enough that the whole board, its status and Next fit on a laptop screen. */
+.board {
+  align-self: center;
+  inline-size: min(100%, 460px, 100dvh - 260px);
+  min-inline-size: min(100%, 280px);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.icon {
+  color: var(--color-accent);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,340 @@
+{
+  "chapter": "mating-patterns",
+  "title": "Mating patterns",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/65zg3"
+      },
+      {
+        "source": "https://lichess.org/training/rqDrj"
+      },
+      {
+        "source": "https://lichess.org/training/Xg0GS"
+      },
+      {
+        "source": "https://lichess.org/training/knj7X"
+      },
+      {
+        "source": "https://lichess.org/training/euIQJ"
+      },
+      {
+        "source": "https://lichess.org/training/ZDN7u"
+      },
+      {
+        "source": "https://lichess.org/training/pawND"
+      },
+      {
+        "source": "https://lichess.org/training/7u1X0"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "mating-patterns/1",
+      "start": "b3r1k1/5ppp/8/p2p4/Q1pP1qP1/2P5/1r2B1PP/2R1R1K1 b - - 2 29",
+      "moves": [
+        {
+          "san": "Rbxe2",
+          "uci": "b2e2",
+          "by": "coach",
+          "score": -9998,
+          "best": "Qe3+",
+          "bestScore": 686
+        },
+        {
+          "san": "Qxe8+",
+          "uci": "a4e8",
+          "by": "player",
+          "score": 9999,
+          "best": "Qxe8+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Rxe8",
+          "uci": "e2e8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Rxe8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rxe8#",
+          "uci": "e1e8",
+          "by": "player",
+          "score": 9999,
+          "best": "Rxe8#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/2",
+      "start": "2kr3r/Qppqb1pp/p2p1n2/1N2n3/2P1P3/8/PP3PPP/R1BR2K1 b - - 1 14",
+      "moves": [
+        {
+          "san": "Nc6",
+          "uci": "e5c6",
+          "by": "coach",
+          "score": -9998,
+          "best": "Qg4",
+          "bestScore": 459
+        },
+        {
+          "san": "Qa8+",
+          "uci": "a7a8",
+          "by": "player",
+          "score": 9999,
+          "best": "Qa8+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Nb8",
+          "uci": "c6b8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Nb8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Na7#",
+          "uci": "b5a7",
+          "by": "player",
+          "score": 9999,
+          "best": "Na7#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/3",
+      "start": "r4rk1/p4pp1/3R2p1/2pN1n2/5Q2/7P/PPq5/4R2K b - - 3 28",
+      "moves": [
+        {
+          "san": "Nxd6",
+          "uci": "f5d6",
+          "by": "coach",
+          "score": -9998,
+          "best": "Rae8",
+          "bestScore": 693
+        },
+        {
+          "san": "Ne7+",
+          "uci": "d5e7",
+          "by": "player",
+          "score": 9999,
+          "best": "Ne7+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kh7",
+          "uci": "g8h7",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kh7",
+          "bestScore": -9999
+        },
+        {
+          "san": "Qh4#",
+          "uci": "f4h4",
+          "by": "player",
+          "score": 9999,
+          "best": "Qh4#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/4",
+      "start": "2b5/3n3k/p1pp2R1/7P/2Pp2N1/8/1r2rP2/3R1K2 b - - 1 29",
+      "moves": [
+        {
+          "san": "Ne5",
+          "uci": "d7e5",
+          "by": "coach",
+          "score": -9998,
+          "best": "c5",
+          "bestScore": 372
+        },
+        {
+          "san": "Nf6+",
+          "uci": "g4f6",
+          "by": "player",
+          "score": 9999,
+          "best": "Nf6+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kh8",
+          "uci": "h7h8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kh8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rg8#",
+          "uci": "g6g8",
+          "by": "player",
+          "score": 9999,
+          "best": "Rg8#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/5",
+      "start": "r3kb1r/pp2pppp/8/3p4/7B/7P/P1bKQPP1/1q3B1R b kq - 1 16",
+      "moves": [
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "coach",
+          "score": -9998,
+          "best": "Qb4+",
+          "bestScore": 1031
+        },
+        {
+          "san": "Qb5+",
+          "uci": "e2b5",
+          "by": "player",
+          "score": 9999,
+          "best": "Qb5+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Qxb5",
+          "uci": "b1b5",
+          "by": "coach",
+          "score": -9999,
+          "best": "Qxb5",
+          "bestScore": -9999
+        },
+        {
+          "san": "Bxb5#",
+          "uci": "f1b5",
+          "by": "player",
+          "score": 9999,
+          "best": "Bxb5#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/6",
+      "start": "6r1/1prk3p/p1n1pp2/2Np4/3P1n2/PP2RN2/5P1P/4R2K b - - 5 30",
+      "moves": [
+        {
+          "san": "Kd6",
+          "uci": "d7d6",
+          "by": "coach",
+          "score": -9998,
+          "best": "Kc8",
+          "bestScore": 33
+        },
+        {
+          "san": "Rxe6+",
+          "uci": "e3e6",
+          "by": "player",
+          "score": 9999,
+          "best": "Rxe6+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Nxe6",
+          "uci": "f4e6",
+          "by": "coach",
+          "score": -9999,
+          "best": "Nxe6",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rxe6#",
+          "uci": "e1e6",
+          "by": "player",
+          "score": 9999,
+          "best": "Rxe6#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/7",
+      "start": "rn1qnr2/p5k1/3pp1p1/2p1NpP1/5B2/2PBP3/P1P1KP1R/7R b - - 0 20",
+      "moves": [
+        {
+          "san": "Rg8",
+          "uci": "f8g8",
+          "by": "coach",
+          "score": -9998,
+          "best": "Nf6",
+          "bestScore": -140
+        },
+        {
+          "san": "Rh7+",
+          "uci": "h2h7",
+          "by": "player",
+          "score": 9999,
+          "best": "Rh7+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kf8",
+          "uci": "g7f8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kf8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rf7#",
+          "uci": "h7f7",
+          "by": "player",
+          "score": 9999,
+          "best": "Rf7#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "mating-patterns/8",
+      "start": "r4r1k/pb2RB1p/1np2b2/2B3p1/1N3p2/8/PPPR2PP/2K5 b - - 0 22",
+      "moves": [
+        {
+          "san": "Bxe7",
+          "uci": "f6e7",
+          "by": "coach",
+          "score": -9998,
+          "best": "Kg7",
+          "bestScore": 0
+        },
+        {
+          "san": "Bd4+",
+          "uci": "c5d4",
+          "by": "player",
+          "score": 9999,
+          "best": "Bd4+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Bf6",
+          "uci": "e7f6",
+          "by": "coach",
+          "score": -9999,
+          "best": "Bf6",
+          "bestScore": -9999
+        },
+        {
+          "san": "Bxf6#",
+          "uci": "d4f6",
+          "by": "player",
+          "score": 9999,
+          "best": "Bxf6#",
+          "bestScore": 9999
+        }
+      ]
+    }
+  ]
+}

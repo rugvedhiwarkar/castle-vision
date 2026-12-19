@@ -1,0 +1,26 @@
+[Event "The Vienna Game: Modern, 1...g6"]
+[Annotator "Castle Vision"]
+
+{Against pawn to g6, you take the whole centre with pawns on e4 and d4, and your knight comes to c3. Then your
+f-pawn joins in, as against the Pirc.} {I often play slow moves here. Each one gives you time to grab space, and
+sometimes to push your h-pawn at my king.}
+1. e4 {Start with your king's pawn.} g6 {I play pawn to g6. It's called the Modern Defence.} 2. d4 {[%cal Bd4d5,Be4d5]
+Take the whole centre with your d-pawn.} Bg7 {I bring my bishop to g7. Most players do this.} (2... d6 {I play pawn to
+d6 first. About one player in fifteen does this.} 3. Be3 {Develop your bishop to e3. It's the same position as in the
+Pirc lesson. You have a small edge.}) 3. Nc3 {[%cal Bc3e4,Bc3d5] Develop your knight to c3.} d6 {I play pawn to d6.
+About four players in ten do this.} (3... e6 {I play pawn to e6. About one player in six does this.} 4. h4 {[%cal
+Rh4h6] Push your h-pawn to h4. It heads for h5 and h6, against my king's side. You're clearly better.}) (3... b6 {I
+prepare my bishop on b7. About one player in twelve does this.} 4. h4 {[%cal Rh4h6] Push your h-pawn to h4, against
+my king's side. You're clearly better.}) (3... c6 {I play pawn to c6. About one player in thirteen does this.} 4. h3
+{Push your h-pawn one square. It keeps my bishop off g4. You have a small edge.}) (3... Nf6 {I hit your e4 pawn with
+my knight. About one player in eighteen does this.} 4. e5 {[%ask Kick my knight with a pawn.] Pawn to e5. You're
+clearly better.} Nh5 {My knight goes to the edge, to h5. About half of players do this.} (4... Ng8 {My knight goes
+home. About four players in nine do this.} 5. Nf3 {Develop your knight to f3. You're clearly better.}) 5. g4 {[%ask A
+knight on the rim is dim. Trap it.] Pawn to g4. My knight on h5 has no square left, and you're winning.}) (3... c5 {I
+hit your d4 pawn with my c-pawn. About one player in twenty does this.} 4. dxc5 {Take the pawn. You're clearly
+better.}) (3... Nc6 {I hit your d4 pawn with my knight. About one player in twenty-two does this.} 4. d5 {[%cal Rd5c6]
+Push your d-pawn to d5 and kick my knight. You're clearly better.}) (3... e5 {I hit your centre with pawn to e5. About
+one player in twenty-six does this.} 4. dxe5 {[%ask My e5 pawn hangs. Take it.] Pawn takes e5.} Bxe5 {My bishop takes
+back. Almost all players do this.} 5. Nf3 {[%cal Rf3e5] Develop your knight and hit my bishop. You're clearly
+better.}) 4. f4 {[%cal Bf4e5] Push your f-pawn to f4. Three of your pawns hold the centre, as against the Pirc. Next,
+knight to f3, bishop to d3, and castle. You have a small edge.} *

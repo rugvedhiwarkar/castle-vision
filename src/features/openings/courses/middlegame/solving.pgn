@@ -1,0 +1,50 @@
+[Event "Middlegame: How to solve puzzles: the method"]
+[Site "https://lichess.org/training/LURQW"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5r2/1pp3k1/5p1p/P3pr1q/8/2PB2Pb/2Q2P1P/4R1RK w - - 0 31"]
+
+{Puzzles are the best training there is for what you've just learnt, if you solve them the right way. Many
+players just try the first move that looks good. Then the puzzle teaches them nothing.} {So use the method.
+First, look at the move your opponent just made. Second, scan checks, captures and threats. Third, pick two
+candidates. Fourth, follow each one to its end. Fifth, check your answer. Only then touch a piece.} {Every
+puzzle starts with a mistake by your opponent. I'll make it. You're Black.} 31. Bxf5 {I take your rook. It
+looks free to me.} Qf3+ {[%ask I grabbed a rook, but I missed something. Scan your checks.] [%cal Gf3h1,Gh3g2]
+Queen to f3, check. Your bishop on h3 is waiting to help.} Rg2 {I have only one move: block with my rook.} Qxg2#
+{[%ask Follow it to the end.] Queen takes g2. Checkmate. Your rook was never the point.}
+
+[Event "Middlegame: How to solve puzzles: what did the last move change?"]
+[Site "https://lichess.org/training/xQUuC"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/3pqppp/1p1Rp3/p3n3/2r5/2N2P2/3QBP1P/4K2R w K - 0 21"]
+
+{Try the first step again. Here, my bishop on e2 guards f3. Watch what I do with it.} 21. Bxc4 {Bishop takes
+your rook. A whole rook, for free!} Nxf3+ {[%ask What was my bishop guarding? Now find the check.] [%cal
+Gf3e1,Gf3d2] Knight takes f3, check! It attacks my king and my queen together.} 22. Ke2 {I have to move my
+king.} Nxd2 {[%ask Finish it.] Knight takes my queen. My king can take your knight, but you've given a rook and a
+knight for a queen and a pawn. It all started by asking what my last move changed.}
+
+[Event "Middlegame: How to solve puzzles: Levitsky v Marshall"]
+[Site "Breslau"]
+[Date "1912.07.20"]
+[White "Levitsky, Stepan"]
+[Black "Marshall, Frank"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/pp4pp/4p2r/4R2Q/3n4/2q4B/P1P2PPP/5RK1 w - - 5 22"]
+
+{Before the last example, here are your tools. On the Puzzles page, your rating goes up when you solve and
+down when you miss. A hint or the solution counts as a miss, so think first.} {Puzzle themes lets you drill one
+idea, which is ideal after a lesson. Puzzle Storm gives you three minutes, and each mistake costs ten seconds.
+Enjoy it, but it trains speed, not thinking.} {Woodpecker gives you one fixed set to solve seven times, faster
+each round. Save it for ideas you already understand. For daily training, slow puzzles at your level do the
+most good.} {Now a real puzzle from a master game. Stepan Levitsky played Frank Marshall at Breslau in 1912. You
+are Marshall. I'm Levitsky, and my queen is attacked.} 22. Qg5 {Queen to g5. She's safe here.} Rxh3 {[%ask Scan
+your captures. Something is there for the taking.] Rook takes my bishop.} 23. Rc5 {Rook to c5. I attack your
+queen, and I hope to win her.} Qg3 {[%ask Your queen is attacked. Solve this like a puzzle. Where can she go?]
+[%cal Gg3h2,Gg3f2,Gg5g3] Queen to g3! She stands where three of my pieces can take her, and every capture
+loses. If my h-pawn takes, knight to e2 is mate. If my f-pawn takes, knight to e2 is check, and your rook mates
+on f1. If my queen takes, knight to e2 is check, and your knight wins my queen back with interest.
+
+Stockfish says a couple of quieter queen moves win too. But this is the one people remember. Levitsky resigned.}

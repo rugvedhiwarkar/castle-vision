@@ -1,0 +1,116 @@
+{
+  "set": "punish",
+  "title": "Punish the rule-breaker",
+  "exercises": [
+    {
+      "id": "punish-puzzle-G5qFG",
+      "fen": "rnb1kb2/ppppqQ1p/5pp1/8/2B5/7N/PPPP1PPP/RNBK3n b q - 1 11",
+      "lastMove": "g8f7",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "G5qFG"
+      },
+      "note": "rating 525, solution e7f7, advantage opening short"
+    },
+    {
+      "id": "punish-puzzle-jX84A",
+      "fen": "rnb3kr/6p1/2pbq2p/p2n4/Pp1P4/1B6/1PP1QPPP/R1B1R1K1 w - - 0 16",
+      "lastMove": "e7e6",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "jX84A"
+      },
+      "note": "rating 532, solution e2e6, advantage kingsideAttack opening short"
+    },
+    {
+      "id": "punish-puzzle-ivbJc",
+      "fen": "r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P3/2NP4/PPP1QqPP/R1B1K1NR w KQkq - 0 6",
+      "lastMove": "h4f2",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "ivbJc"
+      },
+      "note": "rating 541, solution e2f2, advantage master opening short"
+    },
+    {
+      "id": "punish-puzzle-BWOJS",
+      "fen": "rnb1k1nr/pppp1Qpp/5q2/2b1p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 6",
+      "lastMove": "h5f7",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "BWOJS"
+      },
+      "note": "rating 556, solution f6f7, crushing opening short"
+    },
+    {
+      "id": "punish-puzzle-it8BD",
+      "fen": "rnb1kb1r/ppp1pQp1/5n1p/3q2N1/4p2P/8/PPPP1PP1/RNB1KB1R b KQkq - 0 6",
+      "lastMove": "h5f7",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "it8BD"
+      },
+      "note": "rating 566, solution d5f7, crushing opening short"
+    },
+    {
+      "id": "punish-puzzle-DZWzH",
+      "fen": "r1bqr1k1/2p2pp1/1p1p3p/p2P4/PnB5/5NnP/1PP1Q1P1/R2NR1K1 w - - 2 19",
+      "lastMove": "e4g3",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "DZWzH"
+      },
+      "note": "rating 573, solution e2e8, crushing kingsideAttack opening short"
+    },
+    {
+      "id": "punish-puzzle-BUG42",
+      "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P3/5N2/PPPPQqPP/RNB1K2R w KQkq - 0 5",
+      "lastMove": "h4f2",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "BUG42"
+      },
+      "note": "rating 582, solution e2f2, advantage opening short"
+    },
+    {
+      "id": "punish-puzzle-cbrOR",
+      "fen": "r2qk1nr/pp2ppbp/2p3p1/8/4P3/2Pn3P/PP1NQPP1/R1B1KB1R w KQkq - 3 11",
+      "lastMove": "e5d3",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "cbrOR"
+      },
+      "note": "rating 599, solution e2d3, advantage opening short"
+    },
+    {
+      "id": "punish-puzzle-DdtSu",
+      "fen": "rnbk3r/pppp1pp1/1b5p/4N2n/3PP3/8/PPP2PPP/RN2KB1R w KQ - 0 8",
+      "lastMove": "e8d8",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "DdtSu"
+      },
+      "note": "rating 656, solution e5f7, advantage fork opening short"
+    },
+    {
+      "id": "punish-puzzle-YZZV1",
+      "fen": "rnb1kbnr/1pppqQpp/p7/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+      "lastMove": "h5f7",
+      "principles": ["punish"],
+      "source": {
+        "kind": "puzzle",
+        "id": "YZZV1"
+      },
+      "note": "rating 661, solution e7f7, advantage opening short"
+    }
+  ]
+}

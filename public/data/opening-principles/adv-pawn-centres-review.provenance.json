@@ -1,0 +1,60 @@
+{
+  "set": "adv-pawn-centres-review",
+  "title": "Pawn centres: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-pawn-centres-review-eExjfD6d-9",
+      "source": "https://lichess.org/eExjfD6d",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkb1r/pp1p1ppp/2n1pn2/2p5/2PP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 4 5"
+    },
+    {
+      "id": "adv-pawn-centres-review-urRaBWOC-8",
+      "source": "https://lichess.org/urRaBWOC",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqk1nr/pppp1ppp/2n5/2b5/3pP3/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 5"
+    },
+    {
+      "id": "adv-pawn-centres-review-cnsPdCyM-9",
+      "source": "https://lichess.org/cnsPdCyM",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnbqk1nr/ppppppb1/8/4P2p/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 5"
+    },
+    {
+      "id": "adv-pawn-centres-review-kzacKuHS-8",
+      "source": "https://lichess.org/kzacKuHS",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnbqk2r/ppppn1pp/5p2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5"
+    },
+    {
+      "id": "adv-pawn-centres-review-YSmwYqMW-7",
+      "source": "https://lichess.org/YSmwYqMW",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4pP2/4P3/2N5/PPPP2PP/R1BQKBNR b KQkq - 2 4"
+    },
+    {
+      "id": "adv-pawn-centres-review-zmkt6fQA-7",
+      "source": "https://lichess.org/zmkt6fQA",
+      "principles": [
+        "attack-centre"
+      ],
+      "position": "rnbqkbnr/pp2pppp/2p5/8/P1pP4/2N5/1P2PPPP/R1BQKBNR b KQkq - 0 4"
+    }
+  ]
+}

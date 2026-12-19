@@ -1,0 +1,15 @@
+dist
+node_modules
+package-lock.json
+public/data
+.cache
+public/sounds
+public/voice-samples
+public/voice-compare
+public/audio
+# Course move trees written by `npm run build:tree`.
+src/features/openings/courses/*/drafts
+# Recorded Lichess tablebase answers (npm script output)
+src/lib/chess/syzygy/fixtures
+# Claude Code worktrees: other sessions' copies of the project
+.claude/worktrees

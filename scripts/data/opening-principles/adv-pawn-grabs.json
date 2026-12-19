@@ -1,0 +1,106 @@
+{
+  "set": "adv-pawn-grabs",
+  "title": "Pawn grabs and poisoned pawns",
+  "exercises": [
+    {
+      "id": "adv-pawn-grabs-rSKydiCh-6",
+      "moves": "b3 e5 g3 Qf6 d3 e4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/rSKydiCh"
+      },
+      "note": "Nimzo-Larsen Attack: Modern Variation (A01); played dxe4 (-576), best c3 (-24)"
+    },
+    {
+      "id": "adv-pawn-grabs-qS3hh7Y7-5",
+      "moves": "e4 c5 Nf3 Nc6 d4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qS3hh7Y7"
+      },
+      "note": "Sicilian Defense: Nimzowitsch Variation, Main Line (B29); played Nf6 (-284), best cxd4 (-28)"
+    },
+    {
+      "id": "adv-pawn-grabs-uNDeCfRL-6",
+      "moves": "e4 e5 Bc4 Nf6 d3 d5",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/uNDeCfRL"
+      },
+      "note": "Bishop's Opening: Berlin Defense (C24); played Bb3 (-160), best exd5 (48)"
+    },
+    {
+      "id": "adv-pawn-grabs-aCWEX9Db-5",
+      "moves": "e4 c5 Nf3 Nc6 d4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aCWEX9Db"
+      },
+      "note": "Sicilian Defense: Franco-Sicilian Variation (B32); played e6 (-225), best cxd4 (-40)"
+    },
+    {
+      "id": "adv-pawn-grabs-L0gJrFfw-5",
+      "moves": "e4 c5 Nf3 Nc6 d4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/L0gJrFfw"
+      },
+      "note": "Sicilian Defense: Open (B32); played b6 (-207), best cxd4 (-51)"
+    },
+    {
+      "id": "adv-pawn-grabs-TbcturZ9-6",
+      "moves": "e4 c5 Nf3 b6 d4 d6",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/TbcturZ9"
+      },
+      "note": "Sicilian Defense: Katalimov Variation (B27); played Be3 (112), best dxc5 (254)"
+    },
+    {
+      "id": "adv-pawn-grabs-mvNugWvc-6",
+      "moves": "e4 e5 d4 Qh4 Qd3 b6",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/mvNugWvc"
+      },
+      "note": "Center Game #2 (C21); played dxe5 (119), best Nf3 (256)"
+    },
+    {
+      "id": "adv-pawn-grabs-WAIZjJEo-5",
+      "moves": "e4 c5 Nc3 e6 b4",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/WAIZjJEo"
+      },
+      "note": "Sicilian Defense: Closed (B23); played Nc6 (11), best cxb4 (142)"
+    },
+    {
+      "id": "adv-pawn-grabs-94TEKINQ-7",
+      "moves": "e4 e5 Bc4 Nf6 Nf3 d5 exd5",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/94TEKINQ"
+      },
+      "note": "Russian Game: Urusov Gambit (C42); played Nxd5 (-133), best e4 (-16)"
+    },
+    {
+      "id": "adv-pawn-grabs-qxLlnsn9-5",
+      "moves": "e4 c6 d4 d5 Nf3",
+      "principles": ["count-grab"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qxLlnsn9"
+      },
+      "note": "Caro-Kann Defense #2 (B12); played h6 (-69), best dxe4 (44)"
+    }
+  ]
+}

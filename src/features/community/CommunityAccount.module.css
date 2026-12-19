@@ -1,0 +1,78 @@
+.card {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.note,
+.small,
+.result,
+.problem {
+  margin: 0;
+}
+
+.note {
+  color: var(--color-text-muted);
+}
+
+.small {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.result {
+  color: var(--color-success);
+}
+
+.problem {
+  color: var(--color-danger);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Discord's own blurple, as its sign-in buttons use, with white text for contrast. */
+.discord {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: #5865f2;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.discord:hover {
+  background: #4752c4;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.danger.danger,
+.danger.danger:hover:not(:disabled) {
+  background: var(--color-danger);
+  color: var(--color-danger-contrast);
+}

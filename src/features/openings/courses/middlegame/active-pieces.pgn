@@ -1,0 +1,36 @@
+[Event "Middlegame: Active pieces: the knight on the edge"]
+[Site "https://lichess.org/roolmrPt"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r1rk1/5p1p/6p1/N2n1b2/P7/5B2/6PP/2R1R1K1 w - - 7 31"]
+
+{Now the game gets quieter. No tactic is waiting, so what do you do? Look at your pieces and ask which one does least.
+Siegbert Tarrasch, a great teacher, taught that one badly placed piece spoils the whole position. Our rule: improve your
+worst piece.} {An active piece reaches many squares and aims at something. A bad piece is shut in, or stuck on the edge.}
+{This is a real game between players rated about 1390 and 1330. Your knight on a5 is on the edge and does little. Your
+bishop attacks my knight on d5, and my rook on d8 guards it.} 31. Nc6 {[%ask Bring your worst piece into the game, with a
+threat.] [%cal Ga5c6,Gc6d8,Gf3d5] Knight to c6. It attacks the rook that guards my knight. In the real game, White took on
+d5 at once, and my rook simply took back.} Rde8 {My rook has to move.} 32. Bxd5 {[%ask Now the guard has gone.] Bishop takes
+d5. One knight move won a piece.}
+
+[Event "Middlegame: Active pieces: from e2 to the centre"]
+[Site "https://lichess.org/1lPJ6HLu"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/3n2p1/rBp1b1p1/P2pPq2/1p6/6QP/4NPP1/R4RK1 w - - 1 24"]
+
+{Players rated about 1340 and 1270. Your knight on e2 only watches. Find it a job.} 24. Nd4 {[%ask The centre is calling.]
+[%cal Gd4f5,Gd4e6,Gd4c6] Knight to d4. It attacks my queen, my bishop and my pawn on c6. In the real game, White played bishop
+to c7.} Qf7 {My queen runs and guards the bishop.} 25. Nxc6 {[%ask Take the pawn.] Knight takes c6, and now it hits my pawn on
+b4.} Nxb6 {I take your bishop.} 26. Nxb4 {[%ask Don't recapture yet. Your knight has a stronger capture.] [%cal Gb4a6,Ga5b6] Knight takes b4. It attacks my rook, and your pawn can still take my knight next. Your pieces have come alive.}
+
+[Event "Middlegame: Active pieces: heading for a great square"]
+[Site "https://lichess.org/RfKGSL1t"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b2rk1/p1qnnpb1/1p4pp/2p5/2B1P3/2NQBN2/P1P2PPP/1R1R2K1 w - - 4 14"]
+
+{One more, from players rated about 1360 and 1400. Nothing is hanging. Your knight on c3 is fine, but it could be far better.
+Look at d6.} 14. Nb5 {[%ask Hit my queen on the way.] [%cal Gb5c7,Gb5d6] Knight to b5. It attacks my queen, so you gain a move.
+In the real game, White played pawn to g3.} Qb8 {My queen steps back.} 15. Nd6 {[%ask Now the big square.] Knight to d6. My
+pawns can't chase it easily, and it cramps my whole army. Before you make a plan, improve what's worst.}

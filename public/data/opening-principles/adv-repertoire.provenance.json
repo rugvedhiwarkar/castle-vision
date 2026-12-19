@@ -1,0 +1,92 @@
+{
+  "set": "adv-repertoire",
+  "title": "Choosing and learning your repertoire",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-repertoire-IdYjdcwS-14",
+      "source": "https://lichess.org/IdYjdcwS",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "1Bb1kbnr/pp3ppp/2n1p3/3p4/3P4/2N5/PqP1PPPP/R2QKBNR w KQk - 0 8"
+    },
+    {
+      "id": "adv-repertoire-LIXnukTG-14",
+      "source": "https://lichess.org/LIXnukTG",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1bqkb1r/pp3ppp/4pn2/3p4/1nP5/1PN2P2/P3PQPP/R1B1KBNR w KQkq - 3 8"
+    },
+    {
+      "id": "adv-repertoire-gu3Y8ZHm-14",
+      "source": "https://lichess.org/gu3Y8ZHm",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1b1kb1r/pppp1ppp/2n5/4p1B1/3qn3/P1N5/1PP1PPPP/R1Q1KBNR w KQkq - 2 8"
+    },
+    {
+      "id": "adv-repertoire-HBgt8FmV-14",
+      "source": "https://lichess.org/HBgt8FmV",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "rnb1kb1r/p2p1ppp/1qp1p3/1p1nP3/1PB4P/2PP4/P4PP1/RNBQK1NR w KQkq - 1 8"
+    },
+    {
+      "id": "adv-repertoire-2Rl3XB3B-14",
+      "source": "https://lichess.org/2Rl3XB3B",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1bqk2r/ppppbpp1/5nnp/1B1Pp1B1/4P3/5N2/PPP2PPP/RN1Q1RK1 w kq - 0 8"
+    },
+    {
+      "id": "adv-repertoire-FHAkSFut-14",
+      "source": "https://lichess.org/FHAkSFut",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r2qkb1r/ppp1nppp/2np4/4p2b/2B1P3/2NP1N1P/PPP2PP1/R1BQK2R w KQkq - 1 8"
+    },
+    {
+      "id": "adv-repertoire-4005A4vs-14",
+      "source": "https://lichess.org/4005A4vs",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r1bqkb1r/pp3ppp/2n2n2/3p4/3Pp3/P1N1P3/1P2NPPP/R1BQKB1R w KQkq - 1 8"
+    },
+    {
+      "id": "adv-repertoire-ivGlK4ae-14",
+      "source": "https://lichess.org/ivGlK4ae",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "rn2kbnr/ppp2ppp/8/3pP3/3P1q2/5b2/PPP2KPP/RNBQ1B1R w kq - 0 8"
+    },
+    {
+      "id": "adv-repertoire-0ccnqHK8-14",
+      "source": "https://lichess.org/0ccnqHK8",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "rn2kbnr/pp2pppp/3p4/2pP4/4P1b1/2q1BN2/P2N1PPP/R2QKB1R w KQkq - 2 8"
+    },
+    {
+      "id": "adv-repertoire-eo0WA3K8-14",
+      "source": "https://lichess.org/eo0WA3K8",
+      "principles": [
+        "understand-openings"
+      ],
+      "position": "r2qkb1r/pp2pppp/2np1n2/8/2BPP1b1/5Q2/PP2NPPP/RNB1K2R w KQkq - 1 8"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[Event "First Moves: The bishop"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/8/8/2B4K w - - 0 1"]
+
+{The bishop moves diagonally, as far as it likes.} {[%cal Gc1h6,Gc1a3] From c1 it can go up to h6, or across to
+a3.} {Look at the colour of its square. c1 is a dark square, and moving diagonally, a bishop always stays on its
+own colour. This bishop will never stand on a light square. That's why each side has two bishops: one for the
+light squares, one for the dark.} 1. Bf4 {[%ask Bishop to f4.] Up the diagonal to f4.} Kg8 {My king steps
+aside.} 2. Bc7 {[%ask Now to c7.] Along the other diagonal to c7. Still a dark square.} Kf7 {You've got it.}
+
+[Event "First Moves: The bishop, blocked and capturing"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/5p2/p7/3P4/2B4K w - - 0 1"]
+
+{[%cal Rc1f4] My pawn on f4 is on your bishop's diagonal, but your own pawn on d2 is in the way. A bishop can't
+jump either.} 1. Bxa3 {[%ask Find a pawn of mine your bishop can take.] Bishop takes a3. The other diagonal was
+open.} Kg8 {And my pawn is gone.}

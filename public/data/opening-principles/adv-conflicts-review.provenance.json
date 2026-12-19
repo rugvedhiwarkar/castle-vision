@@ -1,0 +1,60 @@
+{
+  "set": "adv-conflicts-review",
+  "title": "Rules in conflict: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-conflicts-review-bHbrqef9-11",
+      "source": "https://lichess.org/bHbrqef9",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqkbnr/pp3ppp/2n1p3/2p1P3/3pNP2/5N2/PPPP2PP/R1BQKB1R b KQkq - 3 6"
+    },
+    {
+      "id": "adv-conflicts-review-2TwYlyBD-12",
+      "source": "https://lichess.org/2TwYlyBD",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rnb1kb1r/pp2pppp/3p1n2/8/3qP3/1P6/P2N1PPP/R1BQKBNR w KQkq - 0 7"
+    },
+    {
+      "id": "adv-conflicts-review-qPgFLI2f-10",
+      "source": "https://lichess.org/qPgFLI2f",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqkbnr/ppp2p1p/2np4/6p1/2BPPp2/5N2/PPP3PP/RNBQK2R w KQkq - 0 6"
+    },
+    {
+      "id": "adv-conflicts-review-oQ5tklti-11",
+      "source": "https://lichess.org/oQ5tklti",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/3P4/PPP2PPP/RNBQK2R b KQkq - 1 6"
+    },
+    {
+      "id": "adv-conflicts-review-r7LB63JV-11",
+      "source": "https://lichess.org/r7LB63JV",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rnbqk2r/ppp2ppp/5n2/2b1p3/8/2P5/PPQPBPPP/RNB1K1NR b KQkq - 4 6"
+    },
+    {
+      "id": "adv-conflicts-review-ba2XOIqQ-11",
+      "source": "https://lichess.org/ba2XOIqQ",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqk1nr/ppp2ppp/2nb4/3p4/2PPp3/4P3/PP1N1PPP/RNBQKB1R b KQkq - 0 6"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+.shell {
+  /* The top bar: its 40px controls and padding. */
+  --top-bar-height: 56px;
+  /* A page's action bar (components/ui/ActionBar) and the gap under it; 0 while none is shown. */
+  --action-bar-height: 64px;
+  --action-bar-block: 0px;
+
+  min-height: 100dvh;
+}
+
+.shell:has([data-action-bar]) {
+  --action-bar-block: calc(var(--action-bar-height) + var(--space-3));
+}
+
+/* ---------- Top bar ---------- */
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  block-size: var(--top-bar-height);
+  padding: 0 var(--space-5);
+  background: var(--color-surface);
+}
+
+.brandRow {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.beta {
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.beta:hover,
+.beta:focus-visible {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.brandSub {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.barNav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.barLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  block-size: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out);
+}
+
+.barLink:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+/* As NavMenu's active trigger: accent text with a bar beneath. */
+.barLinkActive,
+.barLinkActive:hover {
+  color: var(--color-accent);
+}
+
+.barLinkActive::after {
+  position: absolute;
+  inset: auto var(--space-3) 2px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+  content: '';
+}
+
+.account {
+  flex: none;
+}
+
+.accountName {
+  max-inline-size: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 270px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuButton,
+.closeButton {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.menuButton:hover,
+.closeButton:hover {
+  background: var(--color-surface-raised);
+}
+
+/* ---------- Drawer (narrow screens) ---------- */
+.drawer,
+.scrim {
+  display: none;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-2);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.drawerGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.drawerGroupTitle {
+  margin: 0;
+  padding: 0 var(--space-3);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--color-text-muted);
+}
+
+.drawerList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawerItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 9px var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.drawerItem:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.drawerItemActive,
+.drawerItemActive:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-accent);
+}
+
+.drawerNested {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 var(--space-1) 22px;
+  padding: 0 0 0 var(--space-2);
+  border-left: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.drawerNestedLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.drawerNestedLink:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.drawerFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Content ---------- */
+.main {
+  min-width: 0;
+}
+
+.content {
+  /*
+   * Height the shell takes around page content (top bar, margins, padding), so a page can
+   * fill the window exactly with calc(100dvh - var(--shell-block)). Kept in step with the
+   * rules below that change those sizes.
+   */
+  --shell-block: calc(var(--top-bar-height) + 2 * var(--space-6) + var(--action-bar-block));
+
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) calc(var(--space-6) + var(--action-bar-block));
+}
+
+/* Pages that use the whole width of wide screens (RouteHandle.wide). */
+.wide {
+  max-width: 1680px;
+}
+
+/*
+ * Over a background picture, text outside panels (titles, intros) would sit on the
+ * picture itself. As on Lichess, the page content then rests on one frosted pane of
+ * the theme's background colour, so every piece of text keeps its contrast.
+ */
+:global(:root[data-background]) .content {
+  --shell-block: calc(
+    var(--top-bar-height) + 2 * var(--space-6) + 2 * var(--space-4) + var(--action-bar-block)
+  );
+
+  width: calc(100% - 2 * var(--space-4));
+  margin-block: var(--space-4);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(32px) saturate(var(--glass-saturate));
+  backdrop-filter: blur(32px) saturate(var(--glass-saturate));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-edge),
+    var(--glass-shadow);
+}
+
+.loading {
+  color: var(--color-text-muted);
+}
+
+/*
+ * The action bar's slot: fixed to the window's bottom edge, as wide as the page content inside
+ * its padding, so the bar lines up under the board and side panel. Clicks pass through the empty
+ * slot; the bar takes them back.
+ */
+.actionBarSlot {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: var(--space-3);
+  z-index: 15;
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  pointer-events: none;
+}
+
+.actionBarSlot.wide {
+  max-width: 1680px;
+}
+
+/* Over a background picture the content pane is inset from the window's edges; the bar sits inside it. */
+:global(:root[data-background]) .actionBarSlot {
+  inset-block-end: calc(var(--space-4) + var(--space-3));
+  width: calc(100% - 2 * var(--space-4));
+}
+
+/* With a bar, the pane reaches the window's bottom edge, so the bar rests inside it, not across its edge. */
+:global(:root[data-background]) .shell:has([data-action-bar]) .content {
+  min-height: calc(100dvh - var(--top-bar-height) - 2 * var(--space-4));
+}
+
+.actionBarSlot:empty {
+  display: none;
+}
+
+/* ---------- Narrow screens: logo, menu button and drawer ---------- */
+@media (max-width: 900px) {
+  .topBar {
+    justify-content: space-between;
+    padding: 0 var(--space-4);
+  }
+
+  .barNav,
+  .account {
+    display: none;
+  }
+
+  .menuButton,
+  .closeButton {
+    display: grid;
+  }
+
+  .drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: min(260px, 85vw);
+    padding: var(--space-5) var(--space-3);
+    overflow-y: auto;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-105%);
+    /* Hidden once slid out, so its links leave the tab order and screen-reader tree. */
+    visibility: hidden;
+    transition:
+      transform 220ms var(--ease-out),
+      visibility 0s linear 220ms;
+  }
+
+  .open {
+    transform: none;
+    visibility: visible;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: block;
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .content {
+    --shell-block: calc(var(--top-bar-height) + var(--space-4) + var(--space-6) + var(--action-bar-block));
+
+    padding: var(--space-4) var(--space-4) calc(var(--space-6) + var(--action-bar-block));
+  }
+
+  .actionBarSlot {
+    inset-block-end: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  :global(:root[data-background]) .content {
+    --shell-block: calc(
+      var(--top-bar-height) + var(--space-4) + var(--space-6) + 2 * var(--space-4) + var(--action-bar-block)
+    );
+  }
+}

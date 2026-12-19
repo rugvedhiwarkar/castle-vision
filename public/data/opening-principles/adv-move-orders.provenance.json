@@ -1,0 +1,92 @@
+{
+  "set": "adv-move-orders",
+  "title": "Move orders and transpositions",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-move-orders-3xrrEw8o-19",
+      "source": "https://lichess.org/3xrrEw8o",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r1bqk2r/pp1p1pbp/4p3/2p1n1NQ/2B1PP2/3P4/PPP3P1/RNB1K3 b Qkq - 0 10"
+    },
+    {
+      "id": "adv-move-orders-q4uA89kG-23",
+      "source": "https://lichess.org/q4uA89kG",
+      "principles": [
+        "move-order"
+      ],
+      "position": "rnb3k1/pp1pBppp/1q6/1NpP4/2P5/8/PP3PPP/R3KBNR b KQ - 0 12"
+    },
+    {
+      "id": "adv-move-orders-MmKMiHHc-24",
+      "source": "https://lichess.org/MmKMiHHc",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r3kbnr/1ppb4/p1n4p/3p2N1/Bq1P4/4P3/PP1N1PPP/R2QK2R w KQkq - 0 13"
+    },
+    {
+      "id": "adv-move-orders-8KC5Xzqh-21",
+      "source": "https://lichess.org/8KC5Xzqh",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r3k1nr/bppb1p1p/p1np1qp1/P2Bp1Q1/1P2P3/2P2N2/3P1PPP/RNB2RK1 b kq - 4 11"
+    },
+    {
+      "id": "adv-move-orders-8lSuio2y-18",
+      "source": "https://lichess.org/8lSuio2y",
+      "principles": [
+        "move-order"
+      ],
+      "position": "rn1q1rk1/2p1bppp/p2p1n2/1p6/3PP1b1/1B3N2/PP3PPP/RNBQR1K1 w - - 4 10"
+    },
+    {
+      "id": "adv-move-orders-fQTsywxT-21",
+      "source": "https://lichess.org/fQTsywxT",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r1bqr1k1/pp1n1pbp/3p1np1/3Np1B1/4P2P/5N2/PPPQ1PP1/R3KB1R b KQ - 0 11"
+    },
+    {
+      "id": "adv-move-orders-k7gN8Arg-23",
+      "source": "https://lichess.org/k7gN8Arg",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r1b2rk1/pp1q1pbp/2n3p1/2p3B1/8/2NP1N1P/PPP2PP1/R2QR1K1 b - - 0 12"
+    },
+    {
+      "id": "adv-move-orders-TUKzLOJI-22",
+      "source": "https://lichess.org/TUKzLOJI",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r2q1rk1/ppp1b1pp/2n5/3pPp1n/3P2b1/2PBBN2/PP4PP/RN1Q1RK1 w - f6 0 12"
+    },
+    {
+      "id": "adv-move-orders-wq8tlbcQ-18",
+      "source": "https://lichess.org/wq8tlbcQ",
+      "principles": [
+        "move-order"
+      ],
+      "position": "r2q1rk1/ppp1bppp/4bn2/3p4/1n3P2/1PN4P/PBPPQ1P1/2KR1BNR w - - 1 10"
+    },
+    {
+      "id": "adv-move-orders-fDmRYklo-14",
+      "source": "https://lichess.org/fDmRYklo",
+      "principles": [
+        "move-order"
+      ],
+      "position": "rn1q1rk1/p1p1ppbp/1p1p1np1/8/3PPPb1/2NBBN2/PPP3PP/R2QK2R w KQ - 2 8"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+.counter {
+  composes: glass from global;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-collapse: separate;
+  border-spacing: var(--space-2) 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.counter th,
+.counter td {
+  padding: 0;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.counter thead th {
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.white {
+  background: #f4f1ea;
+}
+
+.black {
+  background: #1b1a1e;
+}
+
+.done {
+  color: var(--color-success);
+}

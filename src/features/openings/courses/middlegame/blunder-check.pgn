@@ -1,0 +1,31 @@
+[Event "Middlegame: The blunder check: what does it want?"]
+[Site "https://lichess.org/IfiQBoQP"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2q1rk1/p1p1bppp/3p1n2/3b4/8/4P3/PPPP1PQP/RNB1KB1R w KQ - 1 12"]
+
+{Most games at your level are lost, not won. So here is the habit that saves the most points. Dan Heisman calls playing without it "hope chess": you play a
+move and hope that nothing is wrong with it.} {The blunder check has two questions. First, what does my opponent's last move want? Second, when you have chosen your
+move, what does it allow? Our rule: what does their last move want?} {Real game, players rated about 1000 and 1340. My bishop has just come to d5. What does it want?}
+12. f3 {[%ask It attacks your queen, and something behind her.] [%cal Gd5g2,Gg2h1] Pawn to f3. It blocks the bishop's line. In the real game, the queen moved to g3,
+and my bishop took your rook on h1.}
+
+[Event "Middlegame: The blunder check: where can that knight go?"]
+[Site "https://lichess.org/IWIsxEal"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bq4/ppp2p1k/3p1p1p/4p3/1PBnP3/1Q1P3P/PP3Pr1/RN2K1NR w KQ - 2 14"]
+
+{Players rated about 1340 and 1330. My knight has just jumped to d4 and attacks your queen. That's the obvious part. Now look further. From d4, where else can it go?}
+14. Qd1 {[%ask Move your queen where she also covers f3.] [%cal Gd1f3,Gd4f3] Queen to d1. In the real game, the queen went to c3. Then my rook takes your knight on g1, your
+rook takes back, and my knight jumps to f3 with check, hitting your king and rook.}
+
+[Event "Middlegame: The blunder check: your own move"]
+[Site "https://lichess.org/training/tJRII"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/1p1b1p1p/p2p1qp1/4n3/1N1QP3/1P3P2/P3B1PP/2R3K1 w - - 1 23"]
+
+{Now the second question. This position comes from a puzzle, and the natural move is a mistake. Your queen faces mine, with only my knight between them. If that knight
+moves with check, your queen falls unless something guards her.} 23. Rd1 {[%ask Guard the queen before you do anything else.] [%cal Gd1d4,Ge5f3] Rook to d1. Knight to d5
+looks active, but then my knight takes f3 with check, and my queen takes yours. One look before you let go of the piece saves the game.}

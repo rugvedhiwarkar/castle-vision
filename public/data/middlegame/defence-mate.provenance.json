@@ -1,0 +1,252 @@
+{
+  "set": "defence-mate",
+  "title": "Flipped puzzles: mate",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "flip-kw0fT",
+      "source": "https://lichess.org/training/kw0fT",
+      "idea": "safe",
+      "position": "6rk/p2Q1pp1/6bp/8/5n2/2P2P1P/P4qPK/3RR3 w - - 2 30"
+    },
+    {
+      "id": "flip-kvfSw",
+      "source": "https://lichess.org/training/kvfSw",
+      "idea": "safe",
+      "position": "4rrk1/pp3pp1/1b5p/2pq4/3P4/2P5/PP4NP/R1BQR2K w - - 0 21"
+    },
+    {
+      "id": "flip-M4Tif",
+      "source": "https://lichess.org/training/M4Tif",
+      "idea": "safe",
+      "position": "1r2r1k1/p4pb1/3p1p1p/QPpNp3/2P3qn/3PPPP1/3B2KP/R4R2 w - - 1 26"
+    },
+    {
+      "id": "flip-zvbLY",
+      "source": "https://lichess.org/training/zvbLY",
+      "idea": "safe",
+      "position": "r4rk1/p4ppp/3q4/2bP4/3NP1n1/3Q4/3N1PPP/R4RK1 w - - 3 18"
+    },
+    {
+      "id": "flip-6H0PO",
+      "source": "https://lichess.org/training/6H0PO",
+      "idea": "safe",
+      "position": "6k1/3n1pp1/2pQ1n1p/p5r1/4P3/P4P2/B1q3PP/1R4RK w - - 0 34"
+    },
+    {
+      "id": "flip-KYM6g",
+      "source": "https://lichess.org/training/KYM6g",
+      "idea": "safe",
+      "position": "2k2bnr/ppp3pp/6q1/8/5Np1/1P5P/PBP2P2/3RR1K1 b - - 3 17"
+    },
+    {
+      "id": "flip-twsL7",
+      "source": "https://lichess.org/training/twsL7",
+      "idea": "safe",
+      "position": "r4r1k/pp5p/4N1bQ/q1pp1p2/2B1pP2/P1n5/6P1/R4RK1 b - - 1 24"
+    },
+    {
+      "id": "flip-m0JST",
+      "source": "https://lichess.org/training/m0JST",
+      "idea": "safe",
+      "position": "rnbq1rk1/pp3p2/4p2p/4P1p1/1Pp1n2B/2Q5/1P3PPP/R3KBNR w KQ - 1 13"
+    },
+    {
+      "id": "flip-UubBD",
+      "source": "https://lichess.org/training/UubBD",
+      "idea": "safe",
+      "position": "1b4k1/ppqn1ppp/2p5/3pN2b/3P4/1P1B3P/P1PN1PP1/4Q1K1 w - - 4 22"
+    },
+    {
+      "id": "flip-WCv8D",
+      "source": "https://lichess.org/training/WCv8D",
+      "idea": "safe",
+      "position": "rn2kb1r/pp3p2/5q1p/6p1/4Pp2/3Q3B/PP1P1P1P/R1B1K1R1 b Qkq - 0 15"
+    },
+    {
+      "id": "flip-bCPVj",
+      "source": "https://lichess.org/training/bCPVj",
+      "idea": "safe",
+      "position": "2k2bnr/ppp2ppp/2n3q1/4p3/Q1pBP3/2N2B2/PP3PPP/R3K2R b KQ - 0 12"
+    },
+    {
+      "id": "flip-fwT3P",
+      "source": "https://lichess.org/training/fwT3P",
+      "idea": "safe",
+      "position": "2rq1r2/1b3ppk/p3p2p/1p2P2Q/1P1Pp1R1/P3P3/6PP/3RB1K1 b - - 3 22"
+    },
+    {
+      "id": "flip-j6FQI",
+      "source": "https://lichess.org/training/j6FQI",
+      "idea": "safe",
+      "position": "1k5r/Nqp1n1p1/1p3p2/3r4/1Q6/4B2p/PP3PPP/2RR2K1 w - - 1 21"
+    },
+    {
+      "id": "flip-PZfme",
+      "source": "https://lichess.org/training/PZfme",
+      "idea": "safe",
+      "position": "r4bk1/2qb1ppp/2n2n2/p2p2N1/1ppP4/2P3NP/PPBB1PP1/RQ4K1 b - - 5 19"
+    },
+    {
+      "id": "flip-clSo7",
+      "source": "https://lichess.org/training/clSo7",
+      "idea": "safe",
+      "position": "1r2R3/2kb2Q1/p4p2/4pP2/1n1pN3/qP3N2/2P2P2/1K1R4 w - - 1 31"
+    },
+    {
+      "id": "flip-63FEB",
+      "source": "https://lichess.org/training/63FEB",
+      "idea": "safe",
+      "position": "r4rk1/pbpp1ppp/1p1b4/3P1q1n/2P1p3/2NnP2P/PP2NPB1/R1BQ2KR w - - 1 15"
+    },
+    {
+      "id": "flip-JIOCn",
+      "source": "https://lichess.org/training/JIOCn",
+      "idea": "safe",
+      "position": "2k4r/ppp2p2/4p2p/4r3/bq5p/1B1Q2P1/P1P2P1P/1K1R3R b - - 5 23"
+    },
+    {
+      "id": "flip-AjyPb",
+      "source": "https://lichess.org/training/AjyPb",
+      "idea": "safe",
+      "position": "r1b1Qrk1/pp1p1ppp/8/q2B4/5B2/2b5/P4PPP/3RR1K1 b - - 3 18"
+    },
+    {
+      "id": "flip-2rSk6",
+      "source": "https://lichess.org/training/2rSk6",
+      "idea": "safe",
+      "position": "r4r2/pN2k3/5p2/1B4b1/8/4nP2/PPP5/4R1RK w - - 4 30"
+    },
+    {
+      "id": "flip-U7XsS",
+      "source": "https://lichess.org/training/U7XsS",
+      "idea": "safe",
+      "position": "5rk1/pQp1nppp/8/8/3PB1b1/2PKP3/PP6/R1B2qNR w - - 4 18"
+    },
+    {
+      "id": "flip-432S4",
+      "source": "https://lichess.org/training/432S4",
+      "idea": "safe",
+      "position": "2kr3r/p1pp2pp/1pn1p3/4P3/8/5QN1/Pq3PPP/2RR2K1 b - - 1 16"
+    },
+    {
+      "id": "flip-Nr6bV",
+      "source": "https://lichess.org/training/Nr6bV",
+      "idea": "safe",
+      "position": "2kr3r/pbpp2b1/1p1q1p1p/3Np3/2Q5/6P1/PPP2PBP/3RR1K1 b - - 3 16"
+    },
+    {
+      "id": "flip-Rw4CP",
+      "source": "https://lichess.org/training/Rw4CP",
+      "idea": "safe",
+      "position": "N1b2b1r/pp1kpppp/2n5/3p4/3PnB2/2P5/Pq3PPP/R2QKBNR w KQ - 1 10"
+    },
+    {
+      "id": "flip-d1RvT",
+      "source": "https://lichess.org/training/d1RvT",
+      "idea": "safe",
+      "position": "2Q2k2/5p2/2pqrp1p/p7/3P3N/P5RP/nr3PPK/8 b - - 11 33"
+    },
+    {
+      "id": "flip-jMpIz",
+      "source": "https://lichess.org/training/jMpIz",
+      "idea": "safe",
+      "position": "r2qr1k1/1pp1npp1/8/p1bpP1N1/4b1PQ/PP1p3K/2P4P/RNB2R2 b - - 0 17"
+    },
+    {
+      "id": "flip-GzQ7O",
+      "source": "https://lichess.org/training/GzQ7O",
+      "idea": "safe",
+      "position": "r4rk1/1p4b1/pn2bqQB/3p4/3P4/2N5/PP4PP/R3R1K1 w - - 3 22"
+    },
+    {
+      "id": "flip-HhT66",
+      "source": "https://lichess.org/training/HhT66",
+      "idea": "safe",
+      "position": "r1b1r1k1/ppp2pp1/3p3p/1P2nP2/P1PBP3/6qP/3Q2P1/3RRBK1 w - - 5 26"
+    },
+    {
+      "id": "flip-xQCGL",
+      "source": "https://lichess.org/training/xQCGL",
+      "idea": "safe",
+      "position": "2kr4/ppp2p2/7n/4P1q1/2n3P1/bNP2P2/P1Q1K1PB/5B1R w - - 5 22"
+    },
+    {
+      "id": "flip-bIIpP",
+      "source": "https://lichess.org/training/bIIpP",
+      "idea": "safe",
+      "position": "r2r4/pbp4k/1p2QNpp/5pq1/2PP4/3B4/6PP/5RK1 b - - 2 30"
+    },
+    {
+      "id": "flip-3tkeA",
+      "source": "https://lichess.org/training/3tkeA",
+      "idea": "safe",
+      "position": "1q4rk/3b1Rpp/pp2p3/8/2P2NQ1/1P6/P5P1/b6K b - - 2 32"
+    },
+    {
+      "id": "flip-M4klI",
+      "source": "https://lichess.org/training/M4klI",
+      "idea": "safe",
+      "position": "6rk/ppp2p1p/2nq4/5Q2/8/5Nr1/PPN2P2/R3R1K1 w - - 0 27"
+    },
+    {
+      "id": "flip-eUFTY",
+      "source": "https://lichess.org/training/eUFTY",
+      "idea": "safe",
+      "position": "2k4r/ppp3p1/2n1p2r/4P2q/4Q3/2P2NP1/PP1p1PK1/R5R1 w - - 2 22"
+    },
+    {
+      "id": "flip-Ooaz9",
+      "source": "https://lichess.org/training/Ooaz9",
+      "idea": "safe",
+      "position": "r3k3/pp3p1r/2n5/3pp3/6q1/NQP1b3/PP2N1PP/R4R1K w q - 0 17"
+    },
+    {
+      "id": "flip-C7gZk",
+      "source": "https://lichess.org/training/C7gZk",
+      "idea": "safe",
+      "position": "5b1r/8/8/1p1kp3/pBp2p2/P1N2R2/1r5P/R6K b - - 1 37"
+    },
+    {
+      "id": "flip-Ki3g1",
+      "source": "https://lichess.org/training/Ki3g1",
+      "idea": "safe",
+      "position": "5rn1/pbpp2k1/1p3q1p/6pQ/8/3BR3/PPP2PPP/R5K1 w - - 8 25"
+    },
+    {
+      "id": "flip-MmluS",
+      "source": "https://lichess.org/training/MmluS",
+      "idea": "safe",
+      "position": "rnbq3r/pp1k2p1/2p4p/4P3/1b3Q2/1B1P4/PPP2PPP/R4RK1 b - - 0 16"
+    },
+    {
+      "id": "flip-5yM9w",
+      "source": "https://lichess.org/training/5yM9w",
+      "idea": "safe",
+      "position": "1QRb2rk/6qp/3p4/p2Pp3/4Pp2/5Ppn/6P1/2R2BBK w - - 0 42"
+    },
+    {
+      "id": "flip-pc2gj",
+      "source": "https://lichess.org/training/pc2gj",
+      "idea": "safe",
+      "position": "3r1r2/pppq2kp/1bb2pp1/8/2N1PR2/1BPP3P/PP2Q1P1/3R3K w - - 1 23"
+    },
+    {
+      "id": "flip-DXigg",
+      "source": "https://lichess.org/training/DXigg",
+      "idea": "safe",
+      "position": "r1b2rk1/5pbp/p2ppqpB/2n4P/1p2P3/5P2/PPPQ2P1/2KR1BNR w - - 0 14"
+    },
+    {
+      "id": "flip-bY23S",
+      "source": "https://lichess.org/training/bY23S",
+      "idea": "safe",
+      "position": "r1b2rk1/pp3ppp/8/3Q4/5qP1/2P5/PP4BP/3R1RK1 b - - 1 23"
+    }
+  ]
+}

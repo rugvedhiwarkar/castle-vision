@@ -1,0 +1,40 @@
+[Event "Endgame Fundamentals: Queen mate"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/3k4/8/8/8/Q3K3 w - - 0 1"]
+
+{You have a king and a queen. I have only my king. That's a win, but only if you know how to finish it. A queen
+alone can't mate me. She needs her king.} {The method has three steps. One: put your queen a knight's move away from my
+king. Every time I move, follow me and stay a knight's move away, and my box gets smaller. Two: once I'm on the edge,
+stop chasing me and bring your king up. Three: mate me on the edge.} {[%csl Rd5] Watch out for stalemate. If my king
+has no move and isn't in check, it's a draw, and all your work is gone.} 1. Qf6 {[%cal Bf6a6,Bf6f1] Queen to f6. It's
+a knight's move from my king. Look at the box it makes: I can't cross the sixth rank, and I can't cross the f-file.}
+Ke4 {I go to e4. I want the middle of my box, where I have the most room.} 2. Qg5 {[%cal Bg5a5,Bg5g1] Follow me. Queen
+to g5 is a knight's move from e4 again. Now the fifth rank is closed too, so my box is one rank smaller.} Kd3 {I step
+to d3, away from your queen.} 3. Qf4 {[%cal Bf4a4,Bf4f1] [%ask Stay a knight's move from my king, and close the fourth
+rank. Find the queen move.] Queen to f4. A knight's move from d3, and the fourth rank is shut. My box shrinks again.}
+Kc2 {I head for the corner. There's nowhere better left.} 4. Qe3 {[%cal Be3a3,Be3e1] Queen to e3, a knight's move
+from c2. I'm squeezed onto the first two ranks.} Kb1 {[%csl Ya1,Ya2,Yb2,Yc2] I go to b1. I'm on the edge now, with
+four squares left: a1, a2, b2 and c2.} 5. Kd2 {[%cal Bd2c2] Now stop chasing me. Your queen has done her job. Keep
+hunting me with her and you risk taking my last square away. Bring your king instead: d2. It takes c2 away from me.}
+Kb2 {I step out to b2, as far from the corner as I can get.} 6. Qd3 {[%csl Ya1,Ya2] One more queen move, a knight's
+move from b2 again. Now I only have a1 and a2.} Ka1 {Into the corner I go.} 7. Kc2 {[%csl Bb1,Bb2,Bb3] Your king steps up
+to c2. Now it guards b1, b2 and b3, so when your queen checks me along the a-file, I'll have nowhere to go.} {Careful here. Queen to b3 looks strong, but
+it takes a2 away, and I'd have no move at all. That's stalemate. Always leave my king a square until you can mate.}
+Ka2 {My only move.} 8. Qa6# {[%cal Ba6a1] [%ask One queen move mates me now. Find it.] Queen to a6, checkmate. Your
+queen checks me down the a-file, and your king covers b1, b2 and b3. Mate in eight moves, as fast as it can be done.}
+
+[Event "Endgame Fundamentals: Queen mate, on the back rank"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4k3/8/8/8/8/1Q6/8/4K3 w - - 0 1"]
+
+{Here my king is already on the edge. Your queen only has to keep me there while your king walks up. With best play
+it's mate in seven.} 1. Qb7 {[%cal Bb7h7] Queen to b7. It closes the seventh rank, so I'm stuck on the back rank. When
+I'm already on the edge, a box one rank deep is all you need.} Kf8 {I run towards the corner.} 2. Kf2 {[%cal Bf2h6]
+Now bring your king. It's a long walk, but your queen holds me the whole way.} Kg8 {I keep moving.} 3. Kg3 {Keep
+walking towards me. The king is a fighting piece.} Kh8 {I go into the corner.} 4. Kh4 {Another step.} Kg8 {I come
+back out.} 5. Kg5 {And another. Your king is nearly there.} Kh8 {Back into the corner. I'm running out of room.} 6. Kh6 {[%cal Bh6g7] King to h6. Now your king guards g7.} {Watch out here. Queen to f7 would take g8
+away while I'm on h8, and I'd have no move: stalemate. You'd have walked all this way for half a point.} Kg8 {My only
+move.} 7. Qg7# {[%ask Your king guards g7. Find the mate.] Queen to g7, checkmate. Your king guards the queen, and I
+can't take her. That's the picture to remember: your queen right next to my king, protected by your own king.}

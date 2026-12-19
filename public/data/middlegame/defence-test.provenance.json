@@ -1,0 +1,162 @@
+{
+  "set": "defence-test",
+  "title": "Defence: test positions",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "defence-test-7uq4Dpho-29",
+      "source": "https://lichess.org/7uq4Dpho",
+      "idea": "stop-threat",
+      "position": "2r1kb1r/pp2p2p/4q1p1/8/1n1pN3/3P2B1/PPP2PPP/R3QRK1 b k - 1 15"
+    },
+    {
+      "id": "defence-test-8fdhuT5I-26",
+      "source": "https://lichess.org/8fdhuT5I",
+      "idea": "stop-threat",
+      "position": "r1bqkb1r/5ppp/p1p3n1/3p1N2/NP2p3/P3PQ2/2P2PPP/R1B2RK1 w kq - 0 14"
+    },
+    {
+      "id": "defence-test-7vZKyj1o-24",
+      "source": "https://lichess.org/7vZKyj1o",
+      "idea": "stop-threat",
+      "position": "3rk1nr/p1p1b1pp/1pb2p2/8/8/1P3NP1/PBPP1P1P/RN2K2R w KQk - 0 13"
+    },
+    {
+      "id": "defence-test-1Td7NghL-27",
+      "source": "https://lichess.org/1Td7NghL",
+      "idea": "stop-threat",
+      "position": "r2q1rk1/p1bn1pp1/1pN1pn1p/3p4/3P1P2/1PPQ1N2/P5PP/R1B2RK1 b - - 3 14"
+    },
+    {
+      "id": "defence-test-9kFvbXD1-44",
+      "source": "https://lichess.org/9kFvbXD1",
+      "idea": "stop-threat",
+      "position": "2k4r/ppp2p2/2n2b2/3pp3/2N1P1p1/2PPQ1P1/qP2NP2/2KR4 w - - 0 23"
+    },
+    {
+      "id": "defence-test-5KzAPg0m-36",
+      "source": "https://lichess.org/5KzAPg0m",
+      "idea": "stop-threat",
+      "position": "r2r4/p1Qn1pkp/6p1/3N3n/4p3/1P5N/P1PP1PqP/R3K2R w KQ - 0 19"
+    },
+    {
+      "id": "defence-test-3AFNUxMJ-36",
+      "source": "https://lichess.org/3AFNUxMJ",
+      "idea": "stop-threat",
+      "position": "r1b1r1k1/5p1p/2p4B/1p4Pn/pn2P3/2NB1P1N/PPPb3P/1K2R2R w - - 3 19"
+    },
+    {
+      "id": "defence-test-cDRJYtF8-29",
+      "source": "https://lichess.org/cDRJYtF8",
+      "idea": "stop-threat",
+      "position": "1k2r1nr/p1pqb1pp/1p1p1p2/3P4/1PPQ2B1/7P/P4PP1/R1B1R1K1 b - - 2 15"
+    },
+    {
+      "id": "defence-test-0XfgbrA5-21",
+      "source": "https://lichess.org/0XfgbrA5",
+      "idea": "stop-threat",
+      "position": "rn2k2r/p1qpbpQp/1pb5/2p2P2/3P4/8/PPP2P1P/RNB1K1NR b KQkq - 0 11"
+    },
+    {
+      "id": "defence-test-2allSy8F-27",
+      "source": "https://lichess.org/2allSy8F",
+      "idea": "stop-threat",
+      "position": "rnb1kb1r/pp5p/4p1p1/q1ppP1N1/3P1Pn1/2P5/PP2B3/RNBQK2R b KQkq - 1 14"
+    },
+    {
+      "id": "defence-test-3VVQQWrC-21",
+      "source": "https://lichess.org/3VVQQWrC",
+      "idea": "stop-threat",
+      "position": "rn2kb1r/p1p2ppp/1p1p1P2/8/2B1P3/1n1P3P/PPP3P1/RNB2RK1 b kq - 0 11"
+    },
+    {
+      "id": "defence-test-BK88FR1F-30",
+      "source": "https://lichess.org/BK88FR1F",
+      "idea": "stop-threat",
+      "position": "r4b1r/pp2k3/1qnpbnQ1/6pp/3p2P1/PN3P2/1P2PBB1/R3K1NR w KQ - 4 16"
+    },
+    {
+      "id": "defence-test-anir1kNY-36",
+      "source": "https://lichess.org/anir1kNY",
+      "idea": "stop-threat",
+      "position": "rn1qr1k1/5p1n/8/1p1p2bQ/p5b1/P1NP3P/BPP2PP1/R4RK1 w - - 0 19"
+    },
+    {
+      "id": "defence-test-apkwmbNw-44",
+      "source": "https://lichess.org/apkwmbNw",
+      "idea": "stop-threat",
+      "position": "r4rk1/pp1q3p/1nbp2p1/5pN1/4p2B/1P3N2/P3BPPP/Q4RK1 w - - 1 23"
+    },
+    {
+      "id": "defence-test-8kXagit9-30",
+      "source": "https://lichess.org/8kXagit9",
+      "idea": "stop-threat",
+      "position": "2k2b1r/ppp2ppp/4p1b1/n3Pq2/2BrN3/PQ3P2/1P4PP/R1B2RK1 w - - 2 16"
+    },
+    {
+      "id": "defence-test-37linMkc-38",
+      "source": "https://lichess.org/37linMkc",
+      "idea": "stop-threat",
+      "position": "r2q1rk1/p1pb2pp/1p6/4Pp2/PnP1N3/1P6/6PP/RN1Q1RK1 w - f6 0 20"
+    },
+    {
+      "id": "defence-test-4FZTFngU-39",
+      "source": "https://lichess.org/4FZTFngU",
+      "idea": "stop-threat",
+      "position": "r4k1r/pp2bpp1/7p/2p5/2Q2R2/3PB2P/Pq3P1P/4R1K1 b - - 1 20"
+    },
+    {
+      "id": "defence-test-cAC4kaDx-39",
+      "source": "https://lichess.org/cAC4kaDx",
+      "idea": "stop-threat",
+      "position": "1r1qk2r/p2p3p/1pp1P1pn/3R1p2/8/2Q4P/PPP2P2/2K4R b k - 0 20"
+    },
+    {
+      "id": "defence-test-4ls1h8uQ-37",
+      "source": "https://lichess.org/4ls1h8uQ",
+      "idea": "stop-threat",
+      "position": "r4rk1/p4ppp/1p2p3/1P1q1n2/2PN4/3Q4/1P3PPP/3RR1K1 b - - 0 19"
+    },
+    {
+      "id": "defence-test-aIJT5glc-25",
+      "source": "https://lichess.org/aIJT5glc",
+      "idea": "stop-threat",
+      "position": "r2q1rk1/4ppbp/pp1p1np1/2pPn3/2P1PP2/2N1Q2P/PP2B1P1/R1B2RK1 b - - 0 13"
+    },
+    {
+      "id": "defence-test-3jwIB2VU-48",
+      "source": "https://lichess.org/3jwIB2VU",
+      "idea": "stop-threat",
+      "position": "r7/ppp2ppk/6r1/2p1P3/4P3/P1P2P2/1P4bK/R1B2R2 w - - 0 25"
+    },
+    {
+      "id": "defence-test-aKDVE7CV-33",
+      "source": "https://lichess.org/aKDVE7CV",
+      "idea": "stop-threat",
+      "position": "r3r1k1/1ppb1ppp/p4n2/3p4/3B2P1/1P1BqP2/P1P1N2P/R2QK2R b - - 0 17"
+    },
+    {
+      "id": "defence-test-6MXUdJlT-38",
+      "source": "https://lichess.org/6MXUdJlT",
+      "idea": "stop-threat",
+      "position": "r4r1k/p4ppp/1qbBp3/1p6/2pPn3/2P1P1Q1/PP2BPPP/R3K2R w KQ - 2 20"
+    },
+    {
+      "id": "defence-test-cr8FPfJw-22",
+      "source": "https://lichess.org/cr8FPfJw",
+      "idea": "stop-threat",
+      "position": "rnb3kr/ppp2p1p/3pNn1B/4q3/8/3Q4/PbP1BPPP/RN2K2R w KQ - 4 12"
+    },
+    {
+      "id": "defence-test-BgAJoFxx-32",
+      "source": "https://lichess.org/BgAJoFxx",
+      "idea": "stop-threat",
+      "position": "r3k2r/pp3ppp/1bn5/2p5/3PP1Q1/6P1/P4PqN/RNB1KR2 w Qkq - 3 17"
+    }
+  ]
+}

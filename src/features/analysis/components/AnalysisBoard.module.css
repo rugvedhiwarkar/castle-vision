@@ -1,0 +1,86 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/*
+ * Side by side, the panel is exactly as tall as the board: it adds nothing to the row's
+ * height (size containment), stretches to it, and the move list takes what is left.
+ */
+@media (min-width: 901px) {
+  .layout {
+    align-items: stretch;
+  }
+
+  .panel {
+    contain: size;
+    overflow: hidden;
+  }
+
+  .panel > [aria-label='Moves'] {
+    flex: 1 1 0;
+    min-height: 72px;
+    block-size: auto;
+  }
+}
+
+.stage {
+  display: flex;
+  gap: var(--space-2);
+  /* The board plus its bar fits the screen height; the player's size never makes it taller. */
+  /* `--analysis-chrome`: the height the page takes around the board, beyond the app shell's `--shell-block`. */
+  width: min(
+    100%,
+    calc(var(--board-size, 640px) + 30px),
+    max(310px, 100dvh - var(--shell-block, 0px) - var(--analysis-chrome, 150px))
+  );
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.board {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.nav {
+  composes: glass from global;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.nav button {
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.nav button:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+}
+
+.nav button:disabled {
+  opacity: 0.35;
+}

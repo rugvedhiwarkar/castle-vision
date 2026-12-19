@@ -1,0 +1,37 @@
+[Event "Middlegame: Forks: the queen forks"]
+[Site "https://lichess.org/training/x4HlY"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r5k1/6pp/P4pb1/1q1pp3/2r5/1N2PP2/R2Q2PP/R5K1 b - - 0 33"]
+
+{Now we start on tactics. In this part I want you to spot each one when it is there. A fork is one piece attacking
+two things at once. I have one move, so I can only save one of them.} {Our rule: look for two targets with one move.
+Good targets are my king, my queen, my rooks and anything loose. The Steps Method, a Dutch way of teaching chess,
+puts this double attack among the very first tactics, and so do we.} {Each example starts with my mistake, as a
+puzzle does. You're White.} 33... Qxb3 {My queen takes your knight. A free piece!} 34. Qxd5+ {[%ask Scan your checks.
+One of them attacks more than my king.] [%cal Gd5g8,Gd5a8,Gd5c4] Queen takes d5, check. She also attacks both my
+rooks.} Kf8 {I must move my king.} 35. Qxa8+ {[%ask Collect.] Queen takes a8, with another check. You gave a knight
+and won a rook and a pawn.}
+
+[Event "Middlegame: Forks: check and a loose piece"]
+[Site "https://lichess.org/training/K2L4T"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bqk2r/ppp2p2/3p1n1p/6p1/1bPPp3/2NP2BP/PP3PP1/R2QKB1R b KQkq - 0 11"]
+
+{Loose pieces make the best targets. Look at my bishop on b4. Nothing guards it.} 11... Bf5 {I develop my other bishop
+and guard my pawn.} 12. Qa4+ {[%ask Find a check that also attacks the bishop.] [%cal Ga4e8,Ga4b4] Queen to a4, check.
+She hits my king and my bishop together.} Qd7 {I block.} 13. Qxb4 {[%ask Take what the fork won.] Queen takes b4. A
+whole bishop, because it had no guard.}
+
+[Event "Middlegame: Forks: a real game"]
+[Site "https://lichess.org/cxGLF7mj"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3r1k1/ppp2ppp/5n2/1N6/2Pp4/3P1P2/P4P1P/R4RK1 w - - 1 17"]
+
+{Knights fork best of all, because they jump. This is from a game between players rated about 1290 and 1180. My rook has
+just come to e8. Look at where my two rooks stand now.} 17. Nxc7 {[%ask Your knight can reach a square that hits both
+rooks.] [%cal Gc7a8,Gc7e8] Knight takes c7. It wins a pawn and attacks both rooks. In the real game, White took the pawn
+on d4 instead.} Nd7 {I can't save both.} 18. Nxe8 {[%ask Take the rook.] Knight takes e8.} Rxe8 {I take back. You won a
+rook and a pawn for your knight. Before every move, ask which two things one of your pieces could hit.}

@@ -1,0 +1,213 @@
+{
+  "introduction": {
+    "idea": "Rules in conflict (the course's theme), in our own words.",
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/6BrnKP49",
+        "note": "Lichess database, January 2015 (CC0), blitz, 1500 v 1524; 7.Nf3 is the move played"
+      },
+      { "line": 2, "source": "set up by us: the same game with 7.Qb3, Stockfish's choice" }
+    ]
+  },
+  "tempi": {
+    "idea": "Counting tempi: the old rule of thumb that a pawn is worth about three moves (no known author); Steinitz's accumulation of small advantages; Capablanca's freeing trades in the Queen's Gambit Declined (ideas only, in our own words).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us (the coach's 5.Qf3 is the lesson's deliberate mistake)" },
+      { "line": 3, "source": "set up by us" },
+      {
+        "line": 5,
+        "source": "https://lichess.org/ig3FuENr",
+        "note": "Lichess database, January 2015 (CC0); 6...Qxd5 was played"
+      }
+    ],
+    "masterGame": {
+      "game": "Rotlewi v Rubinstein, Łódź, 1907 (moves only)",
+      "checkedAgainst": [
+        "Edward Lasker, Chess Strategy (1915), game 39 (Project Gutenberg eBook #5614)",
+        "https://en.wikipedia.org/wiki/Rotlewi_versus_Rubinstein"
+      ]
+    },
+    "facts": ["scandi-qxd5-nc3", "qgd-rc1"]
+  },
+  "lead": {
+    "idea": "Steinitz: the side with the advantage must attack, or lose it (idea only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" }
+    ],
+    "facts": ["italian (3...h6, 19 per cent at 1200-1800)"]
+  },
+  "gambits": {
+    "idea": "Emanuel Lasker, Common Sense in Chess (1896): development is worth material in the opening (idea only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" },
+      { "line": 3, "source": "set up by us" },
+      {
+        "line": 4,
+        "source": "https://lichess.org/MW93ZYAS",
+        "note": "Lichess database, January 2015 (CC0); 4...Bd6 was played"
+      }
+    ],
+    "facts": ["two-knights-na5", "two-knights-nxd5", "evans"]
+  },
+  "pawn-grabs": {
+    "idea": "Counting the time a pawn grab costs (in our own words).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us (the coach's 3...b5 is the lesson's deliberate mistake)" },
+      {
+        "line": 3,
+        "source": "https://lichess.org/39oeTq5Y",
+        "note": "Lichess database, January 2015 (CC0); 6.Nfd2 was played"
+      }
+    ],
+    "facts": ["london-qb6"]
+  },
+  "pawn-centres": {
+    "idea": "Tarrasch's classical centre against the hypermodern school of Nimzowitsch and Réti (ideas only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      {
+        "line": 3,
+        "source": "https://lichess.org/34P2jdPr",
+        "note": "Lichess database, January 2015 (CC0); 5...b5 was played"
+      }
+    ],
+    "masterGame": {
+      "game": "Nimzowitsch v Tarrasch, St Petersburg, 1914 (moves only)",
+      "checkedAgainst": [
+        "Edward Lasker, Chess Strategy (1915), game 41, to move 31 (Project Gutenberg eBook #5614)",
+        "https://m.gameknot.com/annotation.pl/dr-tarrasch-gives-nimzo-his-medicine?gm=8455 (all 32 moves)"
+      ]
+    },
+    "facts": ["alekhine-4pawns"]
+  },
+  "centre-types": {
+    "idea": "Nimzowitsch's pawn chains: attack the base (idea only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" },
+      {
+        "line": 3,
+        "source": "https://lichess.org/KF5ogR1x",
+        "note": "Lichess database, January 2015 (CC0); 10.g4 was played"
+      }
+    ]
+  },
+  "fianchetto": {
+    "idea": "The fianchetto and the attack on it (in our own words).",
+    "positions": [{ "line": 1, "source": "set up by us" }],
+    "masterGame": {
+      "game": "Karpov v Korchnoi, Candidates final, Moscow, 1974, game 2 (moves only)",
+      "checkedAgainst": [
+        "Lichess masters database, game cvyBEAmd (https://explorer.lichess.ovh/masters/pgn/cvyBEAmd)",
+        "https://gameknot.com/annotation.pl/world-chamionship-qualifying-match-moscow-1974?gm=45792"
+      ]
+    }
+  },
+  "bishops-outposts": {
+    "idea": "Capablanca, Chess Fundamentals (1921): pawns on the other colour from the bishop; Nimzowitsch's outposts (ideas only).",
+    "positions": [{ "line": 1, "source": "set up by us" }],
+    "masterGame": {
+      "game": "Karpov v Kasparov, World Championship, Moscow, 1985, game 16 (moves only)",
+      "checkedAgainst": [
+        "Lichess masters database, game 8ENETNzW (https://explorer.lichess.ovh/masters/pgn/8ENETNzW)",
+        "https://en.wikipedia.org/wiki/World_Chess_Championship_1985 (game 16)"
+      ]
+    }
+  },
+  "trades": {
+    "idea": "Lasker's defence to the Queen's Gambit (trades for the cramped side); Steinitz on the bishop pair (ideas only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" }
+    ]
+  },
+  "conflicts": {
+    "idea": "Rules in conflict, decided by calculation; Tarrasch's view of 4.Ng5 (idea only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" },
+      {
+        "line": 3,
+        "source": "https://lichess.org/2Jxm6jy1",
+        "note": "Lichess database, January 2015 (CC0); 9.Bd3 was played"
+      }
+    ],
+    "facts": ["two-knights-ng5"]
+  },
+  "castling": {
+    "idea": "Opposite-side castling races, after Vuković's The Art of Attack in Chess (idea only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" },
+      { "line": 3, "source": "set up by us" },
+      {
+        "line": 4,
+        "source": "https://lichess.org/8h2ZdnIt",
+        "note": "Lichess database, January 2015 (CC0); 11.Nxf6 was played"
+      }
+    ]
+  },
+  "move-orders": {
+    "idea": "Move orders and waiting moves (in our own words).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" }
+    ]
+  },
+  "structure": {
+    "idea": "Philidor: the pawns decide the game; the minority attack in the Carlsbad; the isolated queen's pawn (ideas only).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" }
+    ]
+  },
+  "open-games": {
+    "idea": "The fight for d4 in the open games (in our own words).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" }
+    ]
+  },
+  "semi-open": {
+    "idea": "Breaks in the semi-open games (in our own words).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" },
+      {
+        "line": 3,
+        "source": "https://lichess.org/5qHKQsUy",
+        "note": "Lichess database, January 2015 (CC0); 8...Nd4 was played"
+      }
+    ]
+  },
+  "closed-games": {
+    "idea": "Closed and flank openings; meeting a wing attack in the centre (in our own words).",
+    "positions": [
+      { "line": 2, "source": "set up by us" },
+      {
+        "line": 3,
+        "source": "https://lichess.org/asNsTewl",
+        "note": "Lichess database, January 2015 (CC0); 7.c3 was played"
+      }
+    ],
+    "masterGame": {
+      "game": "Fischer v Spassky, World Championship, Reykjavik, 1972, game 6 (moves only)",
+      "checkedAgainst": [
+        "Lichess masters database, game rWrwdkZw (https://explorer.lichess.ovh/masters/pgn/rWrwdkZw)",
+        "https://en.wikipedia.org/wiki/World_Chess_Championship_1972 (game 6)"
+      ]
+    }
+  },
+  "repertoire": {
+    "idea": "Choosing openings by style (in our own words).",
+    "positions": [
+      { "line": 1, "source": "set up by us" },
+      { "line": 2, "source": "set up by us" }
+    ]
+  }
+}

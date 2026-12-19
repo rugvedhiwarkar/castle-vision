@@ -1,0 +1,881 @@
+import type { BasicsExercise } from './exercises'
+
+/**
+ * The exercises of First Moves, one set per chapter (the chapter's id). Positions are built for
+ * the lesson; every answer the rules can decide is checked against chess.js in the tests, and the
+ * fewest moves of each route are found by search, never written down.
+ */
+
+const EMPTY = '8/8/8/8/8/8/8/8'
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+const ITALIAN = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 3'
+
+const board: readonly BasicsExercise[] = [
+  { kind: 'squares', id: 'board-e4', board: EMPTY, squares: ['e4'], prompt: 'Tap the square e4.' },
+  { kind: 'squares', id: 'board-a1', board: EMPTY, squares: ['a1'], prompt: 'Tap a1.' },
+  { kind: 'squares', id: 'board-h8', board: EMPTY, squares: ['h8'], prompt: 'Tap h8.' },
+  { kind: 'squares', id: 'board-d5', board: EMPTY, squares: ['d5'], prompt: 'Tap d5.' },
+  {
+    kind: 'squares',
+    id: 'board-corner',
+    board: EMPTY,
+    squares: ['h1'],
+    prompt: 'Tap the corner square on White’s right. It should be a light square.',
+  },
+  {
+    kind: 'squares',
+    id: 'board-file',
+    board: EMPTY,
+    squares: ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8'],
+    prompt: 'Tap every square of the e-file.',
+  },
+  {
+    kind: 'squares',
+    id: 'board-rank',
+    board: EMPTY,
+    squares: ['a4', 'b4', 'c4', 'd4', 'e4', 'f4', 'g4', 'h4'],
+    prompt: 'Tap every square of the fourth rank.',
+  },
+  {
+    kind: 'squares',
+    id: 'board-diagonal',
+    board: EMPTY,
+    squares: ['a1', 'b2', 'c3', 'd4', 'e5', 'f6', 'g7', 'h8'],
+    prompt: 'Tap every square of the long diagonal from a1 to h8.',
+  },
+]
+
+const rook: readonly BasicsExercise[] = [
+  {
+    kind: 'reach',
+    id: 'rook-a8',
+    board: '8/8/8/8/8/8/8/R7',
+    from: 'a1',
+    target: 'a8',
+    prompt: 'Rook to a8.',
+  },
+  {
+    kind: 'reach',
+    id: 'rook-h8',
+    board: '8/8/8/8/8/8/8/R7',
+    from: 'a1',
+    target: 'h8',
+    prompt: 'Rook to h8. It can’t go there in one move.',
+  },
+  {
+    kind: 'reach',
+    id: 'rook-around',
+    board: '8/8/8/8/P7/8/8/R2P4',
+    from: 'a1',
+    target: 'a8',
+    prompt: 'Rook to a8. Your own pawns are in the way: go round them.',
+  },
+  {
+    kind: 'capture',
+    id: 'rook-capture-three',
+    board: '4p3/8/8/p3p3/8/8/8/R7',
+    prompt: 'Take all three pawns with the rook.',
+  },
+  {
+    kind: 'capture',
+    id: 'rook-capture-corners',
+    board: 'p6p/8/8/8/3R4/8/8/p6p',
+    prompt: 'Take the pawns in all four corners.',
+  },
+  {
+    kind: 'squares',
+    id: 'rook-squares',
+    board: '8/8/3P4/8/3R1p2/8/8/8',
+    of: 'd4',
+    prompt: 'Tap every square the rook can move to. It can take the black pawn, not its own.',
+  },
+]
+
+const bishop: readonly BasicsExercise[] = [
+  {
+    kind: 'reach',
+    id: 'bishop-h6',
+    board: '8/8/8/8/8/8/8/2B5',
+    from: 'c1',
+    target: 'h6',
+    prompt: 'Bishop to h6.',
+  },
+  {
+    kind: 'reach',
+    id: 'bishop-c7',
+    board: '8/8/8/8/8/8/8/2B5',
+    from: 'c1',
+    target: 'c7',
+    prompt: 'Bishop to c7. It needs two moves.',
+  },
+  {
+    kind: 'reach',
+    id: 'bishop-around',
+    board: '8/8/8/8/8/3P4/1P6/2B5',
+    from: 'c1',
+    target: 'h8',
+    prompt: 'Bishop to h8. Your pawns block both diagonals, so find another way.',
+  },
+  {
+    kind: 'capture',
+    id: 'bishop-capture',
+    board: '8/p7/8/6p1/8/4p3/8/2B5',
+    prompt: 'Take all three pawns with the bishop.',
+  },
+  {
+    kind: 'squares',
+    id: 'bishop-squares',
+    board: '8/8/1p6/8/3B4/8/5P2/8',
+    of: 'd4',
+    prompt: 'Tap every square the bishop can move to.',
+  },
+]
+
+const queen: readonly BasicsExercise[] = [
+  {
+    kind: 'reach',
+    id: 'queen-h5',
+    board: '8/8/8/8/8/8/8/3Q4',
+    from: 'd1',
+    target: 'h5',
+    prompt: 'Queen to h5.',
+  },
+  {
+    kind: 'reach',
+    id: 'queen-b8',
+    board: '8/8/8/8/8/8/8/3Q4',
+    from: 'd1',
+    target: 'b8',
+    prompt: 'Queen to b8, in as few moves as you can.',
+  },
+  {
+    kind: 'capture',
+    id: 'queen-capture',
+    board: '8/3p3p/8/8/p7/7p/8/3Q4',
+    prompt: 'Take all four pawns with the queen.',
+  },
+  {
+    kind: 'squares',
+    id: 'queen-corner',
+    board: '8/8/8/8/8/8/PP6/Q7',
+    of: 'a1',
+    prompt: 'Your queen is in the corner, behind her own pawns. Tap every square she can move to.',
+  },
+  {
+    kind: 'squares',
+    id: 'queen-squares',
+    board: '8/8/8/8/8/8/1P1P4/2Q5',
+    of: 'c1',
+    prompt: 'Tap every square the queen can move to.',
+  },
+]
+
+const king: readonly BasicsExercise[] = [
+  {
+    kind: 'reach',
+    id: 'king-e4',
+    board: '8/8/8/8/8/8/8/4K3',
+    from: 'e1',
+    target: 'e4',
+    prompt: 'King to e4.',
+  },
+  {
+    kind: 'reach',
+    id: 'king-diagonal',
+    board: '8/8/8/8/8/8/2K5/8',
+    from: 'c2',
+    target: 'f5',
+    prompt: 'King to f5. One step at a time, but the steps can go diagonally.',
+  },
+  {
+    kind: 'squares',
+    id: 'king-squares',
+    board: '8/8/8/8/4K3/8/8/8',
+    of: 'e4',
+    prompt: 'Tap every square the king can move to.',
+  },
+  {
+    kind: 'squares',
+    id: 'king-danger',
+    board: '3r4/8/8/8/4K3/8/8/8',
+    of: 'e4',
+    prompt: 'Now my rook stands on d8. Tap every square your king can safely move to.',
+  },
+  {
+    kind: 'capture',
+    id: 'king-capture',
+    board: '8/8/8/8/4p3/3p4/8/4K3',
+    prompt: 'Take both pawns with the king. Careful: a pawn guards the squares diagonally in front of it.',
+  },
+]
+
+const knight: readonly BasicsExercise[] = [
+  {
+    kind: 'reach',
+    id: 'knight-c3',
+    board: '8/8/8/8/8/8/8/1N6',
+    from: 'b1',
+    target: 'c3',
+    prompt: 'Knight to c3.',
+  },
+  {
+    kind: 'reach',
+    id: 'knight-jump',
+    board: '8/8/8/8/8/8/4PPPP/6N1',
+    from: 'g1',
+    target: 'f3',
+    prompt: 'Knight to f3, over the pawns. Only the knight can jump.',
+  },
+  {
+    kind: 'reach',
+    id: 'knight-d5',
+    board: '8/8/8/8/8/8/8/1N6',
+    from: 'b1',
+    target: 'd5',
+    prompt: 'Knight to d5.',
+  },
+  {
+    kind: 'reach',
+    id: 'knight-trip',
+    board: '8/8/8/8/8/8/8/N7',
+    from: 'a1',
+    target: 'h8',
+    prompt: 'The long trip: knight from a1 to h8, the far corner.',
+  },
+  {
+    kind: 'capture',
+    id: 'knight-capture',
+    board: '8/8/8/2p5/4p3/3p4/8/1N6',
+    prompt: 'Take all three pawns with the knight.',
+  },
+  {
+    kind: 'squares',
+    id: 'knight-squares',
+    board: '8/8/8/8/3N4/8/8/8',
+    of: 'd4',
+    prompt: 'Tap every square the knight can move to.',
+  },
+  {
+    kind: 'squares',
+    id: 'knight-corner',
+    board: '8/8/8/8/8/8/8/N7',
+    of: 'a1',
+    prompt: 'A knight in the corner: tap every square it can reach.',
+  },
+]
+
+const pawn: readonly BasicsExercise[] = [
+  {
+    kind: 'reach',
+    id: 'pawn-e4',
+    board: '8/8/8/8/8/8/4P3/8',
+    from: 'e2',
+    target: 'e4',
+    prompt: 'Pawn to e4. Remember what a pawn can do on its first move.',
+  },
+  {
+    kind: 'reach',
+    id: 'pawn-queen',
+    board: '8/8/8/8/8/8/4P3/8',
+    from: 'e2',
+    target: 'e8',
+    prompt: 'Walk the pawn all the way to e8, and watch what happens there.',
+  },
+  {
+    kind: 'capture',
+    id: 'pawn-capture',
+    board: '8/8/8/8/6p1/5p2/4P3/8',
+    prompt: 'Take both pawns with your pawn.',
+  },
+  {
+    kind: 'squares',
+    id: 'pawn-squares',
+    board: '8/8/8/8/8/3n1p2/4P3/8',
+    of: 'e2',
+    prompt: 'Tap every square this pawn can move to.',
+  },
+  {
+    kind: 'squares',
+    id: 'pawn-blocked',
+    board: '8/8/8/3pp3/4P3/8/8/8',
+    of: 'e4',
+    prompt: 'A pawn in front of yours. Tap the square your pawn can move to.',
+  },
+]
+
+const values: readonly BasicsExercise[] = [
+  {
+    kind: 'move',
+    id: 'values-queen',
+    fen: '6k1/3q4/8/8/8/8/8/n2R2K1 w - - 0 1',
+    goal: { moves: ['d1d7'] },
+    prompt: 'Your rook can take my knight or my queen. Take the one worth more.',
+    explanation: 'The queen is worth 9, the knight only 3.',
+  },
+  {
+    kind: 'move',
+    id: 'values-rook',
+    fen: '6k1/8/8/1r6/4p3/2N5/8/6K1 w - - 0 1',
+    goal: { moves: ['c3b5'] },
+    prompt: 'Your knight can take a pawn or a rook. Take the better one.',
+    explanation: 'A rook is worth 5, a pawn 1.',
+  },
+  {
+    kind: 'move',
+    id: 'values-free',
+    fen: '6k1/5ppp/5n2/3p4/8/1b6/5PPP/3Q2K1 w - - 0 1',
+    goal: { moves: ['d1b3'] },
+    prompt: 'Your queen can take a pawn or a bishop. Which one is safe to take?',
+    explanation:
+      'Nothing guards my bishop on b3. My pawn on d5 is guarded by my knight, so taking it would cost you your queen.',
+  },
+  {
+    kind: 'yesno',
+    id: 'values-trade',
+    fen: '6k1/8/4p3/3n4/8/8/8/3R2K1 w - - 0 1',
+    answer: false,
+    prompt: 'Your rook can take my knight, and then my pawn takes your rook. Is that a good trade for you?',
+    reason: 'You would give a rook, worth 5, for a knight, worth 3.',
+  },
+  {
+    kind: 'yesno',
+    id: 'values-sum',
+    fen: START,
+    answer: true,
+    prompt: 'Is a queen worth more than a rook and a bishop together?',
+    reason: 'A queen is worth 9; a rook and a bishop make 8. Only just, but yes.',
+  },
+]
+
+const check: readonly BasicsExercise[] = [
+  {
+    kind: 'yesno',
+    id: 'check-rook',
+    fen: '4r2k/8/8/8/8/8/8/4K3 w - - 0 1',
+    fact: 'check',
+    answer: true,
+    prompt: 'Is White in check?',
+    reason: 'My rook on e8 attacks your king straight down the e-file.',
+  },
+  {
+    kind: 'yesno',
+    id: 'check-bishop',
+    fen: '7k/8/8/8/8/5b2/8/4K3 w - - 0 1',
+    fact: 'check',
+    answer: false,
+    prompt: 'Is White in check?',
+    reason: 'My bishop on f3 aims at e2 and d1, not at your king on e1.',
+  },
+  {
+    kind: 'yesno',
+    id: 'check-knight',
+    fen: '7k/8/8/8/8/5n2/8/4K3 w - - 0 1',
+    fact: 'check',
+    answer: true,
+    prompt: 'Is White in check?',
+    reason: 'My knight on f3 jumps to e1 in one L-shaped move, so it attacks your king.',
+  },
+  {
+    kind: 'move',
+    id: 'check-escape-king',
+    fen: '4r2k/8/8/8/8/8/8/4K3 w - - 0 1',
+    goal: 'escape-king',
+    prompt: 'You’re in check. Get out of it by moving the king.',
+    explanation: 'Any step off the e-file gets your king out of my rook’s line.',
+  },
+  {
+    kind: 'move',
+    id: 'check-escape-block',
+    fen: '4r2k/8/8/8/8/8/R7/4K3 w - - 0 1',
+    goal: 'escape-block',
+    prompt: 'You’re in check. Get out of it by blocking.',
+    explanation: 'Rook to e2 stands between my rook and your king.',
+  },
+  {
+    kind: 'move',
+    id: 'check-escape-capture',
+    fen: '7k/8/8/4r3/8/2B5/8/4K3 w - - 0 1',
+    goal: 'escape-capture',
+    prompt: 'You’re in check. Get out of it by taking the piece that gives check.',
+    explanation: 'Bishop takes e5. The check is gone, and so is my rook.',
+  },
+  {
+    kind: 'move',
+    id: 'check-give',
+    fen: '4k3/8/8/8/8/8/8/R5K1 w - - 0 1',
+    goal: { moves: ['a1a8', 'a1e1'] },
+    prompt: 'Give check with your rook.',
+    explanation: 'Rook to a8 checks along the eighth rank, and rook to e1 checks up the e-file.',
+  },
+]
+
+const checkmate: readonly BasicsExercise[] = [
+  {
+    kind: 'yesno',
+    id: 'mate-back-rank',
+    fen: '4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1',
+    fact: 'checkmate',
+    answer: true,
+    prompt: 'Black is in check. Is it checkmate?',
+    reason:
+      'My king can’t step forward past its own pawns, nothing can block, and nothing can take your rook.',
+  },
+  {
+    kind: 'yesno',
+    id: 'mate-escape',
+    fen: '4R1k1/5pp1/7p/8/8/8/8/6K1 b - - 0 1',
+    fact: 'checkmate',
+    answer: false,
+    prompt: 'Black is in check. Is it checkmate?',
+    reason: 'My h-pawn has moved, so my king can escape to h7.',
+  },
+  {
+    kind: 'yesno',
+    id: 'mate-queen',
+    fen: '7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',
+    fact: 'checkmate',
+    answer: true,
+    prompt: 'Is this checkmate?',
+    reason: 'Your queen checks me and covers every square around my king, and your king guards her.',
+  },
+  {
+    kind: 'move',
+    id: 'mate-rook',
+    fen: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Checkmate in one move.',
+    explanation: 'Rook to a8: my king is trapped behind its own pawns. That’s the back-rank mate.',
+  },
+  {
+    kind: 'move',
+    id: 'mate-queen-king',
+    fen: '7k/Q7/5K2/8/8/8/8/8 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Checkmate in one move.',
+    explanation: 'Queen to g7, guarded by your king, and my king has nowhere to go.',
+  },
+  {
+    kind: 'move',
+    id: 'mate-two-rooks',
+    fen: '7k/R7/8/8/8/8/8/1R4K1 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Checkmate in one move.',
+    explanation: 'Rook to b8: one rook checks, the other holds the seventh rank.',
+  },
+]
+
+const stalemate: readonly BasicsExercise[] = [
+  {
+    kind: 'yesno',
+    id: 'stalemate-queen',
+    fen: '7k/8/6Q1/8/8/8/8/6K1 b - - 0 1',
+    fact: 'stalemate',
+    answer: true,
+    prompt: 'Black to move. Is this stalemate?',
+    reason:
+      'My king isn’t in check, but every square it could go to is attacked, and I have nothing else to move.',
+  },
+  {
+    kind: 'yesno',
+    id: 'stalemate-pawn',
+    fen: '7k/8/6Q1/8/8/p7/8/6K1 b - - 0 1',
+    fact: 'stalemate',
+    answer: false,
+    prompt: 'Black to move. Is this stalemate?',
+    reason: 'My king can’t move, but my pawn can. As long as I have a legal move, it isn’t stalemate.',
+  },
+  {
+    kind: 'yesno',
+    id: 'stalemate-mate',
+    fen: '7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',
+    fact: 'stalemate',
+    answer: false,
+    prompt: 'Black to move. Is this stalemate?',
+    reason: 'My king is in check, so this is checkmate, not stalemate. You win.',
+  },
+  {
+    kind: 'move',
+    id: 'stalemate-avoid',
+    fen: '7k/4Q3/6K1/8/8/8/8/8 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Mate in one. Careful: one queen move gives stalemate instead.',
+    explanation:
+      'Queen to e8 or g7 is mate. Queen to f7 would leave my king with no move and no check: a draw.',
+  },
+]
+
+const draws: readonly BasicsExercise[] = [
+  {
+    kind: 'yesno',
+    id: 'draws-kings',
+    fen: '8/8/4k3/8/8/3K4/8/8 w - - 0 1',
+    fact: 'insufficient-material',
+    answer: true,
+    prompt: 'Only the kings are left. Is the game a draw?',
+    reason: 'A king alone can never give checkmate.',
+  },
+  {
+    kind: 'yesno',
+    id: 'draws-bishop',
+    fen: '8/8/4k3/8/8/3KB3/8/8 w - - 0 1',
+    fact: 'insufficient-material',
+    answer: true,
+    prompt: 'King and bishop against a king. Is the game a draw?',
+    reason: 'A king and a bishop can’t force checkmate, so the game is drawn at once.',
+  },
+  {
+    kind: 'yesno',
+    id: 'draws-rook',
+    fen: '8/8/4k3/8/8/3KR3/8/8 w - - 0 1',
+    fact: 'insufficient-material',
+    answer: false,
+    prompt: 'King and rook against a king. Is the game a draw?',
+    reason: 'A king and rook can checkmate a lone king, so the game goes on.',
+  },
+  {
+    kind: 'yesno',
+    id: 'draws-knight',
+    fen: '8/8/4k3/8/8/3KN3/8/8 w - - 0 1',
+    fact: 'insufficient-material',
+    answer: true,
+    prompt: 'King and knight against a king. Is the game a draw?',
+    reason: 'A king and a knight can’t checkmate either.',
+  },
+  {
+    kind: 'yesno',
+    id: 'draws-repetition',
+    fen: '6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1',
+    answer: true,
+    prompt: 'This exact position, with White to move, has now appeared three times. Is it a draw?',
+    reason: 'The same position three times, with the same player to move, is a draw.',
+  },
+  {
+    kind: 'yesno',
+    id: 'draws-fifty',
+    fen: '8/8/4k3/8/8/3KR3/8/8 w - - 100 120',
+    answer: true,
+    prompt: 'Fifty moves each have gone by with no capture and no pawn move. Is it a draw?',
+    reason: 'That’s the fifty-move rule: the game is drawn, even with a rook up.',
+  },
+]
+
+const castling: readonly BasicsExercise[] = [
+  {
+    kind: 'yesno',
+    id: 'castling-yes',
+    fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1',
+    fact: 'castle-kingside',
+    answer: true,
+    prompt: 'Neither the king nor the rooks have moved. Can White castle kingside?',
+    reason: 'The squares between are empty, and nothing attacks the king or the squares it crosses.',
+  },
+  {
+    kind: 'yesno',
+    id: 'castling-moved',
+    fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w kq - 0 1',
+    fact: 'castle-kingside',
+    answer: false,
+    prompt: 'Earlier in this game White’s king went to f1 and came back. Can White castle kingside?',
+    reason: 'Once the king has moved, it can never castle in that game, even if it comes back.',
+  },
+  {
+    kind: 'yesno',
+    id: 'castling-check',
+    fen: 'r3k2r/pppppppp/8/8/1b6/8/PPP2PPP/R3K2R w KQkq - 0 1',
+    fact: 'castle-kingside',
+    answer: false,
+    prompt: 'Can White castle kingside?',
+    reason: 'My bishop on b4 gives check. You can’t castle out of check.',
+  },
+  {
+    kind: 'yesno',
+    id: 'castling-through',
+    fen: 'r3k2r/pppppppp/8/8/2b5/8/PPPP1PPP/R3K2R w KQkq - 0 1',
+    fact: 'castle-kingside',
+    answer: false,
+    prompt: 'Can White castle kingside?',
+    reason:
+      'My bishop on c4 attacks f1, a square your king would cross. The king can’t pass through an attack.',
+  },
+  {
+    kind: 'yesno',
+    id: 'castling-rook-square',
+    fen: 'r3k2r/pppppppp/8/8/4b3/8/PP1PPPPP/R3K2R w KQkq - 0 1',
+    fact: 'castle-queenside',
+    answer: true,
+    prompt: 'My bishop attacks b1. Can White castle queenside?',
+    reason: 'Only the king’s squares matter: e1, d1 and c1. The rook may pass an attacked square.',
+  },
+  {
+    kind: 'move',
+    id: 'castling-short',
+    fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/RN2K2R w KQkq - 0 1',
+    goal: 'castle',
+    prompt: 'Castle. Move your king two squares towards the rook.',
+    explanation: 'King to g1, and the rook jumps over to f1. That’s castling kingside.',
+  },
+  {
+    kind: 'move',
+    id: 'castling-long',
+    fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3KB1R w KQkq - 0 1',
+    goal: 'castle',
+    prompt: 'Castle queenside, the long way.',
+    explanation: 'King to c1, and the rook comes to d1.',
+  },
+]
+
+const promotion: readonly BasicsExercise[] = [
+  {
+    kind: 'move',
+    id: 'promotion-queen',
+    fen: '7k/4P3/8/8/8/8/8/K7 w - - 0 1',
+    goal: 'promote',
+    prompt: 'Promote your pawn.',
+    explanation: 'Pawn to e8, and it becomes a queen, or any piece you choose except a king.',
+  },
+  {
+    kind: 'move',
+    id: 'promotion-capture',
+    fen: 'rn5k/1P6/8/8/8/8/8/7K w - - 0 1',
+    goal: 'promote',
+    prompt: 'The square in front is blocked. Promote anyway.',
+    explanation: 'Pawn takes the rook on a8 and promotes at the same time.',
+  },
+  {
+    kind: 'move',
+    id: 'promotion-mate',
+    fen: '6k1/4Pppp/8/8/8/8/8/K7 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Promote with checkmate.',
+    explanation: 'The new queen on e8 checks along the back rank, and my pawns trap my king.',
+  },
+  {
+    kind: 'yesno',
+    id: 'promotion-king',
+    fen: '7k/4P3/8/8/8/8/8/K7 w - - 0 1',
+    answer: false,
+    prompt: 'Can this pawn become a second king?',
+    reason: 'A pawn can become a queen, rook, bishop or knight, never a king.',
+  },
+  {
+    kind: 'reach',
+    id: 'promotion-run',
+    board: '8/8/8/8/8/8/P7/8',
+    from: 'a2',
+    target: 'a8',
+    prompt: 'Run the pawn to a8.',
+  },
+]
+
+const enPassant: readonly BasicsExercise[] = [
+  {
+    kind: 'move',
+    id: 'en-passant-white',
+    fen: 'k7/8/8/3pP3/8/8/8/K7 w - d6 0 2',
+    goal: 'en-passant',
+    prompt: 'My pawn just jumped two squares, from d7 to d5. Take it en passant.',
+    explanation: 'Your pawn takes on d6, the square mine skipped, and my pawn leaves the board.',
+  },
+  {
+    kind: 'move',
+    id: 'en-passant-black',
+    fen: '7k/8/8/8/3pP3/8/8/7K b - e3 0 1',
+    goal: 'en-passant',
+    prompt: 'This time you’re Black. My pawn just went from e2 to e4. Take it en passant.',
+    explanation: 'Your pawn goes to e3 and takes mine on e4.',
+  },
+  {
+    kind: 'yesno',
+    id: 'en-passant-now',
+    fen: 'k7/8/8/3pP3/8/8/8/K7 w - d6 0 2',
+    fact: 'en-passant',
+    answer: true,
+    prompt: 'My pawn just moved from d7 to d5. Can White take it en passant?',
+    reason: 'It jumped two squares and landed beside your pawn, and you answer straight away.',
+  },
+  {
+    kind: 'yesno',
+    id: 'en-passant-late',
+    fen: 'k7/8/8/3pP3/8/8/8/K7 w - - 0 5',
+    fact: 'en-passant',
+    answer: false,
+    prompt: 'My pawn reached d5 a few moves ago. Can White take it en passant now?',
+    reason: 'En passant is only allowed on the very next move. The chance has gone.',
+  },
+]
+
+const look: readonly BasicsExercise[] = [
+  {
+    kind: 'move',
+    id: 'look-free',
+    fen: '6k1/5ppp/8/8/6n1/8/5PPP/3Q2K1 w - - 0 1',
+    goal: { moves: ['d1g4'] },
+    prompt: 'Something of mine is loose. Take it.',
+    explanation: 'Nothing guards my knight on g4.',
+  },
+  {
+    kind: 'yesno',
+    id: 'look-guarded',
+    fen: '6k1/5ppp/5n2/3p4/8/8/5PPP/3Q2K1 w - - 0 1',
+    answer: false,
+    prompt: 'Is it safe for your queen to take my pawn on d5?',
+    reason: 'My knight on f6 guards d5. You would win a pawn and lose your queen.',
+  },
+  {
+    kind: 'yesno',
+    id: 'look-threat',
+    fen: '6k1/5ppp/8/8/8/1b6/5PPP/3Q2K1 w - - 0 1',
+    answer: true,
+    prompt: 'My bishop just moved. Is anything of yours attacked?',
+    reason: 'My bishop on b3 attacks your queen on d1. Always ask what your opponent’s last move threatens.',
+  },
+  {
+    kind: 'move',
+    id: 'look-take-attacker',
+    fen: '6k1/5ppp/8/8/8/1b6/5PPP/3Q2K1 w - - 0 1',
+    goal: { moves: ['d1b3'] },
+    prompt: 'My bishop attacks your queen. Find the best answer.',
+    explanation: 'Take the bishop: nothing guards it.',
+  },
+  {
+    kind: 'move',
+    id: 'look-check-first',
+    fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Look at every check first. One of them wins at once.',
+    explanation: 'Rook to d8 is checkmate.',
+  },
+]
+
+const mateInOne: readonly BasicsExercise[] = [
+  {
+    kind: 'move',
+    id: 'mate1-back-rank',
+    fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Mate in one.',
+    explanation: 'Rook to d8: the back-rank mate.',
+  },
+  {
+    kind: 'move',
+    id: 'mate1-queen',
+    fen: '6k1/8/6K1/8/8/8/8/Q7 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Mate in one.',
+    explanation: 'Queen to a8: your king covers the seventh rank, your queen the eighth.',
+  },
+  {
+    kind: 'move',
+    id: 'mate1-scholar',
+    fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',
+    goal: 'mate',
+    prompt: 'Mate in one.',
+    explanation: 'Queen takes f7, guarded by the bishop: Scholar’s mate.',
+  },
+  {
+    kind: 'move',
+    id: 'mate1-fool',
+    fen: 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
+    goal: 'mate',
+    prompt: 'You’re Black. Mate in one.',
+    explanation: 'Queen to h4: Fool’s mate, the fastest mate there is.',
+  },
+  {
+    kind: 'move',
+    id: 'mate1-rooks',
+    fen: '6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Mate in one.',
+    explanation: 'Rook to b8: the ladder’s last rung.',
+  },
+  {
+    kind: 'move',
+    id: 'mate1-knight',
+    fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',
+    goal: 'mate',
+    prompt: 'Mate in one.',
+    explanation: 'Knight to f7. My own pieces box my king in: a smothered mate.',
+  },
+]
+
+const reading: readonly BasicsExercise[] = [
+  {
+    kind: 'move',
+    id: 'reading-e4',
+    fen: START,
+    goal: { moves: ['e2e4'] },
+    prompt: 'Play e4.',
+    explanation: 'A pawn move names just the square: e4.',
+  },
+  {
+    kind: 'move',
+    id: 'reading-nf3',
+    fen: START,
+    goal: { moves: ['g1f3'] },
+    prompt: 'Play Nf3.',
+    explanation: 'N is the knight, and f3 the square it goes to.',
+  },
+  {
+    kind: 'squares',
+    id: 'reading-bc4',
+    board: START,
+    squares: ['c4'],
+    prompt: 'In the move Bc4, which square does the bishop go to? Tap it.',
+  },
+  {
+    kind: 'move',
+    id: 'reading-qh5',
+    fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2',
+    goal: { moves: ['d1h5'] },
+    prompt: 'Play Qh5.',
+    explanation: 'Q is the queen.',
+  },
+  {
+    kind: 'move',
+    id: 'reading-exd5',
+    fen: 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2',
+    goal: { moves: ['e4d5'] },
+    prompt: 'Play exd5.',
+    explanation: 'The pawn from the e-file takes (x) on d5.',
+  },
+  {
+    kind: 'move',
+    id: 'reading-bxf7',
+    fen: ITALIAN,
+    goal: { moves: ['c4f7'] },
+    prompt: 'Play Bxf7+.',
+    explanation: 'The bishop takes on f7, and the plus means check.',
+  },
+  {
+    kind: 'move',
+    id: 'reading-castle',
+    fen: ITALIAN,
+    goal: { moves: ['e1g1'] },
+    prompt: 'Play O-O.',
+    explanation: 'O-O is castling kingside; O-O-O is queenside.',
+  },
+]
+
+/** Every set, by the id of the chapter it belongs to. */
+export const BASICS_SETS: Readonly<Record<string, readonly BasicsExercise[]>> = {
+  board,
+  rook,
+  bishop,
+  queen,
+  king,
+  knight,
+  pawn,
+  values,
+  check,
+  checkmate,
+  stalemate,
+  draws,
+  castling,
+  promotion,
+  'en-passant': enPassant,
+  look,
+  'mate-in-one': mateInOne,
+  reading,
+}
+
+export const basicsSet = (id: string): readonly BasicsExercise[] => BASICS_SETS[id] ?? []

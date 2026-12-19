@@ -1,0 +1,24 @@
+[Event "Middlegame: Making a plan: the routine"]
+[Site "https://lichess.org/xzu50ZcR"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1r2k1nr/2p2pp1/p1Pp1q1p/8/1b6/3P1N2/P4PPP/R1BQ1RK1 w k - 1 16"]
+
+{A plan doesn't need to be clever. Emanuel Lasker taught that a plan comes from the position in front of you. Our routine has four
+steps. Find a weakness. Find the best squares for your pieces. Improve them, worst first. Then break through with a pawn or a
+trade.} {Let's use it. Real game, players rated about 1220 and 1240. Step one, the weakness: my bishop on b4 stands on the same file
+as my rook, with an open road to your side. Step two, the best square: your rook belongs on that file.} 16. Rb1 {[%ask Step three:
+improve your rook.] [%cal Gb1b4,Gb4b8] Rook to b1. If my bishop moves, your rook takes my rook. In the real game, White pushed the
+a-pawn first.} Ne7 {I develop at last.} 17. a3 {[%ask Step four: the break. Attack the pinned piece with a pawn.] Pawn to a3. My bishop
+can't run.} a5 {I guard it.} 18. axb4 {[%ask Take.] Pawn takes b4. The plan won a piece.}
+
+[Event "Middlegame: Making a plan: which piece to trade"]
+[Site "https://lichess.org/jXHHrmp8"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1rbr2k1/p4pbp/6p1/2NBn3/4Q3/2P1B1P1/Pq3P1P/R4RK1 w - - 5 20"]
+
+{Trades are part of a plan too. Trade the pieces that do most for your opponent, and keep the ones that do most for you. Players
+rated about 1170 and 1240. My queen has gone pawn hunting on b2, far from home. Weaknesses: that queen, and f7, which your bishop attacks. Best square: a rook on b1.} 20. Rab1 {[%ask Gain a move on my queen.] [%cal Ga1b1,Gb1b2] Rook to b1. In the real game, the bishop went to
+d4.} Qxb1 {I give my queen for the rook, because my queen has nowhere good to go.} 21. Bxf7+ {[%ask Check first.] Bishop takes f7, check.}
+Kxf7 22. Rxb1 {[%ask Take back.] Rook takes b1. You gave a rook and a bishop for my queen and a pawn. The plan worked.}

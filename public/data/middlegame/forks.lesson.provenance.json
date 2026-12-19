@@ -1,0 +1,135 @@
+{
+  "chapter": "forks",
+  "title": "Forks and double attacks",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/x4HlY"
+      },
+      {
+        "source": "https://lichess.org/training/K2L4T"
+      },
+      {
+        "source": "https://lichess.org/cxGLF7mj"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "forks/1",
+      "start": "r5k1/6pp/P4pb1/1q1pp3/2r5/1N2PP2/R2Q2PP/R5K1 b - - 0 33",
+      "moves": [
+        {
+          "san": "Qxb3",
+          "uci": "b5b3",
+          "by": "coach",
+          "score": -641,
+          "best": "d4",
+          "bestScore": 9
+        },
+        {
+          "san": "Qxd5+",
+          "uci": "d2d5",
+          "by": "player",
+          "score": 679,
+          "best": "Qxd5+",
+          "bestScore": 669
+        },
+        {
+          "san": "Kf8",
+          "uci": "g8f8",
+          "by": "coach",
+          "score": -664,
+          "best": "Kf8",
+          "bestScore": -651
+        },
+        {
+          "san": "Qxa8+",
+          "uci": "d5a8",
+          "by": "player",
+          "score": 669,
+          "best": "Qxa8+",
+          "bestScore": 679
+        }
+      ]
+    },
+    {
+      "line": "forks/2",
+      "start": "r1bqk2r/ppp2p2/3p1n1p/6p1/1bPPp3/2NP2BP/PP3PP1/R2QKB1R b KQkq - 0 11",
+      "moves": [
+        {
+          "san": "Bf5",
+          "uci": "c8f5",
+          "by": "coach",
+          "score": -585,
+          "best": "Bxc3+",
+          "bestScore": 25
+        },
+        {
+          "san": "Qa4+",
+          "uci": "d1a4",
+          "by": "player",
+          "score": 570,
+          "best": "Qa4+",
+          "bestScore": 580
+        },
+        {
+          "san": "Qd7",
+          "uci": "d8d7",
+          "by": "coach",
+          "score": -557,
+          "best": "Qd7",
+          "bestScore": -575
+        },
+        {
+          "san": "Qxb4",
+          "uci": "a4b4",
+          "by": "player",
+          "score": 552,
+          "best": "Qxb4",
+          "bestScore": 563
+        }
+      ]
+    },
+    {
+      "line": "forks/3",
+      "start": "r3r1k1/ppp2ppp/5n2/1N6/2Pp4/3P1P2/P4P1P/R4RK1 w - - 1 17",
+      "moves": [
+        {
+          "san": "Nxc7",
+          "uci": "b5c7",
+          "by": "player",
+          "score": 338,
+          "best": "Nxc7",
+          "bestScore": 334
+        },
+        {
+          "san": "Nd7",
+          "uci": "f6d7",
+          "by": "coach",
+          "score": -321,
+          "best": "Nd7",
+          "bestScore": -325
+        },
+        {
+          "san": "Nxe8",
+          "uci": "c7e8",
+          "by": "player",
+          "score": 337,
+          "best": "Nxe8",
+          "bestScore": 343
+        },
+        {
+          "san": "Rxe8",
+          "uci": "a8e8",
+          "by": "coach",
+          "score": -325,
+          "best": "Rxe8",
+          "bestScore": -345
+        }
+      ]
+    }
+  ]
+}

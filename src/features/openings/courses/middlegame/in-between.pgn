@@ -1,0 +1,31 @@
+[Event "Middlegame: The in-between move: check before you recapture"]
+[Site "https://lichess.org/training/VpuW2"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3rr1k1/ppp1q1p1/5p1p/2n1pN2/8/2P1R3/PP3PPP/3RQ1K1 b - - 5 21"]
+
+{When something is taken, we want to take back at once. That habit costs a lot of games. Sometimes there is a stronger
+move first, and the recapture can wait. That's an in-between move. Our rule: before you recapture, look for a stronger
+move.} {You're White.} 21... Rxd1 {My rook takes yours. You must take back, mustn't you?} 22. Nxe7+ {[%ask You don't have
+to, yet. Scan your checks.] Knight takes my queen, with check!} Rxe7 {I take your knight.} 23. Qxd1 {[%ask Now take back.]
+Queen takes d1. The rooks came off, and you won my queen for a knight.}
+
+[Event "Middlegame: The in-between move: queens attacked"]
+[Site "https://lichess.org/training/j1jC8"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2kr1b1r/ppp1qppp/8/3NPb2/3nQP2/3B4/PPP3PP/R1B1K2R b KQ - 8 12"]
+
+{Now both queens are in the fight.} 12... Bxe4 {My bishop takes your queen. Surely you'll take my bishop.} 13. Nxe7+ {[%ask
+Your queen is gone, but mine can go first. And with check.] Knight takes e7, check.} Bxe7 {I take the knight.} 14. Bxe4
+{[%ask And now the recapture.] Bishop takes e4. You lost a queen and a knight, and took a queen and a bishop.}
+
+[Event "Middlegame: The in-between move: rook first"]
+[Site "https://lichess.org/training/xgsLm"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/1R1r3k/4p3/2Pp1pBq/b2P1P2/r2B2pP/6P1/1Q4K1 b - - 0 44"]
+
+{One more. My rook takes your bishop, and your queen could take it back.} 44... Rxd3 {Rook takes d3.} 45. Rxd7+ {[%ask
+Before you take back, is there a check that wins something?] Rook takes my other rook, with check.} Bxd7 {I take back.} 46.
+Qxd3 {[%ask Now.] Queen takes d3. You gave a bishop and a rook, and took two rooks, all because you waited one move.}

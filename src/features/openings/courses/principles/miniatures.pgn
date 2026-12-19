@@ -1,0 +1,48 @@
+[Event "Opening Principles: Master miniatures, Fischer v Fine"]
+[Site "New York"]
+[Date "1963.??.??"]
+[White "Robert Fischer"]
+[Black "Reuben Fine"]
+[Annotator "Castle Vision"]
+
+{A miniature is a short game. Here are three famous ones, each lost by a player who broke an opening rule. You play
+the winner. At the key moments I'll ask what you would play.} {First, New York, 1963. Bobby Fischer, later world
+champion, against Reuben Fine, one of the best players of the 1930s, in a friendly game. Black grabs pawns and leaves
+his king in the middle.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4!? {The Evans Gambit: Fischer offers a pawn for time.} Bxb4
+5. c3 Ba5 6. d4 exd4 7. O-O {Fischer castles instead of taking back.} dxc3 {Black grabs a second pawn.} 8. Qb3
+{[%cal Gb3f7,Gc4f7] Queen to b3. Two pieces aim at f7.} Qe7 9. Nxc3 {[%ask Take back, and bring out a piece.] Knight
+takes c3. Two pawns down, and almost every White piece is out.} Nf6 10. Nd5 {[%ask Attack the queen with your
+knight.] Knight to d5, with tempo.} Nxd5 11. exd5 Ne5 12. Nxe5 Qxe5 13. Bb2 {[%ask Develop your last minor piece,
+attacking the queen.] Bishop to b2. It hits the queen, and aims at g7.} Qg5 14. h4!? {[%ask Chase the queen again, with
+a pawn.] Pawn to h4.} Qxh4 15. Bxg7 Rg8 16. Rfe1+ {[%ask The e-file is open, and Black's king is still on it. Check.]
+Rook to e1, check.} Kd8 17. Qg3 {Queen to g3, offering a queen trade that Black can't afford. Fine resigned. His king
+never castled, and his pieces never came out.}
+
+[Event "Opening Principles: Master miniatures, the Peruvian Immortal"]
+[Site "Budapest"]
+[Date "1934.??.??"]
+[White "Esteban Canal"]
+[Black "NN"]
+[Annotator "Castle Vision"]
+
+{Budapest, 1934. The Peruvian master Esteban Canal played many opponents at once, and against one of them he found
+this. Black brings the queen out on move two, and later grabs both rooks.} 1. e4 d5 2. exd5 Qxd5 3. Nc3 {[%ask You know this from the queen chapter. Develop with tempo.] Knight to c3, attacking the queen.} Qa5 4. d4 c6 5. Nf3 Bg4 6. Bf4!? e6
+7. h3 Bxf3 8. Qxf3 Bb4 9. Be2 Nd7 10. a3 {Pawn to a3 attacks the bishop.} O-O-O {Black castles queenside, and lets the
+bishop go.} 11. axb4 {Take the bishop. Now Black's queen takes your rook, with check.} Qxa1+ 12. Kd2 {The king steps
+up, and gives the other rook too.} Qxh1 13. Qxc6+ {[%ask Black's king is short of defenders. Give your queen with
+check.] Queen takes c6, check! A queen sacrifice.} bxc6 14. Ba6# {[%ask Mate with a bishop.] Bishop to a6. Checkmate!
+Black's queen took two rooks in the corner and never came back.}
+
+[Event "Opening Principles: Master miniatures, Lasker v Thomas"]
+[Site "London"]
+[Date "1912.??.??"]
+[White "Edward Lasker"]
+[Black "George Alan Thomas"]
+[Annotator "Castle Vision"]
+
+{London, 1912: Edward Lasker against Sir George Thomas. Black plays the f-pawn on move two, and the kingside opens up.
+The most famous king hunt ever played.} 1. d4 e6 2. Nf3!? f5 3. Nc3!? Nf6 4. Bg5 Be7 5. Bxf6 Bxf6 6. e4 {Pawn to e4
+strikes at f5.} fxe4 7. Nxe4 b6 8. Ne5!? {Knight to e5, in the centre.} O-O 9. Bd3!? Bb7 10. Qh5!? {[%cal Gh5h7,Gd3h7] The
+queen and bishop both aim at h7.} Qe7 11. Qxh7+ {[%ask Give the queen! Take h7, with check.] Queen takes h7, check!}
+Kxh7 12. Nxf6+ {Double check.} Kh6 13. Neg4+ Kg5 14. h4+ Kf4 15. g3+ Kf3 16. Be2+ Kg2 17. Rh2+ Kg1 18. Kd2# {King to
+d2. Checkmate! Black's king was chased across the whole board, from g8 to g1. Castling queenside would have been mate too.}

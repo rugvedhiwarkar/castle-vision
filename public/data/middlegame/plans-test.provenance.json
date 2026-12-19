@@ -1,0 +1,162 @@
+{
+  "set": "plans-test",
+  "title": "Plans: test positions",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "plans-test-eH1vhttB-27",
+      "source": "https://lichess.org/eH1vhttB",
+      "idea": "plan",
+      "position": "rn2kb1r/pppb3p/4p3/7P/2BP4/2P1P3/P1PK1nP1/R1BQ3R b kq - 1 14"
+    },
+    {
+      "id": "plans-test-f9uG8k5Y-70",
+      "source": "https://lichess.org/f9uG8k5Y",
+      "idea": "plan",
+      "position": "8/pp3kq1/2p1b3/3rR3/4Q3/8/PPP2KP1/8 w - - 9 36"
+    },
+    {
+      "id": "plans-test-2xu4GjL4-35",
+      "source": "https://lichess.org/2xu4GjL4",
+      "idea": "plan",
+      "position": "r3kb2/2p2p1p/p3p2p/8/2Bp4/3P1q2/PP3PQP/R6K b q - 1 18"
+    },
+    {
+      "id": "plans-test-czhdBLyN-23",
+      "source": "https://lichess.org/czhdBLyN",
+      "idea": "plan",
+      "position": "r1bqk2r/2p1bppp/p1n1p3/1p2P3/1P6/2nB1N2/P1QN1PPP/R1B2RK1 b kq - 0 12"
+    },
+    {
+      "id": "plans-test-2aTlOkBt-27",
+      "source": "https://lichess.org/2aTlOkBt",
+      "idea": "plan",
+      "position": "r2q1rk1/2pbnpbp/p3p1p1/1p1pN3/1P1P1P2/P1nBPN2/1B4PP/R2Q1RK1 b - - 1 14"
+    },
+    {
+      "id": "plans-test-1p6jXAcn-25",
+      "source": "https://lichess.org/1p6jXAcn",
+      "idea": "plan",
+      "position": "rn3rk1/ppp3pp/2q2n2/3p4/3Pp3/PPb1P2P/2PBN1P1/1R1QK2R b K - 3 13"
+    },
+    {
+      "id": "plans-test-87ID8b03-31",
+      "source": "https://lichess.org/87ID8b03",
+      "idea": "plan",
+      "position": "r3r1k1/p1p2ppp/2n1q3/1p1p4/3P4/2P2Q2/PP2NPPP/R4RK1 b - - 1 16"
+    },
+    {
+      "id": "plans-test-fR4Llxvp-37",
+      "source": "https://lichess.org/fR4Llxvp",
+      "idea": "plan",
+      "position": "r4r2/pp5p/2kp2p1/1Np5/2BpP1nb/3P2P1/PP2KP1P/R6R b - - 3 19"
+    },
+    {
+      "id": "plans-test-FpWtTHwZ-33",
+      "source": "https://lichess.org/FpWtTHwZ",
+      "idea": "plan",
+      "position": "3qkb1r/3b1pp1/rNnp1n1p/p3p3/4P3/1BPPB1Q1/5PPP/RN3RK1 b k - 0 17"
+    },
+    {
+      "id": "plans-test-1mlq2leu-22",
+      "source": "https://lichess.org/1mlq2leu",
+      "idea": "plan",
+      "position": "rn1q1b1r/p3k3/b1pp1p1p/1p2p1pQ/4P2P/2NP4/PPP2PP1/R1B1NRK1 w - - 2 12"
+    },
+    {
+      "id": "plans-test-3J2HNxj1-48",
+      "source": "https://lichess.org/3J2HNxj1",
+      "idea": "plan",
+      "position": "r5k1/p1p2pp1/p4n1p/2bR4/5r2/PK3B2/1P5P/RNB5 w - - 0 25"
+    },
+    {
+      "id": "plans-test-7uHZ8fny-33",
+      "source": "https://lichess.org/7uHZ8fny",
+      "idea": "plan",
+      "position": "r1b1k2r/1p3ppp/p3p3/3Pn3/4Q3/2qB4/P4PPP/2R2RK1 b kq - 1 17"
+    },
+    {
+      "id": "plans-test-BSg9Eoez-70",
+      "source": "https://lichess.org/BSg9Eoez",
+      "idea": "plan",
+      "position": "r7/bppk1p2/p3p3/P2pP3/1P1P1QRr/2q4p/5P1K/6R1 w - - 0 36"
+    },
+    {
+      "id": "plans-test-7geYPqSQ-56",
+      "source": "https://lichess.org/7geYPqSQ",
+      "idea": "plan",
+      "position": "r4r2/p2q2pk/Rb3p1N/1Pp1p2P/2PpPnQ1/8/1B3PP1/5RK1 w - - 1 29"
+    },
+    {
+      "id": "plans-test-aXqLgNby-29",
+      "source": "https://lichess.org/aXqLgNby",
+      "idea": "plan",
+      "position": "2kr3r/1pp1qp1p/p1n2n1b/3pNbP1/1P1Pp1P1/N1P4P/P7/1RBQKB1R b K - 0 15"
+    },
+    {
+      "id": "plans-test-3MetS2dG-59",
+      "source": "https://lichess.org/3MetS2dG",
+      "idea": "plan",
+      "position": "7k/1p2B1p1/3pN2p/4p3/P1B2r2/2KP1b1q/1P5P/Q7 b - - 4 30"
+    },
+    {
+      "id": "plans-test-6kOOmt02-30",
+      "source": "https://lichess.org/6kOOmt02",
+      "idea": "plan",
+      "position": "r3k1r1/pp2npQp/2n5/qN6/1p2P3/8/P4PPP/R1B1K1NR w KQq - 1 16"
+    },
+    {
+      "id": "plans-test-7cnqptGr-35",
+      "source": "https://lichess.org/7cnqptGr",
+      "idea": "plan",
+      "position": "3r2k1/1Bp2ppp/p3p3/2b1P3/2b2B2/1PP1p1P1/P3P2P/5RK1 b - - 0 18"
+    },
+    {
+      "id": "plans-test-2HYdVGsn-43",
+      "source": "https://lichess.org/2HYdVGsn",
+      "idea": "plan",
+      "position": "2rqk2r/p4pbp/1p1pb2n/1PpNn3/P1P1P3/8/1B4PP/R2QKBNR b KQk - 0 22"
+    },
+    {
+      "id": "plans-test-c8Y60JtK-55",
+      "source": "https://lichess.org/c8Y60JtK",
+      "idea": "plan",
+      "position": "1r1qrk2/5pbQ/3p3p/2pN2p1/6P1/2P2P1P/P4K2/R5NR b - - 2 28"
+    },
+    {
+      "id": "plans-test-BUdmoQ07-41",
+      "source": "https://lichess.org/BUdmoQ07",
+      "idea": "plan",
+      "position": "r3k2r/2pb3p/1p2p1p1/5p2/1P1N4/3nRP1P/P5P1/RN4K1 b kq - 2 21"
+    },
+    {
+      "id": "plans-test-CQf7YCV4-54",
+      "source": "https://lichess.org/CQf7YCV4",
+      "idea": "plan",
+      "position": "1k5r/pp2q2p/2p3p1/2P5/1P2pp2/P1P3P1/3Q1P1P/3R2K1 w - - 2 28"
+    },
+    {
+      "id": "plans-test-EB8LwdfY-62",
+      "source": "https://lichess.org/EB8LwdfY",
+      "idea": "plan",
+      "position": "8/5k2/4p1rp/2b3pQ/2P2p2/7P/1qP2PPB/5RK1 w - - 3 32"
+    },
+    {
+      "id": "plans-test-1i9KFIEC-22",
+      "source": "https://lichess.org/1i9KFIEC",
+      "idea": "plan",
+      "position": "r2q1rk1/1bpn1p1p/p5p1/2bPp3/Q3N3/8/PPPP1PPP/R1B1K1NR w KQ - 2 12"
+    },
+    {
+      "id": "plans-test-ARtqNZbs-40",
+      "source": "https://lichess.org/ARtqNZbs",
+      "idea": "plan",
+      "position": "2kr1bnr/pq4p1/Qp5p/n1p4P/5BP1/2NN4/PPP2P2/2K1R2R w - - 3 21"
+    }
+  ]
+}

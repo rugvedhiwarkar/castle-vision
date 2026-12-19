@@ -1,0 +1,49 @@
+.prompt {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: var(--board-radius);
+  /* The board's own container units, so the name scales with the board. */
+  font: 700 26cqi/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: rgb(255 255 255 / 0.62);
+  text-shadow: 0 0.02em 0.08em rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+/* "e-file" and "rank 4" are longer than a square's name. */
+.line {
+  font-size: 18cqi;
+}
+
+.flash {
+  animation: flash-name 1100ms var(--ease-out) both;
+}
+
+@keyframes flash-name {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  12%,
+  62% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation-timing-function: step-end;
+  }
+}
+
+.missed {
+  color: rgb(255 255 255 / 0.9);
+  background: rgb(0 0 0 / 0.18);
+}

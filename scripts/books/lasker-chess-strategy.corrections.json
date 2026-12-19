@@ -1,0 +1,39 @@
+{
+  "about": "Misprints and scanning slips in Project Gutenberg's text of Edward Lasker's Chess Strategy (eBook #5614), fixed by game number and ply (1 = White's first move). Each fix is only a move, checked against the position and the moves that follow.",
+  "games": {
+    "14": {
+      "10": {
+        "move": "KtxP",
+        "why": "Printed \"Kt-P\": in this Ruy Lopez, 5...Nxe4 is the only knight move to a pawn."
+      }
+    },
+    "16": {
+      "42": {
+        "move": "PxKt",
+        "why": "Printed \"P-Kt\": the \"x\" was lost in the scan. 21...cxd4 is the only reading after which 22...P-Q6 (d3) is legal."
+      }
+    },
+    "18": {
+      "7": { "move": "BxKt", "why": "The scan joined White's 4.BxKt with Black's reply (\"BxKtQ PxB\")." },
+      "8": { "move": "QPxB", "why": "The \"Q\" belongs to Black's reply: the queen's pawn takes, 4...dxc6." }
+    },
+    "22": {
+      "30": {
+        "move": "P-Kt5",
+        "why": "Printed \"P-Kt2\", impossible here; 15...b4 is the advance of the b5 pawn."
+      }
+    },
+    "35": {
+      "14": {
+        "move": "QxKP",
+        "why": "Printed \"QxP\" (e5 or a2). Reti-Tartakower, Vienna 1910: 7...Qxe5, after which 9.Qd8+!! decides."
+      }
+    },
+    "38": {
+      "68": {
+        "move": "R(Q1)-QB1",
+        "why": "Printed \"KR-QB1\", but the rook that goes to c8 is the one on d8: Black needs the c6 rook for 41...R-B7ch."
+      }
+    }
+  }
+}

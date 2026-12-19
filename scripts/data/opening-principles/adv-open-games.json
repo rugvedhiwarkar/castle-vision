@@ -1,0 +1,106 @@
+{
+  "set": "adv-open-games",
+  "title": "Open games",
+  "exercises": [
+    {
+      "id": "adv-open-games-51lndixB-11",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 d6 d3 Bg4 Nc3 Nd4 Nxe5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/51lndixB"
+      },
+      "note": "Italian Game (C50); played Bxd1 (-9998), best dxe5 (241)"
+    },
+    {
+      "id": "adv-open-games-p2iA6wZr-11",
+      "moves": "e4 e5 Nf3 d6 Bc4 Nd7 Nc3 c6 d3 g6 Ng5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/p2iA6wZr"
+      },
+      "note": "Philidor Defense #3 (C41); played Ndf6 (-647), best Nh6 (-96)"
+    },
+    {
+      "id": "adv-open-games-MlliZsBR-11",
+      "moves": "e4 e5 f4 exf4 Nf3 Bc5 d4 Bb6 Bxf4 Qf6 Be3",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/MlliZsBR"
+      },
+      "note": "King's Gambit Accepted, King's Knight Gambit (C34); played c5 (-387), best d5 (-149)"
+    },
+    {
+      "id": "adv-open-games-y8t9c6Ag-10",
+      "moves": "e4 e5 Nc3 Bc5 d3 Nf6 f4 Nc6 fxe5 Nxe5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/y8t9c6Ag"
+      },
+      "note": "Vienna Game: Anderssen Defense (C25); played Nf3 (9), best d4 (241)"
+    },
+    {
+      "id": "adv-open-games-U0O1seKK-10",
+      "moves": "e4 e5 Nf3 d5 Nxe5 Qe7 Ng4 Qxe4+ Ne3 Nc6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/U0O1seKK"
+      },
+      "note": "Elephant Gambit (C40); played d3 (-25), best Nc3 (157)"
+    },
+    {
+      "id": "adv-open-games-9fRb7Hsp-10",
+      "moves": "e4 e5 f4 Qh4+ g3 Qf6 f5 Bc5 Nf3 Nh6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9fRb7Hsp"
+      },
+      "note": "King's Gambit Declined: Keene's Defense #2 (C30); played c3 (13), best Nc3 (183)"
+    },
+    {
+      "id": "adv-open-games-wngvxESo-11",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 c6 Qf3",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/wngvxESo"
+      },
+      "note": "Danish Gambit Accepted (C21); played f6 (-36), best Bb4+ (131)"
+    },
+    {
+      "id": "adv-open-games-lr5FPLAs-12",
+      "moves": "e4 e5 d4 exd4 Qxd4 d6 Qa4+ Bd7 Qb3 b6 c3 Be7",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lr5FPLAs"
+      },
+      "note": "Center Game (C21); played Be3 (15), best Bc4 (128)"
+    },
+    {
+      "id": "adv-open-games-kCTUIoAW-12",
+      "moves": "e4 e5 Bc4 Nf6 d3 d5 exd5 Nxd5 Qf3 Be6 Qe4 Nc6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/kCTUIoAW"
+      },
+      "note": "Bishop's Opening: Berlin Defense (C24); played c3 (-200), best Nf3 (-90)"
+    },
+    {
+      "id": "adv-open-games-vWptNy5f-10",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 b6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/vWptNy5f"
+      },
+      "note": "Scotch Game (C45); played Be2 (55), best Nc3 (159)"
+    }
+  ]
+}

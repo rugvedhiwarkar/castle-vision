@@ -1,0 +1,60 @@
+{
+  "set": "adv-fianchetto-review",
+  "title": "The fianchetto: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-fianchetto-review-XGlZrZZE-21",
+      "source": "https://lichess.org/XGlZrZZE",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r3k2r/pppqppb1/6pp/3pP2n/3P2b1/2PBP3/PP3QPP/RNB2RK1 b kq - 2 11"
+    },
+    {
+      "id": "adv-fianchetto-review-ItnD99sH-23",
+      "source": "https://lichess.org/ItnD99sH",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r1bqk2r/pp1n2bp/2p2np1/3ppP2/3P4/4PP1P/PPP2N1B/RN1QKB1R b KQkq - 0 12"
+    },
+    {
+      "id": "adv-fianchetto-review-YUncocWE-26",
+      "source": "https://lichess.org/YUncocWE",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r1bqkb1r/1ppn1p2/p2p2n1/3P3p/5p1P/1PN3P1/PBP3BN/R2QK2R w KQkq - 0 14"
+    },
+    {
+      "id": "adv-fianchetto-review-Vy7vSUN9-28",
+      "source": "https://lichess.org/Vy7vSUN9",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "rnb1k2r/ppp2p2/3p1qn1/2b1p2p/2P1P2P/1P1P1N2/PB1NQP2/2KR1B1R w kq - 1 15"
+    },
+    {
+      "id": "adv-fianchetto-review-HiXq9o2G-23",
+      "source": "https://lichess.org/HiXq9o2G",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r2qk2r/pb1nn1bp/1p2ppp1/1B1p4/3P1B2/2N2N2/PPPQ1PPP/2KR3R b kq - 3 12"
+    },
+    {
+      "id": "adv-fianchetto-review-p3XtMlLP-25",
+      "source": "https://lichess.org/p3XtMlLP",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "rn1q1rk1/4ppbp/3p4/2pP2Np/4P3/2N5/PP3PP1/R1BQ1K2 b - - 1 13"
+    }
+  ]
+}

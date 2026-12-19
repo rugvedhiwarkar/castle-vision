@@ -1,0 +1,26 @@
+[Event "Middlegame: Stopping tactics: a fork coming"]
+[Site "https://lichess.org/training/68gAr"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r1b1r/1k1qpppp/p2p4/1p1Pn3/8/QB1PB3/PP3PPP/R3K2R w KQ - 0 15"]
+
+{You know the tactics now. So you know what to look for when I'm the one attacking. Scan my checks, captures and threats, and then choose the simplest answer: move the target,
+guard it, block the line or take the attacker.} {This position comes from a puzzle. My knight can take your pawn on d3 with check. Queen to b4 looks active, but then that check would fork your king and queen.} 15. O-O {[%ask Take your king out of the fork.] Castle. Now knight takes d3 comes without check, and you have time to answer it.}
+
+[Event "Middlegame: Stopping tactics: a mate threat"]
+[Site "https://lichess.org/training/zvbLY"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/p4ppp/3q4/2bP4/3NP1n1/3Q4/3N1PPP/R4RK1 w - - 3 18"]
+
+{Now my queen and knight are both aimed at h2. Next move, queen takes h2 is mate.} 18. N2f3 {[%ask Guard h2.] [%cal Gf3h2,Rd6h2] Knight to f3. It guards h2. A knight on f3 is the best friend a castled king has. Our next rule is about that king: give it air before the back rank bites. A pawn move in front of the king, made in
+good time, gives it a square to run to.}
+
+[Event "Middlegame: Stopping tactics: a discovered check"]
+[Site "https://lichess.org/cTXdLwJk"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1r4k1/5ppp/3Np3/r3P3/8/P7/1n3PPP/1K1R3R w - - 0 26"]
+
+{Real game, players rated about 1340 each. My knight attacks your rook. But there is more. My rook on b8 stands behind that knight and looks at your king. When my knight moves, it
+gives check.} 26. Rd4 {[%ask Save the rook now, on a square where it is safe.] Rook to d4. In the real game, the king went to a2. Then my knight simply took your rook.}

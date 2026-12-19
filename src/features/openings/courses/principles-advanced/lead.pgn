@@ -1,0 +1,34 @@
+[Event "Opening Principles: Advanced, A lead in development, open it"]
+[Annotator "Castle Vision"]
+
+{Two rules today, and they are a pair. Ahead in development? Open the position. Behind in development? Keep it
+closed. Wilhelm Steinitz gave the reason: the side with the advantage must attack, or the advantage melts away. A lead
+in development is an advantage that melts quickly, because the other side catches up.} {Why open lines? Pieces need
+open files and diagonals to reach the enemy king. If you have more pieces out, open lines help you first. You're
+White. I'll waste a move early, the way many players do.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 {Pawn to h6. It stops a
+knight or bishop coming to g5, but it develops nothing. At your level, nearly one Black player in five plays it here.}
+4. d4 {[%ask I've spent a move on the edge. Open the centre while you're ahead.] Pawn to d4! Open lines now, before I
+catch up.} exd4 {I take.} 5. O-O {Castle. Your king is safe, your rook comes towards the centre, and my pawn on d4
+isn't going anywhere.} Nf6 {My knight attacks your pawn on e4.} 6. e5 {[%ask Keep opening. Hit my knight with a pawn.]
+Pawn to e5! My knight must move, and the e-file starts to open.} d5 {I strike back in the centre.} 7. Bb5 {Bishop to
+b5. It pins my knight on c6, so your knight can take back on d4 soon.} Ne4 8. Nxd4 {Knight takes the pawn back. Now
+count: you have two pieces out and a castled king. I have two knights out, and my king is still in the middle of an
+opening position.} Bd7 9. Bxc6 bxc6 10. f3 {Pawn to f3 chases my knight from the centre.} Nc5 11. f4 {[%cal Gf4f5]
+And the f-pawn comes on. You're opening a second file towards my king. Stockfish gives you more than half a pawn.}
+{The point: the tempo I spent on h6 was small, but you used it at once. Waiting would have let me catch up.}
+
+[Event "Opening Principles: Advanced, A lead in development, keep it closed"]
+[Annotator "Castle Vision"]
+
+{Now the other side of the rule. This time I'm ahead in development, and you have to keep the position closed. It's
+the King's Indian Defence, and you play White with pawn to f3, a set-up called the Sämisch.} 1. d4 Nf6 2. c4 g6 3.
+Nc3 Bg7 4. e4 d6 5. f3 O-O {I've castled already.} 6. Be3 e5 {I strike at your centre with pawn to e5.} {Count the
+pieces. I have a knight and a bishop out, and I've castled. You have a knight and a bishop out too, but your king is
+still in the middle, and your bishop on f1 and knight on g1 haven't moved. You're behind.} 7. d5 {[%ask I'm ahead in
+development. Don't open the centre: keep it closed.] Pawn to d5! The centre is locked. My pieces can't use open lines,
+because there are none, and you have time to finish developing.} (7. dxe5?! {Taking would open the d-file.} dxe5 8.
+Qxd8 Rxd8 {The queens are gone, and my rook takes the open file first. Stockfish calls this level; after pawn to d5,
+it gives you nearly a pawn.}) Nh5 {My knight heads for f4.} 8. Qd2 {Queen to d2. You get ready to castle on the
+queenside.} f5 {I play on the kingside, where my pawns point.} 9. O-O-O {Castle. Now your king is safe too, and you've
+caught up.} {Notice what you did: you closed the centre first, and developed second. Had you opened it, my lead would
+have counted.}

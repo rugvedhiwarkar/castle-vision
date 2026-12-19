@@ -1,0 +1,116 @@
+{
+  "set": "bend",
+  "title": "When the rules bend",
+  "exercises": [
+    {
+      "id": "safe-material-puzzle-3OiEN",
+      "fen": "rnb1kbnr/1pp2Qpp/p2p1q2/4p3/2B1P3/2N5/PPPP1PPP/R1B1K1NR b KQkq - 0 5",
+      "lastMove": "h5f7",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "3OiEN"
+      },
+      "note": "rating 430, solution f6f7, advantage opening short"
+    },
+    {
+      "id": "safe-material-puzzle-73ENj",
+      "fen": "r1bk1bnr/ppp1q2p/3p4/3Bn3/4P3/5QP1/PPPP3P/RNB2RK1 w - - 3 12",
+      "lastMove": "c6e5",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "73ENj"
+      },
+      "note": "rating 532, solution f3f8, advantage opening short"
+    },
+    {
+      "id": "safe-material-puzzle-1GCpm",
+      "fen": "rn1qr1k1/ppp2ppp/3b4/5b2/3P4/3p1N2/PPP1QPPP/R1B1R1K1 w - - 0 12",
+      "lastMove": "e4d3",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "1GCpm"
+      },
+      "note": "rating 567, solution e2e8, advantage kingsideAttack opening short"
+    },
+    {
+      "id": "safe-material-puzzle-XlwSH",
+      "fen": "r1b1kbnr/ppp2B1p/2np1qp1/4p3/4P3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 0 6",
+      "lastMove": "c4f7",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "XlwSH"
+      },
+      "note": "rating 592, solution f6f7, advantage opening short"
+    },
+    {
+      "id": "safe-material-puzzle-vBD20",
+      "fen": "r1bqk1nr/pp3B1p/2n4b/4p3/5P2/6P1/PP5P/RNBQK1NR b KQkq - 1 11",
+      "lastMove": "d5f7",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "vBD20"
+      },
+      "note": "rating 634, solution e8f7, advantage hangingPiece opening short"
+    },
+    {
+      "id": "safe-material-puzzle-llbQV",
+      "fen": "r1b1k1nr/ppp2ppp/3b4/8/1n6/2N2N2/PPPBPPPP/R3KB1R b KQkq - 3 7",
+      "lastMove": "c1d2",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "llbQV"
+      },
+      "note": "rating 655, solution b4c2, advantage fork master opening short"
+    },
+    {
+      "id": "safe-material-puzzle-3RcA8",
+      "fen": "r1b1r1k1/1pq2pbp/p2p1np1/8/3PN3/1PP2N2/1P3PPP/R2QR1K1 w - - 0 17",
+      "lastMove": "d7f6",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "3RcA8"
+      },
+      "note": "rating 674, solution e4f6, advantage discoveredAttack kingsideAttack opening short"
+    },
+    {
+      "id": "safe-material-puzzle-bY37g",
+      "fen": "r1bk1bnr/ppp1q3/3p2p1/8/3PPQ1P/8/PPP3P1/RNB2RK1 w - - 0 13",
+      "lastMove": "h7g6",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "bY37g"
+      },
+      "note": "rating 700, solution f4f8, advantage opening short"
+    },
+    {
+      "id": "safe-material-puzzle-sdAHo",
+      "fen": "rnbq1rk1/ppp2ppp/3p1b2/3P4/3N4/3B4/PPP2PPP/R1BQ1RK1 b - - 4 9",
+      "lastMove": "e1g1",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "sdAHo"
+      },
+      "note": "rating 715, solution f6d4, advantage hangingPiece opening short"
+    },
+    {
+      "id": "safe-material-puzzle-FJVBq",
+      "fen": "rnbqr1k1/pp3p1p/2p2bp1/8/3PN3/5NP1/PP3PBP/R2QR1K1 w - - 1 14",
+      "lastMove": "d6d8",
+      "principles": ["safe-material"],
+      "source": {
+        "kind": "puzzle",
+        "id": "FJVBq"
+      },
+      "note": "rating 722, solution e4f6, crushing discoveredAttack kingsideAttack opening short"
+    }
+  ]
+}

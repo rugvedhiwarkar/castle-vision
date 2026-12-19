@@ -1,0 +1,57 @@
+[Event "Opening Principles: Real games, the queen on g5"]
+[Site "https://lichess.org/C49kmpCd"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rnb1kbnr/pppp1ppp/8/4p1q1/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3"]
+
+{This chapter shows how players at your level really go wrong in the opening. Every position comes from a real game
+played on Lichess in January 2015, between two players rated 800 to 1300. In each one, the player to move went wrong.
+You'll find the move they missed.} {First game, blitz. White played e4 and bishop to c4. Black brought the queen out
+to g5 on move two, attacking your pawn on g2. In the game, White defended with pawn to f3, and lost the rook on h1.}
+3. Nf3 {[%ask Use the rules. Develop a piece, and attack the queen at the same time.] Knight to f3! It develops, and my queen must run. If she grabs your g-pawn on the way, your rook comes to g1 and hunts her. Development with tempo, from the chapter on punishing rule-breakers. Stockfish gives you about a pawn and a
+half.}
+
+[Event "Opening Principles: Real games, the knight on e5"]
+[Site "https://lichess.org/9tyjpSim"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rnb1kb1r/ppppqppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4"]
+
+{Second game. A Petrov Defence: White took on e5, and Black answered with the queen to e7, attacking the knight. In
+the game, White played queen to e2, and the knight on e5 was taken.} 4. d4 {[%ask Is anything loose? Your knight on
+e5 is attacked once. Defend it with a centre pawn.] Pawn to d4. It guards the knight, and takes the centre. You keep the better game.}
+
+[Event "Opening Principles: Real games, the open king"]
+[Site "https://lichess.org/4kXEd6Gt"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pppp2pp/2n5/5p2/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5"]
+
+{Third game. Black pushed the f-pawn early, the pawns were traded, and now Black's king stands on an open e-file. In
+the game, White jumped a knight to e5, and lost the bishop on c4.} 5. O-O {[%ask Black's king is in the open, yours is
+not yet. Which rule comes first?] Castle! Your rook comes to the e-file next, aimed at my king. Bringing out the knight
+to c3 is just as good.}
+
+[Event "Opening Principles: Real games, the pawn on e5"]
+[Site "https://lichess.org/AZhOBd9b"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rnbqkb1r/pppp1pp1/4p3/4P2p/2B3n1/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 1 5"]
+
+{Fourth game, classical. White brought the queen out on move two, and now the black knight on g4 attacks the pawn on
+e5. In the game, White moved the queen again, to h3, and lost the pawn and then the bishop.} 5. d4 {[%ask Guard your
+loose pawn with a centre pawn.] Pawn to d4. It guards e5, and opens a diagonal for your other bishop. The position is
+level again.}
+
+[Event "Opening Principles: Real games, the knight that attacks the queen"]
+[Site "https://lichess.org/Ybz5I4YR"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b1kbnr/ppp1q1pp/2n5/3pN3/3Q4/4P3/PPP2PPP/RNB1KB1R w KQkq - 3 7"]
+
+{Last game. White won a pawn, then put the queen on d4 early. Black's knight on c6 now attacks her, and Black's queen
+attacks your knight on e5. In the game, White moved the queen away, and the knight on e5 was lost.} 7. Nxc6 {[%ask Two
+of your pieces are attacked. Find one move that saves both.] Knight takes c6! It removes the knight that attacks your
+queen, and gets your knight out of danger. Bishop to b5, pinning my knight, was just as good.} {Five games, five
+lessons you already know. Look at what's loose. Develop with tempo. Castle before the centre opens. Most games at your
+level are decided by moves like these, not by deep plans.}

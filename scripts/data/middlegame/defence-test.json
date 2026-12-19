@@ -1,0 +1,406 @@
+{
+  "set": "defence-test",
+  "title": "Defence: test positions",
+  "exercises": [
+    {
+      "id": "defence-test-7uq4Dpho-29",
+      "fen": "2r1kb1r/pp2p2p/4q1p1/8/1n1pN3/3P2B1/PPP2PPP/R3QRK1 b k - 1 15",
+      "lastMove": "d1e1",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "h7h5",
+        "reply": "e1b4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7uq4Dpho"
+      },
+      "note": "best Nxc2 (-60), second -623; played h5 (-652); players 1201/1244"
+    },
+    {
+      "id": "defence-test-8fdhuT5I-26",
+      "fen": "r1bqkb1r/5ppp/p1p3n1/3p1N2/NP2p3/P3PQ2/2P2PPP/R1B2RK1 w kq - 0 14",
+      "lastMove": "e5e4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "f3h3",
+        "reply": "d8g5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8fdhuT5I"
+      },
+      "note": "best Qh5 (-5), second -467; played Qh3 (-448); players 1295/1343"
+    },
+    {
+      "id": "defence-test-7vZKyj1o-24",
+      "fen": "3rk1nr/p1p1b1pp/1pb2p2/8/8/1P3NP1/PBPP1P1P/RN2K2R w KQk - 0 13",
+      "lastMove": "f8e7",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "e1g1",
+        "reply": "c6f3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7vZKyj1o"
+      },
+      "note": "best Ke2 (-106), second -555; played O-O (-530); players 1258/1306"
+    },
+    {
+      "id": "defence-test-1Td7NghL-27",
+      "fen": "r2q1rk1/p1bn1pp1/1pN1pn1p/3p4/3P1P2/1PPQ1N2/P5PP/R1B2RK1 b - - 3 14",
+      "lastMove": "e5c6",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "d8c8",
+        "reply": "c6e7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1Td7NghL"
+      },
+      "note": "best Qe8 (-50), second -485; played Qc8 (-726); players 1372/1348"
+    },
+    {
+      "id": "defence-test-9kFvbXD1-44",
+      "fen": "2k4r/ppp2p2/2n2b2/3pp3/2N1P1p1/2PPQ1P1/qP2NP2/2KR4 w - - 0 23",
+      "lastMove": "d6d5",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "c4a3",
+        "reply": "d5d4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9kFvbXD1"
+      },
+      "note": "best exd5 (0), second -424; played Na3 (-433); players 1226/1115"
+    },
+    {
+      "id": "defence-test-5KzAPg0m-36",
+      "fen": "r2r4/p1Qn1pkp/6p1/3N3n/4p3/1P5N/P1PP1PqP/R3K2R w KQ - 0 19",
+      "lastMove": "g4g2",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "e1c1",
+        "reply": "g2h3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5KzAPg0m"
+      },
+      "note": "best Qc3+ (-131), second -532; played O-O-O (-531); players 1240/1219"
+    },
+    {
+      "id": "defence-test-3AFNUxMJ-36",
+      "fen": "r1b1r1k1/5p1p/2p4B/1p4Pn/pn2P3/2NB1P1N/PPPb3P/1K2R2R w - - 3 19",
+      "lastMove": "e3d2",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "e1d1",
+        "reply": "d2c3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3AFNUxMJ"
+      },
+      "note": "best Nf2 (29), second -300; played Rd1 (-299); players 1140/1282"
+    },
+    {
+      "id": "defence-test-cDRJYtF8-29",
+      "fen": "1k2r1nr/p1pqb1pp/1p1p1p2/3P4/1PPQ2B1/7P/P4PP1/R1B1R1K1 b - - 2 15",
+      "lastMove": "e2g4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "d7a4",
+        "reply": "g4h5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cDRJYtF8"
+      },
+      "note": "best f5 (-92), second -414; played Qa4 (-428); players 1287/944"
+    },
+    {
+      "id": "defence-test-0XfgbrA5-21",
+      "fen": "rn2k2r/p1qpbpQp/1pb5/2p2P2/3P4/8/PPP2P1P/RNB1K1NR b KQkq - 0 11",
+      "lastMove": "g4g7",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "e7f8",
+        "reply": "g7h8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0XfgbrA5"
+      },
+      "note": "best Rf8 (115), second -170; played Bf8 (-150); players 1171/1161"
+    },
+    {
+      "id": "defence-test-2allSy8F-27",
+      "fen": "rnb1kb1r/pp5p/4p1p1/q1ppP1N1/3P1Pn1/2P5/PP2B3/RNBQK2R b KQkq - 1 14",
+      "lastMove": "f3g5",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "h7h6",
+        "reply": "e2g4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2allSy8F"
+      },
+      "note": "best Nh6 (-112), second -393; played h6 (-509); players 1171/1065"
+    },
+    {
+      "id": "defence-test-3VVQQWrC-21",
+      "fen": "rn2kb1r/p1p2ppp/1p1p1P2/8/2B1P3/1n1P3P/PPP3P1/RNB2RK1 b kq - 0 11",
+      "lastMove": "e5f6",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "g7g6",
+        "reply": "a2b3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3VVQQWrC"
+      },
+      "note": "best Nxa1 (77), second -204; played g6 (-800); players 1221/1334"
+    },
+    {
+      "id": "defence-test-BK88FR1F-30",
+      "fen": "r4b1r/pp2k3/1qnpbnQ1/6pp/3p2P1/PN3P2/1P2PBB1/R3K1NR w KQ - 4 16",
+      "lastMove": "e8e7",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "g6c2",
+        "reply": "b6b3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BK88FR1F"
+      },
+      "note": "best Nxd4 (-27), second -305; played Qc2 (-533); players 1062/1032"
+    },
+    {
+      "id": "defence-test-anir1kNY-36",
+      "fen": "rn1qr1k1/5p1n/8/1p1p2bQ/p5b1/P1NP3P/BPP2PP1/R4RK1 w - - 0 19",
+      "lastMove": "c8g4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "h3g4",
+        "reply": "a8a6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/anir1kNY"
+      },
+      "note": "best Qxg4 (144), second -117; played hxg4 (-113); players 1375/1354"
+    },
+    {
+      "id": "defence-test-apkwmbNw-44",
+      "fen": "r4rk1/pp1q3p/1nbp2p1/5pN1/4p2B/1P3N2/P3BPPP/Q4RK1 w - - 1 23",
+      "lastMove": "h8g8",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "b3b4",
+        "reply": "e4f3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/apkwmbNw"
+      },
+      "note": "best Nd4 (43), second -204; played b4 (-383); players 1109/1132"
+    },
+    {
+      "id": "defence-test-8kXagit9-30",
+      "fen": "2k2b1r/ppp2ppp/4p1b1/n3Pq2/2BrN3/PQ3P2/1P4PP/R1B2RK1 w - - 2 16",
+      "lastMove": "c6a5",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "b3a4",
+        "reply": "f5e5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8kXagit9"
+      },
+      "note": "best Qc3 (-111), second -355; played Qa4 (-390); players 1351/1391"
+    },
+    {
+      "id": "defence-test-37linMkc-38",
+      "fen": "r2q1rk1/p1pb2pp/1p6/4Pp2/PnP1N3/1P6/6PP/RN1Q1RK1 w - f6 0 20",
+      "lastMove": "f7f5",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "e4d2",
+        "reply": "d7c6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/37linMkc"
+      },
+      "note": "best exf6 (80), second -158; played Ned2 (-195); players 1320/1190"
+    },
+    {
+      "id": "defence-test-4FZTFngU-39",
+      "fen": "r4k1r/pp2bpp1/7p/2p5/2Q2R2/3PB2P/Pq3P1P/4R1K1 b - - 1 20",
+      "lastMove": "a4c4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "f7f6",
+        "reply": "e3c5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4FZTFngU"
+      },
+      "note": "best Bf6 (-65), second -294; played f6 (-430); players 1234/1190"
+    },
+    {
+      "id": "defence-test-cAC4kaDx-39",
+      "fen": "1r1qk2r/p2p3p/1pp1P1pn/3R1p2/8/2Q4P/PPP2P2/2K4R b k - 0 20",
+      "lastMove": "e5e6",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "h8g8",
+        "reply": "d5d7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cAC4kaDx"
+      },
+      "note": "best O-O (195), second -34; played Rg8 (-466); players 1354/1394"
+    },
+    {
+      "id": "defence-test-4ls1h8uQ-37",
+      "fen": "r4rk1/p4ppp/1p2p3/1P1q1n2/2PN4/3Q4/1P3PPP/3RR1K1 b - - 0 19",
+      "lastMove": "c3c4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "d5c5",
+        "reply": "d4c6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4ls1h8uQ"
+      },
+      "note": "best Qxd4 (-10), second -229; played Qc5 (-233); players 1364/1223"
+    },
+    {
+      "id": "defence-test-aIJT5glc-25",
+      "fen": "r2q1rk1/4ppbp/pp1p1np1/2pPn3/2P1PP2/2N1Q2P/PP2B1P1/R1B2RK1 b - - 0 13",
+      "lastMove": "f2f4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "g7h6",
+        "reply": "g2g4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aIJT5glc"
+      },
+      "note": "best Ned7 (-132), second -350; played Bh6 (-482); players 1346/1267"
+    },
+    {
+      "id": "defence-test-3jwIB2VU-48",
+      "fen": "r7/ppp2ppk/6r1/2p1P3/4P3/P1P2P2/1P4bK/R1B2R2 w - - 0 25",
+      "lastMove": "h3g2",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "f1g1",
+        "reply": "g2f3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3jwIB2VU"
+      },
+      "note": "best Rf2 (26), second -180; played Rg1 (-188); players 1181/1269"
+    },
+    {
+      "id": "defence-test-aKDVE7CV-33",
+      "fen": "r3r1k1/1ppb1ppp/p4n2/3p4/3B2P1/1P1BqP2/P1P1N2P/R2QK2R b - - 0 17",
+      "lastMove": "c3d4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "e3g5",
+        "reply": "d1d2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aKDVE7CV"
+      },
+      "note": "best Qxf3 (-123), second -325; played Qg5 (-452); players 981/1094"
+    },
+    {
+      "id": "defence-test-6MXUdJlT-38",
+      "fen": "r4r1k/p4ppp/1qbBp3/1p6/2pPn3/2P1P1Q1/PP2BPPP/R3K2R w KQ - 2 20",
+      "lastMove": "f6e4",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "g3e5",
+        "reply": "f7f6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6MXUdJlT"
+      },
+      "note": "best Qf4 (57), second -143; played Qe5 (-345); players 1261/1181"
+    },
+    {
+      "id": "defence-test-cr8FPfJw-22",
+      "fen": "rnb3kr/ppp2p1p/3pNn1B/4q3/8/3Q4/PbP1BPPP/RN2K2R w KQ - 4 12",
+      "lastMove": "f8g8",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "f2f4",
+        "reply": "e5e6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cr8FPfJw"
+      },
+      "note": "best Nxc7 (-69), second -257; played f4 (-479); players 1319/1252"
+    },
+    {
+      "id": "defence-test-BgAJoFxx-32",
+      "fen": "r3k2r/pp3ppp/1bn5/2p5/3PP1Q1/6P1/P4PqN/RNB1KR2 w Qkq - 3 17",
+      "lastMove": "b8c6",
+      "idea": "stop-threat",
+      "card": "last-move",
+      "trap": {
+        "move": "c1e3",
+        "reply": "c5d4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BgAJoFxx"
+      },
+      "note": "best Nf3 (199), second 47; played Be3 (-74); players 1278/1267"
+    }
+  ]
+}

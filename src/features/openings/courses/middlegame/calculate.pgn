@@ -1,0 +1,66 @@
+[Event "Middlegame: Calculating to the end: one move further"]
+[Site "https://lichess.org/mTpi9ciU"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/p1p1bppp/Q2p4/3Pp2b/2P1n3/P1NqP1NP/1P3PP1/R1B1K2R w KQ - 5 14"]
+
+{The scan found your moves. Candidates gave you two or three. Now you need to know where each one ends.
+The rule: calculate until the position is quiet, then count.} {Quiet means no checks left, no captures
+that matter and no big threats. The classic mistake is to stop too soon. You count the pieces in the
+middle of a fight, and the fight isn't over.} {Alexander Kotov gave the advice we follow: take one line,
+follow it to its end, then take the next. And one more rule goes with it. Check your answer before you
+play it. Look once more for my best reply.} {This is a real game between players rated about 1260 and
+1050. My knight has just jumped to e4. You can take it with either of your knights.} 14. Ngxe4 {[%ask Which
+knight? Go one move further for each.] [%cal Gg3e4,Rd3d1,Rh5d1] The knight from g3! Your other knight stays
+on c3 and guards d1. If the c3 knight takes instead, my queen goes to d1, backed by my bishop on h5. That's
+checkmate. In the real game, White took with the c3 knight.}
+
+[Event "Middlegame: Calculating to the end: quiet, then count"]
+[Site "https://lichess.org/X9hU918h"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/4npp1/p2q3p/2Bpp2Q/8/8/PP3PPP/2R2RK1 b - - 1 22"]
+
+{Another real game, between two players rated close to 1400. Your bishop attacks my queen. Behind her
+stands my knight, and behind that my rook. I need a good square.} 22... Qg6? {Queen to g6. I escape and offer
+a trade. It looks tidy, doesn't it?} 23. Qxg6 {[%ask Don't stop at the trade. What changes if my knight has
+to take back?] Queen takes g6. In the real game, White took the pawn on e5 instead.} Nxg6 {I take back with
+the knight. Look at what it just left behind.} 24. Bxf8 {[%ask Your bishop's line is open. What can it take?]
+Bishop takes f8.} Rxf8 {I take back. Now stop. There are no checks, no useful captures and no threats. The
+position is quiet, so count. The queens came off. You gave a bishop and took a rook. You're two points up.}
+
+[Event "Middlegame: Calculating to the end: check your answer"]
+[Site "https://lichess.org/vEEvSQJo"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2q1rk1/ppp1bppp/2p1b3/4N3/3Pn3/5Q2/PPP2PPP/R1B1R1K1 w - - 0 12"]
+
+{Now the last check. You've chosen a move, and your hand is on its way. Stop, and ask: what is my
+opponent's best reply? These players were rated about 1330 and 1390. My knight stands on e4, and two of your
+pieces can take it.} 12. Qxe4 {[%ask Rook takes or queen takes? Look for my best reply to each.] [%cal
+Re6d5,Rd5e4,Rd5f3] Queen takes e4. Rook takes looks natural, because it keeps your queen at home. But then my
+bishop comes to d5. It attacks your rook, and your queen stands right behind it. You'd lose the rook for a
+bishop. In the real game, White took with the rook.}
+
+[Event "Middlegame: Calculating to the end: the Evergreen Game"]
+[Site "Berlin"]
+[Date "1852.??.??"]
+[White "Anderssen, Adolf"]
+[Black "Dufresne, Jean"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1r2k1r1/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/3RR1K1 b - - 2 19"]
+
+{Now a master game. Adolf Anderssen played Jean Dufresne in Berlin in 1852. It's known as the Evergreen
+Game. You are Anderssen. I'm Dufresne, and I think I'm winning.} 19... Qxf3? {[%cal Rf3g2,Rg8g2] Queen takes
+your knight. And I threaten queen takes g2, which is mate. You have one move.} 20. Rxe7+ {[%ask Only forcing
+moves will do. Start with a check.] Rook takes e7, check! My other choice was king to d8, and you'd still be
+winning.} Nxe7 {I take the rook. It looks as if your attack is over.} 21. Qxd7+ {[%ask Now calculate. Your
+biggest piece gives check.] Queen takes d7, check! You give up your queen on purpose, because you've seen
+the end.} Kxd7 {I must take.} 22. Bf5+ {[%ask Move the bishop, and two pieces give check at once.] [%cal
+Gf5d7,Gd1d7] Bishop to f5. The bishop checks, and so does the rook behind it. That's a double check, so my
+king has to move.} Ke8 {King to e8. If I go to c6, bishop to d7 is mate.} 23. Bd7+ {[%ask Keep going.] Bishop
+to d7, check.} Kf8 24. Bxe7# {[%ask And the end of the line?] Bishop takes e7. Checkmate!
+
+Anderssen had to see all of that before giving up his rook and queen. Follow the line until it ends. Here it
+ended in mate, so there was nothing left to count.}

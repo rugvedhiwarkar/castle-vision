@@ -1,0 +1,47 @@
+[Event "The Vienna Game: French, 3...Nf6 and 3...dxe4"]
+[Annotator "Castle Vision"]
+
+{Against the French, pawn to e6, you take the whole centre with pawn to d4. When I hit e4 with pawn to d5, your
+knight guards it from c3. It's the same knight as in the Vienna.} {In this lesson I answer with my knight to f6, or I
+take on e4 at once. Against my knight, your bishop pins it from g5. Then your e-pawn kicks it, and you gain space on
+my king's side.}
+1. e4 {Start with your king's pawn.} e6 {I play the French, pawn to e6.} 2. d4 {[%cal Bd4d5,Be4d5] Take the full
+centre with your d-pawn.} d5 {I hit your e4 pawn. Six players in ten do this.} 3. Nc3 {[%cal Bc3e4] Guard e4 with
+your knight on c3.} Nf6 {I develop my knight and hit e4 again. About a quarter of players do this.} (3... dxe4 {I
+take on e4 at once. About one player in five does this.} 4. Nxe4 {Take back with your knight. It stands in the
+centre, and you have more space. You have a small edge.} Nf6 {I hit your knight with mine. About four players in ten
+do this.} (4... Nd7 {I bring my other knight to d7 first, to support f6. About one player in seven does this.} 5. Nf3
+{Develop your knight to f3. Then bishop to d3, and castle. You have a small edge.}) (4... Nc6 {I develop my knight to
+c6. About one player in seven does this. But it blocks my c-pawn.} 5. Nf3 {Develop your knight to f3. It guards your
+d4 pawn. Then bishop to d3, and castle. You're clearly better.}) (4... Bd7 {I bring my bishop to d7, heading for c6.
+About one player in sixteen does this.} 5. Nf3 {Develop your knight to f3. If my bishop comes to c6 and hits your
+knight on e4, bishop to d3 guards it. You have a small edge.}) (4... Be7 {I develop my bishop to e7. About one player
+in seventeen does this.} 5. Bd3 {Develop your bishop to d3. Then knight to f3, and castle. You have a small edge.})
+(4... f5 {I kick your knight with my f-pawn. That's rare, and it leaves my e6 pawn weak.} 5. Ng3 {Retreat your knight
+to g3. Next, knight to f3 and bishop to c4, aiming at my weak e6 pawn. You're clearly better.}) 5. Nxf6+ {[%ask My
+knight hits yours. Trade it off, with check.] Knight takes f6, check.} Qxf6 {I take back with my queen. Almost all
+players do this.} 6. Bd3 {Develop your bishop to d3. Next, knight to f3, and castle. You have a small edge.}) 4. Bg5
+{[%cal Rg5f6,Rf6d8] Develop your bishop to g5 and pin my knight. If my knight moves, your bishop takes my queen on
+d8.} {Bishop to g5. You have a small edge.} Be7 {I break the pin with my bishop on e7. About half of players do this.}
+(4... dxe4 {I take on e4. About one player in five does this.} 5. Nxe4 {Take back with your knight.} Be7 {I develop my
+bishop. Most players do this.} 6. Bxf6 {Take my knight with your bishop.} Bxf6 {I take back.} 7. Nf3 {Develop your
+knight to f3. Next, bishop to d3 or c4, and castle. You have a small edge.}) (4... h6 {I ask your bishop what it
+wants. About one player in eight does this.} 5. Bxf6 {[%ask Don't retreat. Take my knight.] Bishop takes f6.} Qxf6 {I
+take back with my queen. Eight players in ten do this.} (5... gxf6 {I take back with my g-pawn. About one player in
+five does this.} 6. exd5 {Take on d5. My pawns on the king's side are broken, and you have a small edge.}) 6. exd5
+{Take on d5 and open lines for your pieces. Next, knight to f3, bishop to d3, and castle. You have a small edge.})
+(4... Bb4 {[%cal Rb4c3] I pin your knight in return. About one player in eleven does this.} 5. e5 {[%cal Re5f6] Push
+your e-pawn and hit my knight.} h6 {I hit your bishop. Three players in four do this.} (5... Bxc3+ {I take your knight
+first. About one player in five does this.} 6. bxc3 {Take back with your pawn. My knight is still attacked and still
+pinned, and you're clearly better.}) 6. Bd2 {Retreat your bishop to d2. It guards your knight on c3, so my pin does
+no harm. You have a small edge.}) 5. e5 {[%cal Re5f6] Push your e-pawn and kick my knight.} {Pawn to e5. You have a
+small edge.} Nfd7 {My knight goes back to d7. Eight players in ten do this.} (5... Ne4 {My knight jumps forward to e4.
+About one player in seven does this.} 6. Nxe4 {[%ask My knight has come forward alone. Take it.] Knight takes e4. You
+have a small edge.}) 6. h4 {[%cal Bh2h4] Push your h-pawn to h4. It guards your bishop on g5.} {If my bishop takes on
+g5, your pawn takes back, and your rook on h1 looks up the h-file. This is the Alekhine–Chatard Attack, named after
+two players from the early 1900s.} {Pawn to h4. You have a small edge.} Bxg5 {I take your bishop. About four players
+in ten do this.} (6... c5 {I hit your centre with my c-pawn. About one player in six does this.} 7. Bxe7 {Trade
+bishops. Then your queen comes to d2, and you castle on the queen's side. You have a small edge.}) 7. hxg5 {Take back
+with your h-pawn.} Qxg5 {I grab your pawn on g5. Almost all players do this.} 8. Nh3 {[%ask My queen sits on g5. Hit
+it with a knight.] Knight to h3. It hits my queen, and your pieces come out quickly. You're a pawn down, but you
+have a small edge.} *

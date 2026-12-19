@@ -1,0 +1,106 @@
+{
+  "set": "queen",
+  "title": "The queen stays home",
+  "exercises": [
+    {
+      "id": "queen-home-dsBxGTSg-7",
+      "moves": "e4 e5 Nc3 Nf6 Nf3 d6 Bc4",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/dsBxGTSg"
+      },
+      "note": "early-queen: played Qd7, best Bg4"
+    },
+    {
+      "id": "queen-home-VSbOhsXU-5",
+      "moves": "e4 d5 exd5 Qxd5 Nf3",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/VSbOhsXU"
+      },
+      "note": "early-queen: played Qe5+, best Bg4"
+    },
+    {
+      "id": "queen-home-3NMwGnzv-6",
+      "moves": "e4 f6 Nc3 g5 d4 h5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3NMwGnzv"
+      },
+      "note": "early-queen: played Qxh5+, best Be2"
+    },
+    {
+      "id": "queen-home-REfjwRvv-6",
+      "moves": "e4 e5 Bc4 d6 Qf3 Nh6",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/REfjwRvv"
+      },
+      "note": "early-queen: played Qxf7+, best d4"
+    },
+    {
+      "id": "queen-home-D1JsruAV-7",
+      "moves": "e3 e5 Qh5 g6 Qxe5+ Qe7 Qxh8",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/D1JsruAV"
+      },
+      "note": "early-queen: played Qf6, best Nf6"
+    },
+    {
+      "id": "queen-home-TIsB4SXQ-8",
+      "moves": "e3 e5 b3 d5 f4 Bd6 fxe5 Bxe5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/TIsB4SXQ"
+      },
+      "note": "early-queen: played Qe2, best d4"
+    },
+    {
+      "id": "queen-home-cOf8a7y0-5",
+      "moves": "b4 e5 Bb2 Bxb4 Bxe5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cOf8a7y0"
+      },
+      "note": "early-queen: played Qe7, best Nf6"
+    },
+    {
+      "id": "queen-home-9tyjpSim-6",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 Qe7",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9tyjpSim"
+      },
+      "note": "early-queen: played Qe2, best d4"
+    },
+    {
+      "id": "queen-home-7OguLir4-8",
+      "moves": "d4 d5 f4 Nf6 h3 e6 g4 Ne4",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7OguLir4"
+      },
+      "note": "early-queen: played Qd3, best Nf3"
+    },
+    {
+      "id": "queen-home-o44qPIww-7",
+      "moves": "e4 e5 Nf3 Qf6 Bc4 Bc5 d3",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/o44qPIww"
+      },
+      "note": "early-queen: played Qf4, best d6"
+    }
+  ]
+}

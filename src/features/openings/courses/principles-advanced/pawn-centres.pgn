@@ -1,0 +1,52 @@
+[Event "Opening Principles: Advanced, Pawn centres, the big centre"]
+[Annotator "Castle Vision"]
+
+{Welcome to Part 2, the centre and the pawns. The rule: you may control the centre from afar, but you must attack it
+later. Siegbert Tarrasch taught the classical way: occupy the centre with pawns. Aron Nimzowitsch and Richard Réti, the
+hypermoderns, answered that you can let your opponent build a centre and hit it from the side, with pieces and pawns.
+Both were right, and the second idea comes with a condition: the attack must come.} {You play Black in Alekhine's
+Defence. You invite my pawns forward, then hit them.} 1. e4 Nf6 {Knight to f6 attacks my pawn at once.} 2. e5 Nd5 3.
+d4 d6 {Pawn to d6. The first hit on my centre.} 4. c4 Nb6 5. f4 {The Four Pawns Attack: four pawns side by side. It
+looks frightening. At your level it's rare, and White scores only about half the points with it.} dxe5 {Take.} 6. fxe5
+Nc6 {[%ask Hit my e-pawn again, with a piece.] Knight to c6. It attacks e5.} 7. Be3 Bf5 {Bishop out to f5, outside the
+pawn chain.} 8. Nc3 e6 9. Nf3 Be7 10. Be2 O-O 11. O-O {[%quiz My pawns on c4, d4 and e5 take a lot of space. What's
+your plan?|*Strike the centre with a pawn: f6 against my e5, so your pieces can get at it.|Wait behind your pawns and
+let me show what I can do.|Attack my king with your h- and g-pawns.] [%why Strike now. Your pieces already aim at e5
+and d4; a pawn break opens the lines for them. If you wait, my centre will roll forward and squash you.]} f6
+{[%ask Play the break.] Pawn to f6! It hits e5, and the f-file opens for your rook.} 12. exf6 Bxf6 {Bishop takes back,
+and now it aims at my pawn on d4 too.} {Look at the centre now. My d-pawn stands alone and your pieces hit it from
+every side. That's the hypermodern idea at work: you let me build, then you attacked.}
+
+[Event "Opening Principles: Advanced, Pawn centres, Tarrasch's hanging pawns"]
+[Site "St Petersburg"]
+[Date "1914.??.??"]
+[White "Aron Nimzowitsch"]
+[Black "Siegbert Tarrasch"]
+[Annotator "Castle Vision"]
+
+{Now the two schools meet. This is Nimzowitsch against Tarrasch, St Petersburg, 1914. You play Black, Tarrasch's side.
+Nimzowitsch, the hypermodern, lets Tarrasch keep pawns in the centre. Tarrasch, the classicist, uses them. Guess his
+moves at the key moments.} 1. d4 d5 2. Nf3 c5 3. c4 e6 4. e3 Nf6 5. Bd3 Nc6 6. O-O Bd6 7. b3 O-O 8. Bb2 b6 9. Nbd2
+Bb7 10. Rc1 Qe7 11. cxd5 exd5 12. Nh4 g6 13. Nhf3 Rad8 14. dxc5 bxc5 {Pawn takes back. Now you have two pawns side by
+side on c5 and d5: hanging pawns. They control the centre, but nothing guards them from beside. White aims his pieces
+at them from afar.} 15. Bb5 Ne4 16. Bxc6 Bxc6 17. Qc2 Nxd2 18. Nxd2 {[%cal Yb2d4,Yc2c5] White's pieces aim at d4 and
+c5, and wait. They never attacked the pawns with a pawn.} d4 {[%guess The pawns must move, or they become targets. Find
+Tarrasch's move.] Pawn to d4! The hanging pawn moves forward, and opens the long diagonal from your bishop on c6 to
+White's king.} 19. exd4 Bxh2+ {[%guess Your bishops point at White's king. Find the first sacrifice.] [%near c6g2] Bishop takes on
+h2, with check! The first bishop goes.} 20. Kxh2 Qh4+ 21. Kg1 Bxg2 {[%guess And the second.] Bishop takes on g2! The
+second bishop goes, and the king has nowhere to hide.} 22. f3 Rfe8 {Rook to e8. Every piece joins.} 23. Ne4 Qh1+ 24. Kf2
+Bxf1 25. d5 f5 26. Qc3 Qg2+ 27. Ke3 Rxe4+ {[%guess Finish it. Find the capture with check.] [%near g2g5 g2g1 g2e2] Rook takes on e4, with
+check!} 28. fxe4 f4+ 29. Kxf4 Rf8+ 30. Ke5 Qh2+ 31. Ke6 Re8+ 32. Kd7 Bb5# {Checkmate. The pawns in the centre opened
+the lines; the pieces did the rest.} {Nimzowitsch controlled the centre from afar, but he never struck at it with a
+pawn. The rule has two halves, and he forgot the second.}
+
+[Event "Opening Principles: Advanced, Pawn centres, a real game"]
+[Site "https://lichess.org/34P2jdPr"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b1kbnr/1p1ppppp/p1n5/q1p5/3PP3/2N2N2/PPPB1PPP/R2QKB1R b KQkq - 1 5"]
+
+{Last, a real game at your level: a classical game from January 2015, both players rated about 1500. White has
+two pawns in the centre. In the game, Black played pawn to b5 on the wing, and White's pawn to d5 won the knight on
+c6. Hit the centre instead.} 5... cxd4 {[%ask Strike the centre with a pawn.] Pawn takes on d4! The centre is broken
+before it can roll forward. Stockfish calls it level; after pawn to b5, White was winning.}

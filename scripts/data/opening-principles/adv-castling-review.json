@@ -1,0 +1,66 @@
+{
+  "set": "adv-castling-review",
+  "title": "Where to castle: review",
+  "exercises": [
+    {
+      "id": "adv-castling-review-tY6BshS3-14",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 Qb3 Qf6 d4 exd4 Bg5 Qg6",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/tY6BshS3"
+      },
+      "note": "Italian Game: Classical Variation #2 (C53); played h3 (-341), best O-O (-55)"
+    },
+    {
+      "id": "adv-castling-review-JdF3hl57-15",
+      "moves": "e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qe2 Bf5 exd6 Bxd6 Qb5+ Qd7 Qxb7",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/JdF3hl57"
+      },
+      "note": "Philidor Defense: Nimzowitsch Variation (C41); played Nxf2 (-301), best O-O (-21)"
+    },
+    {
+      "id": "adv-castling-review-hqm1FoSJ-15",
+      "moves": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nf3 Nf6 Bd3 Nb4 O-O Bc5 Nxe5",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/hqm1FoSJ"
+      },
+      "note": "Sicilian Defense: Loewenthal Variation (B32); played Nxd3 (-329), best O-O (-89)"
+    },
+    {
+      "id": "adv-castling-review-oZg8OAzR-15",
+      "moves": "e4 e5 d4 exd4 Qxd4 Nc6 Qd1 Bc5 f3 d6 Nc3 a6 Bf4 Nf6 Nh3",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/oZg8OAzR"
+      },
+      "note": "Center Game: Normal Variation (C22); played O-O (77), best Bxh3 (294)"
+    },
+    {
+      "id": "adv-castling-review-KrFPTZF1-15",
+      "moves": "e4 b6 Nf3 Bb7 Nc3 e6 d4 Bb4 Bd3 Bxc3+ bxc3 Nc6 O-O Qe7 Re1",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KrFPTZF1"
+      },
+      "note": "Owen Defense (B00); played O-O-O (-297), best e5 (-172)"
+    },
+    {
+      "id": "adv-castling-review-iaIaX8uB-14",
+      "moves": "d4 Nf6 c4 e5 d5 Bc5 e3 d6 Bd3 O-O Ne2 Bg4 f3 Bh5",
+      "principles": ["opposite-castling"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/iaIaX8uB"
+      },
+      "note": "Indian Game: Budapest Defense (A51); played O-O (-66), best Nbc3 (45)"
+    }
+  ]
+}

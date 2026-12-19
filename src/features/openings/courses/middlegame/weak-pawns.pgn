@@ -1,0 +1,26 @@
+[Event "Middlegame: Weak pawns: three kinds"]
+[Site "https://lichess.org/TjI1n7et"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "5rk1/2prn1pp/p1pb4/5p2/4N3/4B3/PPP2PPP/3RR1K1 w - - 0 19"]
+
+{Pawns guard each other. A pawn that can't be guarded by another pawn is weak, because a piece must do the job instead.
+There are three common kinds. An isolated pawn has no friends on the files beside it. Doubled pawns stand one behind the other.
+A backward pawn is left behind, and the square in front of it is under attack.} {Wilhelm Steinitz, the first world champion,
+taught that small weaknesses add up. Our rule: attack weak pawns, and don't make your own.} {Real game, players rated about 1390
+and 1220. My pawn on a6 is isolated, and my c-pawns are doubled. My pawn has just attacked your knight.} 19. Nc5 {[%ask Go where
+you attack something weak.] [%cal Gc5a6,Gc5d7] Knight to c5. It attacks my rook and my weak pawn on a6. My bishop can't take,
+because then your rook takes my rook. In the real game, the knight went to g5.} Rdd8 {My rook steps away.} 20. Ne6 {[%ask Now
+a fork.] [%cal Ge6d8,Ge6f8] Knight to e6. It attacks both my rooks.}
+
+[Event "Middlegame: Weak pawns: the knight unmasks the file"]
+[Site "https://lichess.org/HDmfQUvu"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3r1k1/5pp1/2pb1qbp/p1p1N3/3p1PP1/3P3P/PPPBQ3/2KRR3 w - - 0 20"]
+
+{Players rated about 1340 and 1310. My c-pawns are doubled, and the one on c5 has few friends. Your knight also stands in front
+of your queen and rook.} 20. Nd7 {[%ask A move that attacks my queen, hits c5 and opens the e-file.] [%cal Gd7f6,Gd7c5,Ge2e8]
+Knight to d7. It attacks my queen and my weak pawn, and your queen and rook now look at e8.} Qh4 {My queen runs.} 21. Qxe8+
+{[%ask The e-file is yours.] Queen takes e8, check.} Rxe8 {I take.} 22. Rxe8+ {[%ask Take back, with check.] Rook takes e8. Weak
+pawns gave your knight its squares, and the rest followed.}

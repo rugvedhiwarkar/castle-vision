@@ -1,0 +1,66 @@
+{
+  "set": "adv-semi-open-review",
+  "title": "Semi-open games: review",
+  "exercises": [
+    {
+      "id": "adv-semi-open-review-YCDhnetw-16",
+      "moves": "e4 c5 Bc4 e6 Qf3 Nf6 d3 Nc6 c3 Ne5 Qe3 Nxc4 dxc4 Ng4 Qg3 Nf6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/YCDhnetw"
+      },
+      "note": "Sicilian Defense: Bowdler Attack (B20); played Bg5 (-282), best e5 (12)"
+    },
+    {
+      "id": "adv-semi-open-review-f9zktATc-14",
+      "moves": "e4 Nc6 d4 e6 e5 d6 exd6 Qxd6 Nf3 e5 c3 e4 Ng5 Nf6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/f9zktATc"
+      },
+      "note": "King's Pawn Game: Nimzowitsch Defense (B00); played Bb5 (-122), best Bc4 (169)"
+    },
+    {
+      "id": "adv-semi-open-review-lPsTUMNk-14",
+      "moves": "e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 Ne2 Bg4 b3 Qe5 f3 Bxf3",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lPsTUMNk"
+      },
+      "note": "Scandinavian Defense: Modern Variation #2 (B01); played Rb1 (-251), best d4 (14)"
+    },
+    {
+      "id": "adv-semi-open-review-uB6fH4lR-14",
+      "moves": "e4 d6 d4 Nd7 Nf3 g6 e5 dxe5 dxe5 e6 Bb5 c6 Bd3 Bg7",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/uB6fH4lR"
+      },
+      "note": "Rat Defense: Antal Defense (B07); played Bg5 (-74), best Bf4 (82)"
+    },
+    {
+      "id": "adv-semi-open-review-86Om9Qij-16",
+      "moves": "e4 e6 Nf3 c5 Bc4 Nc6 d4 cxd4 Nxd4 Bc5 Nxc6 bxc6 O-O Qh4 Qe2 Nf6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/86Om9Qij"
+      },
+      "note": "Sicilian Defense: French Variation (B40); played Nc3 (-93), best Nd2 (51)"
+    },
+    {
+      "id": "adv-semi-open-review-tuTKV7ax-16",
+      "moves": "e4 c5 Nf3 Nc6 Bc4 e6 d4 cxd4 Nxd4 Bc5 Nxc6 bxc6 O-O Nf6 Bg5 Be7",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/tuTKV7ax"
+      },
+      "note": "Sicilian Defense: Old Sicilian (B30); played Bxf6 (-71), best e5 (67)"
+    }
+  ]
+}

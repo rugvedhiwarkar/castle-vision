@@ -1,0 +1,166 @@
+{
+  "set": "making-plan",
+  "title": "Making a plan",
+  "exercises": [
+    {
+      "id": "making-plan-IOHZOKbG-39",
+      "fen": "2kr1r2/ppp3pp/8/8/5p2/2P4P/PP1N3n/R1K4R b - - 2 20",
+      "lastMove": "f1h1",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "f4f3",
+        "reply": "h1h2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IOHZOKbG"
+      },
+      "note": "best Rfe8 (555), second 12; played f3 (109); players 1286/1309"
+    },
+    {
+      "id": "making-plan-k3xxLyaG-24",
+      "fen": "r3kbnr/2p1pppp/p5q1/1p2P3/3Q1P2/2P5/PP1PN1bP/R1B1KB1R w KQkq - 0 13",
+      "lastMove": "b7g2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "f1g2",
+        "reply": "g6g2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/k3xxLyaG"
+      },
+      "note": "best Rg1 (601), second 148; played Bxg2 (49); players 1318/1340"
+    },
+    {
+      "id": "making-plan-ios6c2tU-43",
+      "fen": "r5k1/pp3p1p/2p5/4r1pN/1P6/P2Q3P/1q3PP1/3R2K1 b - - 1 22",
+      "lastMove": "f1d3",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "a8e8",
+        "reply": "h5f6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ios6c2tU"
+      },
+      "note": "best Rd5 (413), second 81; played Rae8 (39); players 1226/953"
+    },
+    {
+      "id": "making-plan-LvJ8C7W5-43",
+      "fen": "r2k1r2/pQpn1p1p/8/8/4n3/1P6/P1PPN2P/R3K1Bq b Q - 0 22",
+      "lastMove": "d5b7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "a8c8",
+        "reply": "e1c1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/LvJ8C7W5"
+      },
+      "note": "best Rb8 (456), second 167; played Rc8 (226); players 1326/1233"
+    },
+    {
+      "id": "making-plan-mJb4pzJQ-29",
+      "fen": "r1bqr3/ppp2pk1/5n2/6p1/3p4/6P1/PPPQBPP1/R3K1NR b Q - 1 15",
+      "lastMove": "f1e2",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "g7g6",
+        "reply": "e1c1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/mJb4pzJQ"
+      },
+      "note": "best Ne4 (295), second 24; played Kg6 (-103); players 1114/1329"
+    },
+    {
+      "id": "making-plan-jXHHrmp8-38",
+      "fen": "1rbr2k1/p4pbp/6p1/2NBn3/4Q3/2P1B1P1/Pq3P1P/R4RK1 w - - 5 20",
+      "lastMove": "a8b8",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "e3d4",
+        "reply": "c8f5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/jXHHrmp8"
+      },
+      "note": "best Rab1 (295), second 26; played Bd4 (8); players 1165/1237"
+    },
+    {
+      "id": "making-plan-K5IheD42-30",
+      "fen": "r2qk2r/pp5p/3p1p1b/3Ppp2/5P2/4Q3/PP2N1PP/R4RK1 w kq - 1 16",
+      "lastMove": "f8h6",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "e2d4",
+        "reply": "d8b6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/K5IheD42"
+      },
+      "note": "best Qh3 (346), second 81; played Nd4 (-5); players 1117/1394"
+    },
+    {
+      "id": "making-plan-LTxfT1to-28",
+      "fen": "rn4k1/pppq1r1N/3p1pp1/4p3/4P1n1/3P4/PPP5/RN1QKB1R w KQ - 1 15",
+      "lastMove": "f8f7",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "h7g5",
+        "reply": "f6g5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/LTxfT1to"
+      },
+      "note": "best Rg1 (344), second 112; played Ng5 (-135); players 1218/1318"
+    },
+    {
+      "id": "making-plan-mE7cLGTt-70",
+      "fen": "4rb1k/2q5/5p1p/3Q3R/p1PPB3/N6P/8/7K w - - 1 36",
+      "lastMove": "g7f8",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "h1g1",
+        "reply": "c7g3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/mE7cLGTt"
+      },
+      "note": "best Qf5 (342), second 154; played Kg1 (-151); players 1075/952"
+    },
+    {
+      "id": "making-plan-Ngt9f9Cl-51",
+      "fen": "6k1/r1p3p1/b1r1pn2/P2p4/1P1P1P2/3PP3/3NK3/R6R b - - 0 26",
+      "lastMove": "b3b4",
+      "idea": "plan",
+      "card": "plan-routine",
+      "trap": {
+        "move": "f6e4",
+        "reply": "h1c1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Ngt9f9Cl"
+      },
+      "note": "best Rc3 (396), second 218; played Ne4 (157); players 1234/1368"
+    }
+  ]
+}

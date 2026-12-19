@@ -1,0 +1,121 @@
+{
+  "chapter": "real-think",
+  "title": "Real games: how to think",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/9HLt0GYD"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/bvhGVROa"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/5zSmY9CB"
+      },
+      {
+        "line": 4,
+        "source": "https://lichess.org/FuRHbzAA"
+      },
+      {
+        "line": 5,
+        "source": "https://lichess.org/6tFxxwnE"
+      },
+      {
+        "line": 6,
+        "source": "https://lichess.org/C6MN213c"
+      }
+    ],
+    "note": "Lichess database, January 2015 (CC0); players rated 800-1400; see moments-2.provenance.json"
+  },
+  "lines": [
+    {
+      "line": "real-think/1",
+      "start": "rn2kbnr/ppp1p1p1/5p2/3P3p/4q3/2P2N1b/PP2BPPP/R1BQ1RK1 w kq - 2 11",
+      "moves": [
+        {
+          "san": "gxh3",
+          "uci": "g2h3",
+          "by": "player",
+          "score": 537,
+          "best": "gxh3",
+          "bestScore": 496
+        }
+      ]
+    },
+    {
+      "line": "real-think/2",
+      "start": "r5qk/p5pp/np1pN3/3Qp1b1/8/2N5/PPP3PP/R4K2 w - - 0 18",
+      "moves": [
+        {
+          "san": "Nxg5",
+          "uci": "e6g5",
+          "by": "player",
+          "score": 518,
+          "best": "Nxg5",
+          "bestScore": 503
+        }
+      ]
+    },
+    {
+      "line": "real-think/3",
+      "start": "3rkbnr/pppq2pp/8/3N2p1/5Q2/8/PPP2PPP/R3K1NR w KQk - 0 11",
+      "moves": [
+        {
+          "san": "Nxc7+",
+          "uci": "d5c7",
+          "by": "player",
+          "score": 330,
+          "best": "Nxc7+",
+          "bestScore": 319
+        }
+      ]
+    },
+    {
+      "line": "real-think/4",
+      "start": "r6r/pp1k1pp1/4p2p/2q1P1B1/5Q2/8/P4PPP/5RK1 w - - 0 18",
+      "moves": [
+        {
+          "san": "Qxf7+",
+          "uci": "f4f7",
+          "by": "player",
+          "score": 732,
+          "best": "Qxf7+",
+          "bestScore": 718
+        }
+      ]
+    },
+    {
+      "line": "real-think/5",
+      "start": "3r1k2/1p3p2/4rQp1/p1qp3p/4p3/P1P1P3/1P3PPP/1R3RK1 w - - 0 29",
+      "moves": [
+        {
+          "san": "Qxd8+",
+          "uci": "f6d8",
+          "by": "player",
+          "score": 554,
+          "best": "Qxd8+",
+          "bestScore": 566
+        }
+      ]
+    },
+    {
+      "line": "real-think/6",
+      "start": "k4b1r/1p4pp/3p1nb1/3Pp3/1p2P3/1qN1QP2/6PP/5RK1 w - - 0 27",
+      "moves": [
+        {
+          "san": "Ra1+",
+          "uci": "f1a1",
+          "by": "player",
+          "score": 609,
+          "best": "Ra1+",
+          "bestScore": 549
+        }
+      ]
+    }
+  ]
+}

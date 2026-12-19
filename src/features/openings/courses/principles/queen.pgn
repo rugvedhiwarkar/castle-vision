@@ -1,0 +1,41 @@
+[Event "Opening Principles: The queen stays home, the chased queen"]
+[Annotator "Castle Vision"]
+
+{The queen is your strongest piece. That's exactly why she should wait. The rule: keep your queen at home until your
+knights and bishops are out. Lasker gave this rule too, in Common Sense in
+Chess.} {Why? Any knight, bishop or pawn can attack the queen, and she must run. Each time she runs, your
+opponent develops a piece for free. Let me show you, with my queen.} 1. e4 d5 {This is the Scandinavian Defence. I
+attack your pawn at once.} 2. exd5 {Take it.} Qxd5 {[%cal Yd5g2,Yd5a2] My queen takes back. She's in the centre, very
+early.} 3. Nc3 {[%ask Develop a piece and attack my queen at the same time.] Knight to c3! It develops, and my queen
+must move.} Qa5 {She runs to a5.} 4. d4 {Pawn to d4: the centre, and a line opens for your bishop.} Nf6 5. Nf3 {Another
+knight out.} c6 {I make a square for my queen to retreat to.} 6. Bc4 {Bishop out, aiming at f7.} Bf5 7. Bd2 {[%cal
+Gc3d5] Bishop to d2. It develops, and now your knight on c3 can jump to d5 and hit my queen again.} {Count: you have
+four pieces out. I have two pieces and my queen, who has already moved twice. That's how an early queen loses time.}
+
+[Event "Opening Principles: The queen stays home, my queen goes walking"]
+[Annotator "Castle Vision"]
+
+{Here's my mistake of the lesson. I'll bring my queen out on move three, to attack your f2. Watch for your chance.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Qf6 {[%cal Yf6f2] Queen to f6. She looks at f2. She also takes f6 from my own knight.}
+4. Nc3 {[%cal Gc3d5] Knight to c3. It develops, and threatens to jump to d5 and attack my queen.} Qg6 {My queen moves
+again, to g6. She attacks your pawn on g2.} 5. O-O {[%ask Your pawn on g2 is attacked. Defend it with a developing
+move.] Castle! The king now guards g2, and your rook is ready. Stockfish gives you about a pawn and a half. My queen
+has moved twice, and my kingside pieces are still at home.}
+
+[Event "Opening Principles: The queen stays home, the Immortal Game"]
+[Site "London"]
+[Date "1851.??.??"]
+[White "Adolf Anderssen"]
+[Black "Lionel Kieseritzky"]
+[Annotator "Castle Vision"]
+
+{Our master game is one of the most famous ever: London, 1851, Adolf Anderssen against Lionel Kieseritzky. It was a
+friendly game, played between the rounds of the first international tournament. Black's queen goes hunting pawns. You
+play Anderssen and develop. White gives up a lot of material on the way: don't copy that part, just enjoy it.} 1. e4
+e5 2. f4 {The King's Gambit: White offers a pawn for quick development.} exf4 3. Bc4 Qh4+ {Black's queen comes out
+with check.} 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 {[%ask Develop with a threat: attack the queen.] Knight to f3, attacking
+the queen.} Qh6 7. d3!? Nh5 8. Nh4!? Qg5 9. Nf5 c6 10. g4!? Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 {The queen comes
+out now, with most of White's army ready.} Ng8 15. Bxf4 Qf6 16. Nc3 {[%ask Bring out your last minor piece.] Knight
+to c3. Now count: White has five pieces in play. Black has the queen and nothing else.} Bc5 17. Nd5!? Qxb2 18. Bd6!?
+{Anderssen ignores both his rooks.} Bxg1 19. e5!? Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ {The queen too!} Nxf6 23.
+Be7# {Bishop to e7. Checkmate with three minor pieces. Black won both rooks, and Black's king died alone.}

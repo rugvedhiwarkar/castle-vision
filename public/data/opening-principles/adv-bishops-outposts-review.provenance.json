@@ -1,0 +1,60 @@
+{
+  "set": "adv-bishops-outposts-review",
+  "title": "Good and bad bishops, outposts and space: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-bishops-outposts-review-5hpMpyKN-25",
+      "source": "https://lichess.org/5hpMpyKN",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r3r1k1/1p1qbppp/p1n2n2/2pp2B1/3P4/2N2N2/PPPQ1PPP/R4RK1 b - - 0 13"
+    },
+    {
+      "id": "adv-bishops-outposts-review-GbU0lj1P-26",
+      "source": "https://lichess.org/GbU0lj1P",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r1b2rk1/p3ppbp/p5p1/2q4n/2N2B2/1P2P2P/P2N1PP1/R2QK2R w KQ - 1 14"
+    },
+    {
+      "id": "adv-bishops-outposts-review-KzcqO2v6-25",
+      "source": "https://lichess.org/KzcqO2v6",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "rnbqk2r/5pp1/2p1p2p/1pb1Pn2/p2p1P2/P2P1N2/BPPN2PP/R1BQ1RK1 b kq - 3 13"
+    },
+    {
+      "id": "adv-bishops-outposts-review-yWYoHo5p-24",
+      "source": "https://lichess.org/yWYoHo5p",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r3k2r/pbpp1ppp/1p4n1/2b1P3/2BB1P2/8/PPPN2PP/R4RK1 w kq - 1 13"
+    },
+    {
+      "id": "adv-bishops-outposts-review-MKPp1l43-24",
+      "source": "https://lichess.org/MKPp1l43",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "rnbq1bnr/5k2/pppp1p2/3Pp1p1/2P1P2N/2NB4/PP4PP/R1BQR1K1 w - - 0 13"
+    },
+    {
+      "id": "adv-bishops-outposts-review-WaqauNMA-27",
+      "source": "https://lichess.org/WaqauNMA",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "rn1q1r2/ppp2p1k/3bp2p/3pNb2/3P2P1/2P1P2p/PP2B3/RNBQ1RK1 b - - 0 14"
+    }
+  ]
+}

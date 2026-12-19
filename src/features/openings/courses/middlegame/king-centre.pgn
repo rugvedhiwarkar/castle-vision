@@ -1,0 +1,20 @@
+[Event "Middlegame: The king in the centre: open the lines"]
+[Site "https://lichess.org/training/ClTLa"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rn1qk2r/pp1bbpp1/2p1P2p/5pN1/2pP1P1P/8/PP4P1/RNBQK2R b KQkq - 0 11"]
+
+{A king that hasn't castled is a target, once lines start to open. Files and diagonals lead straight to it. So when my king is in
+the middle, open the game, even at the cost of a pawn or a piece. You're White.} 11... fxe6 {My pawn takes yours, and the h5-e8 diagonal is
+now open.} 12. Qh5+ {[%ask Use the open diagonal.] [%cal Gh5e8] Queen to h5, check.} g6 {I block.} 13. Qxg6+ {[%ask Keep going.] Queen takes g6,
+check.} Kf8 {My only square.} 14. Qf7# {[%ask Your knight guards f7.] Queen to f7. Checkmate.}
+
+[Event "Middlegame: The king in the centre: checks all the way"]
+[Site "https://lichess.org/training/VfMaR"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b1kb1r/3n3p/3np1N1/1p1p2BQ/2p5/3P4/PqP3PP/RN3K1R b kq - 0 19"]
+
+{Here my king is already in trouble, and I think I've found the answer.} 19... hxg6 {I take your knight. That also attacks your queen.} 20. Qxg6+ {[%ask
+Don't retreat.] Queen takes g6, check.} Nf7 {I block.} 21. Qxe6+ {[%ask Another check, with a capture.] Queen takes e6, check.} Be7 {I block again.} 22.
+Qxe7# {[%ask Your bishop backs her up.] Queen takes e7. Checkmate. A king in the centre runs out of blocks.}

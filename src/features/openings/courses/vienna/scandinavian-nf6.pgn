@@ -1,0 +1,30 @@
+[Event "The Vienna Game: Scandinavian, 2...Nf6 and 2...c6"]
+[Annotator "Castle Vision"]
+
+{In this lesson I play the Scandinavian, but I don't take your d5 pawn back with my queen. One in five players
+attacks it with a knight. A few offer a second pawn with pawn to c6.} {Against the knight, develop your own knight
+to f3 and take the centre with your d-pawn. Against pawn to c6, take what I offer: you'll be a pawn or two up.}
+{Watch for checks from your bishop on b5. They come up again and again here.}
+1. e4 {Start with your king's pawn.} d5 {I play the Scandinavian.} 2. exd5 {Take my pawn.} Nf6 {[%cal Rf6d5] I
+attack your d5 pawn with my knight. About one player in five does this.} (2... c6 {[%cal Rc6d5] I offer a second
+pawn with pawn to c6. About one player in thirty does this.} 3. dxc6 {Take it. If I want my pawns back, I have to
+work for them.} Nxc6 {I take back with my knight. About two players in three do this.} (3... e5 {I push my e-pawn
+and open lines for my pieces. About one player in five does this.} 4. cxb7 {[%ask Another pawn is there for the
+taking. Grab it.] Pawn takes b7. After my bishop takes back, you're two pawns up. My pieces come out fast, but
+you're clearly better.}) (3... Nf6 {I develop my knight. About one player in fifteen does this.} 4. cxb7 {[%ask Same
+idea. Take the pawn on b7.] Pawn takes b7. You're two pawns up, and the computer says you're winning.}) (3... bxc6 {I
+take back with my b-pawn. That's rare.} 4. d4 {Take the centre with your d-pawn. You're a pawn up, my pawns are
+broken, and you're clearly better.}) (3... e6 {I play pawn to e6. That's a mistake, and rare.} 4. cxb7 {Take on b7.
+After my bishop takes back, you're two pawns up, and you're winning.}) 4. Nf3 {Develop your knight. You're a pawn
+up. Next, bishop to e2 or b5, and castle. You're clearly better.}) 3. Nf3 {[%cal Bf3d4] Develop your knight to f3.
+Don't rush to defend your d5 pawn: next, your d-pawn takes the centre.} {Knight to f3. You have a small edge.} Nxd5
+{I take back your pawn with my knight. Six players in ten do this.} (3... Bg4 {[%cal Rg4f3] I pin your knight to
+your queen. About one player in seven does this.} 4. Bb5+ {[%cal Rb5e8] Check with your bishop on b5. I have to
+block, and you're clearly better.}) (3... Qxd5 {My queen takes back on d5.
+About one player in eleven does this.} 4. d4 $5 {The computer prefers knight to c3, chasing my queen. Pawn to d4 is
+simpler: it takes the centre and opens the way for your bishop.} {Pawn to d4. You have a small edge.}) (3... e6 {I
+offer a pawn with pawn to e6. About one player in fifteen does this.} 4. Bb5+ $5 {The computer gives a tiny
+preference to taking on e6. The check is simpler: if I block with my c-pawn, take it on c6.} {[%cal Rb5e8] Bishop to
+b5, check. You're clearly better.}) (3... c6 {I offer a pawn with pawn to c6. About one player in nineteen does
+this.} 4. dxc6 {[%ask Take the pawn.] Pawn takes c6. You're a pawn up and clearly better.}) 4. d4 {Take the centre
+with your d-pawn. Next, pawn to c4 to chase my knight, or bishop to e2 and castle. You have a small edge.} *

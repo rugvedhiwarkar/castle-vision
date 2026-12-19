@@ -1,0 +1,264 @@
+{
+  "chapter": "sacrifices",
+  "title": "Sacrifices",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 14",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/VwoVa"
+      }
+    ],
+    "masterGame": {
+      "game": "Paulsen v Morphy, New York, 1857, moves 17 to 25 (moves only)",
+      "checkedAgainst": [
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-4",
+        "https://gameknot.com/annotation.pl/first-american-congress-new-york-1857?gm=59696 (to move 20) and https://www.irlchess.com/2012/09/13/a-la-morphy/ (to move 26)"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "sacrifices/1",
+      "start": "r1bqk2r/ppp2ppp/2nb1n2/1B1p4/3Pp3/2N1P3/PPPN1PPP/R1BQ1RK1 b kq - 0 8",
+      "moves": [
+        {
+          "san": "Bxh2+",
+          "uci": "d6h2",
+          "by": "player",
+          "score": 459,
+          "best": "Bxh2+",
+          "bestScore": 458
+        },
+        {
+          "san": "Kxh2",
+          "uci": "g1h2",
+          "by": "coach",
+          "score": -534,
+          "best": "Kh1",
+          "bestScore": -452
+        },
+        {
+          "san": "Ng4+",
+          "uci": "f6g4",
+          "by": "player",
+          "score": 495,
+          "best": "Ng4+",
+          "bestScore": 534
+        },
+        {
+          "san": "Kg1",
+          "uci": "h2g1",
+          "by": "coach",
+          "score": -483,
+          "best": "Kg1",
+          "bestScore": -520
+        },
+        {
+          "san": "Qh4",
+          "uci": "d8h4",
+          "by": "player",
+          "score": 501,
+          "best": "Qh4",
+          "bestScore": 498
+        },
+        {
+          "san": "Qxg4",
+          "uci": "d1g4",
+          "by": "coach",
+          "score": -515,
+          "best": "Qxg4",
+          "bestScore": -521
+        },
+        {
+          "san": "Bxg4",
+          "uci": "c8g4",
+          "by": "player",
+          "score": 457,
+          "best": "Bxg4",
+          "bestScore": 474
+        }
+      ]
+    },
+    {
+      "line": "sacrifices/2",
+      "start": "2kr4/1p6/p1q3p1/2bp1n2/8/2NQ1P2/PPP3PP/3RR1K1 w - - 3 21",
+      "moves": [
+        {
+          "san": "Kh1",
+          "uci": "g1h1",
+          "by": "coach",
+          "score": -9998,
+          "best": "Kf1",
+          "bestScore": 169
+        },
+        {
+          "san": "Ng3+",
+          "uci": "f5g3",
+          "by": "player",
+          "score": 9999,
+          "best": "Ng3+",
+          "bestScore": 9998
+        },
+        {
+          "san": "hxg3",
+          "uci": "h2g3",
+          "by": "coach",
+          "score": -9999,
+          "best": "hxg3",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rh8#",
+          "uci": "d8h8",
+          "by": "player",
+          "score": 9999,
+          "best": "Rh8#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "sacrifices/3",
+      "start": "4r1k1/p1pb1ppp/Qbp1r3/8/1P6/2Pq1B2/R2P1PPP/2B2RK1 b - - 4 17",
+      "moves": [
+        {
+          "san": "Qxf3",
+          "uci": "d3f3",
+          "by": "player",
+          "score": 66,
+          "best": "Qxf3",
+          "bestScore": 182
+        },
+        {
+          "san": "gxf3",
+          "uci": "g2f3",
+          "by": "coach",
+          "score": -428,
+          "best": "gxf3",
+          "bestScore": -433
+        },
+        {
+          "san": "Rg6+",
+          "uci": "e6g6",
+          "by": "player",
+          "score": 428,
+          "best": "Rg6+",
+          "bestScore": 405
+        },
+        {
+          "san": "Kh1",
+          "uci": "g1h1",
+          "by": "coach",
+          "score": -401,
+          "best": "Kh1",
+          "bestScore": -404
+        },
+        {
+          "san": "Bh3",
+          "uci": "d7h3",
+          "by": "player",
+          "score": 401,
+          "best": "Bh3",
+          "bestScore": 401
+        },
+        {
+          "san": "Rd1",
+          "uci": "f1d1",
+          "by": "coach",
+          "score": -481,
+          "best": "Qd3",
+          "bestScore": -431
+        },
+        {
+          "san": "Bg2+",
+          "uci": "h3g2",
+          "by": "player",
+          "score": 462,
+          "best": "Bg2+",
+          "bestScore": 478
+        },
+        {
+          "san": "Kg1",
+          "uci": "h1g1",
+          "by": "coach",
+          "score": -464,
+          "best": "Kg1",
+          "bestScore": -388
+        },
+        {
+          "san": "Bxf3+",
+          "uci": "g2f3",
+          "by": "player",
+          "score": 461,
+          "best": "Bxf3+",
+          "bestScore": 468
+        },
+        {
+          "san": "Kf1",
+          "uci": "g1f1",
+          "by": "coach",
+          "score": -461,
+          "best": "Kf1",
+          "bestScore": -461
+        },
+        {
+          "san": "Bg2+",
+          "uci": "f3g2",
+          "by": "player",
+          "score": 468,
+          "best": "Bg2+",
+          "bestScore": 461
+        },
+        {
+          "san": "Kg1",
+          "uci": "f1g1",
+          "by": "coach",
+          "score": -406,
+          "best": "Kg1",
+          "bestScore": -461
+        },
+        {
+          "san": "Bh3+",
+          "uci": "g2h3",
+          "by": "player",
+          "score": 438,
+          "best": "Bh3+",
+          "bestScore": 464
+        },
+        {
+          "san": "Kh1",
+          "uci": "g1h1",
+          "by": "coach",
+          "score": -447,
+          "best": "Kh1",
+          "bestScore": -437
+        },
+        {
+          "san": "Bxf2",
+          "uci": "b6f2",
+          "by": "player",
+          "score": 462,
+          "best": "Bxf2",
+          "bestScore": 451
+        },
+        {
+          "san": "Qf1",
+          "uci": "a6f1",
+          "by": "coach",
+          "score": -443,
+          "best": "Qf1",
+          "bestScore": -462
+        },
+        {
+          "san": "Bxf1",
+          "uci": "h3f1",
+          "by": "player",
+          "score": 448,
+          "best": "Bxf1",
+          "bestScore": 443
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "scan": {
+    "idea": "The scan of checks, captures and threats, after Dan Heisman's thinking habits (idea only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "set up by us"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/rpcV3ti1",
+        "note": "Lichess database, January 2015 (CC0); the coach's 17...Qa8 is the move played in the game"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/f904YCUZ",
+        "note": "Lichess database, January 2015 (CC0); the coach's 13...c6 is the move played in the game"
+      }
+    ],
+    "masterGame": {
+      "game": "Steinitz v von Bardeleben, Hastings, 17 August 1895, from move 20 (moves only)",
+      "checkedAgainst": [
+        "https://www.irlchess.com/hastings/hastings1895_allfiles_v1.1/games_hastings1895/g106.htm",
+        "https://chesshistory.com/winter/extra/steinitzvonbardeleben.html"
+      ],
+      "ending": "Edward Winter's article: von Bardeleben allowed his time to run out"
+    },
+    "fact": "One position in about sixty: 275 moments among 16,000 sampled positions; 137 of them a check, mate or a capture that wins material (public/data/middlegame/moments.provenance.json)"
+  },
+  "candidates": {
+    "idea": "Candidate moves, after Alexander Kotov (idea only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/rV5vgxdV"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/Qx0wqibT"
+      }
+    ],
+    "masterGame": {
+      "game": "Bernstein v Capablanca, Moscow, 1914, from move 27 (moves only)",
+      "checkedAgainst": [
+        "https://chessgame-scala.blogspot.com/2018/06/ossip-bernstein-x-jose-raul-capablanca.html",
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-2"
+      ]
+    }
+  },
+  "calculate": {
+    "idea": "Following each line to its end, after Alexander Kotov (idea only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/mTpi9ciU"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/X9hU918h",
+        "note": "the coach's 22...Qg6 is the move played in the game"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/vEEvSQJo"
+      }
+    ],
+    "masterGame": {
+      "game": "Anderssen v Dufresne, Berlin, 1852, from move 19 (moves only)",
+      "checkedAgainst": [
+        "https://en.chessbase.com/portals/4/files/games/gkanalysis/focus03g0.htm",
+        "https://dailychessmusings.com/2018/06/22/my-favorite-chess-games-the-evergreen-game/"
+      ]
+    }
+  },
+  "solving": {
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/training/LURQW"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/training/xQUuC"
+      }
+    ],
+    "masterGame": {
+      "game": "Levitsky v Marshall, Breslau, 20 July 1912, from move 22 (moves only)",
+      "checkedAgainst": [
+        "https://rookvanwinkle.blogspot.com/2007/08/celebrated-chess-games-from-history.html",
+        "https://chessdot.blogspot.com"
+      ],
+      "date": "https://www.thearticle.com/bullion-in-breslau and https://chesshistory.com/winter/extra/marshall1.html"
+    }
+  },
+  "real-think": {
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/9HLt0GYD"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/bvhGVROa"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/5zSmY9CB"
+      },
+      {
+        "line": 4,
+        "source": "https://lichess.org/FuRHbzAA"
+      },
+      {
+        "line": 5,
+        "source": "https://lichess.org/6tFxxwnE"
+      },
+      {
+        "line": 6,
+        "source": "https://lichess.org/C6MN213c"
+      }
+    ],
+    "note": "Lichess database, January 2015 (CC0); players rated 800-1400; see moments-2.provenance.json"
+  },
+  "active-pieces": {
+    "positions": [
+      {
+        "source": "https://lichess.org/roolmrPt"
+      },
+      {
+        "source": "https://lichess.org/1lPJ6HLu"
+      },
+      {
+        "source": "https://lichess.org/RfKGSL1t"
+      }
+    ]
+  },
+  "blunder-check": {
+    "positions": [
+      {
+        "source": "https://lichess.org/IfiQBoQP"
+      },
+      {
+        "source": "https://lichess.org/IWIsxEal"
+      },
+      {
+        "source": "https://lichess.org/training/tJRII"
+      }
+    ]
+  },
+  "castled-king": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/iI8ea"
+      },
+      {
+        "source": "https://lichess.org/training/X5LSe"
+      }
+    ],
+    "masterGame": {
+      "game": "Zukertort v Blackburne, London, 1883, from move 28 (moves only)",
+      "checkedAgainst": [
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-8",
+        "https://chessgame-scala.blogspot.com/2018/05/johannes-hermann-zukertort-x-joseph.html"
+      ]
+    }
+  },
+  "defend-attack": {
+    "positions": [
+      {
+        "source": "https://lichess.org/hGw9hBcL"
+      },
+      {
+        "source": "https://lichess.org/izf1zfGp"
+      }
+    ]
+  },
+  "deflection": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/xkn0s"
+      },
+      {
+        "source": "https://lichess.org/training/RrXjn"
+      }
+    ],
+    "masterGame": {
+      "game": "Adams v Torre, New Orleans, 1920, from move 18 (moves only; very probably composed)",
+      "checkedAgainst": [
+        "https://www.chesshistory.com/winter/extra/adamstorre.html",
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-6"
+      ]
+    }
+  },
+  "discovered": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/YQ6tx"
+      },
+      {
+        "source": "https://lichess.org/training/cQWp4"
+      }
+    ],
+    "masterGame": {
+      "game": "Torre v Lasker, Moscow, 1925, from move 25 (moves only)",
+      "checkedAgainst": [
+        "https://kenilworthian.blogspot.com/2005/09/torre-plays-torre-at-moscow-1925.html",
+        "https://gameknot.com/annotation.pl?gm=19676"
+      ]
+    }
+  },
+  "forks": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/x4HlY"
+      },
+      {
+        "source": "https://lichess.org/training/K2L4T"
+      },
+      {
+        "source": "https://lichess.org/cxGLF7mj"
+      }
+    ]
+  },
+  "in-between": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/VpuW2"
+      },
+      {
+        "source": "https://lichess.org/training/j1jC8"
+      },
+      {
+        "source": "https://lichess.org/training/xgsLm"
+      }
+    ]
+  },
+  "introduction": {
+    "positions": [],
+    "masterGame": {
+      "game": "Schulder v Boden, published about 1853 (moves only)",
+      "checkedAgainst": [
+        "https://chesshistory.com/winter/extra/boden.html",
+        "https://chessfox.com/bodens-mate/ (the finish)"
+      ]
+    }
+  },
+  "king-centre": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/ClTLa"
+      },
+      {
+        "source": "https://lichess.org/training/VfMaR"
+      }
+    ]
+  },
+  "making-plan": {
+    "positions": [
+      {
+        "source": "https://lichess.org/xzu50ZcR"
+      },
+      {
+        "source": "https://lichess.org/jXHHrmp8"
+      }
+    ]
+  },
+  "mating-patterns": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/65zg3"
+      },
+      {
+        "source": "https://lichess.org/training/rqDrj"
+      },
+      {
+        "source": "https://lichess.org/training/Xg0GS"
+      },
+      {
+        "source": "https://lichess.org/training/knj7X"
+      },
+      {
+        "source": "https://lichess.org/training/euIQJ"
+      },
+      {
+        "source": "https://lichess.org/training/ZDN7u"
+      },
+      {
+        "source": "https://lichess.org/training/pawND"
+      },
+      {
+        "source": "https://lichess.org/training/7u1X0"
+      }
+    ]
+  },
+  "open-files": {
+    "positions": [
+      {
+        "source": "https://lichess.org/QoKK9Ow3"
+      },
+      {
+        "source": "https://lichess.org/602MDfZv"
+      },
+      {
+        "source": "https://lichess.org/P0kwYjMH"
+      }
+    ]
+  },
+  "outposts": {
+    "positions": [
+      {
+        "source": "https://lichess.org/h18m6vD3"
+      }
+    ],
+    "masterGame": {
+      "game": "Lasker v Capablanca, St Petersburg, 1914, moves 12 to 19 (moves only)",
+      "checkedAgainst": [
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-3",
+        "https://chessskill.blogspot.com/2021/03/lasker-capablanca-1914.html"
+      ]
+    }
+  },
+  "pins": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/uuSTS"
+      },
+      {
+        "source": "https://lichess.org/training/akqVD"
+      },
+      {
+        "source": "https://lichess.org/CJjc0coj"
+      }
+    ]
+  },
+  "real-attack": {
+    "positions": [
+      {
+        "source": "https://lichess.org/j3tf8lTn"
+      },
+      {
+        "source": "https://lichess.org/aaOy2eGT"
+      },
+      {
+        "source": "https://lichess.org/ylO2TCV5"
+      },
+      {
+        "source": "https://lichess.org/q0v7YHcU"
+      }
+    ]
+  },
+  "real-defence": {
+    "positions": [
+      {
+        "source": "https://lichess.org/HQy4b5Yi"
+      },
+      {
+        "source": "https://lichess.org/fbRsdUp3"
+      },
+      {
+        "source": "https://lichess.org/i7nmRqSh"
+      },
+      {
+        "source": "https://lichess.org/iUJxmC2J"
+      },
+      {
+        "source": "https://lichess.org/IRRXd9GF"
+      }
+    ]
+  },
+  "real-plans": {
+    "positions": [
+      {
+        "source": "https://lichess.org/pBC017v7"
+      },
+      {
+        "source": "https://lichess.org/pTXQCOsR"
+      },
+      {
+        "source": "https://lichess.org/r85UrmmW"
+      },
+      {
+        "source": "https://lichess.org/ZqqgiTfW"
+      },
+      {
+        "source": "https://lichess.org/RVRczFeD"
+      }
+    ]
+  },
+  "real-tactics": {
+    "positions": [
+      {
+        "source": "https://lichess.org/B2KQicDK"
+      },
+      {
+        "source": "https://lichess.org/cLt7xtAJ"
+      },
+      {
+        "source": "https://lichess.org/CJceybSo"
+      },
+      {
+        "source": "https://lichess.org/cRwMu53k"
+      },
+      {
+        "source": "https://lichess.org/CxPI0goh"
+      }
+    ]
+  },
+  "remove-defender": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/IBqeB"
+      },
+      {
+        "source": "https://lichess.org/training/GW4aE"
+      },
+      {
+        "source": "https://lichess.org/training/w88iz"
+      }
+    ]
+  },
+  "sacrifices": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/VwoVa"
+      }
+    ],
+    "masterGame": {
+      "game": "Paulsen v Morphy, New York, 1857, moves 17 to 25 (moves only)",
+      "checkedAgainst": [
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-4",
+        "https://gameknot.com/annotation.pl/first-american-congress-new-york-1857?gm=59696 (to move 20) and https://www.irlchess.com/2012/09/13/a-la-morphy/ (to move 26)"
+      ]
+    }
+  },
+  "save-lost": {
+    "positions": [
+      {
+        "source": "https://lichess.org/G3iAHMwj"
+      }
+    ]
+  },
+  "skewers": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/OLKEL"
+      },
+      {
+        "source": "https://lichess.org/training/ano0M"
+      },
+      {
+        "source": "https://lichess.org/training/FP2A0"
+      }
+    ]
+  },
+  "stop-tactics": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/68gAr"
+      },
+      {
+        "source": "https://lichess.org/training/zvbLY"
+      },
+      {
+        "source": "https://lichess.org/cTXdLwJk"
+      }
+    ]
+  },
+  "trapped": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/Re40a"
+      },
+      {
+        "source": "https://lichess.org/training/59Tta"
+      },
+      {
+        "source": "https://lichess.org/training/Vzgqr"
+      }
+    ]
+  },
+  "weak-pawns": {
+    "positions": [
+      {
+        "source": "https://lichess.org/TjI1n7et"
+      },
+      {
+        "source": "https://lichess.org/HDmfQUvu"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+[Event "Middlegame: Mating patterns: the back rank"]
+[Site "https://lichess.org/training/65zg3"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "b3r1k1/5ppp/8/p2p4/Q1pP1qP1/2P5/1r2B1PP/2R1R1K1 b - - 2 29"]
+
+{Strong players don't work out every mate from nothing. They remember shapes. Learn these eight, and you'll start to see them
+coming. The names are the usual ones.} {First, the back rank. My king sits behind its own pawns, and a rook or queen on the last rank
+mates it. You're White.} 29... Rbxe2 {I take your bishop.} 30. Qxe8+ {[%ask My rook on e8 is my only guard of the back rank.] Queen takes
+e8, check.} Rxe8 {I take back.} 31. Rxe8# {[%ask Finish.] Rook takes e8. Back-rank mate.}
+
+[Event "Middlegame: Mating patterns: smothered mate"]
+[Site "https://lichess.org/training/rqDrj"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2kr3r/Qppqb1pp/p2p1n2/1N2n3/2P1P3/8/PP3PPP/R1BR2K1 b - - 1 14"]
+
+{Smothered mate: a knight mates a king boxed in by its own pieces.} 14... Nc6 {My knight attacks your queen.} 15. Qa8+ {[%ask Force one of my
+pieces to block.] Queen to a8, check.} Nb8 {I must block.} 16. Na7# {[%ask Now my king has no room at all.] Knight to a7. Checkmate.}
+
+[Event "Middlegame: Mating patterns: Anastasia's mate"]
+[Site "https://lichess.org/training/Xg0GS"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4rk1/p4pp1/3R2p1/2pN1n2/5Q2/7P/PPq5/4R2K b - - 3 28"]
+
+{Anastasia's mate: a knight takes the squares in front of the king, and a rook or queen mates on the edge.} 28... Nxd6 {I take your rook.} 29.
+Ne7+ {[%ask The knight drives my king to the edge.] Knight to e7, check.} Kh7 {I step to h7.} 30. Qh4# {[%ask Along the h-file.] Queen to h4.
+Checkmate.}
+
+[Event "Middlegame: Mating patterns: Arabian mate"]
+[Site "https://lichess.org/training/knj7X"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2b5/3n3k/p1pp2R1/7P/2Pp2N1/8/1r2rP2/3R1K2 b - - 1 29"]
+
+{The Arabian mate is very old: a knight and a rook against a king in the corner.} 29... Ne5 {My knight attacks yours.} 30. Nf6+ {[%ask Bring the
+knight next to my king, with check.] Knight to f6, check.} Kh8 {I go to the corner.} 31. Rg8# {[%ask The knight guards the rook.] Rook to g8.
+Checkmate.}
+
+[Event "Middlegame: Mating patterns: crossing bishops"]
+[Site "https://lichess.org/training/euIQJ"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3kb1r/pp2pppp/8/3p4/7B/7P/P1bKQPP1/1q3B1R b kq - 1 16"]
+
+{Boden's mate is two bishops on crossing lines. This puzzle has the same idea, with my king still in the centre.} 16... e6 {I open a line for my
+bishop.} 17. Qb5+ {[%ask Give up your queen.] Queen to b5, check!} Qxb5 {I must take.} 18. Bxb5# {[%ask Finish.] Bishop takes b5. Your other bishop
+already guards d8. Checkmate.}
+
+[Event "Middlegame: Mating patterns: hook mate"]
+[Site "https://lichess.org/training/ZDN7u"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6r1/1prk3p/p1n1pp2/2Np4/3P1n2/PP2RN2/5P1P/4R2K b - - 5 30"]
+
+{Hook mate is a chain: a pawn guards a knight, the knight guards a rook, and the rook mates.} 30... Kd6 {My king steps forward.} 31. Rxe6+ {[%ask
+Your rooks are aimed at e6.] Rook takes e6, check.} Nxe6 {I take.} 32. Rxe6# {[%ask And again.] Rook takes e6. Checkmate.}
+
+[Event "Middlegame: Mating patterns: epaulette mate"]
+[Site "https://lichess.org/training/pawND"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rn1qnr2/p5k1/3pp1p1/2p1NpP1/5B2/2PBP3/P1P1KP1R/7R b - - 0 20"]
+
+{Epaulette mate: the king's own pieces stand on either side of it, like the badges on a uniform's shoulders.} 20... Rg8 {I move my rook.} 21. Rh7+
+{[%ask Use the open h-file.] Rook to h7, check.} Kf8 {I step back between my rook and my knight.} 22. Rf7# {[%ask Your knight guards the rook.] Rook
+to f7. Checkmate.}
+
+[Event "Middlegame: Mating patterns: two bishops"]
+[Site "https://lichess.org/training/7u1X0"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4r1k/pb2RB1p/1np2b2/2B3p1/1N3p2/8/PPPR2PP/2K5 b - - 0 22"]
+
+{Last, the double bishop mate: two bishops side by side, and the king in the corner.} 22... Bxe7 {I take your rook.} 23. Bd4+ {[%ask Check along the long
+diagonal.] Bishop to d4, check.} Bf6 {I block.} 24. Bxf6# {[%ask Finish.] Bishop takes f6. Checkmate. Now go and find these shapes in the puzzles.}

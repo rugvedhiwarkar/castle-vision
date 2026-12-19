@@ -1,0 +1,106 @@
+{
+  "set": "adv-bishops-outposts",
+  "title": "Good and bad bishops, outposts and space",
+  "exercises": [
+    {
+      "id": "adv-bishops-outposts-BgpK4RlX-22",
+      "moves": "d4 e6 c4 Nf6 Nc3 g6 e4 Bg7 f4 d6 Nf3 O-O Be2 c5 d5 Re8 O-O exd5 exd5 Qe7 Kh1 Ng4",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BgpK4RlX"
+      },
+      "note": "King's Indian Defense: Four Pawns Attack, Normal Attack (E77); played Re1 (-730), best Bd3 (54)"
+    },
+    {
+      "id": "adv-bishops-outposts-KJ17whal-24",
+      "moves": "d4 e6 Qd3 h6 e4 g6 e5 a6 c3 c5 dxc5 Bxc5 f4 Nc6 Qg3 h5 Nf3 h4 Qg4 f5 Qg5 Be7 Qxg6+ Kf8",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KJ17whal"
+      },
+      "note": "Horwitz Defense (A40); played h3 (-456), best Ng5 (3)"
+    },
+    {
+      "id": "adv-bishops-outposts-radSnLvg-21",
+      "moves": "d4 d5 h3 Nf6 a3 Nc6 Nc3 e5 dxe5 Nxe5 Bf4 Bd6 Nb5 O-O Nxd6 cxd6 Qd4 Re8 O-O-O Bf5 Nf3",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/radSnLvg"
+      },
+      "note": "Queen's Pawn Game (D00); played Nxf3 (-115), best Rc8 (281)"
+    },
+    {
+      "id": "adv-bishops-outposts-FVKIAd6e-24",
+      "moves": "e4 c5 Bc4 g6 d3 Bg7 f4 d6 Nc3 Nf6 Nf3 Nc6 a3 O-O O-O a6 Qe1 e5 f5 b5 Ba2 Nd4 Nxd4 cxd4",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FVKIAd6e"
+      },
+      "note": "Sicilian Defense: Bowdler Attack (B20); played fxg6 (-22), best Nd5 (190)"
+    },
+    {
+      "id": "adv-bishops-outposts-mu81pLJs-19",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 d6 c3 h6 d4 exd4 cxd4 Bb6 Bd5 g5 Qb3 Qf6 O-O",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/mu81pLJs"
+      },
+      "note": "Italian Game: Giuoco Pianissimo (C50); played Nxd4 (-123), best Nge7 (68)"
+    },
+    {
+      "id": "adv-bishops-outposts-wEMLh5lj-17",
+      "moves": "b3 e5 Bb2 Nc6 Nf3 d6 e3 Nf6 d3 Be7 h3 O-O g4 Nd5 Nbd2 Bf6 e4",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/wEMLh5lj"
+      },
+      "note": "Nimzo-Larsen Attack: Modern Variation #3 (A01); played Ndb4 (-25), best Nf4 (143)"
+    },
+    {
+      "id": "adv-bishops-outposts-ayvvVOSN-19",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2 Bf5 Nf3 Qe6 O-O Nc6 d3 O-O-O a3 h6 b4 g5 b5",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ayvvVOSN"
+      },
+      "note": "Scandinavian Defense: Mieses-Kotroc Variation (B01); played Nd4 (-196), best Bg7 (-48)"
+    },
+    {
+      "id": "adv-bishops-outposts-GndTxXg1-23",
+      "moves": "c4 e5 a3 c6 Nc3 d5 cxd5 cxd5 d3 Nf6 Qa4+ Bd7 Qb3 Bc6 e4 d4 Nb1 Nbd7 Nd2 Nc5 Qd1 b5 b4",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/GndTxXg1"
+      },
+      "note": "English Opening: King's English Variation (A20); played Ne6 (17), best Na4 (141)"
+    },
+    {
+      "id": "adv-bishops-outposts-yQNtydQe-19",
+      "moves": "c4 e6 a3 b6 b4 Bb7 Nc3 a6 Bb2 Nf6 Nf3 g6 d3 Bg7 h3 O-O g4 d5 g5",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/yQNtydQe"
+      },
+      "note": "English Opening: Agincourt Defense (A13); played Nfd7 (59), best Nh5 (168)"
+    },
+    {
+      "id": "adv-bishops-outposts-iwX6SoIU-22",
+      "moves": "d4 c6 c4 d5 e3 Bf5 c5 Nd7 h3 e6 Nc3 Ngf6 Bd3 Bxd3 Qxd3 Be7 e4 e5 Nf3 dxe4 Nxe4 exd4",
+      "principles": ["bishop-colour"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/iwX6SoIU"
+      },
+      "note": "Slav Defense (D10); played Nxd4 (-168), best Nd6+ (-60)"
+    }
+  ]
+}

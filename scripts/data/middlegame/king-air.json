@@ -1,0 +1,118 @@
+{
+  "set": "king-air",
+  "title": "Giving the king air",
+  "exercises": [
+    {
+      "id": "king-air-39JUvg06-27",
+      "fen": "rnb1k1n1/ppppbpp1/4p1q1/2N1P2p/1P1P4/2PBBP2/P3Q3/R4KN1 b q - 4 14",
+      "lastMove": "e4c5",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "g6g3",
+        "reply": "c5e4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/39JUvg06"
+      },
+      "note": "best f5 (-101), second -502; played Qg3 (-502); players 1218/983"
+    },
+    {
+      "id": "king-air-MO9gqzSV-26",
+      "fen": "r2qr1k1/1pp2ppp/p2p1n2/4b3/2B1P1b1/1N2Q3/PP3PPP/R1B2RK1 w - - 0 14",
+      "lastMove": "a7a6",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "h2h3",
+        "reply": "d6d5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/MO9gqzSV"
+      },
+      "note": "best f4 (168), second -180; played h3 (-303); players 1387/1356"
+    },
+    {
+      "id": "king-air-Dd8zo7Jp-27",
+      "fen": "r3k2r/1ppqppb1/p2p1np1/7p/3NPN2/2PP4/PP3PRP/R1BQK3 b Qkq - 4 14",
+      "lastMove": "e2d4",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "c7c5",
+        "reply": "d4f3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Dd8zo7Jp"
+      },
+      "note": "best e5 (-15), second -355; played c5 (-455); players 1226/1333"
+    },
+    {
+      "id": "king-air-qdH25C4g-23",
+      "fen": "r1b2k1r/ppp2ppp/2pb4/6B1/4R1B1/8/PPP2PPP/RN4K1 b - - 2 12",
+      "lastMove": "e1e4",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "f7f6",
+        "reply": "g4c8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qdH25C4g"
+      },
+      "note": "best f5 (31), second -265; played f6 (-509); players 1300/1380"
+    },
+    {
+      "id": "king-air-KsQaS0kM-22",
+      "fen": "r1b1k2r/pp1p1ppp/3b4/q3n1B1/3p4/P7/1P1NQPPP/R3KB1R w KQkq - 2 12",
+      "lastMove": "f8d6",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "g2g3",
+        "reply": "e8g8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KsQaS0kM"
+      },
+      "note": "best f4 (62), second -233; played g3 (-294); players 1272/1207"
+    },
+    {
+      "id": "king-air-w9YlyZk3-29",
+      "fen": "2N1kbnr/1p1ppppp/4q3/8/4N3/1PnB4/P1P2PPP/R1Q1K2R b KQk - 0 15",
+      "lastMove": "a7c8",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "c3e4",
+        "reply": "e1g1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/w9YlyZk3"
+      },
+      "note": "best f5 (-81), second -307; played Nxe4 (-344); players 1178/1212"
+    },
+    {
+      "id": "king-air-IdvfaQ2n-26",
+      "fen": "r1b1n1k1/ppp2qpp/3p4/3Np3/3nP3/P2P4/1PP2PPP/R2Q1RK1 w - - 2 14",
+      "lastMove": "e7f7",
+      "idea": "luft",
+      "card": "king-air",
+      "trap": {
+        "move": "c2c3",
+        "reply": "d4e6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IdvfaQ2n"
+      },
+      "note": "best f4 (-27), second -208; played c3 (-195); players 1225/1395"
+    }
+  ]
+}

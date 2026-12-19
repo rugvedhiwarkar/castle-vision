@@ -1,0 +1,38 @@
+[Event "The Vienna Game: 2...Bb4"]
+[Annotator "Castle Vision"]
+
+{About one player in twenty brings the bishop to b4 at once. Against it, your knight jumps to d5 and hits it. From d5, the knight
+also eyes c7, where it forks my king and rook.} {Many players at your level miss that fork, so look for it in every
+line.}
+1. e4 {Start with your king's pawn.} e5 2. Nc3 {Knight to c3.} Bb4 {[%cal Rb4c3] I pin your knight with my bishop.
+About one player in twenty does this.} 3. Nd5 {[%cal Rd5b4,Rd5c7] Jump your knight to d5. It hits my bishop and eyes
+c7.} {Knight to d5. You have a small edge.} Bc5 {My bishop steps back to c5. About a third of players do this.} (3...
+Nc6 {I develop my knight instead. About one player in six does this.} 4. Nf3 {[%cal Rf3e5] Develop your knight. It
+hits my e5 pawn.} Nf6 {I develop my other knight. About a third of players do this.} (4... Bc5 {My bishop steps back
+to c5. About one player in five does this.} 5. Nxe5 {[%ask It's the fork trick. Take my e5 pawn.] Knight takes e5.
+If my knight takes back, your d-pawn forks my bishop and knight.} Nxe5 {I take back with my knight. Most players do
+this.} (5... Bxf2+ {I take on f2 with check. About one player in nine does this.} 6. Kxf2 {Take my bishop with your
+king. Your king is safe enough, and you have a small edge.}) 6. d4 {[%cal Rd4c5,Rd4e5] Pawn to d4. It hits my bishop
+and my knight, and you win your piece back. You're clearly better.}) 5. Nxb4 {Take my bishop. You win the bishop
+pair.} Nxb4 {I take back. Almost all players do this.} 6. d4 {[%cal Rd4e5] Take the centre with pawn to d4. It hits
+my e5 pawn. You have a small edge.}) (3... Bd6 {My bishop goes back to d6. About one player in eight does this. It
+blocks my d-pawn.} 4. d4 {[%cal Rd4e5] Push your d-pawn to d4. You're clearly better.}) (3... Ba5 {My bishop steps
+back to a5. About one player in eight does this.} 4. Qg4 {[%cal Rg4g7] Bring your queen to g4. It hits my g7 pawn.}
+g6 {I guard g7 with a pawn. Three players in four do this.} (4... Nf6 {I develop my knight and hit your queen. That's
+a blunder.} 5. Qxg7 {[%ask My g7 pawn is unguarded. Take it.] Queen takes g7, hitting my rook on h8. You're
+winning.}) (4... c6 {I kick your knight with my c-pawn. That's a mistake.} 5. Qxg7 {[%ask Ignore the threat to your
+knight. Take on g7.] Queen takes g7, hitting my rook on h8. You're winning.}) (4... d6 {I open my bishop with pawn to
+d6. That's a mistake.} 5. Qxg7 {[%ask My g7 pawn still has no guard. Take it.] Queen takes g7. You're winning.}) 5.
+b4 {[%cal Rb4a5] Push your b-pawn and chase my bishop again. You're clearly better.}) (3... a5 {I play pawn to a5, to
+keep my bishop. About one player in fifteen does this.} 4. Nf3 {[%cal Rf3e5] Develop your knight and hit my e5 pawn.
+You're clearly better.}) (3... c5 {I guard my bishop with my c-pawn. That's rare.} 4. Qg4 {[%cal Rg4g7] Bring your
+queen to g4. It hits my g7 pawn. You're clearly better.}) (3... Nf6 {I develop my knight and leave my bishop hanging.
+That's rare, and a blunder.} 4. Nxb4 {[%ask My bishop has no guard. Take it.] Knight takes b4. You're a piece up.})
+(3... c6 {I kick your knight with my c-pawn. That's rare, and a blunder.} 4. Nxb4 {[%ask Your knight is attacked, but
+it can take something on the way out.] Knight takes b4. You're a piece up.}) (3... Qh4 {My queen comes out to h4.
+That's rare.} 4. Nxc7+ {[%ask Find the fork.] Knight takes c7, check. It forks my king and my rook.}) 4. d4 {[%cal
+Rd4c5,Rd4e5] Push your d-pawn. It hits my bishop and my e5 pawn.} {Pawn to d4. You have a small edge.} exd4 {I take
+on d4. About half of players do this.} (4... Bxd4 {My bishop takes on d4. About four players in ten do this.} 5. Nf3
+{[%cal Rf3d4] Develop your knight and hit my bishop. You have a small edge.}) 5. Bf4 {[%cal Rf4c7,Rd5c7] Develop your
+bishop to f4. Now your bishop and knight both hit c7, where your knight would fork my king and rook. You're clearly
+better.} *

@@ -1,0 +1,97 @@
+{
+  "chapter": "real-tactics",
+  "title": "Real games: tactics",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/B2KQicDK"
+      },
+      {
+        "source": "https://lichess.org/cLt7xtAJ"
+      },
+      {
+        "source": "https://lichess.org/CJceybSo"
+      },
+      {
+        "source": "https://lichess.org/cRwMu53k"
+      },
+      {
+        "source": "https://lichess.org/CxPI0goh"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "real-tactics/1",
+      "start": "r4b1r/pbpkpppp/1p6/8/4n1q1/3P1N2/PPPB1PPP/1R1Q1RK1 w - - 0 13",
+      "moves": [
+        {
+          "san": "Ne5+",
+          "uci": "f3e5",
+          "by": "player",
+          "score": 801,
+          "best": "Ne5+",
+          "bestScore": 720
+        }
+      ]
+    },
+    {
+      "line": "real-tactics/2",
+      "start": "3r3r/2p1qp2/Bp3k1p/6p1/3N4/Pb5P/nB3PP1/R4RK1 w - - 0 27",
+      "moves": [
+        {
+          "san": "Nc6+",
+          "uci": "d4c6",
+          "by": "player",
+          "score": 702,
+          "best": "Nc6+",
+          "bestScore": 679
+        }
+      ]
+    },
+    {
+      "line": "real-tactics/3",
+      "start": "r6r/pp3kp1/5n1p/2B1p3/4P3/2PR1bP1/PP5P/2K2B1R w - - 2 21",
+      "moves": [
+        {
+          "san": "Rxf3",
+          "uci": "d3f3",
+          "by": "player",
+          "score": 661,
+          "best": "Rxf3",
+          "bestScore": 646
+        }
+      ]
+    },
+    {
+      "line": "real-tactics/4",
+      "start": "2kr1b1r/pp1q3p/2pp1p2/4p3/2B1P1n1/1Q1P3b/PPP2P1P/RNB1R1K1 w - - 0 16",
+      "moves": [
+        {
+          "san": "Be6",
+          "uci": "c4e6",
+          "by": "player",
+          "score": 491,
+          "best": "Be6",
+          "bestScore": 465
+        }
+      ]
+    },
+    {
+      "line": "real-tactics/5",
+      "start": "r2qk2r/1bp1b2p/p1n1p1p1/1p1pN2B/1P1Pn3/2P1P3/P5PP/RNBQ1RK1 w kq - 0 13",
+      "moves": [
+        {
+          "san": "Nf7",
+          "uci": "e5f7",
+          "by": "player",
+          "score": 415,
+          "best": "Nf7",
+          "bestScore": 401
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "set": "adv-structure",
+  "title": "The structure tells you the plan",
+  "exercises": [
+    {
+      "id": "adv-structure-VkmXkopc-10",
+      "moves": "e4 e5 f4 exf4 Nf3 d6 d4 g5 Bc4 Be6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/VkmXkopc"
+      },
+      "note": "King's Gambit Accepted, Fischer Defense (C34); played Bd3 (-102), best Bxe6 (96)"
+    },
+    {
+      "id": "adv-structure-h6kxuz8R-11",
+      "moves": "e4 e5 d4 exd4 Qxd4 Nc6 Qd1 Qe7 Bd3 Nf6 Nc3",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/h6kxuz8R"
+      },
+      "note": "Center Game: Normal Variation (C22); played b6 (-155), best d5 (40)"
+    },
+    {
+      "id": "adv-structure-FKniUI0s-10",
+      "moves": "e4 e5 Bc4 Nc6 Nf3 Nf6 Ng5 d5 exd5 Nxd5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FKniUI0s"
+      },
+      "note": "Italian Game: Two Knights Defense, Knight Attack, Normal Variation (C57); played Qf3 (-79), best Nxf7 (113)"
+    },
+    {
+      "id": "adv-structure-nK8DbWJb-13",
+      "moves": "e4 e5 Nc3 Bb4 Nf3 Nf6 Bc4 O-O a3 Bxc3 bxc3 Nxe4 Nxe5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/nK8DbWJb"
+      },
+      "note": "Vienna Game: Zhuravlev Countergambit #2 (C25); played d6 (30), best Qe7 (198)"
+    },
+    {
+      "id": "adv-structure-ldIu7d99-11",
+      "moves": "e4 e5 f4 exf4 Nf3 Nf6 e5 Nd5 Bc4 c6 O-O",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ldIu7d99"
+      },
+      "note": "King's Gambit Accepted, Schallopp Defense (C34); played Bc5+ (-148), best d6 (14)"
+    },
+    {
+      "id": "adv-structure-yntPC1MA-10",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a5 O-O Bc5 Bxc6 dxc6",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/yntPC1MA"
+      },
+      "note": "Ruy Lopez: Bulgarian Variation (C60); played h3 (-24), best Nxe5 (127)"
+    },
+    {
+      "id": "adv-structure-Oynfa2o4-12",
+      "moves": "e4 e6 Nf3 c5 d4 Nc6 d5 exd5 Qxd5 Nf6 Qd3 d5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Oynfa2o4"
+      },
+      "note": "Sicilian Defense: Franco-Sicilian Variation (B32); played e5 (-173), best exd5 (-30)"
+    },
+    {
+      "id": "adv-structure-asp3Q03t-13",
+      "moves": "e4 e5 d4 exd4 c3 c5 Bc4 dxc3 Qh5 Qe7 Ne2 Nf6 Qf5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/asp3Q03t"
+      },
+      "note": "Danish Gambit (C21); played Nc6 (124), best cxb2 (248)"
+    },
+    {
+      "id": "adv-structure-YrdEAhrQ-11",
+      "moves": "e4 c6 c4 d5 cxd5 cxd5 Bd3 dxe4 Bxe4 Nf6 Qe2",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/YrdEAhrQ"
+      },
+      "note": "Caro-Kann Defense: Accelerated Panov Attack #2 (B10); played g6 (74), best Nxe4 (197)"
+    },
+    {
+      "id": "adv-structure-XvFbhbQq-12",
+      "moves": "d4 e6 e3 c5 dxc5 Bxc5 Bb5 a6 Bd3 Nf6 Nf3 e5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/XvFbhbQq"
+      },
+      "note": "Horwitz Defense (A40); played e4 (-54), best Nxe5 (54)"
+    }
+  ]
+}

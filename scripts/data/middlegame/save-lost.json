@@ -1,0 +1,198 @@
+{
+  "set": "save-lost",
+  "title": "Saving lost positions",
+  "exercises": [
+    {
+      "id": "save-lost-0xjsiArN-71",
+      "fen": "k2r4/1p1q4/2p5/p7/P1P2B2/1K6/1P2Q2P/3R4 b - - 4 36",
+      "lastMove": "a1d1",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "d7h3",
+        "reply": "b3a2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0xjsiArN"
+      },
+      "note": "best Qxd1+ (13), second -675; played Qh3+ (-642); players 1361/1377"
+    },
+    {
+      "id": "save-lost-cUOl6Dk3-37",
+      "fen": "r5nB/ppp4k/4b1np/7B/8/2P2R2/P1P3PP/R5K1 b - - 0 19",
+      "lastMove": "d4h8",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "h7h8",
+        "reply": "h5g6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cUOl6Dk3"
+      },
+      "note": "best Nxh8 (-59), second -505; played Kxh8 (-589); players 1124/1106"
+    },
+    {
+      "id": "save-lost-8XVBKg8f-26",
+      "fen": "r1bq1rk1/pp1p3p/1b3p1n/3Pp1pP/3PQ3/1nP2N2/PP3PP1/RNB1K2R w KQ - 3 14",
+      "lastMove": "a5b3",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "h1h4",
+        "reply": "b3c1"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8XVBKg8f"
+      },
+      "note": "best axb3 (-69), second -498; played Rh4 (-770); players 1196/1330"
+    },
+    {
+      "id": "save-lost-AW7ggli7-31",
+      "fen": "1nb2b1N/2pk3p/4pnp1/rp1P1p2/q7/B1PQP3/P4PPP/RN2KB1R b KQ - 0 16",
+      "lastMove": "d4d5",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "e6d5",
+        "reply": "a3f8"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/AW7ggli7"
+      },
+      "note": "best Bxa3 (-76), second -491; played exd5 (-724); players 1333/991"
+    },
+    {
+      "id": "save-lost-db7f3rTx-46",
+      "fen": "1rb1Nr2/6p1/p1n3Pp/2pR4/2B1Pk2/P6P/1PP2P2/2K5 w - - 2 24",
+      "lastMove": "e5f4",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "e8d6",
+        "reply": "c8h3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/db7f3rTx"
+      },
+      "note": "best Nxg7 (-72), second -466; played Nd6 (-494); players 990/933"
+    },
+    {
+      "id": "save-lost-dB9Kgtqk-26",
+      "fen": "r2qkb1r/5ppp/pp4n1/2p1P3/P2p4/1P3b2/1B1PQPPP/R2NK2R w KQkq - 0 14",
+      "lastMove": "c6f3",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "g2f3",
+        "reply": "d8d5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/dB9Kgtqk"
+      },
+      "note": "best Qxf3 (-42), second -417; played gxf3 (-384); players 1188/1300"
+    },
+    {
+      "id": "save-lost-2GO6xGzZ-36",
+      "fen": "r2kr3/pp4pp/8/2p1R3/2Bn2P1/8/PPP3n1/2KR4 w - - 2 19",
+      "lastMove": "h8e8",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "e5g5",
+        "reply": "g2e3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2GO6xGzZ"
+      },
+      "note": "best Rxc5 (10), second -344; played Rg5 (-482); players 1393/1304"
+    },
+    {
+      "id": "save-lost-DQQmhDP3-30",
+      "fen": "r2qk2r/2p1bpp1/3p3p/pN2p3/1n1Pn1bP/1P2QNP1/1KP1BP2/3R3R w kq - 2 16",
+      "lastMove": "a2b4",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "e2c4",
+        "reply": "g4f5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/DQQmhDP3"
+      },
+      "note": "best Qxe4 (-114), second -443; played Bc4 (-565); players 1256/1297"
+    },
+    {
+      "id": "save-lost-9uKEESM3-43",
+      "fen": "rn3rk1/3b1p1p/1p2p2q/p1pPpNpP/P1P3P1/1P1B1P2/3QN3/R3K2R b KQ - 2 22",
+      "lastMove": "d6f5",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "h6f6",
+        "reply": "d5e6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/9uKEESM3"
+      },
+      "note": "best exf5 (-91), second -364; played Qf6 (-377); players 1145/1201"
+    },
+    {
+      "id": "save-lost-1Ih3feYw-43",
+      "fen": "1k3b1r/ppp2p2/2np4/4p3/4P3/1PNP1n2/P1P1B1R1/R2Q1KBq b - - 3 22",
+      "lastMove": "f2g1",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "f3h2",
+        "reply": "f1f2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1Ih3feYw"
+      },
+      "note": "best Nxg1 (34), second -213; played Nh2+ (-426); players 1271/1244"
+    },
+    {
+      "id": "save-lost-8bv5xAT5-43",
+      "fen": "r5nN/1p4k1/p2ppp2/3p1n2/P2PP1pp/2P5/1P1N1PP1/R4RK1 b - - 0 22",
+      "lastMove": "e3e4",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "f5h6",
+        "reply": "e4d5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8bv5xAT5"
+      },
+      "note": "best dxe4 (-87), second -298; played Nfh6 (-337); players 1335/1366"
+    },
+    {
+      "id": "save-lost-BifNe20m-26",
+      "fen": "rn3rk1/pp3ppp/8/1Bbpp3/8/1RP1PPPb/2Q4P/qNB1K2R w K - 0 14",
+      "lastMove": "c8h3",
+      "idea": "save",
+      "card": "never-resign",
+      "trap": {
+        "move": "b1a3",
+        "reply": "a7a6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/BifNe20m"
+      },
+      "note": "best Ba3 (111), second -75; played Na3 (-1); players 1068/1282"
+    }
+  ]
+}

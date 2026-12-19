@@ -1,0 +1,94 @@
+{
+  "chapter": "weak-pawns",
+  "title": "Weak pawns",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/TjI1n7et"
+      },
+      {
+        "source": "https://lichess.org/HDmfQUvu"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "weak-pawns/1",
+      "start": "5rk1/2prn1pp/p1pb4/5p2/4N3/4B3/PPP2PPP/3RR1K1 w - - 0 19",
+      "moves": [
+        {
+          "san": "Nc5",
+          "uci": "e4c5",
+          "by": "player",
+          "score": 513,
+          "best": "Nc5",
+          "bestScore": 506
+        },
+        {
+          "san": "Rdd8",
+          "uci": "d7d8",
+          "by": "coach",
+          "score": -510,
+          "best": "Rdd8",
+          "bestScore": -503
+        },
+        {
+          "san": "Ne6",
+          "uci": "c5e6",
+          "by": "player",
+          "score": 478,
+          "best": "Ne6",
+          "bestScore": 480
+        }
+      ]
+    },
+    {
+      "line": "weak-pawns/2",
+      "start": "r3r1k1/5pp1/2pb1qbp/p1p1N3/3p1PP1/3P3P/PPPBQ3/2KRR3 w - - 0 20",
+      "moves": [
+        {
+          "san": "Nd7",
+          "uci": "e5d7",
+          "by": "player",
+          "score": 315,
+          "best": "Nd7",
+          "bestScore": 309
+        },
+        {
+          "san": "Qh4",
+          "uci": "f6h4",
+          "by": "coach",
+          "score": -309,
+          "best": "Qh4",
+          "bestScore": -306
+        },
+        {
+          "san": "Qxe8+",
+          "uci": "e2e8",
+          "by": "player",
+          "score": 282,
+          "best": "Qf3",
+          "bestScore": 324
+        },
+        {
+          "san": "Rxe8",
+          "uci": "a8e8",
+          "by": "coach",
+          "score": -263,
+          "best": "Rxe8",
+          "bestScore": -250
+        },
+        {
+          "san": "Rxe8+",
+          "uci": "e1e8",
+          "by": "player",
+          "score": 284,
+          "best": "Rxe8+",
+          "bestScore": 288
+        }
+      ]
+    }
+  ]
+}

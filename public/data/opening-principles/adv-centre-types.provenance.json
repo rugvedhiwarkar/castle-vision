@@ -1,0 +1,92 @@
+{
+  "set": "adv-centre-types",
+  "title": "Open, closed and fixed centres",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-centre-types-P0nJkBSu-13",
+      "source": "https://lichess.org/P0nJkBSu",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rnbqkb1r/p4ppp/4pn2/1p1p4/P1pP4/1PP1PN2/3N1PPP/R1BQKB1R b KQkq - 0 7"
+    },
+    {
+      "id": "adv-centre-types-sntsigJr-15",
+      "source": "https://lichess.org/sntsigJr",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rnbq1rk1/pp2bpp1/2pp1n1p/4p3/2B1P2P/2NPBN2/PPPQ1PP1/R3K2R b KQ - 1 8"
+    },
+    {
+      "id": "adv-centre-types-cIMmbCBQ-11",
+      "source": "https://lichess.org/cIMmbCBQ",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rnbqkbnr/pp1p2pp/4pp2/2pPP3/2P5/5N2/PP3PPP/RNBQKB1R b KQkq - 0 6"
+    },
+    {
+      "id": "adv-centre-types-aNVaB2oB-15",
+      "source": "https://lichess.org/aNVaB2oB",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "r1bqkb1r/ppp2ppp/1n4n1/3p2P1/3Pp2P/2P1P1B1/PP3P2/RN1QKBNR b KQkq - 2 8"
+    },
+    {
+      "id": "adv-centre-types-idvV9hlB-15",
+      "source": "https://lichess.org/idvV9hlB",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rn1qk1nr/pb2bp1p/1p1pp1p1/2p1P1B1/3P2Q1/7N/PPP2PPP/RN2KB1R b KQkq - 1 8"
+    },
+    {
+      "id": "adv-centre-types-9utuYVc5-15",
+      "source": "https://lichess.org/9utuYVc5",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rn2kb1r/ppp1p1pp/4qp2/3pN3/3PN3/4P3/PPP2PPP/R1BQK2R b KQkq - 0 8"
+    },
+    {
+      "id": "adv-centre-types-lZIXS0PB-13",
+      "source": "https://lichess.org/lZIXS0PB",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rnbqk1nr/pp2b1pp/3p1p2/2pP4/4P3/P7/1P3PPP/RNBQKBNR b KQkq - 0 7"
+    },
+    {
+      "id": "adv-centre-types-EkCByOuq-13",
+      "source": "https://lichess.org/EkCByOuq",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "r2qkbr1/ppp3pp/2npbp2/4p3/4P3/3P4/PPP2PPP/RNBQNRK1 b q - 0 7"
+    },
+    {
+      "id": "adv-centre-types-SaBET8Yb-8",
+      "source": "https://lichess.org/SaBET8Yb",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rnbqkbnr/pp3ppp/4p3/3pP3/2pP4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+    },
+    {
+      "id": "adv-centre-types-b3enXucl-10",
+      "source": "https://lichess.org/b3enXucl",
+      "principles": [
+        "pawns-point"
+      ],
+      "position": "rnbqkbnr/pp4pp/4pp2/3pP3/2pP4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 6"
+    }
+  ]
+}

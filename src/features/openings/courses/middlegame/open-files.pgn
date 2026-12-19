@@ -1,0 +1,34 @@
+[Event "Middlegame: Open files: the e-file pin"]
+[Site "https://lichess.org/QoKK9Ow3"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b1k2r/pp1p1ppp/2p5/2n1q3/8/5B2/PPP2PPP/RN1Q1RK1 w kq - 1 12"]
+
+{Rooks need open roads. A file with no pawns on it is open. A rook there reaches far into the enemy camp. Aron Nimzowitsch
+taught this as a plan: take the open file, then go deep along it. Our rule: rooks belong on open files.} {This is a real game
+between players rated about 1130 and 1100. The e-file is open, and my queen and king both stand on it.} 12. Re1 {[%ask Your rook
+is asleep on f1.] [%cal Ge1e5,Ge5e8] Rook to e1. My queen is pinned to my king. In the real game, White played pawn to c3.} d6
+{I guard my queen.} 13. Rxe5+ {[%ask Take.] Rook takes e5, check.} dxe5 {I take back. A rook for a queen.}
+
+[Event "Middlegame: Open files: the seventh rank"]
+[Site "https://lichess.org/602MDfZv"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3rr1k1/1q4pp/1p2pp2/p2pB3/4n1Q1/7P/PP3PP1/2R1R1K1 w - - 0 28"]
+
+{The next step is the seventh rank, where my pawns stand and my king is close. Players rated about 1260 and 1330. Your bishop is
+attacked by my f-pawn. Don't run yet.} 28. Rc7 {[%ask Use the open c-file.] [%cal Gc1c7,Gc7b7,Ge5c7] Rook to c7. It attacks my queen,
+and your bishop guards it. In the real game, the bishop retreated to h2.} Qxc7 {I have to give up my queen for the rook.} 29. Bxc7
+{[%ask Take back.] Bishop takes c7. Now it attacks my rook on d8 as well.}
+
+[Event "Middlegame: Open files: a rook behind the pawns"]
+[Site "https://lichess.org/P0kwYjMH"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r6r/2p2pk1/np2p1p1/pN4Np/4PPn1/8/PPPR2PP/2KR4 w - - 6 17"]
+
+{One more, from players rated about 1140 and 1250. You own the open d-file, with both your rooks on it.} 17. Rd7 {[%ask Go
+deep.] [%cal Gd7c7,Gd7f7] Rook to d7. It attacks c7 and f7. It also pins my f-pawn to my king along the seventh rank. In the real game,
+White pushed the f-pawn.} Rhf8 {I guard f7.} 18. Nxe6+ {[%ask My f-pawn can't move. So what is e6 worth?] Knight takes e6, check. My
+pawn can't take it, because it's pinned.} Kg8 {I step away.} 19. Nxf8 {[%ask Take.] Knight takes my rook. All of this came from one
+rook on the seventh.}

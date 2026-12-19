@@ -1,0 +1,66 @@
+{
+  "set": "adv-conflicts-review",
+  "title": "Rules in conflict: review",
+  "exercises": [
+    {
+      "id": "adv-conflicts-review-bHbrqef9-11",
+      "moves": "e4 c5 Nc3 e6 f4 d5 e5 d4 Ne4 Nc6 Nf3",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/bHbrqef9"
+      },
+      "note": "Sicilian Defense: Closed (B23); played Nge7 (-670), best f5 (10)"
+    },
+    {
+      "id": "adv-conflicts-review-2TwYlyBD-12",
+      "moves": "e4 d6 d4 c5 c3 Nf6 Nd2 cxd4 cxd4 Qb6 b3 Qxd4",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2TwYlyBD"
+      },
+      "note": "Pirc Defense #5 (B07); played Ba3 (-356), best Qc2 (-133)"
+    },
+    {
+      "id": "adv-conflicts-review-qPgFLI2f-10",
+      "moves": "e4 e5 f4 exf4 Nf3 Nc6 d4 g5 Bc4 d6",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qPgFLI2f"
+      },
+      "note": "King's Gambit Accepted, MacLeod Defense (C34); played O-O (-140), best h4 (28)"
+    },
+    {
+      "id": "adv-conflicts-review-oQ5tklti-11",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d5 exd5 Nxd5 Ng5",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/oQ5tklti"
+      },
+      "note": "Italian Game: Two Knights Defense, Modern Bishop's Opening (C55); played Be6 (-120), best f6 (24)"
+    },
+    {
+      "id": "adv-conflicts-review-r7LB63JV-11",
+      "moves": "e4 e5 c3 d5 Qc2 dxe4 Qxe4 Nf6 Qc2 Bc5 Be2",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/r7LB63JV"
+      },
+      "note": "King's Pawn Game: Macleod Attack (C20); played Bg4 (41), best Qd5 (182)"
+    },
+    {
+      "id": "adv-conflicts-review-ba2XOIqQ-11",
+      "moves": "d4 d5 e3 Nc6 c3 e5 Nf3 e4 Nfd2 Bd6 c4",
+      "principles": ["calculate-conflict"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ba2XOIqQ"
+      },
+      "note": "Queen's Pawn Game #2 (D00); played Be6 (-131), best f5 (-2)"
+    }
+  ]
+}

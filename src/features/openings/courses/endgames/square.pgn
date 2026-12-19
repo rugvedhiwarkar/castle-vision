@@ -1,0 +1,29 @@
+[Event "Endgame Fundamentals: The square of the pawn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/6k1/1P6/8/8/7K b - - 0 1"]
+
+{This time I have the pawn and you have only your king. My king is far away, so my pawn will just run. Can your king
+catch it? There's a quick way to know without counting every move.} {[%csl Bb4,Bb8,Bf8,Bf4] Draw a line from my pawn
+to the square where it promotes: b4 to b8. That's one side of a square. Complete the square towards your king: b4, b8,
+f8, f4. If your king can step into that square on its move, it catches the pawn. If not, the pawn promotes.} {Your
+king on g5 is one file outside the square. But it's your move.} 1... Kf5 {[%csl Bf5] Step in: king to f5. You're
+inside the square now. King to g4 would get closer to my pawn's rank, but it stays outside the square, and my pawn
+runs away.} 2. b5 {[%csl Bb5,Bb8,Be8,Be5] I push. The square shrinks with every step of my pawn: now it runs from b5 to
+e8.} Ke6 {Step back inside it: king to e6. Each time I push, you follow.} 3. b6 {Another step.} Kd7 {And you
+follow again.} 4. b7 {One more step, and I'm on the seventh rank.} Kc7 {[%ask My pawn is one step from promoting.
+Find the square where your king catches it.] King to c7. Now you guard both b8 and b7.} 5. b8=Q+ {I promote anyway,
+with check. It's my last hope.} Kxb8 {Take the new queen. Only the kings are left: a draw.}
+
+[Event "Endgame Fundamentals: The square of the pawn, from its first square"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/8/7k/8/1P6/7K b - - 0 1"]
+
+{One catch. A pawn on its starting square can move two squares at once. So draw its square as if it were already one
+square further: from b3, not b2.} {[%csl Bb3,Bb8,Bg8,Bg3] That square runs from b3 to g8. Your king on h4 is just
+outside it, and it's your move.} 1... Kg4 {[%csl Bg4] Step in: king to g4. King to h5 would stay outside the square,
+and my pawn would run away.} 2. b4 {I use the double step: b2 to b4.} Kf5 {Into the square of the pawn on b4.} 3. b5
+{I keep running.} Ke6 {You keep following.} 4. b6 {Another step.} Kd7 {And another.} 5. b7 {I'm on the seventh
+rank.} Kc7 {King to c7, guarding b8.} 6. b8=Q+ {I promote with check.} Kxb8 {And you take it. A draw: the square told
+you so from the start.}

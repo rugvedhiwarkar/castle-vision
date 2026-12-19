@@ -1,0 +1,106 @@
+{
+  "set": "adv-trades",
+  "title": "Which trades help",
+  "exercises": [
+    {
+      "id": "adv-trades-twv37NKt-9",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qe5+ Be2 Bg4 Nf3",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/twv37NKt"
+      },
+      "note": "Scandinavian Defense: Mieses-Kotroc Variation (B01); played e6 (-880), best Bxf3 (23)"
+    },
+    {
+      "id": "adv-trades-fbz34BGl-6",
+      "moves": "e4 e5 Nf3 Nf6 d3 Bc5",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fbz34BGl"
+      },
+      "note": "Petrov's Defense (C42); played b3 (-83), best Nxe5 (89)"
+    },
+    {
+      "id": "adv-trades-fytIuCYc-10",
+      "moves": "b4 e5 Bb2 d6 g3 Nf6 Bg2 Be7 a3 Bf5",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fytIuCYc"
+      },
+      "note": "Polish Opening: Czech Defense (A00); played d3 (5), best Bxb7 (172)"
+    },
+    {
+      "id": "adv-trades-HHANDRoj-9",
+      "moves": "e4 e5 Nf3 d6 d4 Bg4 Bc4 Nc6 O-O",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HHANDRoj"
+      },
+      "note": "Philidor Defense (C41); played Nf6 (-36), best Nxd4 (106)"
+    },
+    {
+      "id": "adv-trades-5fDNbhi2-8",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 Bb4",
+      "principles": ["bishop-pair"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5fDNbhi2"
+      },
+      "note": "Danish Gambit (C21); played Bxf7+ (-118), best bxc3 (23)"
+    },
+    {
+      "id": "adv-trades-yiIhLnWB-9",
+      "moves": "e4 c5 Qh5 d6 Bc4 e6 Nf3 Nf6 Qg5",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/yiIhLnWB"
+      },
+      "note": "Sicilian Defense (B20); played h6 (70), best Nxe4 (211)"
+    },
+    {
+      "id": "adv-trades-YDsUCeE0-8",
+      "moves": "e4 e5 Nf3 Nc6 a3 Nf6 Nc3 Bc5",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/YDsUCeE0"
+      },
+      "note": "Four Knights Game: Gunsberg Variation (C46); played h3 (-44), best Nxe5 (67)"
+    },
+    {
+      "id": "adv-trades-vLhxk4LS-7",
+      "moves": "e4 e5 Nf3 d6 h3 Nf6 Bc4",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/vLhxk4LS"
+      },
+      "note": "Philidor Defense #2 (C41); played h6 (-38), best Nxe4 (71)"
+    },
+    {
+      "id": "adv-trades-iHeLvYu5-7",
+      "moves": "e4 g6 Nf3 Bg7 d3 e6 Be3",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/iHeLvYu5"
+      },
+      "note": "Modern Defense (B06); played a6 (-61), best Bxb2 (47)"
+    },
+    {
+      "id": "adv-trades-MGvBykf9-9",
+      "moves": "e4 e6 Nf3 b6 d4 Bb7 Bg5 f6 Bh4",
+      "principles": ["cramped-trades"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/MGvBykf9"
+      },
+      "note": "French Defense: Knight Variation (C00); played g5 (-28), best Bxe4 (74)"
+    }
+  ]
+}

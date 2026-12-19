@@ -1,0 +1,92 @@
+{
+  "set": "adv-conflicts",
+  "title": "Rules in conflict",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-conflicts-WBrSvEcJ-7",
+      "source": "https://lichess.org/WBrSvEcJ",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rnb1kbnr/ppp1pppp/3q4/8/4N3/5N2/PPPP1PPP/R1BQKB1R b KQkq - 2 4"
+    },
+    {
+      "id": "adv-conflicts-1WAX9e3d-9",
+      "source": "https://lichess.org/1WAX9e3d",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqkbnr/ppp3pp/2np1p2/1B1Pp3/4P3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5"
+    },
+    {
+      "id": "adv-conflicts-3b0jEYVc-9",
+      "source": "https://lichess.org/3b0jEYVc",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPPQPPP/RNB1KB1R b KQkq - 1 5"
+    },
+    {
+      "id": "adv-conflicts-rPHSpKDr-9",
+      "source": "https://lichess.org/rPHSpKDr",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rnbqkbnr/ppp3pp/8/3pN3/4p3/1B6/PPPP1PPP/RNBQK2R b KQkq - 1 5"
+    },
+    {
+      "id": "adv-conflicts-evHI6f4g-6",
+      "source": "https://lichess.org/evHI6f4g",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/8/2b1p3/4P2q/1P6/PBPP1PPP/RN1QKBNR w KQkq - 3 4"
+    },
+    {
+      "id": "adv-conflicts-lbaYh0uU-10",
+      "source": "https://lichess.org/lbaYh0uU",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rn2kbnr/ppp1pppp/3q4/8/3P2b1/2N5/PPP1NPPP/R1BQKB1R w KQkq - 1 6"
+    },
+    {
+      "id": "adv-conflicts-2lA5Gksf-9",
+      "source": "https://lichess.org/2lA5Gksf",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/P2P4/1PP1NPPP/RNBQK2R b KQkq - 2 5"
+    },
+    {
+      "id": "adv-conflicts-nWhTM11F-9",
+      "source": "https://lichess.org/nWhTM11F",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1bqkbnr/pppp1ppp/8/8/3QP3/8/PPP2PPP/RNB1KB1R b KQkq - 0 5"
+    },
+    {
+      "id": "adv-conflicts-9RAcm3S2-8",
+      "source": "https://lichess.org/9RAcm3S2",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "r1b1kbnr/ppqp1ppp/2n1p3/2p1P2Q/2B5/8/PPPP1PPP/RNB1K1NR w KQkq - 1 5"
+    },
+    {
+      "id": "adv-conflicts-KZ3lhrZk-7",
+      "source": "https://lichess.org/KZ3lhrZk",
+      "principles": [
+        "calculate-conflict"
+      ],
+      "position": "rn1qkbnr/ppp2ppp/4b3/3pp3/8/2N2NP1/PPPPPPBP/R1BQK2R b KQkq - 3 4"
+    }
+  ]
+}

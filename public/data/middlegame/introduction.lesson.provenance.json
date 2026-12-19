@@ -1,0 +1,264 @@
+{
+  "chapter": "introduction",
+  "title": "Introduction: after the opening",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [],
+    "masterGame": {
+      "game": "Schulder v Boden, published about 1853 (moves only)",
+      "checkedAgainst": [
+        "https://chesshistory.com/winter/extra/boden.html",
+        "https://chessfox.com/bodens-mate/ (the finish)"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "introduction/1",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 36,
+          "best": "e4",
+          "bestScore": 29
+        },
+        {
+          "san": "e5",
+          "uci": "e7e5",
+          "by": "coach",
+          "score": -38,
+          "best": "e6",
+          "bestScore": -37
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 34,
+          "best": "Nf3",
+          "bestScore": 36
+        },
+        {
+          "san": "d6",
+          "uci": "d7d6",
+          "by": "coach",
+          "score": -56,
+          "best": "Nc6",
+          "bestScore": -39
+        },
+        {
+          "san": "c3",
+          "uci": "c2c3",
+          "by": "coach",
+          "score": 19,
+          "best": "d4",
+          "bestScore": 61
+        },
+        {
+          "san": "f5",
+          "uci": "f7f5",
+          "by": "coach",
+          "score": -32,
+          "best": "Nf6",
+          "bestScore": -14
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": -190,
+          "best": "exf5",
+          "bestScore": 36
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "coach",
+          "score": -77,
+          "best": "fxe4",
+          "bestScore": 199
+        },
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "coach",
+          "score": 44,
+          "best": "Ng5",
+          "bestScore": 108
+        },
+        {
+          "san": "fxe4",
+          "uci": "f5e4",
+          "by": "coach",
+          "score": -77,
+          "best": "Nxe4",
+          "bestScore": -50
+        },
+        {
+          "san": "dxe5",
+          "uci": "d4e5",
+          "by": "coach",
+          "score": -53,
+          "best": "Ng5",
+          "bestScore": 31
+        },
+        {
+          "san": "exf3",
+          "uci": "e4f3",
+          "by": "coach",
+          "score": 48,
+          "best": "exf3",
+          "bestScore": 45
+        },
+        {
+          "san": "exf6",
+          "uci": "e5f6",
+          "by": "coach",
+          "score": -50,
+          "best": "exf6",
+          "bestScore": -45
+        },
+        {
+          "san": "Qxf6",
+          "uci": "d8f6",
+          "by": "coach",
+          "score": 54,
+          "best": "Qxf6",
+          "bestScore": 59
+        },
+        {
+          "san": "gxf3",
+          "uci": "g2f3",
+          "by": "coach",
+          "score": -103,
+          "best": "O-O",
+          "bestScore": -53
+        },
+        {
+          "san": "Nc6",
+          "uci": "b8c6",
+          "by": "coach",
+          "score": 97,
+          "best": "Nc6",
+          "bestScore": 105
+        },
+        {
+          "san": "f4",
+          "uci": "f3f4",
+          "by": "coach",
+          "score": -138,
+          "best": "Be3",
+          "bestScore": -98
+        },
+        {
+          "san": "Bd7",
+          "uci": "c8d7",
+          "by": "coach",
+          "score": 135,
+          "best": "Bd7",
+          "bestScore": 148
+        },
+        {
+          "san": "Be3",
+          "uci": "c1e3",
+          "by": "coach",
+          "score": -132,
+          "best": "Qe2+",
+          "bestScore": -137
+        },
+        {
+          "san": "O-O-O",
+          "uci": "e8c8",
+          "by": "coach",
+          "score": 144,
+          "best": "O-O-O",
+          "bestScore": 136
+        },
+        {
+          "san": "Nd2",
+          "uci": "b1d2",
+          "by": "coach",
+          "score": -134,
+          "best": "Nd2",
+          "bestScore": -132
+        },
+        {
+          "san": "Re8",
+          "uci": "d8e8",
+          "by": "coach",
+          "score": 137,
+          "best": "g6",
+          "bestScore": 149
+        },
+        {
+          "san": "Qf3",
+          "uci": "d1f3",
+          "by": "coach",
+          "score": -128,
+          "best": "Qf3",
+          "bestScore": -138
+        },
+        {
+          "san": "Bf5",
+          "uci": "d7f5",
+          "by": "coach",
+          "score": 18,
+          "best": "g6",
+          "bestScore": 138
+        },
+        {
+          "san": "O-O-O",
+          "uci": "e1c1",
+          "by": "coach",
+          "score": -194,
+          "best": "Bd5",
+          "bestScore": -13
+        },
+        {
+          "san": "d5",
+          "uci": "d6d5",
+          "by": "coach",
+          "score": 637,
+          "best": "d5",
+          "bestScore": 593
+        },
+        {
+          "san": "Bxd5",
+          "uci": "c4d5",
+          "by": "coach",
+          "score": -9998,
+          "best": "Nb3",
+          "bestScore": -618
+        },
+        {
+          "san": "Qxc3+",
+          "uci": "f6c3",
+          "by": "coach",
+          "score": 9999,
+          "best": "Qxc3+",
+          "bestScore": 9998
+        },
+        {
+          "san": "bxc3",
+          "uci": "b2c3",
+          "by": "coach",
+          "score": -9999,
+          "best": "bxc3",
+          "bestScore": -9999
+        },
+        {
+          "san": "Ba3#",
+          "uci": "f8a3",
+          "by": "coach",
+          "score": 9999,
+          "best": "Ba3#",
+          "bestScore": 9999
+        }
+      ]
+    }
+  ]
+}

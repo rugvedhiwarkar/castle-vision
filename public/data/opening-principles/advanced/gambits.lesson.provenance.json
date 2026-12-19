@@ -1,0 +1,435 @@
+{
+  "chapter": "gambits",
+  "title": "Gambits",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 16; guesses: every legal move at depth 16",
+  "sources": {
+    "idea": "Emanuel Lasker, Common Sense in Chess (1896): development is worth material in the opening (idea only).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "set up by us"
+      },
+      {
+        "line": 2,
+        "source": "set up by us"
+      },
+      {
+        "line": 3,
+        "source": "set up by us"
+      },
+      {
+        "line": 4,
+        "source": "https://lichess.org/MW93ZYAS",
+        "note": "Lichess database, January 2015 (CC0); 4...Bd6 was played"
+      }
+    ],
+    "facts": [
+      "two-knights-na5",
+      "two-knights-nxd5",
+      "evans"
+    ]
+  },
+  "lines": [
+    {
+      "line": "gambits/1",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 34,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "e5",
+          "uci": "e7e5",
+          "by": "player",
+          "score": -30,
+          "best": "e5",
+          "bestScore": -28
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 31,
+          "best": "Nf3",
+          "bestScore": 24
+        },
+        {
+          "san": "Nc6",
+          "uci": "b8c6",
+          "by": "player",
+          "score": -26,
+          "best": "Nc6",
+          "bestScore": -23
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 22,
+          "best": "Bb5",
+          "bestScore": 31
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -25,
+          "best": "Nf6",
+          "bestScore": -21
+        },
+        {
+          "san": "Ng5",
+          "uci": "f3g5",
+          "by": "coach",
+          "score": 4,
+          "best": "d3",
+          "bestScore": 25
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "player",
+          "score": -12,
+          "best": "d5",
+          "bestScore": -12
+        },
+        {
+          "san": "exd5",
+          "uci": "e4d5",
+          "by": "coach",
+          "score": -8,
+          "best": "exd5",
+          "bestScore": 1
+        },
+        {
+          "san": "Na5",
+          "uci": "c6a5",
+          "by": "player",
+          "score": 6,
+          "best": "Na5",
+          "bestScore": 7
+        },
+        {
+          "san": "Bb5+",
+          "uci": "c4b5",
+          "by": "coach",
+          "score": 1,
+          "best": "Bb5+",
+          "bestScore": 1
+        },
+        {
+          "san": "c6",
+          "uci": "c7c6",
+          "by": "player",
+          "score": -7,
+          "best": "c6",
+          "bestScore": -4
+        },
+        {
+          "san": "dxc6",
+          "uci": "d5c6",
+          "by": "coach",
+          "score": 10,
+          "best": "dxc6",
+          "bestScore": 11
+        },
+        {
+          "san": "bxc6",
+          "uci": "b7c6",
+          "by": "player",
+          "score": -10,
+          "best": "bxc6",
+          "bestScore": -7
+        },
+        {
+          "san": "Be2",
+          "uci": "b5e2",
+          "by": "coach",
+          "score": -5,
+          "best": "Bd3",
+          "bestScore": 12
+        },
+        {
+          "san": "h6",
+          "uci": "h7h6",
+          "by": "player",
+          "score": 2,
+          "best": "h6",
+          "bestScore": 1
+        },
+        {
+          "san": "Nf3",
+          "uci": "g5f3",
+          "by": "coach",
+          "score": -41,
+          "best": "Nh3",
+          "bestScore": -10
+        },
+        {
+          "san": "e4",
+          "uci": "e5e4",
+          "by": "player",
+          "score": 25,
+          "best": "e4",
+          "bestScore": 29
+        },
+        {
+          "san": "Ne5",
+          "uci": "f3e5",
+          "by": "coach",
+          "score": -33,
+          "best": "Ne5",
+          "bestScore": -31
+        },
+        {
+          "san": "Bc5",
+          "uci": "f8c5",
+          "by": "player",
+          "score": 31,
+          "best": "Bc5",
+          "bestScore": 33
+        }
+      ]
+    },
+    {
+      "line": "gambits/2",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "d4",
+          "uci": "d2d4",
+          "by": "coach",
+          "score": 25,
+          "best": "e4",
+          "bestScore": 27
+        },
+        {
+          "san": "d5",
+          "uci": "d7d5",
+          "by": "player",
+          "score": -28,
+          "best": "Nf6",
+          "bestScore": -21
+        },
+        {
+          "san": "c4",
+          "uci": "c2c4",
+          "by": "coach",
+          "score": 26,
+          "best": "c4",
+          "bestScore": 26
+        },
+        {
+          "san": "dxc4",
+          "uci": "d5c4",
+          "by": "player",
+          "score": -42,
+          "best": "e6",
+          "bestScore": -25
+        },
+        {
+          "san": "e3",
+          "uci": "e2e3",
+          "by": "coach",
+          "score": 29,
+          "best": "e4",
+          "bestScore": 39
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -29,
+          "best": "Nf6",
+          "bestScore": -34
+        },
+        {
+          "san": "Bxc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 25,
+          "best": "Bxc4",
+          "bestScore": 30
+        },
+        {
+          "san": "e6",
+          "uci": "e7e6",
+          "by": "player",
+          "score": -23,
+          "best": "a6",
+          "bestScore": -27
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 27,
+          "best": "Nf3",
+          "bestScore": 30
+        },
+        {
+          "san": "c5",
+          "uci": "c7c5",
+          "by": "player",
+          "score": -21,
+          "best": "c5",
+          "bestScore": -28
+        },
+        {
+          "san": "O-O",
+          "uci": "e1g1",
+          "by": "coach",
+          "score": 23,
+          "best": "O-O",
+          "bestScore": 23
+        },
+        {
+          "san": "a6",
+          "uci": "a7a6",
+          "by": "player",
+          "score": -32,
+          "best": "a6",
+          "bestScore": -23
+        }
+      ]
+    },
+    {
+      "line": "gambits/3",
+      "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        {
+          "san": "e4",
+          "uci": "e2e4",
+          "by": "coach",
+          "score": 34,
+          "best": "e4",
+          "bestScore": 25
+        },
+        {
+          "san": "e5",
+          "uci": "e7e5",
+          "by": "player",
+          "score": -30,
+          "best": "e5",
+          "bestScore": -28
+        },
+        {
+          "san": "Nf3",
+          "uci": "g1f3",
+          "by": "coach",
+          "score": 31,
+          "best": "Nf3",
+          "bestScore": 24
+        },
+        {
+          "san": "Nc6",
+          "uci": "b8c6",
+          "by": "player",
+          "score": -26,
+          "best": "Nc6",
+          "bestScore": -23
+        },
+        {
+          "san": "Bc4",
+          "uci": "f1c4",
+          "by": "coach",
+          "score": 22,
+          "best": "Bb5",
+          "bestScore": 31
+        },
+        {
+          "san": "Bc5",
+          "uci": "f8c5",
+          "by": "player",
+          "score": -16,
+          "best": "Nf6",
+          "bestScore": -24
+        },
+        {
+          "san": "b4",
+          "uci": "b2b4",
+          "by": "coach",
+          "score": 2,
+          "best": "c3",
+          "bestScore": 14
+        },
+        {
+          "san": "Bb6",
+          "uci": "c5b6",
+          "by": "player",
+          "score": -30,
+          "best": "Bxb4",
+          "bestScore": 14
+        },
+        {
+          "san": "a4",
+          "uci": "a2a4",
+          "by": "coach",
+          "score": 29,
+          "best": "a4",
+          "bestScore": 30
+        },
+        {
+          "san": "a6",
+          "uci": "a7a6",
+          "by": "player",
+          "score": -28,
+          "best": "a6",
+          "bestScore": -31
+        },
+        {
+          "san": "Nc3",
+          "uci": "b1c3",
+          "by": "coach",
+          "score": 19,
+          "best": "c3",
+          "bestScore": 30
+        },
+        {
+          "san": "Nf6",
+          "uci": "g8f6",
+          "by": "player",
+          "score": -25,
+          "best": "Nf6",
+          "bestScore": -28
+        },
+        {
+          "san": "Nd5",
+          "uci": "c3d5",
+          "by": "coach",
+          "score": 19,
+          "best": "Nd5",
+          "bestScore": 26
+        },
+        {
+          "san": "O-O",
+          "uci": "e8g8",
+          "by": "player",
+          "score": -23,
+          "best": "O-O",
+          "bestScore": -22
+        }
+      ]
+    },
+    {
+      "line": "gambits/4",
+      "start": "r1bqkbnr/pppp1ppp/2n5/8/2B1Pp2/5N2/PPPP2PP/RNBQK2R b KQkq - 3 4",
+      "moves": [
+        {
+          "san": "g5",
+          "uci": "g7g5",
+          "by": "player",
+          "score": 74,
+          "best": "g5",
+          "bestScore": 86
+        }
+      ]
+    }
+  ]
+}

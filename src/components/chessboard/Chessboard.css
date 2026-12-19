@@ -1,0 +1,288 @@
+/* Global (not a CSS module): chessground renders custom elements we must target directly. */
+
+/* Board skin defaults; Preferences overrides these on :root (see src/preferences/appearance.ts). */
+:root {
+  --board-image: url('/boards/brown.png');
+  --board-light: #f0d9b5;
+  --board-dark: #946f51;
+  --coord-on-light: #946f51;
+  --coord-on-dark: #f0d9b5;
+  /* Rounded board corners; scaled down on small boards so the corner squares stay square-ish. */
+  --board-radius: clamp(6px, 1.8cqi, 14px);
+  --piece-wK: url('/pieces/cburnett/wK.svg');
+  --piece-wQ: url('/pieces/cburnett/wQ.svg');
+  --piece-wR: url('/pieces/cburnett/wR.svg');
+  --piece-wB: url('/pieces/cburnett/wB.svg');
+  --piece-wN: url('/pieces/cburnett/wN.svg');
+  --piece-wP: url('/pieces/cburnett/wP.svg');
+  --piece-bK: url('/pieces/cburnett/bK.svg');
+  --piece-bQ: url('/pieces/cburnett/bQ.svg');
+  --piece-bR: url('/pieces/cburnett/bR.svg');
+  --piece-bB: url('/pieces/cburnett/bB.svg');
+  --piece-bN: url('/pieces/cburnett/bN.svg');
+  --piece-bP: url('/pieces/cburnett/bP.svg');
+}
+
+.chessboard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  /* Coordinate labels scale with the board (cqi = 1% of the board's width). */
+  container-type: inline-size;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.chessboard__host {
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Squares: one image of the whole board (Lichess's artwork), stretched to fit, with
+ * rounded corners. Clipping cg-board also clips corner-square highlights and pieces to
+ * the curve; coordinates and arrows sit outside it, in cg-container.
+ */
+.chessboard cg-board {
+  border-radius: var(--board-radius);
+  overflow: hidden;
+  background-color: var(--board-light);
+  background-image: var(--board-image);
+  background-size: cover;
+}
+
+.chessboard .cg-wrap {
+  border-radius: var(--board-radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+}
+
+/* Pieces */
+.chessboard piece.king.white {
+  background-image: var(--piece-wK);
+}
+.chessboard piece.queen.white {
+  background-image: var(--piece-wQ);
+}
+.chessboard piece.rook.white {
+  background-image: var(--piece-wR);
+}
+.chessboard piece.bishop.white {
+  background-image: var(--piece-wB);
+}
+.chessboard piece.knight.white {
+  background-image: var(--piece-wN);
+}
+.chessboard piece.pawn.white {
+  background-image: var(--piece-wP);
+}
+.chessboard piece.king.black {
+  background-image: var(--piece-bK);
+}
+.chessboard piece.queen.black {
+  background-image: var(--piece-bQ);
+}
+.chessboard piece.rook.black {
+  background-image: var(--piece-bR);
+}
+.chessboard piece.bishop.black {
+  background-image: var(--piece-bB);
+}
+.chessboard piece.knight.black {
+  background-image: var(--piece-bN);
+}
+.chessboard piece.pawn.black {
+  background-image: var(--piece-bP);
+}
+
+/*
+ * Arrows: chessground fades the whole arrow layer to 60%. The player's arrow-opacity
+ * preference is applied per arrow instead, so 100% means fully solid.
+ */
+.chessboard .cg-wrap .cg-shapes {
+  opacity: 1;
+}
+
+/*
+ * Right-click highlights (Chess.com style): the whole square is tinted, under the piece.
+ * Plain right-click, Shift, Alt, Alt+Shift, Ctrl and Alt+Ctrl give red, green, blue, orange, purple and pink.
+ */
+.chessboard cg-board square.square--mark-green {
+  background: rgb(235 97 80 / 0.8);
+}
+
+.chessboard cg-board square.square--mark-red {
+  background: rgb(120 172 70 / 0.8);
+}
+
+.chessboard cg-board square.square--mark-blue {
+  background: rgb(82 156 220 / 0.8);
+}
+
+.chessboard cg-board square.square--mark-yellow {
+  background: rgb(255 170 0 / 0.8);
+}
+
+.chessboard cg-board square.square--mark-purple {
+  background: rgb(140 95 215 / 0.8);
+}
+
+.chessboard cg-board square.square--mark-pink {
+  background: rgb(230 95 170 / 0.8);
+}
+
+/* chessground's circle for a right-clicked square is replaced by the highlight above. */
+.chessboard svg.cg-shapes circle {
+  display: none;
+}
+
+/* Training feedback */
+.chessboard cg-board square.square--target {
+  background: var(--square-target);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.22);
+}
+
+.chessboard cg-board square.square--hint {
+  background: var(--square-target);
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.55);
+}
+
+.chessboard cg-board square.square--correct {
+  background: var(--square-correct);
+}
+
+.chessboard cg-board square.square--wrong {
+  background: var(--square-wrong);
+}
+
+/* A square the coach names in a lesson: his pointing colour, lighter than a right-click mark. */
+.chessboard cg-board square.square--mention,
+.chessboard cg-board square.square--shape-blue {
+  background: rgb(82 156 220 / 0.55);
+}
+
+/* The centre squares in opening lessons: a soft wash that leaves the pieces easy to see. */
+.chessboard cg-board square.square--centre {
+  background: rgb(255 214 102 / 0.32);
+  box-shadow: inset 0 0 0 2px rgb(255 214 102 / 0.55);
+}
+
+/* Squares the app marks with a brush (a hint, a PGN [%csl]), in the brush's own colour. */
+.chessboard cg-board square.square--shape-green {
+  background: rgb(120 172 70 / 0.65);
+}
+
+.chessboard cg-board square.square--shape-red {
+  background: rgb(235 97 80 / 0.65);
+}
+
+.chessboard cg-board square.square--shape-yellow {
+  background: rgb(255 170 0 / 0.6);
+}
+
+/*
+ * Coordinates sit inside the edge squares, as on Lichess: ranks in the top-right corner
+ * of the right-hand column, files in the bottom-left corner of the bottom row. Each label
+ * takes the colour of the opposite square, so it reads on every board.
+ */
+/*
+ * Small, medium-weight labels tucked into the very corner of each edge square (as on
+ * Lichess and Chess.com), so they stay legible without running into the piece drawings.
+ */
+.chessboard .cg-wrap coords {
+  font-family: var(--font-sans);
+  font-size: clamp(8px, 1.9cqi, 12px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  opacity: 1;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.chessboard .cg-wrap coords.ranks {
+  top: 0;
+  right: 0;
+  left: auto;
+  width: auto;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.chessboard .cg-wrap coords.ranks coord {
+  padding: 0.25em 0.3em 0 0;
+  transform: none;
+}
+
+.chessboard .cg-wrap coords.files {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  text-align: left;
+}
+
+.chessboard .cg-wrap coords.files coord {
+  padding: 0 0 0.2em 0.3em;
+  align-self: flex-end;
+}
+
+/* White at the bottom: h1 and a1 are light and dark, so odd ranks and even files sit on light squares. */
+.chessboard .orientation-white .ranks :nth-child(odd),
+.chessboard .orientation-white .files :nth-child(even),
+.chessboard .orientation-black .ranks :nth-child(even),
+.chessboard .orientation-black .files :nth-child(odd) {
+  color: var(--coord-on-light);
+}
+
+.chessboard .orientation-white .ranks :nth-child(even),
+.chessboard .orientation-white .files :nth-child(odd),
+.chessboard .orientation-black .ranks :nth-child(odd),
+.chessboard .orientation-black .files :nth-child(even) {
+  color: var(--coord-on-dark);
+}
+
+/* Resize handle in the bottom-right corner, like Lichess's. */
+.chessboard__resize {
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.chessboard__resize::before,
+.chessboard__resize::after {
+  position: absolute;
+  left: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-text-muted);
+  content: '';
+}
+
+.chessboard__resize::before {
+  width: 6px;
+  transform: translate(7px, 9px) rotate(-45deg);
+}
+
+.chessboard__resize::after {
+  width: 13px;
+  transform: translate(1px, 7px) rotate(-45deg);
+}
+
+.chessboard__resize:hover,
+.chessboard__resize:focus-visible,
+.chessboard--resizing .chessboard__resize {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+body.board-resizing {
+  cursor: nwse-resize;
+  user-select: none;
+}

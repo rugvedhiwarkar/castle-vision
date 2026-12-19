@@ -1,0 +1,106 @@
+{
+  "set": "rooks",
+  "title": "Connect the rooks",
+  "exercises": [
+    {
+      "id": "connect-rooks-ZeA5aQD1-16",
+      "moves": "d4 d5 Bf4 Nc6 e3 Nf6 c4 dxc4 Nc3 e6 Bxc4 Bb4 Ne2 O-O O-O a5",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ZeA5aQD1"
+      },
+      "note": "played a3"
+    },
+    {
+      "id": "connect-rooks-02hnbIvO-18",
+      "moves": "e4 e5 f4 exf4 Nf3 Nc6 d4 d6 Bxf4 Nf6 Bd3 Bg4 O-O Be7 c3 Qd7 Nbd2 h6",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/02hnbIvO"
+      },
+      "note": "played e5"
+    },
+    {
+      "id": "connect-rooks-YyDhtm68-18",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Bd6 Nc3 Nf6 d4 exd4 Nxd4 h6 Be3 O-O",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/YyDhtm68"
+      },
+      "note": "played Re1"
+    },
+    {
+      "id": "connect-rooks-OGa1NXdw-23",
+      "moves": "d4 Nf6 c4 e6 Bg5 Be7 e3 h6 Bxf6 Bxf6 Nf3 c6 Nc3 d5 cxd5 cxd5 Bb5+ Bd7 Bd3 O-O Qc2 Nc6 h4",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/OGa1NXdw"
+      },
+      "note": "played e5"
+    },
+    {
+      "id": "connect-rooks-qWOYF8Ok-20",
+      "moves": "d4 c6 Nf3 Nf6 Nc3 d5 Bf4 e6 Na4 Bd6 Bg5 a6 e3 Nbd7 Bd3 Nb6 Nc3 Nc4 O-O Nxb2",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/qWOYF8Ok"
+      },
+      "note": "played Qb1"
+    },
+    {
+      "id": "connect-rooks-s6xzny23-21",
+      "moves": "e3 e6 d3 Bd6 Bd2 Nf6 f3 Nc6 c3 b6 a4 Bb7 h4 Bg3+ Ke2 Bd6 Na3 Nh5 Rh3 O-O f4",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/s6xzny23"
+      },
+      "note": "played Na5"
+    },
+    {
+      "id": "connect-rooks-lamLuhpC-19",
+      "moves": "d4 d5 c4 dxc4 Nc3 Nf6 Nf3 Nc6 g3 Bg4 Bg2 e6 O-O Bb4 h3 Bxf3 Bxf3 O-O Nb5",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lamLuhpC"
+      },
+      "note": "played a6"
+    },
+    {
+      "id": "connect-rooks-yQAodptA-15",
+      "moves": "b3 e5 c4 Nc6 Bb2 Bc5 e3 Nf6 a3 O-O d3 d6 Nf3 Bg4 Be2",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/yQAodptA"
+      },
+      "note": "played e4"
+    },
+    {
+      "id": "connect-rooks-SLwHSpce-21",
+      "moves": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bh5 O-O Be7 Be2 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bxe2 Ndxe2 O-O Nf4",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/SLwHSpce"
+      },
+      "note": "played Ne5"
+    },
+    {
+      "id": "connect-rooks-fVsnQ4mb-15",
+      "moves": "d4 d6 e3 Nc6 Nf3 Nf6 Be2 g6 b3 Bg7 Bb2 O-O c4 Bg4 Nc3",
+      "principles": ["connect-rooks"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fVsnQ4mb"
+      },
+      "note": "played Re8"
+    }
+  ]
+}

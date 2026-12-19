@@ -1,0 +1,84 @@
+{
+  "set": "save-lost",
+  "title": "Saving lost positions",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "save-lost-0xjsiArN-71",
+      "source": "https://lichess.org/0xjsiArN",
+      "idea": "save",
+      "position": "k2r4/1p1q4/2p5/p7/P1P2B2/1K6/1P2Q2P/3R4 b - - 4 36"
+    },
+    {
+      "id": "save-lost-cUOl6Dk3-37",
+      "source": "https://lichess.org/cUOl6Dk3",
+      "idea": "save",
+      "position": "r5nB/ppp4k/4b1np/7B/8/2P2R2/P1P3PP/R5K1 b - - 0 19"
+    },
+    {
+      "id": "save-lost-8XVBKg8f-26",
+      "source": "https://lichess.org/8XVBKg8f",
+      "idea": "save",
+      "position": "r1bq1rk1/pp1p3p/1b3p1n/3Pp1pP/3PQ3/1nP2N2/PP3PP1/RNB1K2R w KQ - 3 14"
+    },
+    {
+      "id": "save-lost-AW7ggli7-31",
+      "source": "https://lichess.org/AW7ggli7",
+      "idea": "save",
+      "position": "1nb2b1N/2pk3p/4pnp1/rp1P1p2/q7/B1PQP3/P4PPP/RN2KB1R b KQ - 0 16"
+    },
+    {
+      "id": "save-lost-db7f3rTx-46",
+      "source": "https://lichess.org/db7f3rTx",
+      "idea": "save",
+      "position": "1rb1Nr2/6p1/p1n3Pp/2pR4/2B1Pk2/P6P/1PP2P2/2K5 w - - 2 24"
+    },
+    {
+      "id": "save-lost-dB9Kgtqk-26",
+      "source": "https://lichess.org/dB9Kgtqk",
+      "idea": "save",
+      "position": "r2qkb1r/5ppp/pp4n1/2p1P3/P2p4/1P3b2/1B1PQPPP/R2NK2R w KQkq - 0 14"
+    },
+    {
+      "id": "save-lost-2GO6xGzZ-36",
+      "source": "https://lichess.org/2GO6xGzZ",
+      "idea": "save",
+      "position": "r2kr3/pp4pp/8/2p1R3/2Bn2P1/8/PPP3n1/2KR4 w - - 2 19"
+    },
+    {
+      "id": "save-lost-DQQmhDP3-30",
+      "source": "https://lichess.org/DQQmhDP3",
+      "idea": "save",
+      "position": "r2qk2r/2p1bpp1/3p3p/pN2p3/1n1Pn1bP/1P2QNP1/1KP1BP2/3R3R w kq - 2 16"
+    },
+    {
+      "id": "save-lost-9uKEESM3-43",
+      "source": "https://lichess.org/9uKEESM3",
+      "idea": "save",
+      "position": "rn3rk1/3b1p1p/1p2p2q/p1pPpNpP/P1P3P1/1P1B1P2/3QN3/R3K2R b KQ - 2 22"
+    },
+    {
+      "id": "save-lost-1Ih3feYw-43",
+      "source": "https://lichess.org/1Ih3feYw",
+      "idea": "save",
+      "position": "1k3b1r/ppp2p2/2np4/4p3/4P3/1PNP1n2/P1P1B1R1/R2Q1KBq b - - 3 22"
+    },
+    {
+      "id": "save-lost-8bv5xAT5-43",
+      "source": "https://lichess.org/8bv5xAT5",
+      "idea": "save",
+      "position": "r5nN/1p4k1/p2ppp2/3p1n2/P2PP1pp/2P5/1P1N1PP1/R4RK1 b - - 0 22"
+    },
+    {
+      "id": "save-lost-BifNe20m-26",
+      "source": "https://lichess.org/BifNe20m",
+      "idea": "save",
+      "position": "rn3rk1/pp3ppp/8/1Bbpp3/8/1RP1PPPb/2Q4P/qNB1K2R w K - 0 14"
+    }
+  ]
+}

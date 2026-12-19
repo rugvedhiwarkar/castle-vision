@@ -1,0 +1,227 @@
+{
+  "chapter": "discovered",
+  "title": "Discovered attacks and double check",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 14",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/YQ6tx"
+      },
+      {
+        "source": "https://lichess.org/training/cQWp4"
+      }
+    ],
+    "masterGame": {
+      "game": "Torre v Lasker, Moscow, 1925, from move 25 (moves only)",
+      "checkedAgainst": [
+        "https://kenilworthian.blogspot.com/2005/09/torre-plays-torre-at-moscow-1925.html",
+        "https://gameknot.com/annotation.pl?gm=19676"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "discovered/1",
+      "start": "1rb2rk1/p4ppp/2Qpp3/6q1/4N3/8/PPP2PPP/R3K2R b KQ - 2 15",
+      "moves": [
+        {
+          "san": "Qxg2",
+          "uci": "g5g2",
+          "by": "coach",
+          "score": -679,
+          "best": "Qe5",
+          "bestScore": 467
+        },
+        {
+          "san": "Nf6+",
+          "uci": "e4f6",
+          "by": "player",
+          "score": 698,
+          "best": "Nf6+",
+          "bestScore": 673
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -675,
+          "best": "Kh8",
+          "bestScore": -652
+        },
+        {
+          "san": "Qxg2",
+          "uci": "c6g2",
+          "by": "player",
+          "score": 739,
+          "best": "Qxg2",
+          "bestScore": 692
+        }
+      ]
+    },
+    {
+      "line": "discovered/2",
+      "start": "2rr2k1/4bppp/1q2p3/p1n1P3/5B2/7P/PPB1QPP1/R3R1K1 b - - 1 21",
+      "moves": [
+        {
+          "san": "Qxb2",
+          "uci": "b6b2",
+          "by": "coach",
+          "score": -516,
+          "best": "g6",
+          "bestScore": -79
+        },
+        {
+          "san": "Bxh7+",
+          "uci": "c2h7",
+          "by": "player",
+          "score": 513,
+          "best": "Bxh7+",
+          "bestScore": 539
+        },
+        {
+          "san": "Kxh7",
+          "uci": "g8h7",
+          "by": "coach",
+          "score": -521,
+          "best": "Kxh7",
+          "bestScore": -544
+        },
+        {
+          "san": "Qxb2",
+          "uci": "e2b2",
+          "by": "player",
+          "score": 535,
+          "best": "Qxb2",
+          "bestScore": 553
+        }
+      ]
+    },
+    {
+      "line": "discovered/3",
+      "start": "r3rnk1/pb3pp1/3pp2p/1q4BQ/1P1P4/4N1R1/P4PPP/4R1K1 w - - 4 25",
+      "moves": [
+        {
+          "san": "Bf6",
+          "uci": "g5f6",
+          "by": "player",
+          "score": 561,
+          "best": "Bf6",
+          "bestScore": 561
+        },
+        {
+          "san": "Qxh5",
+          "uci": "b5h5",
+          "by": "coach",
+          "score": -561,
+          "best": "Qxh5",
+          "bestScore": -568
+        },
+        {
+          "san": "Rxg7+",
+          "uci": "g3g7",
+          "by": "player",
+          "score": 557,
+          "best": "Rxg7+",
+          "bestScore": 561
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -554,
+          "best": "Kh8",
+          "bestScore": -548
+        },
+        {
+          "san": "Rxf7+",
+          "uci": "g7f7",
+          "by": "player",
+          "score": 553,
+          "best": "Rxf7+",
+          "bestScore": 571
+        },
+        {
+          "san": "Kg8",
+          "uci": "h8g8",
+          "by": "coach",
+          "score": -548,
+          "best": "Kg8",
+          "bestScore": -571
+        },
+        {
+          "san": "Rg7+",
+          "uci": "f7g7",
+          "by": "player",
+          "score": 553,
+          "best": "Rg7+",
+          "bestScore": 575
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -575,
+          "best": "Kh8",
+          "bestScore": -584
+        },
+        {
+          "san": "Rxb7+",
+          "uci": "g7b7",
+          "by": "player",
+          "score": 564,
+          "best": "Rxb7+",
+          "bestScore": 559
+        },
+        {
+          "san": "Kg8",
+          "uci": "h8g8",
+          "by": "coach",
+          "score": -564,
+          "best": "Kg8",
+          "bestScore": -556
+        },
+        {
+          "san": "Rg7+",
+          "uci": "b7g7",
+          "by": "player",
+          "score": 557,
+          "best": "Rg7+",
+          "bestScore": 564
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -567,
+          "best": "Kh8",
+          "bestScore": -557
+        },
+        {
+          "san": "Rg5+",
+          "uci": "g7g5",
+          "by": "player",
+          "score": 573,
+          "best": "Rg5+",
+          "bestScore": 573
+        },
+        {
+          "san": "Kh7",
+          "uci": "h8h7",
+          "by": "coach",
+          "score": -572,
+          "best": "Kh7",
+          "bestScore": -558
+        },
+        {
+          "san": "Rxh5",
+          "uci": "g5h5",
+          "by": "player",
+          "score": 554,
+          "best": "Rxh5",
+          "bestScore": 572
+        }
+      ]
+    }
+  ]
+}

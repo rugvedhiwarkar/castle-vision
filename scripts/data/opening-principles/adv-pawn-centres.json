@@ -1,0 +1,106 @@
+{
+  "set": "adv-pawn-centres",
+  "title": "Pawn centres",
+  "exercises": [
+    {
+      "id": "adv-pawn-centres-XMHoKJ3T-7",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/XMHoKJ3T"
+      },
+      "note": "Italian Game: Two Knights Defense, Knight Attack (C57); played d6 (-514), best d5 (-1)"
+    },
+    {
+      "id": "adv-pawn-centres-u7VrTHBg-7",
+      "moves": "d4 d5 Bf4 Nf6 Nc3 Nc6 Nb5",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/u7VrTHBg"
+      },
+      "note": "Queen's Pawn Game: Mason Attack (D00); played e6 (-546), best e5 (-58)"
+    },
+    {
+      "id": "adv-pawn-centres-7uGWXnpn-6",
+      "moves": "e4 e5 Nf3 c5 Nxe5 Qe7",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/7uGWXnpn"
+      },
+      "note": "Sicilian Defense: Jalalabad Variation (B27); played Bc4 (-203), best d4 (209)"
+    },
+    {
+      "id": "adv-pawn-centres-Ii3QLxlg-7",
+      "moves": "e4 e5 Bc4 c6 Nf3 Bc5 c3",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Ii3QLxlg"
+      },
+      "note": "Bishop's Opening: Philidor Counterattack (C23); played f5 (-375), best d5 (-22)"
+    },
+    {
+      "id": "adv-pawn-centres-sGOFaEOI-5",
+      "moves": "e4 c5 Nf3 e6 d4",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/sGOFaEOI"
+      },
+      "note": "Sicilian Defense: Franco-Sicilian Variation (B32); played Nc6 (-205), best cxd4 (-31)"
+    },
+    {
+      "id": "adv-pawn-centres-Gk0pe9Mq-6",
+      "moves": "e4 c5 Nf3 e6 d4 Nc6",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Gk0pe9Mq"
+      },
+      "note": "Sicilian Defense: Franco-Sicilian Variation (B32); played dxc5 (20), best d5 (194)"
+    },
+    {
+      "id": "adv-pawn-centres-Wb0g2xE3-7",
+      "moves": "e4 e5 Qh5 Nc6 c3 Nf6 Qf3",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Wb0g2xE3"
+      },
+      "note": "King's Pawn Game: Wayward Queen Attack (C20); played a6 (96), best d5 (250)"
+    },
+    {
+      "id": "adv-pawn-centres-1kR7mXMG-7",
+      "moves": "e4 c6 Bc4 e6 Nc3 Nf6 d4",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1kR7mXMG"
+      },
+      "note": "Caro-Kann Defense: Hillbilly Attack (B00); played Na6 (-131), best d5 (0)"
+    },
+    {
+      "id": "adv-pawn-centres-u8VzXgx5-7",
+      "moves": "e4 e6 f4 c5 Bc4 Nc6 a3",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/u8VzXgx5"
+      },
+      "note": "French Defense: La Bourdonnais Variation (C00); played a6 (29), best d5 (158)"
+    },
+    {
+      "id": "adv-pawn-centres-gKawncpo-6",
+      "moves": "e4 c5 Nf3 d6 c3 Nc6",
+      "principles": ["attack-centre"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/gKawncpo"
+      },
+      "note": "Sicilian Defense: Delayed Alapin (B50); played b3 (-46), best d4 (82)"
+    }
+  ]
+}

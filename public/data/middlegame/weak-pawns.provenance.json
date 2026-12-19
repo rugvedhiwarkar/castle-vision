@@ -1,0 +1,84 @@
+{
+  "set": "weak-pawns",
+  "title": "Weak pawns",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "weak-pawns-I0mtmCC8-45",
+      "source": "https://lichess.org/I0mtmCC8",
+      "idea": "weak-pawn",
+      "position": "1k2B3/ppp1P2p/6p1/8/N3pb2/8/PPP2qPP/3R3K b - - 0 23"
+    },
+    {
+      "id": "weak-pawns-HMwqrFe3-22",
+      "source": "https://lichess.org/HMwqrFe3",
+      "idea": "weak-pawn",
+      "position": "r2qkb1r/p2n1ppp/2p5/n2pp3/1Q1P4/2N1P2P/PPP2PP1/R1B1K1NR w KQkq - 0 12"
+    },
+    {
+      "id": "weak-pawns-8SaaMDCA-59",
+      "source": "https://lichess.org/8SaaMDCA",
+      "idea": "weak-pawn",
+      "position": "3r1rk1/1p4pp/p5n1/np2p1pQ/4N3/q2PP3/2P1K1P1/1R5R b - - 3 30"
+    },
+    {
+      "id": "weak-pawns-HDmfQUvu-38",
+      "source": "https://lichess.org/HDmfQUvu",
+      "idea": "weak-pawn",
+      "position": "r3r1k1/5pp1/2pb1qbp/p1p1N3/3p1PP1/3P3P/PPPBQ3/2KRR3 w - - 0 20"
+    },
+    {
+      "id": "weak-pawns-AqEaIvPL-50",
+      "source": "https://lichess.org/AqEaIvPL",
+      "idea": "weak-pawn",
+      "position": "b4rk1/5ppp/p7/4q3/1Q1rP3/PP1p2P1/3R2BP/3R2K1 w - - 4 26"
+    },
+    {
+      "id": "weak-pawns-5VBtTEcC-43",
+      "source": "https://lichess.org/5VBtTEcC",
+      "idea": "weak-pawn",
+      "position": "2rq1rk1/1b1n1p2/pp2pn1p/3p2p1/3P3P/1B3N2/P1PQ1P2/R1B1K2R b KQ - 0 22"
+    },
+    {
+      "id": "weak-pawns-0EvDl0nm-21",
+      "source": "https://lichess.org/0EvDl0nm",
+      "idea": "weak-pawn",
+      "position": "r1b1k2r/ppp2ppp/2n2n2/4q3/1P6/P1NPB3/1P3PBP/R2Q1RK1 b kq - 0 11"
+    },
+    {
+      "id": "weak-pawns-iSedf4ei-26",
+      "source": "https://lichess.org/iSedf4ei",
+      "idea": "weak-pawn",
+      "position": "1r1q1rk1/p4ppp/3pb3/2npn3/1Q1P4/8/PPP2PPP/RNB1KB1R w KQ - 1 14"
+    },
+    {
+      "id": "weak-pawns-i7gaRax2-23",
+      "source": "https://lichess.org/i7gaRax2",
+      "idea": "weak-pawn",
+      "position": "r2qk2r/1pp2ppp/p1n2n2/3P4/3Pp3/P1N1P2P/1P1BQPP1/R3K2R b KQkq - 0 12"
+    },
+    {
+      "id": "weak-pawns-HGxZ96Ta-32",
+      "source": "https://lichess.org/HGxZ96Ta",
+      "idea": "weak-pawn",
+      "position": "r4r2/p1p1N1pp/4k3/6q1/5n2/5Q2/PPP2PPP/RN4K1 w - - 0 17"
+    },
+    {
+      "id": "weak-pawns-5hozOAhk-32",
+      "source": "https://lichess.org/5hozOAhk",
+      "idea": "weak-pawn",
+      "position": "r3kb1r/ppp1n3/4Pnpp/8/4pB2/7Q/PqP3PP/RN3R1K w - - 0 17"
+    },
+    {
+      "id": "weak-pawns-27HmLhc2-33",
+      "source": "https://lichess.org/27HmLhc2",
+      "idea": "weak-pawn",
+      "position": "rn2r3/p1Q1bk1p/1p3np1/3p2B1/3P4/2N5/q4PPP/2R2RK1 b - - 1 17"
+    }
+  ]
+}

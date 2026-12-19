@@ -1,0 +1,427 @@
+{
+  "source": "lichess_db_puzzle.csv.zst",
+  "sha256": "7b0d235fa40cfd7fdb7df1fec56a96b3b6ee1496b32ed2eb05be90d0ebf94253",
+  "licence": "CC0 (database.lichess.org)",
+  "filter": "rated 800–1399; from 1000: deviation ≤ 90, popularity ≥ 85, plays ≥ 1000; below 1000: deviation ≤ 100, popularity ≥ 80, plays ≥ 300; no endgame puzzles; at most 7 plies; the 20 cleanest, then most played, per motif and 100-point band",
+  "date": "2026-11-18",
+  "scanned": 6193530,
+  "motifs": [
+    {
+      "motif": "hanging-piece",
+      "themes": [
+        "hangingPiece"
+      ],
+      "inBand": 82804,
+      "passFilter": 29140,
+      "usable": 16984,
+      "usableByBand": {
+        "800": 2681,
+        "900": 4102,
+        "1000": 1155,
+        "1100": 3025,
+        "1200": 2578,
+        "1300": 3443
+      },
+      "kept": 120
+    },
+    {
+      "motif": "mate-in-1",
+      "themes": [
+        "mateIn1"
+      ],
+      "inBand": 513768,
+      "passFilter": 141582,
+      "usable": 87405,
+      "usableByBand": {
+        "800": 25118,
+        "900": 33451,
+        "1000": 5079,
+        "1100": 10696,
+        "1200": 6509,
+        "1300": 6552
+      },
+      "kept": 120
+    },
+    {
+      "motif": "mate-in-2",
+      "themes": [
+        "mateIn2"
+      ],
+      "inBand": 476777,
+      "passFilter": 170086,
+      "usable": 83616,
+      "usableByBand": {
+        "800": 9474,
+        "900": 23641,
+        "1000": 6471,
+        "1100": 18023,
+        "1200": 11646,
+        "1300": 14361
+      },
+      "kept": 120
+    },
+    {
+      "motif": "fork",
+      "themes": [
+        "fork"
+      ],
+      "inBand": 400786,
+      "passFilter": 148457,
+      "usable": 70973,
+      "usableByBand": {
+        "800": 8305,
+        "900": 18080,
+        "1000": 5857,
+        "1100": 14650,
+        "1200": 10257,
+        "1300": 13824
+      },
+      "kept": 120
+    },
+    {
+      "motif": "pin",
+      "themes": [
+        "pin"
+      ],
+      "inBand": 116415,
+      "passFilter": 48801,
+      "usable": 28470,
+      "usableByBand": {
+        "800": 1217,
+        "900": 4514,
+        "1000": 2433,
+        "1100": 6145,
+        "1200": 5677,
+        "1300": 8484
+      },
+      "kept": 120
+    },
+    {
+      "motif": "skewer",
+      "themes": [
+        "skewer"
+      ],
+      "inBand": 70646,
+      "passFilter": 25617,
+      "usable": 4373,
+      "usableByBand": {
+        "800": 355,
+        "900": 853,
+        "1000": 299,
+        "1100": 897,
+        "1200": 804,
+        "1300": 1165
+      },
+      "kept": 120
+    },
+    {
+      "motif": "discovered",
+      "themes": [
+        "discoveredAttack",
+        "discoveredCheck",
+        "doubleCheck"
+      ],
+      "inBand": 144321,
+      "passFilter": 59961,
+      "usable": 39495,
+      "usableByBand": {
+        "800": 3364,
+        "900": 8399,
+        "1000": 3468,
+        "1100": 8709,
+        "1200": 6721,
+        "1300": 8834
+      },
+      "kept": 120
+    },
+    {
+      "motif": "remove-defender",
+      "themes": [
+        "capturingDefender"
+      ],
+      "inBand": 11748,
+      "passFilter": 6214,
+      "usable": 4906,
+      "usableByBand": {
+        "800": 111,
+        "900": 379,
+        "1000": 457,
+        "1100": 1071,
+        "1200": 1163,
+        "1300": 1725
+      },
+      "kept": 120
+    },
+    {
+      "motif": "deflection",
+      "themes": [
+        "deflection",
+        "attraction"
+      ],
+      "inBand": 151207,
+      "passFilter": 66371,
+      "usable": 24119,
+      "usableByBand": {
+        "800": 583,
+        "900": 2719,
+        "1000": 1547,
+        "1100": 5821,
+        "1200": 5233,
+        "1300": 8216
+      },
+      "kept": 120
+    },
+    {
+      "motif": "trapped-piece",
+      "themes": [
+        "trappedPiece"
+      ],
+      "inBand": 13429,
+      "passFilter": 6469,
+      "usable": 4902,
+      "usableByBand": {
+        "800": 27,
+        "900": 171,
+        "1000": 256,
+        "1100": 898,
+        "1200": 1362,
+        "1300": 2188
+      },
+      "kept": 120
+    },
+    {
+      "motif": "in-between",
+      "themes": [
+        "intermezzo"
+      ],
+      "inBand": 16733,
+      "passFilter": 7650,
+      "usable": 5313,
+      "usableByBand": {
+        "800": 173,
+        "900": 567,
+        "1000": 335,
+        "1100": 1152,
+        "1200": 1165,
+        "1300": 1921
+      },
+      "kept": 120
+    },
+    {
+      "motif": "back-rank",
+      "themes": [
+        "backRankMate"
+      ],
+      "inBand": 90561,
+      "passFilter": 25095,
+      "usable": 9136,
+      "usableByBand": {
+        "800": 2005,
+        "900": 3139,
+        "1000": 772,
+        "1100": 1578,
+        "1200": 784,
+        "1300": 858
+      },
+      "kept": 120
+    },
+    {
+      "motif": "smothered",
+      "themes": [
+        "smotheredMate"
+      ],
+      "inBand": 19154,
+      "passFilter": 7034,
+      "usable": 5808,
+      "usableByBand": {
+        "800": 1736,
+        "900": 1927,
+        "1000": 253,
+        "1100": 541,
+        "1200": 548,
+        "1300": 803
+      },
+      "kept": 120
+    },
+    {
+      "motif": "anastasia",
+      "themes": [
+        "anastasiaMate"
+      ],
+      "inBand": 3962,
+      "passFilter": 2097,
+      "usable": 837,
+      "usableByBand": {
+        "800": 94,
+        "900": 175,
+        "1000": 51,
+        "1100": 95,
+        "1200": 152,
+        "1300": 270
+      },
+      "kept": 120
+    },
+    {
+      "motif": "arabian",
+      "themes": [
+        "arabianMate"
+      ],
+      "inBand": 4949,
+      "passFilter": 2201,
+      "usable": 890,
+      "usableByBand": {
+        "800": 146,
+        "900": 279,
+        "1000": 89,
+        "1100": 158,
+        "1200": 112,
+        "1300": 106
+      },
+      "kept": 120
+    },
+    {
+      "motif": "boden",
+      "themes": [
+        "bodenMate"
+      ],
+      "inBand": 1971,
+      "passFilter": 986,
+      "usable": 959,
+      "usableByBand": {
+        "800": 242,
+        "900": 354,
+        "1000": 101,
+        "1100": 98,
+        "1200": 76,
+        "1300": 88
+      },
+      "kept": 120
+    },
+    {
+      "motif": "hook",
+      "themes": [
+        "hookMate"
+      ],
+      "inBand": 7224,
+      "passFilter": 2719,
+      "usable": 722,
+      "usableByBand": {
+        "800": 76,
+        "900": 225,
+        "1000": 71,
+        "1100": 172,
+        "1200": 84,
+        "1300": 94
+      },
+      "kept": 120
+    },
+    {
+      "motif": "epaulette",
+      "themes": [
+        "epauletteMate"
+      ],
+      "inBand": 13334,
+      "passFilter": 4735,
+      "usable": 2077,
+      "usableByBand": {
+        "800": 460,
+        "900": 569,
+        "1000": 140,
+        "1100": 419,
+        "1200": 237,
+        "1300": 252
+      },
+      "kept": 120
+    },
+    {
+      "motif": "double-bishop",
+      "themes": [
+        "doubleBishopMate"
+      ],
+      "inBand": 2053,
+      "passFilter": 874,
+      "usable": 587,
+      "usableByBand": {
+        "800": 339,
+        "900": 203,
+        "1000": 20,
+        "1100": 6,
+        "1200": 1,
+        "1300": 18
+      },
+      "kept": 85
+    },
+    {
+      "motif": "king-in-centre",
+      "themes": [
+        "exposedKing"
+      ],
+      "inBand": 37985,
+      "passFilter": 16703,
+      "usable": 5671,
+      "usableByBand": {
+        "800": 99,
+        "900": 483,
+        "1000": 352,
+        "1100": 1409,
+        "1200": 1280,
+        "1300": 2048
+      },
+      "kept": 120
+    },
+    {
+      "motif": "castled-king",
+      "themes": [
+        "kingsideAttack"
+      ],
+      "inBand": 237770,
+      "passFilter": 79625,
+      "usable": 73140,
+      "usableByBand": {
+        "800": 10850,
+        "900": 20532,
+        "1000": 5445,
+        "1100": 13964,
+        "1200": 9956,
+        "1300": 12393
+      },
+      "kept": 120
+    },
+    {
+      "motif": "weak-f7",
+      "themes": [
+        "attackingF2F7"
+      ],
+      "inBand": 21874,
+      "passFilter": 7231,
+      "usable": 7023,
+      "usableByBand": {
+        "800": 1357,
+        "900": 2125,
+        "1000": 617,
+        "1100": 1154,
+        "1200": 832,
+        "1300": 938
+      },
+      "kept": 120
+    },
+    {
+      "motif": "sacrifice",
+      "themes": [
+        "sacrifice"
+      ],
+      "inBand": 122574,
+      "passFilter": 50390,
+      "usable": 27635,
+      "usableByBand": {
+        "800": 1699,
+        "900": 4611,
+        "1000": 1895,
+        "1100": 5941,
+        "1200": 5053,
+        "1300": 8436
+      },
+      "kept": 120
+    }
+  ]
+}

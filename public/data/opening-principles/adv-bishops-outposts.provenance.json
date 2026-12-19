@@ -1,0 +1,92 @@
+{
+  "set": "adv-bishops-outposts",
+  "title": "Good and bad bishops, outposts and space",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-bishops-outposts-BgpK4RlX-22",
+      "source": "https://lichess.org/BgpK4RlX",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "rnb1r1k1/pp2qpbp/3p2p1/2pP4/2P2Pn1/2N2N2/PP2B1PP/R1BQ1R1K w - - 3 12"
+    },
+    {
+      "id": "adv-bishops-outposts-KJ17whal-24",
+      "source": "https://lichess.org/KJ17whal",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r1bq1knr/1p1pb3/p1n1p1Q1/4Pp2/5P1p/2P2N2/PP4PP/RNB1KB1R w KQ - 1 13"
+    },
+    {
+      "id": "adv-bishops-outposts-radSnLvg-21",
+      "source": "https://lichess.org/radSnLvg",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r2qr1k1/pp3ppp/3p1n2/3pnb2/3Q1B2/P4N1P/1PP1PPP1/2KR1B1R b - - 5 11"
+    },
+    {
+      "id": "adv-bishops-outposts-FVKIAd6e-24",
+      "source": "https://lichess.org/FVKIAd6e",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r1bq1rk1/5pbp/p2p1np1/1p2pP2/3pP3/P1NP4/BPP3PP/R1B1QRK1 w - - 0 13"
+    },
+    {
+      "id": "adv-bishops-outposts-mu81pLJs-19",
+      "source": "https://lichess.org/mu81pLJs",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r1b1k1nr/ppp2p2/1bnp1q1p/3B2p1/3PP3/1Q3N2/PP3PPP/RNB2RK1 b kq - 3 10"
+    },
+    {
+      "id": "adv-bishops-outposts-wEMLh5lj-17",
+      "source": "https://lichess.org/wEMLh5lj",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r1bq1rk1/ppp2ppp/2np1b2/3np3/4P1P1/1P1P1N1P/PBPN1P2/R2QKB1R b KQ - 0 9"
+    },
+    {
+      "id": "adv-bishops-outposts-ayvvVOSN-19",
+      "source": "https://lichess.org/ayvvVOSN",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "2kr1bnr/ppp1pp2/2n1q2p/1P3bp1/8/P1NP1N2/2P1BPPP/R1BQ1RK1 b - - 0 10"
+    },
+    {
+      "id": "adv-bishops-outposts-GndTxXg1-23",
+      "source": "https://lichess.org/GndTxXg1",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r2qkb1r/p4ppp/2b2n2/1pn1p3/1P1pP3/P2P4/3N1PPP/R1BQKBNR b KQkq - 0 12"
+    },
+    {
+      "id": "adv-bishops-outposts-yQNtydQe-19",
+      "source": "https://lichess.org/yQNtydQe",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "rn1q1rk1/1bp2pbp/pp2pnp1/3p2P1/1PP5/P1NP1N1P/1B2PP2/R2QKB1R b KQ - 0 10"
+    },
+    {
+      "id": "adv-bishops-outposts-iwX6SoIU-22",
+      "source": "https://lichess.org/iwX6SoIU",
+      "principles": [
+        "bishop-colour"
+      ],
+      "position": "r2qk2r/pp1nbppp/2p2n2/2P5/3pN3/3Q1N1P/PP3PP1/R1B1K2R w KQkq - 0 12"
+    }
+  ]
+}

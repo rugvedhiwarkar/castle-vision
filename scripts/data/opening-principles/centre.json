@@ -1,0 +1,106 @@
+{
+  "set": "centre",
+  "title": "The centre",
+  "exercises": [
+    {
+      "id": "centre-pawn-d5vxIFqt-3",
+      "moves": "e4 Nc6 d4",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/d5vxIFqt"
+      },
+      "note": "missed-centre: played a6, best d5"
+    },
+    {
+      "id": "centre-pawn-bu418RDh-1",
+      "moves": "e4",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/bu418RDh"
+      },
+      "note": "missed-centre: played f6, best c5"
+    },
+    {
+      "id": "centre-pawn-uC53JII3-2",
+      "moves": "e4 Nc6",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/uC53JII3"
+      },
+      "note": "missed-centre: played Qf3, best d4"
+    },
+    {
+      "id": "centre-pawn-o8nxTjcF-2",
+      "moves": "d4 f6",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/o8nxTjcF"
+      },
+      "note": "missed-centre: played c3, best e4"
+    },
+    {
+      "id": "centre-pawn-cAvNFvNu-3",
+      "moves": "e4 e5 c3",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/cAvNFvNu"
+      },
+      "note": "missed-centre: played Qh4, best d5"
+    },
+    {
+      "id": "centre-pawn-5BY1pRCB-2",
+      "moves": "Nh3 h6",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5BY1pRCB"
+      },
+      "note": "missed-centre: played d3, best d4"
+    },
+    {
+      "id": "centre-pawn-H4x1oYJ6-1",
+      "moves": "Nf3",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/H4x1oYJ6"
+      },
+      "note": "missed-centre: played f6, best d5"
+    },
+    {
+      "id": "centre-pawn-xlISZ4TQ-2",
+      "moves": "e3 d5",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/xlISZ4TQ"
+      },
+      "note": "missed-centre: played g3, best d4"
+    },
+    {
+      "id": "centre-pawn-ObBzTuIA-2",
+      "moves": "d3 e5",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ObBzTuIA"
+      },
+      "note": "missed-centre: played f3, best c4"
+    },
+    {
+      "id": "centre-pawn-Dxt5eqfM-3",
+      "moves": "e3 e6 d4",
+      "principles": ["centre-pawn"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Dxt5eqfM"
+      },
+      "note": "missed-centre: played Qf6, best d5"
+    }
+  ]
+}

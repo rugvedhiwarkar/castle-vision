@@ -1,0 +1,39 @@
+[Event "The Vienna Game: 2...Nc6 3.Bc4, 3...Nf6 and the rest"]
+[Annotator "Castle Vision"]
+
+{In this lesson I meet your bishop on c4 calmly, with my knight to f6. About half of players do this. You answer
+with pawn to d3: your centre is solid, and your f-pawn stays free to push to f4 later.} {The play is quiet and
+level. Your main ideas: keep your bishop safe from my knight's chase, castle, and push your f-pawn when the moment
+comes.} {At the end, two rarer bishop moves of mine, and one checkmate on f7 to watch for.}
+1. e4 {Start with your king's pawn.} e5 2. Nc3 {Knight to c3.} Nc6 {I bring out my knight to c6.} 3. Bc4 $5 {[%cal
+Bc4f7] Develop your bishop to c4, aiming at f7.} Nf6 {I develop my knight. About half of players do this.} (3... d6
+{I play pawn to d6. About one player in fourteen does this.} 4. Nge2 $5 {The computer gives a tiny preference to
+knight to f3. Knight to e2 keeps your f-pawn free to push to f4.} {[%cal Bf2f4] Develop your knight to e2. Next,
+castle, and push your f-pawn. The game is level.}) (3... Bb4 {[%cal Rb4c3] I pin your knight with my bishop. That's
+rarer: about one game in twenty-three.} 4. Qh5 {[%cal Rh5f7,Rc4f7] Bring your queen to h5. Your queen and bishop
+both hit f7, so you threaten checkmate there. Your queen also hits my e5 pawn.} {Queen to h5. You have a small
+edge.} g6 {I block your queen with pawn to g6. Half of players do this.} (4... Qf6 {I defend f7 with my queen. About
+a quarter of players do this.} 5. Nd5 {[%ask One knight jump hits my queen and eyes c7. Find it.] Knight to d5. It
+attacks my queen, and it eyes c7 too. The computer says you're winning.}) (4... Qe7 {I defend f7 with my queen on
+e7. About one player in ten does this.} 5. Nd5 {[%ask Same idea: jump your knight forward and hit my queen.]
+Knight to d5. You're clearly better.}) (4... Nh6 {I defend f7 with my knight from h6. About one player in twelve
+does this.} 5. Nd5 {[%cal Rd5b4,Rd5c7] Jump your knight to d5. It hits my bishop and eyes c7. You're clearly
+better.}) (4... Nf6 {I develop my knight and attack your queen. That's a blunder.} 5. Qxf7# {[%ask Your queen and
+bishop both aim at f7, and my knight on f6 doesn't guard it. Finish the game.] Queen takes f7. Checkmate!}) 5. Qf3
+{[%cal Rf3f7,Rc4f7] Step back to f3. You threaten checkmate on f7 again.} {Queen to f3. Next, knight to d5 or e2,
+and castle. You have a small edge.}) 4. d3 {[%cal Bf2f4] Play pawn to d3. It protects your e4 pawn and opens the
+way for your bishop on c1. Later, your f-pawn can push to f4.} {Pawn to d3. The game is level.} Bc5 {I develop my
+bishop to c5. About a third of players do this.} (4... Bb4 {[%cal Rb4e1] I pin your knight with my bishop. About one
+player in five does this.} 5. Ne2 $5 {The computer gives a tiny preference to knight to f3. Knight to e2 is simpler:
+it guards your knight on c3, so my pin does no harm.} {Develop your knight to e2. Next, castle. The game is level.})
+(4... h6 {I play pawn to h6, keeping your pieces off g5. About one player in seven does this.} 5. f4 {[%cal Bf4e5]
+That was a slow move of mine. Hit the centre at once: push your f-pawn to f4. The game is level.}) (4... d6 {I play
+pawn to d6. About one player in eleven does this.} 5. a4 {[%cal Ya5c4,Bc4a2] Push your a-pawn to a4. If my knight
+jumps to a5 to chase your bishop, it steps back to a2 and keeps aiming at f7.} {Pawn to a4. The game is level.})
+(4... Be7 {I develop my bishop to e7. About one player in seventeen does this.} 5. a3 {[%cal Bc4a2] Push your a-pawn
+to a3. It keeps my pieces off b4, and your bishop can retreat to a2 if it's chased.} {Pawn to a3. The game is
+level.}) (4... Na5 {[%cal Ra5c4] My knight jumps to a5 and attacks your bishop. About one player in twenty-five
+does this.} 5. Nge2 {Develop your knight to e2. If my knight takes your bishop, take back with your d-pawn. The game
+is level.}) 5. a4 $5 {[%cal Ya5c4,Bc4a2] The computer gives a tiny preference to knight to f3. Pawn to a4 makes a2 a home for your bishop.
+If my knight comes to a5 to chase it, it steps back and keeps aiming at f7.} {Push your a-pawn
+to a4. Next, knight to f3, and castle. The game is level.} *

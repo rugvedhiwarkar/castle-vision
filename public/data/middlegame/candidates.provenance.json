@@ -1,0 +1,72 @@
+{
+  "set": "candidates",
+  "title": "Candidate moves",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "candidates-hAoY5APR-53",
+      "source": "https://lichess.org/hAoY5APR",
+      "idea": "candidates",
+      "position": "r6k/pp5p/2q1Np2/b1p2p2/8/P2BP1P1/Q2n1P1P/1N4KR b - - 6 27"
+    },
+    {
+      "id": "candidates-6bsF95Pa-63",
+      "source": "https://lichess.org/6bsF95Pa",
+      "idea": "candidates",
+      "position": "7k/5Q1p/p3K1p1/8/8/1BP2P2/PP4rq/8 b - - 1 32"
+    },
+    {
+      "id": "candidates-EXnfTYLI-22",
+      "source": "https://lichess.org/EXnfTYLI",
+      "idea": "candidates",
+      "position": "r2qkb1r/pb1p1ppp/1p6/2pp4/4P3/2NPPN1P/PP4P1/R2Q1RK1 w kq - 0 12"
+    },
+    {
+      "id": "candidates-GWlYbiKf-64",
+      "source": "https://lichess.org/GWlYbiKf",
+      "idea": "candidates",
+      "position": "3k4/3p1p2/r1nN4/1N5r/Pp6/1P4P1/7P/R5K1 w - - 3 33"
+    },
+    {
+      "id": "candidates-9KR4fbUI-22",
+      "source": "https://lichess.org/9KR4fbUI",
+      "idea": "candidates",
+      "position": "r1bqk2r/pp1n1ppp/2p2b2/4p3/4N1n1/1Q1P1N2/PB2BPPP/R4RK1 w kq - 10 12"
+    },
+    {
+      "id": "candidates-C2F8a8vw-68",
+      "source": "https://lichess.org/C2F8a8vw",
+      "idea": "candidates",
+      "position": "2b1r1k1/p1P5/5p1R/N5p1/1P1bn1P1/P4K1P/4P3/7R w - - 0 35"
+    },
+    {
+      "id": "candidates-IoxtqjUS-28",
+      "source": "https://lichess.org/IoxtqjUS",
+      "idea": "candidates",
+      "position": "r1bq1rk1/1pp3b1/p1n3p1/3pp1N1/3P1BQ1/2PBP3/PP1K1P2/R6R w - - 0 15"
+    },
+    {
+      "id": "candidates-72gCUvDR-38",
+      "source": "https://lichess.org/72gCUvDR",
+      "idea": "candidates",
+      "position": "2r3r1/pp1k3p/4p1qp/3p4/8/1Pb2N2/P3QPPP/1R3RK1 w - - 8 20"
+    },
+    {
+      "id": "candidates-D5weuoK5-45",
+      "source": "https://lichess.org/D5weuoK5",
+      "idea": "candidates",
+      "position": "6k1/2p1brpp/p2p3B/P3pbN1/8/2P3QP/Pq3PP1/5RK1 b - - 5 23"
+    },
+    {
+      "id": "candidates-ETt7x3Mn-36",
+      "source": "https://lichess.org/ETt7x3Mn",
+      "idea": "candidates",
+      "position": "r1b4r/2kp1Np1/n1p2n1p/2p5/P1B1P3/N1q5/4KPPP/R2Q3R w - - 1 19"
+    }
+  ]
+}

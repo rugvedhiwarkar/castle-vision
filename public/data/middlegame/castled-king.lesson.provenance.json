@@ -1,0 +1,179 @@
+{
+  "chapter": "castled-king",
+  "title": "Attacking the castled king",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 14",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/iI8ea"
+      },
+      {
+        "source": "https://lichess.org/training/X5LSe"
+      }
+    ],
+    "masterGame": {
+      "game": "Zukertort v Blackburne, London, 1883, from move 28 (moves only)",
+      "checkedAgainst": [
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-8",
+        "https://chessgame-scala.blogspot.com/2018/05/johannes-hermann-zukertort-x-joseph.html"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "castled-king/1",
+      "start": "5rk1/pb2qppp/1p2pN2/n3N2Q/3P1n2/3B4/PP3PPP/2R3K1 b - - 2 18",
+      "moves": [
+        {
+          "san": "Qxf6",
+          "uci": "e7f6",
+          "by": "coach",
+          "score": -9999,
+          "best": "gxf6",
+          "bestScore": -9999
+        },
+        {
+          "san": "Qxh7#",
+          "uci": "h5h7",
+          "by": "player",
+          "score": 9999,
+          "best": "Qxh7#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "castled-king/2",
+      "start": "2r2rk1/pb3ppp/1p2pb2/2qN4/2P1Q3/3B4/P4PPP/2R2RK1 b - - 1 17",
+      "moves": [
+        {
+          "san": "Rfd8",
+          "uci": "f8d8",
+          "by": "coach",
+          "score": -9998,
+          "best": "g6",
+          "bestScore": -584
+        },
+        {
+          "san": "Qxh7+",
+          "uci": "e4h7",
+          "by": "player",
+          "score": 9999,
+          "best": "Qxh7+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kf8",
+          "uci": "g8f8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kf8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Qh8#",
+          "uci": "h7h8",
+          "by": "player",
+          "score": 9999,
+          "best": "Qh8#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "castled-king/3",
+      "start": "2r4k/pb2q2P/1p6/3Pp3/4p3/1P2R3/PBrQ2PP/5RK1 w - - 0 28",
+      "moves": [
+        {
+          "san": "Qb4",
+          "uci": "d2b4",
+          "by": "player",
+          "score": 690,
+          "best": "d6",
+          "bestScore": 150
+        },
+        {
+          "san": "R8c5",
+          "uci": "c8c5",
+          "by": "coach",
+          "score": -1987,
+          "best": "Re8",
+          "bestScore": -700
+        },
+        {
+          "san": "Rf8+",
+          "uci": "f1f8",
+          "by": "player",
+          "score": 1851,
+          "best": "Rf8+",
+          "bestScore": 1987
+        },
+        {
+          "san": "Kxh7",
+          "uci": "h8h7",
+          "by": "coach",
+          "score": -1850,
+          "best": "Kxh7",
+          "bestScore": -1851
+        },
+        {
+          "san": "Qxe4+",
+          "uci": "b4e4",
+          "by": "player",
+          "score": 4667,
+          "best": "Qxe4+",
+          "bestScore": 1850
+        },
+        {
+          "san": "Kg7",
+          "uci": "h7g7",
+          "by": "coach",
+          "score": -4226,
+          "best": "Kg7",
+          "bestScore": -4384
+        },
+        {
+          "san": "Bxe5+",
+          "uci": "b2e5",
+          "by": "player",
+          "score": 709,
+          "best": "Rf5",
+          "bestScore": 4731
+        },
+        {
+          "san": "Kxf8",
+          "uci": "g7f8",
+          "by": "coach",
+          "score": -1240,
+          "best": "Kxf8",
+          "bestScore": -1249
+        },
+        {
+          "san": "Bg7+",
+          "uci": "e5g7",
+          "by": "player",
+          "score": 1850,
+          "best": "Bg7+",
+          "bestScore": 1270
+        },
+        {
+          "san": "Kg8",
+          "uci": "f8g8",
+          "by": "coach",
+          "score": -1850,
+          "best": "Kg8",
+          "bestScore": -1573
+        },
+        {
+          "san": "Qxe7",
+          "uci": "e4e7",
+          "by": "player",
+          "score": 1825,
+          "best": "Qxe7",
+          "bestScore": 1850
+        }
+      ]
+    }
+  ]
+}

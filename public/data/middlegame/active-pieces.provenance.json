@@ -1,0 +1,84 @@
+{
+  "set": "active-pieces",
+  "title": "Active pieces",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "active-pieces-G4Rqxh0Z-42",
+      "source": "https://lichess.org/G4Rqxh0Z",
+      "idea": "worst-piece",
+      "position": "4Rn2/pp2Rpkp/2p3p1/3p4/N2q2B1/7P/PPP2bPN/5K2 w - - 2 22"
+    },
+    {
+      "id": "active-pieces-NfcaDpkx-45",
+      "source": "https://lichess.org/NfcaDpkx",
+      "idea": "worst-piece",
+      "position": "4r1k1/pp4p1/2p2p1p/4N3/3P1p2/2P5/PP1nRPPP/6K1 b - - 1 23"
+    },
+    {
+      "id": "active-pieces-LN3O3DMd-51",
+      "source": "https://lichess.org/LN3O3DMd",
+      "idea": "worst-piece",
+      "position": "5rk1/5p1p/p5p1/1p6/2nQR1bq/P7/2P2PPP/R5K1 b - - 5 26"
+    },
+    {
+      "id": "active-pieces-1lPJ6HLu-46",
+      "source": "https://lichess.org/1lPJ6HLu",
+      "idea": "worst-piece",
+      "position": "5rk1/3n2p1/rBp1b1p1/P2pPq2/1p6/6QP/4NPP1/R4RK1 w - - 1 24"
+    },
+    {
+      "id": "active-pieces-FptZEYG7-36",
+      "source": "https://lichess.org/FptZEYG7",
+      "idea": "worst-piece",
+      "position": "rn3rk1/p3bppp/1pq1p3/2p1P3/5P2/B1QP4/P3B1PP/R4R1K w - - 2 19"
+    },
+    {
+      "id": "active-pieces-b5T3JkAh-36",
+      "source": "https://lichess.org/b5T3JkAh",
+      "idea": "worst-piece",
+      "position": "r3qkn1/pbppp2Q/1p4p1/5pNp/2P2P2/P3P3/1b1PK1PP/RN5R w - - 0 19"
+    },
+    {
+      "id": "active-pieces-CJnOeRgy-47",
+      "source": "https://lichess.org/CJnOeRgy",
+      "idea": "worst-piece",
+      "position": "r2qr3/2p1kp2/p3b2Q/P2p2N1/3P4/8/1P2N1PP/2R2n1K b - - 0 24"
+    },
+    {
+      "id": "active-pieces-6NuLUbc6-27",
+      "source": "https://lichess.org/6NuLUbc6",
+      "idea": "worst-piece",
+      "position": "1n1qkbnr/1pp1pb2/3p4/rN1P3p/p3PN2/5Q2/PPP3PP/2KR1B1R b k - 3 14"
+    },
+    {
+      "id": "active-pieces-23VkulDo-29",
+      "source": "https://lichess.org/23VkulDo",
+      "idea": "worst-piece",
+      "position": "N5nr/1p1kb1p1/p1np3p/2q2b2/2B4P/5P2/PPPB1P2/R2QK2R b KQ - 0 15"
+    },
+    {
+      "id": "active-pieces-KbeP7Tm5-38",
+      "source": "https://lichess.org/KbeP7Tm5",
+      "idea": "worst-piece",
+      "position": "r3k3/4ppr1/1pp3p1/p2p4/Pn2n1pP/NP2P1PN/2PP1PK1/R6R w q - 0 20"
+    },
+    {
+      "id": "active-pieces-03uc5za6-48",
+      "source": "https://lichess.org/03uc5za6",
+      "idea": "worst-piece",
+      "position": "r3k1r1/1p1qb1p1/p1p4p/PPPb4/5Q2/N7/5PPP/3RR1K1 w q - 0 25"
+    },
+    {
+      "id": "active-pieces-oO1LNXbA-48",
+      "source": "https://lichess.org/oO1LNXbA",
+      "idea": "worst-piece",
+      "position": "2r3k1/2N3bp/p5p1/1p2npB1/8/2pB1P1P/P1P2PK1/R7 w - - 1 25"
+    }
+  ]
+}

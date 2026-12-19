@@ -1,0 +1,28 @@
+[Event "First Moves: Stalemate"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/1k6/3q4/K7 b - - 0 1"]
+
+{Here's a rule that saves many games, and throws away many wins. If it's your turn, you are not in check, and you
+have no legal move at all, the game is a draw. That's called stalemate.} {Watch me make the mistake. I'm a whole
+queen up, and it's my move.} 1... Qc2 {Queen to c2. It looks strong, but look at your king. It isn't in check,
+and every square it could go to is covered. You have no legal move: stalemate. The game is a draw, and I've
+thrown away a win.}
+
+[Event "First Moves: Stalemate, mate instead"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/1K6/3Q4/k7 w - - 0 1"]
+
+{Now the same position, but with the colours swapped: you're the one with the queen. Don't fall into my trap.}
+1. Qd1# {Queen to d1: check, and my king has nowhere to go. Checkmate, not stalemate.} {When you're winning, keep
+checking the squares my king can still reach. If you take away the last one without giving check, it's a
+draw.}
+
+[Event "First Moves: Stalemate, careful at the end"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/4Q3/6K1/8/8/8/8/8 w - - 0 1"]
+
+{[%csl Rf7] One more. Queen to f7 would be stalemate here: no check, and no move for my king.} 1. Qe8# {[%ask Find
+the checkmate instead.] Queen to e8: check along the back rank, and every escape is covered. Mate.}

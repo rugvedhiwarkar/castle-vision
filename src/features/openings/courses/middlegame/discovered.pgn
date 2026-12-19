@@ -1,0 +1,42 @@
+[Event "Middlegame: Discovered attacks: the knight steps aside"]
+[Site "https://lichess.org/training/YQ6tx"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "1rb2rk1/p4ppp/2Qpp3/6q1/4N3/8/PPP2PPP/R3K2R b KQ - 2 15"]
+
+{Some of the strongest attacks come from a piece that isn't moving. When one piece steps aside, the piece behind it
+attacks. That's a discovered attack. If the piece that moves gives check as well, I can only deal with one problem.}
+{Our rule: when a piece moves, look at what is behind it. You're White.} 15... Qxg2 {My queen takes your pawn on g2. She
+attacks your rook too.} 16. Nf6+ {[%ask Your knight stands between your queen and mine. Move it with check.] [%cal
+Gc6g2,Gf6g8] Knight to f6, check! Now your queen on c6 sees all the way to g2.} Kh8 {I have to deal with the check.} 17.
+Qxg2 {[%ask Take.] Queen takes my queen.}
+
+[Event "Middlegame: Discovered attacks: a bishop with check"]
+[Site "https://lichess.org/training/cQWp4"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2rr2k1/4bppp/1q2p3/p1n1P3/5B2/7P/PPB1QPP1/R3R1K1 b - - 1 21"]
+
+{Here your queen on e2 looks along the second rank. Only your own bishop on c2 stands in the way.} 21... Qxb2 {I take the
+pawn on b2. It looks free.} 22. Bxh7+ {[%ask Move the bishop with check.] [%cal Gh7g8,Ge2b2] Bishop takes h7, check!
+Your queen now attacks mine.} Kxh7 {I take the bishop.} 23. Qxb2 {[%ask Take.] Queen takes my queen. A bishop for a
+queen.}
+
+[Event "Middlegame: Discovered attacks: Torre v Lasker"]
+[Site "Moscow"]
+[Date "1925.11.25"]
+[White "Torre, Carlos"]
+[Black "Lasker, Emanuel"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r3rnk1/pb3pp1/3pp2p/1q4BQ/1P1P4/4N1R1/P4PPP/4R1K1 w - - 4 25"]
+
+{Now the most famous discovered attack of all. Carlos Torre of Mexico played Emanuel Lasker, a former world champion, in
+Moscow in 1925. You are Torre. I'm Lasker. Your bishop on g5 stands between our two queens.} 25. Bf6 {[%ask Move the bishop, even though that leaves your queen to be taken.] [%cal Gf6g7,Gg3g7] Bishop to f6! You leave your queen to be taken.} Qxh5 {I take her.}
+26. Rxg7+ {[%ask Now the machine starts.] Rook takes g7, check. Your bishop guards the rook.} Kh8 {I have one square.}
+27. Rxf7+ {[%ask Move the rook, and your bishop gives check.] Rook takes f7. The rook steps aside and the bishop checks.
+That's a discovered check.} Kg8 28. Rg7+ {[%ask Back again.] Rook to g7, check.} Kh8 29. Rxb7+ {[%ask What can the rook
+eat this time?] Rook takes my bishop on b7, with discovered check.} Kg8 30. Rg7+ {[%ask Back again.] Rook to g7, check.}
+Kh8 31. Rg5+ {[%ask Now aim at my queen.] Rook to g5, discovered check, and the rook attacks my queen.} Kh7 32. Rxh5
+{[%ask Take her back.] Rook takes h5. You've got your queen's worth back, with two pawns and a bishop on top. People call
+this a windmill. Torre won the game.}

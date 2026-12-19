@@ -1,0 +1,37 @@
+[Event "Opening Principles: Advanced, Semi-open games, the French chain"]
+[Annotator "Castle Vision"]
+
+{The semi-open games start with 1. e4 and a Black reply other than pawn to e5: the Sicilian, the French, the
+Caro-Kann and others. Black gives White the centre for a while, and hits it later, usually with the c-pawn. Each has
+its own shape, and its own break.} {You play Black in the French Advance.} 1. e4 e6 2. d4 d5 3. e5 {[%quiz White's
+chain is d4 and e5. Where do you strike?|*At the base, d4: with pawn to c5, and later at e5 with pawn to f6.|At the
+head, e5, with pieces only.|Nowhere: keep the centre closed and wait.] [%why At the base. The pawn on d4 holds the chain
+up. Hit it with pawn to c5, pile up on it with knight to c6 and queen to b6, and later hit the head with pawn to f6.]}
+c5 {[%ask Strike the base.] Pawn to c5!} 4. c3 Nc6 5. Nf3 Qb6 {[%ask Pile up on d4.] Queen to b6. Knight, queen and pawn
+all hit d4.} 6. a3 {White prepares b4 to gain space on the queenside.} c4 {Pawn to c4. You close the queenside, and next
+comes knight to a5 and bishop to d7.} {In the French, Black plays where the pawns point, at the queenside, and keeps the
+f6 break for later.}
+
+[Event "Opening Principles: Advanced, Semi-open games, the Sicilian break"]
+[Annotator "Castle Vision"]
+
+{The Sicilian gives Black a half-open c-file and an extra centre pawn. Black's dream move is pawn to d5. You play Black
+in the Najdorf.} 1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be2 e5 7. Nb3 Be7 8. O-O O-O 9. Be3 Be6
+{[%quiz Your pawn on d6 is backward, and d5 is the key square. What's your plan?|*Prepare pawn to d5: when it comes,
+your weak pawn is gone and your pieces come alive.|Push the h-pawn at White's king.|Trade the dark bishops and wait.]
+[%why Pawn to d5. Every piece you bring out should help that break: the bishop on e6 already does. When d5 comes safely,
+Black's worries are over.]} 10. f4 {White strikes at e5 first.} exf4 11. Bxf4 Nc6 {Knight to c6, eyeing d4 and e5, and
+the d5 square stays in view.} 12. Kh1 d5 {[%ask Play the break.] Pawn to d5! Black is free, and Stockfish calls it
+level.}
+
+[Event "Opening Principles: Advanced, Semi-open games, a real game"]
+[Site "https://lichess.org/5qHKQsUy"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1bq1rk1/ppp2ppp/2n1pn2/2b5/4P3/5NP1/PPPNQPBP/R1B1K2R b KQ - 2 8"]
+
+{Last, a real game at your level: a blitz game from January 2015, players rated about 1650 and 1750. It's a
+French Defence where White set up with a fianchetto. White's pawn on e4 wants to push to e5 and chase your knight. In
+the game, Black played knight to d4, and lost material after the trade.} 8... e5 {[%ask Take your share of the centre
+with a pawn.] Pawn to e5! Now White's e-pawn can't advance, and your pieces have their squares. Stockfish slightly
+prefers your position.}

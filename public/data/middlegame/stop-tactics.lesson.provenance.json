@@ -1,0 +1,63 @@
+{
+  "chapter": "stop-tactics",
+  "title": "Stopping tactics",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/68gAr"
+      },
+      {
+        "source": "https://lichess.org/training/zvbLY"
+      },
+      {
+        "source": "https://lichess.org/cTXdLwJk"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "line": "stop-tactics/1",
+      "start": "3r1b1r/1k1qpppp/p2p4/1p1Pn3/8/QB1PB3/PP3PPP/R3K2R w KQ - 0 15",
+      "moves": [
+        {
+          "san": "O-O",
+          "uci": "e1g1",
+          "by": "player",
+          "score": 451,
+          "best": "O-O",
+          "bestScore": 451
+        }
+      ]
+    },
+    {
+      "line": "stop-tactics/2",
+      "start": "r4rk1/p4ppp/3q4/2bP4/3NP1n1/3Q4/3N1PPP/R4RK1 w - - 3 18",
+      "moves": [
+        {
+          "san": "N2f3",
+          "uci": "d2f3",
+          "by": "player",
+          "score": 320,
+          "best": "N2f3",
+          "bestScore": 329
+        }
+      ]
+    },
+    {
+      "line": "stop-tactics/3",
+      "start": "1r4k1/5ppp/3Np3/r3P3/8/P7/1n3PPP/1K1R3R w - - 0 26",
+      "moves": [
+        {
+          "san": "Rd4",
+          "uci": "d1d4",
+          "by": "player",
+          "score": -48,
+          "best": "Rd4",
+          "bestScore": -72
+        }
+      ]
+    }
+  ]
+}

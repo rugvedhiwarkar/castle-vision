@@ -1,0 +1,26 @@
+[Event "Endgame Fundamentals: The rook pawn draw"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/3k4/8/1K6/P7/8/8/8 b - - 0 1"]
+
+{A pawn on the a- or h-file is a rook pawn, and it's special. My king can't get round it on the outside, because
+there's no outside: the edge of the board is in the way.} {[%csl Ba8] So the defence is simple. Get your king into the
+corner in front of the pawn, and nothing can shift it. Even with my king close by, the most I can do is stalemate
+you.} {Here I have the a-pawn, and my king is well placed. You're Black, and it's your move. Head for the corner.} 1...
+Kc7 {[%cal Bc7b8,Bb8a8] King to c7, on your way to b8 and a8.} 2. Ka6 {I try to keep your king out of the corner.}
+Kb8 {King to b8. My king can't stop you now.} 3. a5 {I push the pawn.} Ka8 {Into the corner: a8. You're home.} 4. Kb6
+{My king comes as close as it can.} Kb8 {[%ask My king is on b6. Face it.] King to b8, facing my king. I can't make
+any progress.} 5. a6 {I push again.} Ka8 {[%ask Back into the corner.] King to a8. Stay in the corner, and let my pawn
+come to you.} 6. a7 {I push once more, and you have no move: stalemate. A draw. With a rook pawn, the corner is all
+you need.}
+
+[Event "Endgame Fundamentals: The rook pawn draw, locking the king in"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/K1k5/P7/8/8/8/8/8 w - - 0 1"]
+
+{[%csl Bc7,Bc8,Ya7] Here my king got in front of the pawn first, but it's stuck at the edge. Your king on c7 guards b8,
+b7 and b6, so my king can't get out of the corner, and my pawn can't pass it.} 1. Ka8 {I shuffle into the corner.}
+Kc8 {Shuffle with me: c8. You still guard b8 and b7.} 2. a7 {I push the pawn, hoping to free my king.} Kc7 {[%ask
+Keep my king locked in.] King to c7. My king has no move, my pawn is blocked by my own king, and it's not check:
+stalemate. A draw.}

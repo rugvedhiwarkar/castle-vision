@@ -1,0 +1,50 @@
+[Event "The Vienna Game: Sicilian, 2...Nc6"]
+[Annotator "Castle Vision"]
+
+{[%cal Yc7c5] Not every player answers 1.e4 with e5. About one in seven plays the Sicilian, pawn to c5. You keep the
+Vienna spirit: knight to c3, then pawn to f4.} {[%cal Bf2f4,Bg1f3] This is a slower game than the gambit. You develop,
+castle, and attack on my king's side. Your f-pawn and your queen lead the way.} {In this lesson I bring my knight to
+c6 first. That's the most common second move: about four players in ten.} 1. e4 {Start with your king's pawn.} c5 {I
+answer with the Sicilian: pawn to c5.} 2. Nc3 {Bring your knight to c3, just as in the Vienna.} Nc6 {I develop my
+knight to c6. About four players in ten do this.} 3. f4 $5 {[%cal Bf4f5,Bf4e5] Push your f-pawn to f4. This is called
+the Grand Prix Attack. Your f-pawn supports a later push to e5 or f5, and the f-file opens for your rook.} e6
+{[%cal Ye6d5] I play pawn to e6, getting ready to strike with d5. About a third of players do this.} (3... d6 {I play
+pawn to d6. About a quarter of players do this.} 4. Nf3 {Develop your knight to f3. You'll castle soon.} Nf6 {I
+develop my knight. About a quarter of players do this.} (4... Bg4 {[%cal Rg4d1] I pin your knight to your queen. About
+a quarter of players do this.} 5. Bb5 {[%cal Rb5e8] Pin my knight with your bishop on b5. If I chase it with my
+a-pawn, take on c6 with check. My pawns are doubled, and you're clearly better.} {Bishop to b5. You have a small
+edge.}) (4... g6 {I prepare to bring my bishop to g7. About one player in five does this.} 5. a4 $5
+{[%cal Bb5c4,Ya7a6,Yb7b5] The computer gives a tiny preference to bishop to b5. Pawn to a4 is a useful waiting move.
+In these slow positions I like to push my a- and b-pawns, and your pawn stops my b-pawn from reaching b5.} {Push your
+a-pawn to a4. Next, pawn to d3, bishop to e2, and castle. The game is level.}) (4... e6 {I play pawn to e6. About one
+player in eight does this.} 5. d4 {[%cal Bd2d4,Bf3d4] Push your d-pawn to d4. After I take, take back with your
+knight. You're ahead in development, and you have a small edge.}) (4... a6 {I play pawn to a6. About one player in
+thirteen does this.} 5. d4 {[%ask Open the centre with your d-pawn, as against pawn to e6.] Pawn to d4. After I take,
+take back with your knight. You have a small edge.}) (4... e5 {I play pawn to e5. About one player in twenty does
+this.} 5. Bb5 {[%cal Rb5e8,Yc6e5] Pin my knight with your bishop on b5. My knight guards e5, so the pin hurts. You're
+clearly better.}) 5. Bb5 {[%cal Rb5e8,Ya7a6] Pin my knight with your bishop on b5. If I chase it with my a-pawn, take
+on c6 with check and give me doubled pawns. If I develop my bishop to d7, push your e-pawn to e5.} {Bishop to b5.
+Next, castle. The game is level.}) (3... g6 {I prepare to bring my bishop to g7. One player in five does this.} 4. a4
+{[%cal Ya7a6,Yb7b5] Push your a-pawn to a4. In this slow position I want to expand with my a- and b-pawns. Your pawn
+stops my b-pawn from reaching b5.} {Next, knight to f3, pawn to d3, and a bishop to e2 or g2. Then castle. The game is
+level.}) (3... e5 {I play pawn to e5. About one player in ten does this.} 4. fxe5 {Take on e5. My knight takes back,
+and then your d-pawn kicks it.} Nxe5 {I take back with my knight.} 5. d4 {[%ask Kick my knight with a pawn, and take
+the centre at the same time.] Pawn to d4. If I take on d4, take back with your queen. You're clearly better.}) (3...
+a6 {I play pawn to a6. That's rarer: about one game in twenty-five.} 4. g3 $5 {The computer prefers knight to f3 by a
+hair. Pawn to g3 is simpler: your bishop goes to g2, and your king castles behind it.} {[%cal Bf1g2,Bg1f3] Push your
+g-pawn to g3. Next, bishop to g2, knight to f3, and castle. The game is level.}) 4. Nf3 {[%cal Rf3e5,Rf3d4] Develop
+your knight to f3. It eyes e5 and d4, and you can castle soon.} d5 {[%cal Rd5e4] Now I strike in the centre with pawn
+to d5. A third of players do this.} (4... d6 {I play pawn to d6. About one player in thirteen does this.} 5. d4 {Push
+your d-pawn to d4. After I take, take back with your knight. You have a small edge.}) (4... Nge7 {I develop my knight
+to e7. About one player in fourteen does this.} 5. d4 {Push your d-pawn to d4. After I take, take back with your
+knight. The game is level.}) (4... Be7 {I develop my bishop to e7. About one player in fifteen does this.} 5. Bb5
+{[%cal Rb5e8] Pin my knight with your bishop on b5. If I chase it with my a-pawn, take my knight. The game is level.})
+(4... g6 {I prepare to bring my bishop to g7. About one player in fifteen does this.} 5. a4 $5 {The computer prefers
+pawn to d4. Pawn to a4 is simpler: it stops my b-pawn from reaching b5.} {Push your a-pawn to a4. The game is level.})
+(4... a6 {I prepare to push my b-pawn with pawn to a6. About one player in six does this.} 5. d4 {Push your d-pawn to
+d4. After I take, take back with your knight. You get an open game with quick development, and it's level.}) (4... Nf6
+{I develop my knight. About one player in eight does this.} 5. e5 {[%cal Rf4e5,Re5f6] Push your e-pawn and kick my
+knight. Your f4 pawn supports it.} {If my knight jumps to d5, push your g-pawn to g3 and bring your bishop to g2. The
+game is level.}) 5. Bb5 {[%cal Rb5e8,Ya7a6,Yd5d4] Pin my knight with your bishop on b5. If I kick it with my a-pawn or
+my d-pawn, take my knight and give me doubled pawns.} {If I develop my bishop or my other knight instead, take on d5.
+If I take on e4, jump your knight to e5.} {Bishop to b5. Then castle. The game is level.} *

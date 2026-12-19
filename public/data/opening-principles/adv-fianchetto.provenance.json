@@ -1,0 +1,92 @@
+{
+  "set": "adv-fianchetto",
+  "title": "The fianchetto",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-fianchetto-cAC1tOjC-15",
+      "source": "https://lichess.org/cAC1tOjC",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r2qkb1r/pb2pppp/2p2n2/2p1N3/8/1QP5/PP1P1PPP/RNB1K2R b KQkq - 2 8"
+    },
+    {
+      "id": "adv-fianchetto-TyzILQoN-21",
+      "source": "https://lichess.org/TyzILQoN",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r3k2r/pbpnnpb1/1p1ppqpp/8/3PP3/2PB1N1P/PP1N1PPB/R2Q1RK1 b kq - 2 11"
+    },
+    {
+      "id": "adv-fianchetto-ueE4dQSs-18",
+      "source": "https://lichess.org/ueE4dQSs",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r2qk2r/bpp2ppp/p1npbn2/4p3/NPP1P3/P5P1/1B1P1PBP/R2QK1NR w KQkq - 1 10"
+    },
+    {
+      "id": "adv-fianchetto-e9bQ3NuC-19",
+      "source": "https://lichess.org/e9bQ3NuC",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "2kr2nr/ppp1pBb1/2nq2p1/5b1p/3P4/P3PN2/1P1NQPPP/R1B2RK1 b - - 0 10"
+    },
+    {
+      "id": "adv-fianchetto-XM53690l-20",
+      "source": "https://lichess.org/XM53690l",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r3k2r/pppqnppp/3bpn2/1P1p1b2/P2P4/5PP1/1BP1P1BP/RN1QK1NR w KQkq - 1 11"
+    },
+    {
+      "id": "adv-fianchetto-OiHop8iE-20",
+      "source": "https://lichess.org/OiHop8iE",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "rnbqr1k1/pp3pp1/2pb3p/3p4/3Pn2N/2NQ2P1/PP2PPBP/R1B2RK1 w - - 4 11"
+    },
+    {
+      "id": "adv-fianchetto-Wavn1c5O-16",
+      "source": "https://lichess.org/Wavn1c5O",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r1bq1rk1/p1p1b1pp/1pn2n2/3ppp2/P7/1QPP1PP1/1P1NP1BP/R1B1K1NR w KQ - 0 9"
+    },
+    {
+      "id": "adv-fianchetto-ZniAnoMK-13",
+      "source": "https://lichess.org/ZniAnoMK",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "r1bqk1nr/1pp1ppb1/p1np3p/6p1/2PPP3/2N2N1P/PP2BPP1/R1BQK2R b KQkq - 2 7"
+    },
+    {
+      "id": "adv-fianchetto-S0fpVHJu-16",
+      "source": "https://lichess.org/S0fpVHJu",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "rn1q1rk1/ppp2ppp/1b1p1n2/4p3/1P4b1/P3P1P1/1BPPNPBP/RN1Q1RK1 w - - 4 9"
+    },
+    {
+      "id": "adv-fianchetto-vRFSxym7-21",
+      "source": "https://lichess.org/vRFSxym7",
+      "principles": [
+        "fianchetto-pawns"
+      ],
+      "position": "rn2kb1r/pb3ppp/2p1pn2/qp6/3P4/2NNB1P1/PPP2PBP/R2Q1RK1 b kq - 4 11"
+    }
+  ]
+}

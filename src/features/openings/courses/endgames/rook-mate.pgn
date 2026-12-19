@@ -1,0 +1,43 @@
+[Event "Endgame Fundamentals: Rook mate"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/8/4k3/8/8/8/R3K3 w - - 0 1"]
+
+{King and rook against a lone king is a win, but it takes longer than with a queen, and it needs your king from the
+start.} {The method: your rook builds a box around my king. Your king walks up to help. Whenever your king guards the
+rook, the rook steps closer and the box shrinks. On the edge, when our kings face each other, the rook mates along the
+edge. And if the kings face each other but it's your move, make a waiting move with the rook.} {With best play this is
+mate in fourteen, and we'll play it that way.} 1. Ra5+ {[%cal Ba5h5] Rook to a5, check. It puts a wall along the fifth
+rank.} Kf6 {I go up to f6. Your rook now keeps me on the top three ranks.} 2. Kf2 {Now bring your king. A rook can't
+mate on its own.} Ke7 {I wait and see.} 3. Ke3 {Keep coming.} Kf6 {I come back to f6.} 4. Ke4 {[%csl Be4] Your king is
+close now, right under my box.} Ke6 {[%csl Ye6,Be4] I face your king, one square between us. That stops it coming any
+further.} 5. Rd5 {[%cal Bd5d8,Bd5h5] [%csl Bd5] Shrink the box: rook to d5. Your king guards it, so I can't take it.
+Now I have only the e- to h-files, and only the top three ranks.} Kf6 {I step to f6, away from the wall.} 6. Re5 {[%cal
+Be5e8] [%ask Shrink the box again, with your king guarding the rook. Find the rook move.] Rook to e5. I'm attacking it,
+but your king on e4 guards it. The box is down to three files now.} Kg6 {I edge towards the corner.} 7. Rf5 {[%cal
+Bf5f8] Rook to f5, and the box shrinks again: only the g- and h-files are left. Your king on e4 still guards the rook.}
+Kh6 {I'm on the edge now.} 8. Kf4 {Bring your king closer. It still guards the rook.} Kg6 {I attack your rook, but it's
+guarded.} 9. Kg4 {Another step. Still guarding.} Kh7 {I go back to h7.} 10. Kg5 {[%csl Bg5] Your king steps up again,
+next to your rook.} Kg7 {[%csl Yg7,Bg5] I face your king. It's your move, and there's no useful check: rook to f7 would
+just hang the rook.} 11. Rf4 {So make a waiting move. Rook to f4: it stays on the f-file, so the box doesn't
+change. Now I have to move, and every move makes things worse for me.} Kh8 {I go into the corner.} 12. Rf7 {[%cal
+Bf7a7] Rook to f7. It closes the seventh rank, so I'm stuck on the back rank, on g8 and h8.} Kg8 {[%cal Rg8f7] I attack
+your rook.} 13. Kg6 {[%csl Bf7] King to g6. It guards the rook and faces my king.} Kh8 {Back into the corner, my only
+move.} {Careful now. Rook to g7 looks strong, but it takes away every square and leaves me no move: stalemate.} 14. Rf8#
+{[%ask My king is stuck in the corner. Find the mate.] Rook to f8, checkmate. Your king covers g7 and h7, and the rook checks
+along the back rank. Mate in fourteen moves.}
+
+[Event "Endgame Fundamentals: Rook mate, the waiting move"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3k4/7R/4K3/8/8/8/8/8 w - - 0 1"]
+
+{Here I'm already on the back rank, held there by your rook. Our kings don't face each other, so a rook check now
+would only let me out.} 1. Rg7 {[%cal Bh7g7] A waiting move: rook to g7. It still holds the seventh rank. If I
+step to e8, in front of your king, rook to g8 is mate.} Kc8 {I don't step in front of your king. I run the other way,
+to c8.} 2. Kd6 {[%cal Bd6c8] Follow me with your king, a knight's move behind. Wherever I go, you can face me next.}
+Kb8 {I keep running.} 3. Kc6 {Follow again: c6.} Ka8 {I'm in the corner. There's nowhere further to run.} 4. Kb6
+{[%csl Yb8] King to b6. Now my only square is b8, right in front of your king.} {Watch out here. Rook to b7 looks like
+it boxes me in, but it leaves me no move at all: stalemate.} Kb8 {My only move, into the face of your king.} 5. Rg8# {[%ask
+Find the mate.] Rook to g8, checkmate. That's the picture: our kings face each other, and the rook checks along the
+edge.}

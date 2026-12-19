@@ -1,0 +1,118 @@
+[
+  {
+    "id": "scandi-qxd5-nc3",
+    "name": "Scandinavian Defence, 2...Qxd5 3.Nc3",
+    "moves": "e4 d5 exd5 Qxd5 Nc3",
+    "chapter": "tempi"
+  },
+  { "id": "scandi-start", "name": "Scandinavian Defence", "moves": "e4 d5", "chapter": "tempi" },
+  { "id": "after-e4", "name": "1.e4", "moves": "e4", "chapter": "tempi" },
+  {
+    "id": "qgd-rc1",
+    "name": "Queen's Gambit Declined, 7.Rc1",
+    "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1",
+    "chapter": "tempi"
+  },
+  {
+    "id": "two-knights-ng5",
+    "name": "Two Knights Defence, 4.Ng5",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5",
+    "chapter": "gambits"
+  },
+  {
+    "id": "two-knights-na5",
+    "name": "Two Knights Defence, 5...Na5",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5",
+    "chapter": "gambits"
+  },
+  {
+    "id": "two-knights-nxd5",
+    "name": "Two Knights Defence, 5...Nxd5",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5",
+    "chapter": "gambits"
+  },
+  {
+    "id": "italian-c3-nf6",
+    "name": "Italian Game, 4.c3 Nf6",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6",
+    "chapter": "lead"
+  },
+  {
+    "id": "italian-d4-cxd4",
+    "name": "Italian Game, 6.cxd4",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4",
+    "chapter": "lead"
+  },
+  { "id": "kings-gambit", "name": "King's Gambit", "moves": "e4 e5 f4", "chapter": "gambits" },
+  { "id": "queens-gambit", "name": "Queen's Gambit", "moves": "d4 d5 c4", "chapter": "gambits" },
+  { "id": "qga-dxc4", "name": "Queen's Gambit Accepted", "moves": "d4 d5 c4 dxc4", "chapter": "gambits" },
+  { "id": "danish", "name": "Danish Gambit", "moves": "e4 e5 d4 exd4 c3", "chapter": "gambits" },
+  { "id": "smith-morra", "name": "Smith-Morra Gambit", "moves": "e4 c5 d4 cxd4 c3", "chapter": "gambits" },
+  {
+    "id": "scotch-gambit",
+    "name": "Scotch Gambit",
+    "moves": "e4 e5 Nf3 Nc6 d4 exd4 Bc4",
+    "chapter": "gambits"
+  },
+  { "id": "evans", "name": "Evans Gambit", "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4", "chapter": "gambits" },
+  {
+    "id": "french-advance-qb6",
+    "name": "French Defence, Advance, 5...Qb6",
+    "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",
+    "chapter": "pawn-grabs"
+  },
+  {
+    "id": "sicilian-poisoned",
+    "name": "Sicilian Najdorf, 7...Qb6",
+    "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6",
+    "chapter": "pawn-grabs"
+  },
+  {
+    "id": "london-qb6",
+    "name": "London System, 2...c5 3.e3 Qb6",
+    "moves": "d4 d5 Bf4 c5 e3 Qb6",
+    "chapter": "pawn-grabs"
+  },
+  {
+    "id": "caro-advance",
+    "name": "Caro-Kann, Advance",
+    "moves": "e4 c6 d4 d5 e5",
+    "chapter": "centre-types"
+  },
+  {
+    "id": "french-advance",
+    "name": "French Defence, Advance",
+    "moves": "e4 e6 d4 d5 e5",
+    "chapter": "centre-types"
+  },
+  { "id": "alekhine", "name": "Alekhine's Defence", "moves": "e4 Nf6", "chapter": "pawn-centres" },
+  {
+    "id": "alekhine-4pawns",
+    "name": "Alekhine's Defence, Four Pawns Attack",
+    "moves": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4",
+    "chapter": "pawn-centres"
+  },
+  { "id": "pirc", "name": "Pirc Defence", "moves": "e4 d6 d4 Nf6 Nc3 g6", "chapter": "pawn-centres" },
+  {
+    "id": "kid",
+    "name": "King's Indian Defence",
+    "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6",
+    "chapter": "fianchetto"
+  },
+  {
+    "id": "dragon",
+    "name": "Sicilian Dragon",
+    "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6",
+    "chapter": "fianchetto"
+  },
+  { "id": "london", "name": "London System", "moves": "d4 d5 Bf4", "chapter": "move-orders" },
+  { "id": "ruy-lopez", "name": "Ruy Lopez", "moves": "e4 e5 Nf3 Nc6 Bb5", "chapter": "open-games" },
+  { "id": "italian", "name": "Italian Game", "moves": "e4 e5 Nf3 Nc6 Bc4", "chapter": "open-games" },
+  { "id": "sicilian", "name": "Sicilian Defence", "moves": "e4 c5", "chapter": "semi-open" },
+  { "id": "french", "name": "French Defence", "moves": "e4 e6", "chapter": "semi-open" },
+  { "id": "caro", "name": "Caro-Kann Defence", "moves": "e4 c6", "chapter": "semi-open" },
+  { "id": "qgd", "name": "Queen's Gambit Declined", "moves": "d4 d5 c4 e6", "chapter": "closed-games" },
+  { "id": "english", "name": "English Opening", "moves": "c4", "chapter": "closed-games" },
+  { "id": "reti", "name": "1.Nf3", "moves": "Nf3", "chapter": "closed-games" },
+  { "id": "start", "name": "The starting position", "moves": "", "chapter": "repertoire" }
+]

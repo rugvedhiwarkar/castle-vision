@@ -1,0 +1,60 @@
+{
+  "set": "adv-castling-review",
+  "title": "Where to castle: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-castling-review-tY6BshS3-14",
+      "source": "https://lichess.org/tY6BshS3",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1b1k1nr/ppp2ppp/2np2q1/2b3B1/2BpP3/1QP2N2/PP3PPP/RN2K2R w KQkq - 2 8"
+    },
+    {
+      "id": "adv-castling-review-JdF3hl57-15",
+      "source": "https://lichess.org/JdF3hl57",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "rn2k2r/pQpq1ppp/3b4/5b2/4n3/5N2/PPP2PPP/RNB1KB1R b KQkq - 0 8"
+    },
+    {
+      "id": "adv-castling-review-hqm1FoSJ-15",
+      "source": "https://lichess.org/hqm1FoSJ",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1bqk2r/pp1p1ppp/5n2/2b1N3/1n2P3/3B4/PPP2PPP/RNBQ1RK1 b kq - 0 8"
+    },
+    {
+      "id": "adv-castling-review-oZg8OAzR-15",
+      "source": "https://lichess.org/oZg8OAzR",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r1bqk2r/1pp2ppp/p1np1n2/2b5/4PB2/2N2P1N/PPP3PP/R2QKB1R b KQkq - 3 8"
+    },
+    {
+      "id": "adv-castling-review-KrFPTZF1-15",
+      "source": "https://lichess.org/KrFPTZF1",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "r3k1nr/pbppqppp/1pn1p3/8/3PP3/2PB1N2/P1P2PPP/R1BQR1K1 b kq - 4 8"
+    },
+    {
+      "id": "adv-castling-review-iaIaX8uB-14",
+      "source": "https://lichess.org/iaIaX8uB",
+      "principles": [
+        "opposite-castling"
+      ],
+      "position": "rn1q1rk1/ppp2ppp/3p1n2/2bPp2b/2P5/3BPP2/PP2N1PP/RNBQK2R w KQ - 1 8"
+    }
+  ]
+}

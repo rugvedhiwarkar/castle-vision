@@ -1,0 +1,58 @@
+[Event "Endgame Fundamentals: The outside passed pawn"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/4k3/6p1/P3K1P1/8/8/8 w - - 0 1"]
+
+{With more pawns on the board, the ideas from the last chapters still decide the game, but now pawns can fight each
+other, and a pawn can pull a king away.} {[%csl Ba4] Here your a-pawn is a passed pawn far from the other pawns: an
+outside passed pawn. My king has to stop it, and while it does, your king eats my pawn on the other side.} 1. a5
+{[%ask Your outside passed pawn is your trump. Use it.] Push the a-pawn. My king has to go after it.} Kd6 {I head for
+your pawn.} 2. Kf5 {[%cal Bf5g5] Your king goes the other way: f5, attacking my pawn on g5.} Kc5 {I keep going after
+the a-pawn.} 3. Kxg5 {King takes g5. Now you have a passed pawn on the g-file too, and my king is far away on the
+queenside.} Kb5 {I go for your a-pawn.} 4. Kf6 {Your king clears the way for the g-pawn.} Kc5 {I wait, not ready to
+take yet.} 5. g5 {Push the g-pawn.} Kb5 {I take one more step.} 6. g6 {And again.} Ka6 {I'm nearly there.} 7. g7 {One
+step from promoting.} Kxa5 {I've won your a-pawn at last, but it took me to the edge of the board.} 8. g8=Q {Promote
+to a queen. The outside pawn did its job: it pulled my king away while your king won the game on the other side.}
+
+[Event "Endgame Fundamentals: The breakthrough"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1"]
+
+{Three pawns against three, and both kings far away. It looks blocked, but one pawn can break through, if you give up
+the other two.} {The idea: push the middle pawn. Whichever way I take it, one of your pawns gets a free run, and my
+king is too far away to stop it.} 1. b6 {[%ask Break through. Push the middle pawn.] Pawn to b6! If I take with the
+c-pawn, a6 follows, and after I take that, c6 goes through. If I take with the a-pawn, it's c6 instead. If I don't
+take at all, you take on a7 or c7 yourself.} axb6 {I take with the a-pawn.} 2. c6 {[%ask Keep breaking through.] Pawn
+to c6! Now if I take it, your a-pawn has a free road.} bxc6 {I take.} 3. a6 {Pawn to a6. Nothing can stop it: my king
+on g8 is far outside its square.} c5 {I push my own pawn, but it's much too slow.} 4. a7 {One step from promoting.} c4
+{Still too slow.} 5. a8=Q+ {Promote to a queen, with check. The breakthrough worked.}
+
+[Event "Endgame Fundamentals: The Réti study (Richard Réti, 1921)"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"]
+
+{To finish, one of the most famous endgame studies of all, composed by Richard Réti in 1921. Your king on h8 looks
+hopeless: my h-pawn is miles ahead of it, and my king is close to your c-pawn. Yet White draws.} {The secret: a king
+can chase two things at once. Walk along the diagonal, towards my pawn and towards your own pawn at the same time.
+Every step gains on both.} 1. Kg7 {[%cal Bg7f6,Bf6e5] King to g7, towards both pawns at once.} h4 {I push my pawn. It
+runs.} 2. Kf6 {King to f6, still on the diagonal. If I go after your c-pawn, your king will be in time to catch mine.} Kb6 {I stop to take your
+pawn first.} 3. Ke5 {[%ask Keep chasing both pawns.] King to e5. If I take on c6, you step into the square of my
+h-pawn and catch it. If I push it, you reach your own pawn in time.} h3 {I run with my pawn instead.} 4. Kd6 {King to
+d6, beside your own pawn.} h2 {I'm nearly there.} 5. c7 {Your pawn runs too.} Kb7 {I stop it.} 6. Kd7 {[%ask Guard
+your pawn's queening square.] King to d7. Now we both promote, and it's a draw. A king that looked hopeless saved the
+game by chasing two things at once.}
+
+[Event "Endgame Fundamentals: The outside passed pawn, from a real game"]
+[Site "https://lichess.org/wINczLbG"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "8/8/4K2p/6p1/3P2k1/8/8/8 w - - 0 51"]
+
+{This position comes from a real game on Lichess, between two players rated about 1,200. You have one pawn against
+two, but yours is far away from both kings.} {[%csl Rg5,Rh6] In the game White's king went after my pawns with Kf6,
+and the win was gone. Count the square instead:
+after d5, my king on g4 is outside the square of your pawn.} 1. d5 {[%ask Push
+your outside passed pawn.] Pawn to d5. My king can't catch it.} Kf3 {I can't catch it, so I'll race with my own
+pawns.} 2. d6 g4 3. d7 g3 4. d8=Q {Your pawn promotes first, while mine is still on g3. Your queen stops it, the way the next chapter, queen against a pawn, shows.}

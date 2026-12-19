@@ -1,0 +1,145 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font: 16px/1.5 var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /*
+   * Room for the scrollbar is kept whether or not one shows, so a page growing past the window
+   * never narrows the layout and moves the action bar's buttons under the pointer.
+   */
+  scrollbar-gutter: stable;
+}
+
+/*
+ * The browser hides [hidden] with a low-priority rule that any `display` on a class
+ * overrides, so collapsed content would stay visible. Make the attribute authoritative.
+ */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-bg);
+}
+
+/*
+ * Backdrop behind the app: a background picture (Preferences → background) or, with
+ * glass panels on, a soft glow in the theme's own colours for the glass to frost.
+ */
+:root[data-background] body,
+:root[data-glass] body {
+  background: transparent;
+}
+
+:root[data-background] body::before,
+:root[data-background] body::after,
+:root[data-glass] body::before {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+}
+
+:root[data-glass]:not([data-background]) body::before {
+  inset: 0;
+  /*
+   * Glow strengths are mirrored in glassBackdrops (themes.ts), whose test keeps every
+   * theme's text readable on glass panels over the brightest spot. Change both together.
+   */
+  background:
+    radial-gradient(
+      55% 50% at 8% 0%,
+      color-mix(in srgb, var(--color-accent) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 50% at 96% 18%,
+      color-mix(in srgb, var(--color-text-muted) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 55% at 70% 105%,
+      color-mix(in srgb, var(--color-danger) 16%, transparent),
+      transparent 70%
+    ),
+    var(--color-bg);
+}
+
+:root[data-background] body::before {
+  /* Overscan, so the blur does not fade the edges. */
+  inset: calc(var(--app-background-blur, 0px) * -2);
+  /* A fitted picture gets an explicit size and position (appearance.ts); the rest cover. */
+  background: var(--app-background) var(--app-background-position, center) / var(--app-background-size, cover)
+    no-repeat var(--color-bg);
+  filter: blur(var(--app-background-blur, 0px));
+}
+
+:root[data-background] body::after {
+  inset: 0;
+  background: var(--color-bg);
+  opacity: var(--app-background-dim, 0.35);
+}
+
+/*
+ * Frosted panel. Panels opt in with `composes: glass from global` (CSS modules) or the
+ * `glass` class; it only takes effect while glass panels are on. :where() keeps the
+ * specificity of a single class, so a panel's own border or shadow still wins.
+ */
+:where(:root[data-glass]) .glass {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 0 0 1px var(--glass-edge),
+    var(--glass-shadow);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

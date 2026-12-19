@@ -1,0 +1,178 @@
+{
+  "chapter": "outposts",
+  "title": "Outposts and weak squares",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/h18m6vD3"
+      }
+    ],
+    "masterGame": {
+      "game": "Lasker v Capablanca, St Petersburg, 1914, moves 12 to 19 (moves only)",
+      "checkedAgainst": [
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-3",
+        "https://chessskill.blogspot.com/2021/03/lasker-capablanca-1914.html"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "outposts/1",
+      "start": "3rr1k1/5ppp/pp6/1N2Pb2/8/8/PP3PPP/2R1R1K1 w - - 0 21",
+      "moves": [
+        {
+          "san": "Nd6",
+          "uci": "b5d6",
+          "by": "player",
+          "score": 537,
+          "best": "Nd6",
+          "bestScore": 501
+        },
+        {
+          "san": "Rxe5",
+          "uci": "e8e5",
+          "by": "coach",
+          "score": -623,
+          "best": "Be6",
+          "bestScore": -513
+        },
+        {
+          "san": "Rxe5",
+          "uci": "e1e5",
+          "by": "player",
+          "score": 659,
+          "best": "Rxe5",
+          "bestScore": 658
+        }
+      ]
+    },
+    {
+      "line": "outposts/2",
+      "start": "r1b1r1k1/1pp1n1pp/p1pb1p2/8/4PP2/1NN5/PPP3PP/R1B2RK1 w - - 0 12",
+      "moves": [
+        {
+          "san": "f5",
+          "uci": "f4f5",
+          "by": "player",
+          "score": -16,
+          "best": "f5",
+          "bestScore": -13
+        },
+        {
+          "san": "b6",
+          "uci": "b7b6",
+          "by": "coach",
+          "score": 16,
+          "best": "b6",
+          "bestScore": 17
+        },
+        {
+          "san": "Bf4",
+          "uci": "c1f4",
+          "by": "player",
+          "score": -12,
+          "best": "Bf4",
+          "bestScore": -10
+        },
+        {
+          "san": "Bb7",
+          "uci": "c8b7",
+          "by": "coach",
+          "score": -54,
+          "best": "Bxf4",
+          "bestScore": 19
+        },
+        {
+          "san": "Bxd6",
+          "uci": "f4d6",
+          "by": "player",
+          "score": 35,
+          "best": "Bxd6",
+          "bestScore": 38
+        },
+        {
+          "san": "cxd6",
+          "uci": "c7d6",
+          "by": "coach",
+          "score": -27,
+          "best": "cxd6",
+          "bestScore": -47
+        },
+        {
+          "san": "Nd4",
+          "uci": "b3d4",
+          "by": "player",
+          "score": 35,
+          "best": "Nd4",
+          "bestScore": 27
+        },
+        {
+          "san": "Rad8",
+          "uci": "a8d8",
+          "by": "coach",
+          "score": -104,
+          "best": "Bc8",
+          "bestScore": -40
+        },
+        {
+          "san": "Ne6",
+          "uci": "d4e6",
+          "by": "player",
+          "score": 100,
+          "best": "Ne6",
+          "bestScore": 76
+        },
+        {
+          "san": "Rd7",
+          "uci": "d8d7",
+          "by": "coach",
+          "score": -87,
+          "best": "Rb8",
+          "bestScore": -96
+        },
+        {
+          "san": "Rad1",
+          "uci": "a1d1",
+          "by": "player",
+          "score": 80,
+          "best": "Rad1",
+          "bestScore": 82
+        },
+        {
+          "san": "Nc8",
+          "uci": "e7c8",
+          "by": "coach",
+          "score": -109,
+          "best": "c5",
+          "bestScore": -76
+        },
+        {
+          "san": "Rf2",
+          "uci": "f1f2",
+          "by": "player",
+          "score": 90,
+          "best": "g4",
+          "bestScore": 99
+        },
+        {
+          "san": "b5",
+          "uci": "b6b5",
+          "by": "coach",
+          "score": -94,
+          "best": "d5",
+          "bestScore": -71
+        },
+        {
+          "san": "Rfd2",
+          "uci": "f2d2",
+          "by": "player",
+          "score": 112,
+          "best": "Rfd2",
+          "bestScore": 106
+        }
+      ]
+    }
+  ]
+}

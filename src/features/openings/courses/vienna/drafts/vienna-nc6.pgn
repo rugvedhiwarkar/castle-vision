@@ -1,0 +1,58 @@
+[Event "Vienna: 2...Nc6"]
+[Annotator "Castle Vision tree tool"]
+[Date "2026.11.14"]
+
+1. e4 e5 2. Nc3 Nc6 3. Bc4 $5 Nf6 (3... Bc5 4. Qg4 Qf6 (4... g6 5. Qf3 Nf6 (5... Qf6 6. Nd5 Qxf3
+7. Nxf3 Bb6 (7... Bd6 8. c3 $5 Nge7 (8... Nce7 9. O-O) 9. d4) 8. d3 $5 d6 (8... Nge7 9. Nf6+) 9. a4)
+6. Nge2 d6 (6... O-O 7. d3 d6 (7... Nd4 8. Nxd4 Bxd4 (8... exd4 9. Bg5) 9. Bg5) 8. Bg5 Kg7 (8... Bg4
+9. Qxf6) 9. Nd5 Bg4 (9... Nd4 10. Bxf6+) (9... Bxf2+ 10. Qxf2) 10. Bxf6+) 7. h3 $5 Be6 (7... O-O
+8. d3 Be6 (8... Nd4 9. Nxd4) (8... a6 9. Bg5) 9. Bh6) (7... Qe7 8. d4) 8. d3) (4... Nf6 5. Qxg7 Rf8
+(5... Rg8 6. Qxf7#) 6. d3 Nd4 (6... d6 7. Bg5 Nh5 (7... Bxf2+ 8. Kf1 $5) (7... Be6 8. Bxf6)
+(7... Nd4 8. Bxf6) (7... Rg8 8. Qxf7#) 8. Qh6) (6... d5 7. Bg5 $5) 7. Nf3) (4... d5 5. Qxg7 Qf6
+(5... dxc4 6. Qxh8 Kf8 (6... Qg5 7. d4) (6... Ne7 7. Qxe5) 7. d4) 6. Qxf6 Nxf6 7. Nxd5 Nxd5
+(7... Nxe4 8. Nxc7+) 8. Bxd5 Nd4 (8... Nb4 9. Bb3) 9. Kd1) (4... Nh6 5. Qxg7 Rg8 (5... Bxf2+
+6. Kf1 $5) (5... Rf8 6. Qxh6 Nd4 (6... d6)) (5... Qh4 6. Qxh8+) 6. Bxf7+) 5. Nd5 Qxf2+ 6. Kd1 d6
+(6... g6 7. Nh3 Qd4 (7... d6 8. Nxf2 Bxg4+ 9. Nxg4 O-O-O 10. Ngf6) 8. d3 d6 (8... Bb6 9. Qf3 $5 d6
+(9... Nge7 10. Nf6+) (9... Nd8 10. Rf1) (9... Na5 10. Rf1) 10. c3 $5) 9. Qh4) (6... Nf6 7. Qxg7 Rg8
+(7... Nxd5 8. exd5 $5) (7... Rf8 8. Nxf6+ Ke7 (8... Kd8 9. Nh3) 9. Nf3) 8. Nxf6+ Ke7 (8... Qxf6
+9. Qxf6 Rf8 (9... d5 10. Bxd5) (9... Rxg2 10. Bxf7+) 10. Ne2) (8... Kd8 9. Qxg8+) 9. Nxg8+ Kd6
+(9... Ke8 10. Nf3) (9... Kd8 10. Nf6) 10. Qh6+) (6... Bb6 7. Nh3 $5 Qd4 (7... Qc5 8. Qxg7) (7... d6
+8. Nxf2 Bxg4+ 9. Nxg4 O-O-O (9... Nge7 10. Nge3) (9... h5 10. Nge3) 10. Rf1) 8. Qxg7) 7. Qxg7 Be6
+(7... Nd4 8. Ne2 $5) (7... Na5 8. Be2) 8. Nf3 $5) (3... d6 4. Nge2 $5 Nf6 (4... Bg4 5. f3) (4... Be6
+5. Bb3 $5) (4... Be7 5. O-O $5) (4... f5 5. d4) (4... a6 5. d4) (4... h6 5. d4) 5. d4 exd4 (5... Bg4
+6. f3) (5... Be7 6. d5) 6. Nxd4 Nxd4 (6... Be7 7. Bf4 O-O 8. O-O Nxd4 (8... Ne5 9. Be2 $5 Ng6
+(9... c5 10. Nb3) (9... a6 10. a4) (9... c6 10. Bg3) 10. Bg3) (8... Bg4 9. Nxc6 $5) (8... a6
+9. a4 $5) 9. Qxd4 c5 (9... Be6 10. Rad1 Bxc4 (10... c5 11. Qd3 Bxc4 (11... a6 12. Bxe6) 12. Qxc4 a6
+(12... Qb6) (12... Qc7) (12... Nh5)) 11. Qxc4 Qc8 (11... a6 12. e5) (11... Nh5 12. Be3) (11... Nd7
+12. b3) 12. Rfe1) (9... a6 10. a4 Be6 (10... c5 11. Qd3) (10... Bd7 11. Rad1) 11. Bxe6 $5) 10. Qd3
+a6 (10... Be6 11. b3) 11. a4 Be6 (11... Bd7 12. Bxd6) (11... Nh5 12. Bd2) 12. b3) 7. Qxd4 Be7
+(7... c5 8. Qd3 Be7 (8... Be6 9. Bf4 Bxc4 (9... Be7 10. Bb5+) 10. Qxc4) (8... a6 9. Bf4 $5) 9. Bf4
+O-O 10. O-O-O a6 (10... Ng4 11. Qe2 $5) (10... Be6 11. Bxe6) 11. Bxd6 Bxd6 (11... b5 12. Bd5)
+12. Qxd6 Qxd6 (12... Qa5)) (7... Be6 8. Be3 $5 Bxc4 (8... Be7 9. Bxe6) (8... c5 9. Bb5+) 9. Qxc4 Be7
+10. Qb5+) 8. Bf4 $5 O-O 9. O-O-O c5 (9... Be6 10. Be2 $5) (9... a6 10. e5 dxe5 (10... c5 11. Qe3)
+11. Qxe5) 10. Qd2 a6 (10... Be6 11. Bxe6) (10... Bg4 11. f3) 11. Bxd6) (3... Bb4 4. Qh5 g6 (4... Qf6
+5. Nd5 Qg6 (5... Qd6 6. c3 $5) 6. Qxg6 hxg6 (6... fxg6 7. Nxc7+ Kd8 (7... Ke7 8. Nxa8) 8. Nxa8)
+7. Nxc7+ Kd8 (7... Ke7 8. c3) 8. Nxa8 Nd4 (8... b6 9. c3) (8... Nf6 9. c3) (8... d6 9. c3) 9. Bb3)
+(4... Qe7 5. Nd5) (4... Nh6 5. Nd5) (4... Nf6 5. Qxf7#) (4... Bxc3 5. Qxf7#) 5. Qf3 Nf6 (5... Qf6
+6. Nd5 Qxf3 7. Nxf3 Bd6 (7... Ba5 8. c3)) 6. Nd5 Nxd5 (6... Be7 7. c3 O-O (7... d6 8. d4) 8. h4)
+(6... Nd4 7. Qxf6) 7. Bxd5 O-O (7... Qe7 8. c3) 8. c3) 4. d3 Bc5 (4... Bb4 5. Ne2 $5 O-O (5... d6
+6. O-O Bg4 (6... O-O) 7. f3 $5 Bh5 (7... Be6 8. Nd5) 8. Bg5) (5... d5 6. exd5 Nxd5 7. O-O Nxc3
+(7... Bxc3 8. Nxc3) 8. bxc3 Bd6 (8... Bc5 9. d4) (8... Ba5 9. Ng3) 9. a4) (5... Nd4 6. O-O Nxe2+
+(6... O-O) (6... d6 7. Nxd4 exd4 8. Ne2) 7. Qxe2 Bxc3 (7... O-O 8. f4) 8. bxc3 O-O (8... d6 9. f4)
+(8... d5 9. exd5) 9. f4) 6. O-O d6 (6... Nd4 7. Nxd4 exd4 8. Ne2 c5 (8... Bc5 9. Bb3) (8... d5
+9. exd5) 9. Bg5) (6... h6 7. f4 d6 (7... exf4 8. Nxf4) (7... Bc5+ 8. Kh1) 8. f5) (6... a6 7. a4 $5)
+7. Bg5 $5 h6 (7... Bg4 8. Nd5) (7... Be6 8. f4) 8. Bxf6) (4... h6 5. f4 d6 (5... exf4 6. Bxf4 Bc5
+(6... d6 7. d4) (6... Bb4 7. Ne2 d6 (7... O-O 8. O-O d6 (8... Bxc3 9. Nxc3) 9. Nd5) 8. O-O) 7. e5)
+(5... Bc5 6. Nf3 d6 (6... exf4 7. d4 $5) 7. Na4 Bb6 (7... Bb4+ 8. c3 Ba5 9. b4) (7... Bg4 8. Nxc5
+dxc5 9. Bb5) 8. Nxb6 axb6 9. h3 $5) (5... Bb4 6. Ne2 d6 (6... d5 7. exd5) (6... O-O 7. O-O)
+(6... exf4 7. O-O) 7. h3 $5) 6. Nf3 Bg4 (6... Be7 7. a3 $5 O-O (7... Bg4 8. h3) 8. f5) 7. h3 Bxf3
+(7... Bh5 8. g4 Bg6 (8... Nxg4 9. hxg4) 9. f5 Bh7 10. a3) 8. Qxf3 Nd4 (8... Be7 9. Ne2) 9. Qf2 Be7
+(9... c6 10. a3) (9... a6 10. Be3) 10. a4) (4... d6 5. a4 Be7 (5... Be6 6. Nf3) (5... a6 6. Nge2)
+(5... Bg4 6. Nge2) 6. Nf3 O-O (6... Bg4 7. h3 Bh5 (7... Bxf3 8. Qxf3) 8. g4) (6... a6 7. O-O $5 O-O
+(7... Bg4 8. h3) 8. Bd2) 7. Bd2 $5) (4... Be7 5. a3 O-O (5... d6 6. Nge2 O-O (6... Bg4 7. Be3 $5)
+(6... Be6 7. Nd5)) 6. Nge2 $5 d6 (6... a6 7. h3 b5 (7... d6 8. Ng3 $5) 8. Ba2) 7. O-O Be6 (7... Bg4
+8. Qe1) (7... a6 8. Be3) 8. Nd5 Bxd5 (8... Na5 9. Ba2) (8... a6 9. f4) (8... Nd4 9. Nxd4) 9. exd5)
+(4... Na5 5. Nge2 Nxc4 6. dxc4 Bc5 (6... Bb4 7. Qd3) (6... d6 7. b3) 7. Qd3) 5. a4 $5 d6 (5... O-O
+6. Bg5) (5... h6 6. Be3) (5... a6 6. h3 $5 d6 (6... O-O 7. Bg5 $5) (6... h6 7. Be3)) 6. h3 $5 O-O
+(6... Be6 7. Nd5) (6... h6 7. a5) (6... a6 7. Nge2 h6 (7... O-O 8. O-O) (7... Be6 8. Nd5) 8. Ng3 $5)
+7. Nge2 *

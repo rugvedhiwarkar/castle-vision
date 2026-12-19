@@ -1,0 +1,193 @@
+{
+  "chapter": "calculate",
+  "title": "Calculating to the end",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "idea": "Following each line to its end, after Alexander Kotov (idea only, in our own words).",
+    "positions": [
+      {
+        "line": 1,
+        "source": "https://lichess.org/mTpi9ciU"
+      },
+      {
+        "line": 2,
+        "source": "https://lichess.org/X9hU918h",
+        "note": "the coach's 22...Qg6 is the move played in the game"
+      },
+      {
+        "line": 3,
+        "source": "https://lichess.org/vEEvSQJo"
+      }
+    ],
+    "masterGame": {
+      "game": "Anderssen v Dufresne, Berlin, 1852, from move 19 (moves only)",
+      "checkedAgainst": [
+        "https://en.chessbase.com/portals/4/files/games/gkanalysis/focus03g0.htm",
+        "https://dailychessmusings.com/2018/06/22/my-favorite-chess-games-the-evergreen-game/"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "calculate/1",
+      "start": "r4rk1/p1p1bppp/Q2p4/3Pp2b/2P1n3/P1NqP1NP/1P3PP1/R1B1K2R w KQ - 5 14",
+      "moves": [
+        {
+          "san": "Ngxe4",
+          "uci": "g3e4",
+          "by": "player",
+          "score": 245,
+          "best": "Ngxe4",
+          "bestScore": 231
+        }
+      ]
+    },
+    {
+      "line": "calculate/2",
+      "start": "r4rk1/4npp1/p2q3p/2Bpp2Q/8/8/PP3PPP/2R2RK1 b - - 1 22",
+      "moves": [
+        {
+          "san": "Qg6",
+          "uci": "d6g6",
+          "by": "coach",
+          "score": -262,
+          "best": "Qe6",
+          "bestScore": 106
+        },
+        {
+          "san": "Qxg6",
+          "uci": "h5g6",
+          "by": "player",
+          "score": 257,
+          "best": "Qxg6",
+          "bestScore": 247
+        },
+        {
+          "san": "Nxg6",
+          "uci": "e7g6",
+          "by": "coach",
+          "score": -277,
+          "best": "Nxg6",
+          "bestScore": -291
+        },
+        {
+          "san": "Bxf8",
+          "uci": "c5f8",
+          "by": "player",
+          "score": 266,
+          "best": "Bxf8",
+          "bestScore": 270
+        },
+        {
+          "san": "Rxf8",
+          "uci": "a8f8",
+          "by": "coach",
+          "score": -269,
+          "best": "Kxf8",
+          "bestScore": -273
+        }
+      ]
+    },
+    {
+      "line": "calculate/3",
+      "start": "r2q1rk1/ppp1bppp/2p1b3/4N3/3Pn3/5Q2/PPP2PPP/R1B1R1K1 w - - 0 12",
+      "moves": [
+        {
+          "san": "Qxe4",
+          "uci": "f3e4",
+          "by": "player",
+          "score": -38,
+          "best": "Qxe4",
+          "bestScore": -40
+        }
+      ]
+    },
+    {
+      "line": "calculate/4",
+      "start": "1r2k1r1/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/3RR1K1 b - - 2 19",
+      "moves": [
+        {
+          "san": "Qxf3",
+          "uci": "h5f3",
+          "by": "coach",
+          "score": -460,
+          "best": "Bd4",
+          "bestScore": 0
+        },
+        {
+          "san": "Rxe7+",
+          "uci": "e1e7",
+          "by": "player",
+          "score": 528,
+          "best": "Rxe7+",
+          "bestScore": 489
+        },
+        {
+          "san": "Nxe7",
+          "uci": "c6e7",
+          "by": "coach",
+          "score": -9996,
+          "best": "Kd8",
+          "bestScore": -543
+        },
+        {
+          "san": "Qxd7+",
+          "uci": "a4d7",
+          "by": "player",
+          "score": 9997,
+          "best": "Qxd7+",
+          "bestScore": 9996
+        },
+        {
+          "san": "Kxd7",
+          "uci": "e8d7",
+          "by": "coach",
+          "score": -9997,
+          "best": "Kxd7",
+          "bestScore": -9997
+        },
+        {
+          "san": "Bf5+",
+          "uci": "d3f5",
+          "by": "player",
+          "score": 9998,
+          "best": "Bf5+",
+          "bestScore": 9997
+        },
+        {
+          "san": "Ke8",
+          "uci": "d7e8",
+          "by": "coach",
+          "score": -9998,
+          "best": "Ke8",
+          "bestScore": -9998
+        },
+        {
+          "san": "Bd7+",
+          "uci": "f5d7",
+          "by": "player",
+          "score": 9999,
+          "best": "Bd7+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kf8",
+          "uci": "e8f8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kf8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Bxe7#",
+          "uci": "a3e7",
+          "by": "player",
+          "score": 9999,
+          "best": "Bxe7#",
+          "bestScore": 9999
+        }
+      ]
+    }
+  ]
+}

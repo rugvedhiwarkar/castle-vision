@@ -1,0 +1,41 @@
+[Event "The Vienna Game: French, 3...Bb4"]
+[Annotator "Castle Vision"]
+
+{In this lesson I pin your knight with my bishop on b4. About one player in five does this. It's called the
+Winawer, after a Polish player of the 1800s.} {You answer with pawn to e5 and take space. Then pawn to a3 asks my
+bishop to decide. If it takes your knight, you get the two bishops, and my g7 pawn has lost its best defender.} {Your
+queen often comes to g4 to hit that pawn.}
+1. e4 {Start with your king's pawn.} e6 {I play the French.} 2. d4 {Take the centre with your d-pawn.} d5 {I hit your
+e4 pawn.} 3. Nc3 {Guard e4 with your knight.} Bb4 {[%cal Rb4c3] I pin your knight with my bishop. About one player in
+five does this.} 4. e5 {[%cal Be5d6,Be5f6] Push your e-pawn to e5. It takes space and keeps my knight off f6.} {Pawn to
+e5. You have a small edge.} c5 {I hit your centre with my c-pawn. About half of players do this.} (4... Ne7 {I develop
+my knight to e7. About one player in seven does this.} 5. a3 {[%cal Ra3b4] Push your a-pawn and ask my bishop to
+decide.} Bxc3+ {I take your knight. Seven players in ten do this.} (5... Ba5 {I keep my bishop. About a quarter of
+players do this.} 6. b4 {[%ask My bishop stepped back to a5. Chase it again.] Pawn to b4.} Bb6 {My bishop goes to b6.
+Almost all players do this.} 7. Nf3 {Develop your knight to f3. My bishop on b6 bites on your d4 pawn and does little.
+You're clearly better.}) 6. bxc3 {Take back with your pawn. You have the two bishops and a small edge. Next, knight to
+f3 or queen to g4.}) (4... Bxc3+ {I take your knight at once. About one player in seven does this.} 5. bxc3 {Take
+back with your pawn. My bishop is gone, so my g7 pawn and the dark squares around my king are weak. You're clearly
+better.} Ne7 {I develop my knight. About a third of players do this.} (5... Nc6 {I develop my other knight. About one
+player in seven does this.} 6. Qg4 {[%ask My g7 pawn has lost its defender. Attack it with your queen.] Queen to g4.
+It hits g7, and you're clearly better.}) (5... f6 {I hit your e5 pawn with my f-pawn. About one player in
+nine does this.} 6. Bd3 {Develop your bishop to d3. Next, knight to f3, and castle. You're clearly better.}) 6. Qg4
+{[%cal Rg4g7] Bring your queen to g4 and hit my g7 pawn. You're clearly better.}) (4... Nc6 {I develop my knight to
+c6. About one player in fifteen does this.} 5. Bd3 {Develop your bishop to d3. You have a small edge.} Nxd4 {My knight
+grabs your d4 pawn. About four players in ten do this.} 6. Qg4 {[%ask I grabbed a pawn, but my g7 pawn is weak.
+Attack it.] Queen to g4. It hits my g7 pawn, and you're clearly better.}) (4... f6 {I hit your e5 pawn with my f-pawn.
+That's rarer: about one player in thirty-three.} 5. Bd3 {[%cal Bd3g6] Develop your bishop to d3. It aims at my king's
+side.} fxe5 {I take your e5 pawn. About four players in ten do this.} 6. Qh5+ {[%ask My f-pawn has left, and my king
+is open. Find the check.] Queen to h5, check! If I block with pawn to g6, your bishop takes it with check. And if my
+h-pawn takes your bishop, your queen takes my rook on h8. You're clearly better.}) 5. a3 {[%cal Ra3b4] Push your
+a-pawn and ask my bishop to decide.} {Pawn to a3. You have a small edge.} Bxc3+ {I take your knight. About six players
+in ten do this.} (5... cxd4 {I take on d4 first. About a quarter of players do this.} 6. axb4 {[%ask My bishop is
+hanging. Take it.] Pawn takes b4.} dxc3 {I take your knight. Almost all players do this.} 7. Qg4 {[%cal Rg4g7] Queen
+to g4. It hits my g7 pawn. You've traded a knight for my bishop, and you're clearly better.}) (5... Ba5 {My bishop
+steps back to a5 and keeps the pin. About one player in eight does this.} 6. b4 {[%cal Rb4a5,Rb4c5] Push your b-pawn.
+It hits my bishop and my c5 pawn. You have a small edge.} cxb4 {I take your pawn. Three players in four do this.}
+(6... cxd4 {I take on d4. About one player in five does this.} 7. Qg4 {[%cal Rg4g7] Queen to g4, hitting my g7 pawn.
+You have a small edge.}) 7. Nb5 {[%cal Rb5d6,Rb5c7] Jump your knight to b5. It eyes d6 and c7, where it checks my
+king.} {If my pawn takes on a3, it uncovers a check from my bishop. Block it with pawn to c3. You're clearly better.})
+6. bxc3 {Take back with your pawn. You have the two bishops, and my king's side is short of defenders. Next, queen to
+g4 or knight to f3. You have a small edge.} *

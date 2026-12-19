@@ -1,0 +1,73 @@
+[Event "Opening Principles: The centre, the ideal centre"]
+[Annotator "Castle Vision"]
+
+{Here is the first rule of the opening. Put a pawn in the centre, and aim your pieces at it. Emanuel Lasker, world
+champion for twenty-seven years, taught this in his lectures of 1895. They became his book, Common Sense in Chess.}
+{The centre is these four squares: d4, e4, d5 and e5. Why do they matter so much? A knight in the corner can reach
+two squares. A knight in the centre can reach eight. Every piece is stronger in the centre.} {A pawn in the centre
+does two jobs. It takes space, so my pieces can't settle there. And it opens lines for your queen and bishops. Let's
+see it. You're White. Start with the most popular move of all.} 1. e4 {[%csl Ge4] Pawn to e4. It stands in the
+centre, and it opens lines for your queen and your bishop on f1.} e5 {I copy you: pawn to e5. I want my share of the
+centre too.} 2. Nf3 {[%cal Gf3e5] Knight to f3. It comes out, and it aims at the centre: it attacks my pawn on e5.}
+Nc6 {I guard my pawn with my knight.} 3. Bc4 {[%cal Gc4f7,Gc4d5] Bishop to c4. It aims at d5 in the centre, and
+further on at f7, my weakest square.} Bc5 {I copy you again: my bishop aims at your weak square, f2.} 4. c3 {[%cal
+Gc3d4] Pawn to c3. This is a quiet move with a big plan: it prepares d4, a second pawn in the centre.} Nf6 {I bring
+out my other knight. It attacks your pawn on e4.} 5. d4 {[%ask Now the big moment. Put a second pawn in the centre.]
+Pawn to d4! Now it attacks my pawn on e5 and my bishop on c5.} exd4 {I take your pawn.} 6. cxd4
+{[%ask Take back. Which pawn takes, so a pawn stays in the centre?] Pawn takes d4. That's what c3 was for: the c-pawn
+takes back towards the centre.} {Look at your two pawns side by side on d4 and e4. That's the ideal centre. They
+control c5, d5, e5 and f5, and my pieces can't settle on any of them.} Bb4+ {I check you with my bishop, to get out
+of the way of your pawn.} 7. Bd2 {Bishop to d2 blocks the check, and offers a trade.} Bxd2+ {I take.} 8. Nbxd2
+{Knight takes back. It comes out at the same time.} d5 {[%cal Yd5e4] Now watch what I do. Pawn to d5. When your
+opponent has the ideal centre, you must strike at it with a pawn, or it will squash you.} 9. exd5 {Pawn takes.} Nxd5
+{And I take back. Your d-pawn is still in the centre. Mine is gone. That's a small plus for you, and we're both
+ready to castle.}
+
+[Event "Opening Principles: The centre, the pawn I took"]
+[Annotator "Castle Vision"]
+
+{Now a different opening. You start with the queen's pawn this time. I'll show you what happens when a player grabs a
+pawn and leaves the centre.} 1. d4 {Pawn to d4: in the centre.} d5 {Same for me.} 2. c4 {[%cal Gc4d5] Pawn to c4.
+It attacks my pawn on d5. This is the Queen's Gambit. Gambit means you offer a pawn.} dxc4 {I take your pawn. But
+look where my pawn went: away from the centre, to the edge.} 3. e4 {[%ask I took a pawn but left the centre empty.
+Take the whole centre.] Pawn to e4! Now you have two pawns in the centre, and I have none.} Nf6 {My knight attacks
+your pawn on e4.} 4. e5 {[%ask Your e-pawn is attacked. Push it forward, and chase my knight.] Pawn to e5. A pawn in
+the centre can push forward and chase pieces away.} Nd5 {My knight jumps to d5.} 5. Bxc4 {[%ask Now win your pawn
+back, and bring out a piece at the same time.] Bishop takes c4. You have your pawn back, a piece out, and the big
+centre.} Nb6 {My knight is chased again. It has moved three times.} 6. Bd3 {Bishop back to d3. Your pawns own the
+centre, and my knight is on the edge. You're better here. The pawn I grabbed was never really mine.}
+
+[Event "Opening Principles: The centre, an empty start"]
+[Annotator "Castle Vision"]
+
+{Here's my mistake of the lesson. I'll play the way many beginners do: little pawn moves on the edges. Something is
+wrong with my plan. See if you can make me pay.} 1. e4 {Pawn to e4.} a6 {Pawn to a6. A very small step.} 2. d4 {[%ask
+I've wasted a move on the edge. Take the centre with your second pawn.] Pawn to d4. The ideal centre, and I did
+nothing about it.} h6 {Another edge pawn: h6.} 3. Nf3 {[%ask Bring out a knight that aims at the centre.] Knight to
+f3. It guards your d-pawn and looks at e5.} b5 {I push another pawn.} 4. Bd3 {Bishop to d3. It guards e4 and aims at
+my kingside.} Bb7 {[%cal Yb7e4] My bishop at last. It looks at your pawn on e4, but your bishop guards it.} 5. O-O
+{Castle. Your king is safe.} e6 {I finally touch the centre, with a small step.} 6. a4 {[%cal Ga4b5] Pawn to a4. You
+attack my pawn on b5 and open a file for your rook.} {Count the moves. You have two pawns in the centre, two pieces
+out and a safe king. I have four pawn moves and one bishop out. Stockfish gives you more than a pawn's worth. That's
+what an empty start costs.}
+
+[Event "Opening Principles: The centre, Greco's game"]
+[Site "Italy"]
+[Date "1620.??.??"]
+[White "Gioachino Greco"]
+[Black "NN"]
+[Annotator "Castle Vision"]
+
+{To finish, a game from about 1620, from the notebooks of Gioachino Greco, an Italian player who travelled Europe.
+His games were written to teach, so this one may have been made up. But it shows the ideal centre at work. You play
+White, Greco's side.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 {The same start as our first example: c3 prepares d4.}
+Nf6 5. d4 {[%ask You know this one. Second pawn to the centre.] Pawn to d4!} exd4 6. cxd4 {Pawn takes back: the
+ideal centre.} Bb4+ 7. Nc3 {Greco blocks with the knight. This is daring: he's ready to give up his e-pawn to bring
+pieces out faster. Stockfish prefers bishop to d2, as we played before.} Nxe4 {Black takes the pawn.} 8. O-O {Castle
+first. Greco is ahead in development.} Nxc3 9. bxc3 {Pawn takes back, towards the centre again.} Bxc3 {Black takes a
+second pawn, and attacks the rook on a1. Greed!} 10. Qb3!? {[%cal Gb3f7] Queen to b3. She aims at f7, together with the
+bishop.} Bxa1 {Black takes the rook. Black is a rook and two pawns up, but no other piece is out, and the king is in
+the middle.} 11. Bxf7+ {Bishop takes f7, with check.} Kf8 12. Bg5 {Bishop to g5. Another piece joins the attack.} Ne7
+13. Ne5 {Knight to e5, in the centre. Every White piece is aimed at Black's king.} Bxd4 14. Bg6 {Bishop to g6 makes
+room for the queen.} d5 15. Qf3+ {Queen to f3, with check.} Bf5 16. Bxf5 Bxe5 17. Be6+ Bf6 18. Bxf6 gxf6 19. Qxf6+
+Ke8 20. Qf7# {Queen to f7. Checkmate! Black had more material, but White had the centre and every piece in play.}

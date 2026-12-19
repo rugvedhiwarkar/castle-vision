@@ -1,0 +1,31 @@
+[Event "Middlegame: Outposts: a knight on d6"]
+[Site "https://lichess.org/h18m6vD3"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3rr1k1/5ppp/pp6/1N2Pb2/8/8/PP3PPP/2R1R1K1 w - - 0 21"]
+
+{Pawns can only move forward. So a square that no enemy pawn can ever attack is a hole, and a piece on it can't be chased
+away by a pawn. If your own pawn guards that square, it's an outpost. Aron Nimzowitsch wrote a great deal about such squares.
+Our rule: knights love outposts.} {Real game, players rated about 1320 and 1300. Look at d6. My pawns have passed it by, and
+your pawn on e5 guards it.} 21. Nd6 {[%ask Put your knight on the outpost.] [%cal Gd6e8,Gd6f5,Ge5d6] Knight to d6. It attacks my
+rook and my bishop together. In the real game, the knight went to c7 instead.} Rxe5 {I give up a rook for your pawn, because
+I can't keep everything.} 22. Rxe5 {[%ask Take.] Rook takes e5. You're a rook up for a pawn.}
+
+[Event "Middlegame: Outposts: Lasker v Capablanca"]
+[Site "St Petersburg"]
+[Date "1914.??.??"]
+[White "Lasker, Emanuel"]
+[Black "Capablanca, Jose Raul"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r1b1r1k1/1pp1n1pp/p1pb1p2/8/4PP2/1NN5/PPP3PP/R1B2RK1 w - - 0 12"]
+
+{Here is the most famous outpost in chess. Emanuel Lasker, the world champion, played José Raúl Capablanca at St Petersburg
+in 1914. You are Lasker. I'm Capablanca. Your eyes should be on e6.} 12. f5 {[%ask Push a pawn to take e6 away from my pieces.]
+[%cal Gf5e6] Pawn to f5. It looks ugly, because your e-pawn is now held back and I get e5. But it fixes a hole on e6.} b6 {I
+prepare to bring my bishop to b7.} 13. Bf4 {[%ask Trade off my good bishop.] Bishop to f4.} Bb7 14. Bxd6 {[%ask Take.] Bishop
+takes d6.} cxd6 {I take back, and my pawns can no longer ever guard e6.} 15. Nd4 {[%ask Your knight is on its way.] Knight to
+d4.} Rad8 16. Ne6 {[%ask There it goes.] [%csl Ge6] Knight to e6. No pawn of mine can touch it, and it presses on everything.}
+Rd7 17. Rad1 {[%ask Now bring the rook.] Rook to d1.} Nc8 18. Rf2 {[%ask Double your rooks.] Rook to f2, heading for d2.} b5
+19. Rfd2 {[%ask Finish the job.] Rook to d2. Your pieces are working together around the knight, and mine are getting in each
+other's way. Lasker went on to win.}

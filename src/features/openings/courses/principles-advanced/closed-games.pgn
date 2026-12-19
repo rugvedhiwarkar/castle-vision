@@ -1,0 +1,46 @@
+[Event "Opening Principles: Advanced, Closed and flank openings, Fischer's game"]
+[Site "Reykjavik"]
+[Date "1972.07.23"]
+[White "Robert James Fischer"]
+[Black "Boris Spassky"]
+[Annotator "Castle Vision"]
+
+{The closed games start with 1. d4 and a Black reply in kind; the flank openings with 1. c4, 1. Nf3 and others, which
+control the centre from the side. Here the pawns touch later, plans are slower, and structures like the hanging pawns
+and the Carlsbad decide.} {One game shows it all: game 6 of the 1972 world championship match in Reykjavik, Fischer
+against Spassky. Fischer, who almost always opened with 1. e4, played 1. c4. You play White, Fischer's side.} 1. c4 e6
+2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12.
+Qa4 c5 13. Qa3 Rc8 14. Bb5 {[%cal Ya3c5] Bishop to b5. All White's pieces aim at c5.} a6 15. dxc5 bxc5 {[%quiz Black now
+has hanging pawns on c5 and d5. What's White's plan?|*Keep pressing them with pieces, and break with pawn to e4 when it
+hurts most.|Attack the king at once with h4 and g4.|Trade queens and go for a draw.] [%why Press the hanging pawns.
+They're strong while they can move forward, so you keep them under fire, and a pawn break at the right moment makes them
+weaknesses.]} 16. O-O Ra7 17. Be2 Nd7 18. Nd4 Qf8 19. Nxe6 fxe6 20. e4 {[%guess The time has come. Find Fischer's
+break.] [%near h2h3 a3c3 b2b3 a3a5 a3b3 h2h4 c1c2 f1d1 a3d3 c1c3 g2g3 a3a4 e2g4] Pawn to e4! It hits d5. Black's centre gets broken up.} d4 21. f4 Qe7 22. e5 {Pawn to e5. Now
+Black's pawns are fixed, and the f-file is White's next target.} Rb8 23. Bc4 Kh8 24. Qh3 Nf8 25. b3 a5 26. f5
+{[%guess Open a file at Black's king.] [%near a2a4 c1c2 c1e1 f1f2 c1b1 f1f3] Pawn to f5! The f-file opens.} exf5 27. Rxf5 Nh7 28. Rcf1 Qd8 29. Qg3 Re7 30. h4
+Rbb7 31. e6 Rbc7 32. Qe5 Qe8 33. a4 Qd8 34. R1f2 Qe8 35. R2f3 Qd8 36. Bd3 Qe8 37. Qe4 Nf6 38. Rxf6 {[%guess Finish it
+with a sacrifice.] Rook takes on f6!} gxf6 39. Rxf6 Kg8 40. Bc4 Kh8 41. Qf4 {Spassky resigned, and he applauded with the
+audience.} {A closed opening, a structure, a plan, a break at the right moment. That's how a quiet opening turns into an
+attack.}
+
+[Event "Opening Principles: Advanced, Closed and flank openings, the English"]
+[Annotator "Castle Vision"]
+
+{A flank opening: the English, 1. c4. White controls d5 from the side and often puts a bishop on g2, like a Sicilian
+with colours reversed and an extra move. You play White.} 1. c4 e5 2. Nc3 Nf6 3. g3 d5 {I take the centre, as White
+does in the Sicilian.} 4. cxd5 Nxd5 5. Bg2 {[%cal Yg2b7] The bishop on g2 already hits my knight on d5 and the long
+diagonal.} Nb6 6. Nf3 Nc6 7. O-O Be7 8. d3 O-O 9. a3 {[%ask Prepare to push on the queenside, where your bishop
+points.] Pawn to a3. Next comes b4 and b5, chasing my knight from c6, and your bishop's diagonal opens.} {Closed and
+flank openings reward patience: build the right shape, then break.}
+
+[Event "Opening Principles: Advanced, Closed and flank openings, a real game"]
+[Site "https://lichess.org/asNsTewl"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2qk1nr/ppp2pbp/2n1p3/3p1bp1/8/1P2PNP1/P1PP1PBP/RNBQ1RK1 w kq - 1 7"]
+
+{Last, a real game at your level: a classical game from January 2015, both players rated about 1400. White
+chose a flank opening, and I've pushed my g-pawn on the wing. In the game, White played the slow pawn to c3.} 7. d4
+{[%ask An old rule: meet an attack on the wing by striking in the centre.] Pawn to d4! The centre opens before my
+wing attack gets going, and my king is still in the middle. Stockfish gives you a small edge; after pawn to c3, it
+gave me more than a pawn.}

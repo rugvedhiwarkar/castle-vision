@@ -1,0 +1,76 @@
+{
+  "set": "develop",
+  "title": "Develop",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "develop-VcPffTYI-2",
+      "source": "https://lichess.org/VcPffTYI",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    },
+    {
+      "id": "develop-guTpzA72-2",
+      "source": "https://lichess.org/guTpzA72",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    },
+    {
+      "id": "develop-36VK8vfd-3",
+      "source": "https://lichess.org/36VK8vfd",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/ppp1pppp/3p4/8/8/4P2N/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+    },
+    {
+      "id": "develop-AtQ5IdHX-3",
+      "source": "https://lichess.org/AtQ5IdHX",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/pppp1ppp/8/4p3/8/3PP3/PPP2PPP/RNBQKBNR b KQkq - 0 2"
+    },
+    {
+      "id": "develop-KAxbZAWH-2",
+      "source": "https://lichess.org/KAxbZAWH",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/1ppppppp/p7/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    },
+    {
+      "id": "develop-szoEQuUc-3",
+      "source": "https://lichess.org/szoEQuUc",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"
+    },
+    {
+      "id": "develop-LGiVW6or-3",
+      "source": "https://lichess.org/LGiVW6or",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2"
+    },
+    {
+      "id": "develop-ERfei9ex-2",
+      "source": "https://lichess.org/ERfei9ex",
+      "principles": [
+        "develop"
+      ],
+      "position": "rnbqkb1r/pppppppp/5n2/8/7P/8/PPPPPPP1/RNBQKBNR w KQkq - 1 2"
+    }
+  ]
+}

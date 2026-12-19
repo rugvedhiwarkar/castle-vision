@@ -1,0 +1,66 @@
+{
+  "set": "adv-repertoire-review",
+  "title": "Choosing and learning your repertoire: review",
+  "exercises": [
+    {
+      "id": "adv-repertoire-review-pnA1qhPQ-14",
+      "moves": "e4 e5 Nc3 Bc5 Qf3 d6 Bc4 Nh6 d3 g5 Qg3 f6 Nd5 Ng4",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/pnA1qhPQ"
+      },
+      "note": "Vienna Game: Anderssen Defense (C25); played h3 (-602), best Ne3 (89)"
+    },
+    {
+      "id": "adv-repertoire-review-PNh3okUi-14",
+      "moves": "e4 e6 Nf3 c6 Nc3 a6 d4 d5 Be3 Nd7 Be2 Bd6 b3 Bb4",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/PNh3okUi"
+      },
+      "note": "French Defense: Knight Variation (C00); played a3 (-703), best Bd2 (-47)"
+    },
+    {
+      "id": "adv-repertoire-review-o6ktdAje-14",
+      "moves": "e4 e6 Nf3 Nf6 Nc3 Bc5 d4 Bb4 Bc4 Bxc3+ bxc3 Nxe4 Ng5 h6",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/o6ktdAje"
+      },
+      "note": "French Defense: Knight Variation (C00); played Nxf7 (-340), best Nxe4 (186)"
+    },
+    {
+      "id": "adv-repertoire-review-NPM1suhL-14",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d5 exd5 Nxd5 O-O f6 d4 Nb6",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/NPM1suhL"
+      },
+      "note": "Italian Game: Two Knights Defense, Modern Bishop's Opening (C55); played Nxe5 (-406), best Bb5 (77)"
+    },
+    {
+      "id": "adv-repertoire-review-PXWMIBmz-14",
+      "moves": "d4 d5 Qd3 Nf6 Nc3 a6 e4 Nc6 exd5 Nb4 Qe2 Nfxd5 Nxd5 Qxd5",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/PXWMIBmz"
+      },
+      "note": "Amazon Attack: Siberian Attack (D00); played Be3 (-295), best c3 (19)"
+    },
+    {
+      "id": "adv-repertoire-review-lVlZAUeG-14",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Bg4 Bc4 Nc6 d4 e6 Be2 O-O-O",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lVlZAUeG"
+      },
+      "note": "Scandinavian Defense: Main Line (B01); played Bd2 (-237), best Be3 (-94)"
+    }
+  ]
+}

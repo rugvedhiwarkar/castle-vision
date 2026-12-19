@@ -1,0 +1,37 @@
+[Event "Opening Principles: Advanced, Rules in conflict, the knight that moved twice"]
+[Annotator "Castle Vision"]
+
+{The rule: when two rules argue, calculate. Rules of thumb are summaries of what usually works. When two of them point
+different ways, the position decides, and the only way to ask the position is to look at the moves. Emanuel Lasker, in Common Sense in Chess, used principles to find the moves worth looking at, and then looked at them. That's the habit this chapter teaches.} {First, a famous argument. You play White in the Two Knights Defence.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5
+{Knight to g5. It moves a second time before the other pieces are out, and Tarrasch called it a beginner's move. But
+it attacks f7 twice, and Black must answer. Stockfish rates it among White's best, and at your level White scores about
+55 per cent with it.} d5 5. exd5 Na5 {Black gives a pawn for time, as you saw in the chapter on gambits.} 6. Bb5+ c6 7.
+dxc6 bxc6 8. Be2 {[%cal Ge2f1] The bishop goes home. You're a pawn up, and you'll spend the next moves catching up.}
+h6 9. Nf3 e4 10. Ne5 {Who was right? Both rules. You won a pawn by breaking one, and you pay for it in tempi. That's
+why we calculate instead of quoting rules.}
+
+[Event "Opening Principles: Advanced, Rules in conflict, a bishop for the lead"]
+[Annotator "Castle Vision"]
+
+{Now a sharper argument: material or development? This is the Scotch Gambit. You play White.} 1. e4 e5 2. Nf3 Nc6 3.
+d4 exd4 4. Bc4 Nf6 5. O-O {Castle. Your king is safe, and you leave your e-pawn to its fate.} Nxe4 {I take it.} 6. Re1
+{[%ask Pin my knight on the e-file.] Rook to e1! My knight on e4 is pinned against my king.} d5 {I defend it with a
+pawn, and attack your bishop.} 7. Bxd5 {[%ask Two rules argue here: don't give material, and use a lead in development.
+Calculate: give your bishop to open lines.] Bishop takes on d5! You give the bishop back for the pawn, and my queen must
+come out.} Qxd5 8. Nc3 {[%ask Hit my queen with a developing move.] Knight to c3, attacking my queen. Each of your
+moves comes with a threat.} Qa5 9. Nxe4 {Knight takes my knight. You've won back the piece, and I'm still in the
+middle.} Be6 10. Neg5 O-O-O {I castle to the other side, giving back material to save my king.} 11. Nxe6 fxe6 12. Rxe6
+{Rook takes on e6. Material is level, and the position is about level too. You gave a bishop, won it back, and kept the
+initiative. Only calculation could tell you that bishop to d5 worked.}
+
+[Event "Opening Principles: Advanced, Rules in conflict, a real game"]
+[Site "https://lichess.org/2Jxm6jy1"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "rn1q1rk1/1bppbppp/p3p1n1/1p2P3/3P4/2P1BN1P/PP1N1PP1/R2QKB1R w KQ - 2 9"]
+
+{Last, a real game at your level: a blitz game from January 2015, players rated about 1550 and 1650. In the
+game, White developed: bishop to d3. Every rule agrees with it. But look at my knight on g6: how many squares does it
+have?} 9. h4 {[%ask A rule says don't push edge pawns. Calculate instead: trap my knight.] Pawn to h4! Next comes h5,
+and my knight on g6 has nowhere safe to go. Stockfish gives you nearly two pawns; after the developing move, the
+position was about level.}

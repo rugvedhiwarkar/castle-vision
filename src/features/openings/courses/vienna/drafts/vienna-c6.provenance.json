@@ -1,0 +1,5646 @@
+{
+  "version": 1,
+  "tree": "vienna-c6",
+  "title": "Vienna: 2...c6",
+  "builtAt": "2026-11-14T08:10:47.922Z",
+  "statsFetched": {
+    "from": "2026-11-14T07:24:23.484Z",
+    "to": "2026-11-14T08:10:47.917Z"
+  },
+  "rules": {
+    "ratings": [
+      1200,
+      1400,
+      1600,
+      1800
+    ],
+    "speeds": [
+      "rapid",
+      "classical"
+    ],
+    "coverShare": 0.03,
+    "wideUntilMove": 4,
+    "deepCoverShare": 0.1,
+    "rareShare": 0.005,
+    "rareLossCp": 150,
+    "toleranceCp": 30,
+    "decisiveCp": 200,
+    "practicalMargin": 0.03,
+    "minGames": 500,
+    "minMoveGames": 30,
+    "maxMoves": 8,
+    "punishMoves": 2
+  },
+  "moves": [
+    {
+      "path": "e4",
+      "key": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -|e2e4",
+      "san": "e4",
+      "byPlayer": true,
+      "rule": "start",
+      "stats": null,
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5",
+      "key": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -|e7e5",
+      "san": "e5",
+      "byPlayer": false,
+      "rule": "start",
+      "stats": null,
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3",
+      "key": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -|b1c3",
+      "san": "Nc3",
+      "byPlayer": true,
+      "rule": "start",
+      "stats": null,
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6",
+      "key": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -|c7c6",
+      "san": "c6",
+      "byPlayer": false,
+      "rule": "start",
+      "stats": null,
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq -|d2d4",
+      "san": "d4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 763956,
+        "games": 61289,
+        "share": 0.08022582452392546,
+        "score": 0.6151348529099838
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 80,
+        "bestSan": "d4",
+        "bestCp": 80
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|e5d4",
+      "san": "exd4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 28362,
+        "share": 0.44758312686414065,
+        "score": 0.38777237148297017
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3pP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d4",
+      "san": "Qxd4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 28358,
+        "games": 27978,
+        "share": 0.9865999012624304,
+        "score": 0.6157516620201587
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 150,
+        "bestSan": "Qxd4",
+        "bestCp": 150
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 7405,
+        "share": 0.23945802612857328,
+        "score": 0.38534773801485483
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|e4e5",
+      "san": "e5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 9200,
+        "games": 2565,
+        "share": 0.27880434782608693,
+        "score": 0.6791423001949318
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 244,
+        "bestSan": "e5",
+        "bestCp": 244
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 c5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|c6c5",
+      "san": "c5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2562,
+        "games": 660,
+        "share": 0.2576112412177986,
+        "score": 0.31363636363636366
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 c5 Qf4",
+      "key": "rnbqkb1r/pp1p1ppp/5n2/2p1P3/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|d4f4",
+      "san": "Qf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 658,
+        "games": 186,
+        "share": 0.2826747720364742,
+        "score": 0.760752688172043
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 477,
+        "bestSan": "Qf4",
+        "bestCp": 477
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Qe7",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2562,
+        "games": 580,
+        "share": 0.2263856362217018,
+        "score": 0.31810344827586207
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Qe7 Be3",
+      "key": "rnb1kb1r/pp1pqppp/2p2n2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 585,
+        "games": 131,
+        "share": 0.22393162393162394,
+        "score": 0.7480916030534351
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 320,
+        "bestSan": "Be3",
+        "bestCp": 320
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|f6d5",
+      "san": "Nd5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2562,
+        "games": 579,
+        "share": 0.2259953161592506,
+        "score": 0.35233160621761656
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5",
+      "key": "rnbqkb1r/pp1p1ppp/2p5/3nP3/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|c3d5",
+      "san": "Nxd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 583,
+        "games": 528,
+        "share": 0.9056603773584906,
+        "score": 0.6628787878787878
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 240,
+        "bestSan": "Nxd5",
+        "bestCp": 240
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5",
+      "key": "rnbqkb1r/pp1p1ppp/2p5/3NP3/3Q4/8/PPP2PPP/R1B1KBNR b KQkq -|c6d5",
+      "san": "cxd5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 530,
+        "games": 514,
+        "share": 0.969811320754717,
+        "score": 0.33657587548638135
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5",
+      "key": "rnbqkb1r/pp1p1ppp/8/3pP3/3Q4/8/PPP2PPP/R1B1KBNR w KQkq -|d4d5",
+      "san": "Qxd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 814,
+        "games": 771,
+        "share": 0.9471744471744472,
+        "score": 0.6647211413748378
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 272,
+        "bestSan": "Qxd5",
+        "bestCp": 272
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5 Nc6",
+      "key": "rnbqkb1r/pp1p1ppp/8/3QP3/8/8/PPP2PPP/R1B1KBNR b KQkq -|b8c6",
+      "san": "Nc6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 768,
+        "games": 384,
+        "share": 0.5,
+        "score": 0.3346354166666667
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5 Nc6 Bf4",
+      "key": "r1bqkb1r/pp1p1ppp/2n5/3QP3/8/8/PPP2PPP/R1B1KBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 385,
+        "games": 29,
+        "share": 0.07532467532467532,
+        "score": 0.7758620689655172
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 291,
+        "bestSan": "Bf4",
+        "bestCp": 291
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5 Be7",
+      "key": "rnbqkb1r/pp1p1ppp/8/3QP3/8/8/PPP2PPP/R1B1KBNR b KQkq -|f8e7",
+      "san": "Be7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 768,
+        "games": 145,
+        "share": 0.18880208333333334,
+        "score": 0.30689655172413793
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5 Be7 Be3",
+      "key": "rnbqk2r/pp1pbppp/8/3QP3/8/8/PPP2PPP/R1B1KBNR w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 290,
+        "games": 18,
+        "share": 0.06206896551724138,
+        "score": 0.6666666666666666
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 304,
+        "bestSan": "Be3",
+        "bestCp": 304
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5 d6",
+      "key": "rnbqkb1r/pp1p1ppp/8/3QP3/8/8/PPP2PPP/R1B1KBNR b KQkq -|d7d6",
+      "san": "d6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 768,
+        "games": 83,
+        "share": 0.10807291666666667,
+        "score": 0.39759036144578314
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nd5 Nxd5 cxd5 Qxd5 d6 Bf4",
+      "key": "rnbqkb1r/pp3ppp/3p4/3QP3/8/8/PPP2PPP/R1B1KBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 83,
+        "games": 2,
+        "share": 0.024096385542168676,
+        "score": 0.5
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 294,
+        "bestSan": "Bf4",
+        "bestCp": 294
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Ng8",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|f6g8",
+      "san": "Ng8",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2562,
+        "games": 389,
+        "share": 0.1518345042935207,
+        "score": 0.3110539845758355
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Ng8 Ne4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|c3e4",
+      "san": "Ne4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 454,
+        "games": 27,
+        "share": 0.05947136563876652,
+        "score": 0.8888888888888888
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 293,
+        "bestSan": "Ne4",
+        "bestCp": 293
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nh5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|f6h5",
+      "san": "Nh5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2562,
+        "games": 275,
+        "share": 0.10733801717408274,
+        "score": 0.3090909090909091
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Nf6 e5 Nh5 g4",
+      "key": "rnbqkb1r/pp1p1ppp/2p5/4P2n/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|g2g4",
+      "san": "g4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 279,
+        "games": 67,
+        "share": 0.24014336917562723,
+        "score": 0.8582089552238806
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 551,
+        "bestSan": "g4",
+        "bestCp": 551
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|d7d6",
+      "san": "d6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 5476,
+        "share": 0.17707929116543786,
+        "score": 0.3952702702702703
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 9153,
+        "games": 1465,
+        "share": 0.16005681197421612,
+        "score": 0.6897610921501707
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 218,
+        "bestSan": "Bf4",
+        "bestCp": 218
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 Nf6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPB2/2N5/PPP2PPP/R3KBNR b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1515,
+        "games": 481,
+        "share": 0.3174917491749175,
+        "score": 0.3399168399168399
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 Nf6 O-O-O",
+      "key": "rnbqkb1r/pp3ppp/2pp1n2/8/3QPB2/2N5/PPP2PPP/R3KBNR w KQkq -|e1c1",
+      "san": "O-O-O",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 528,
+        "games": 389,
+        "share": 0.7367424242424242,
+        "score": 0.7095115681233933
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 206,
+        "bestSan": "O-O-O",
+        "bestCp": 206
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 Be6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPB2/2N5/PPP2PPP/R3KBNR b KQkq -|c8e6",
+      "san": "Be6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1515,
+        "games": 296,
+        "share": 0.19537953795379537,
+        "score": 0.30743243243243246
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 Be6 O-O-O",
+      "key": "rn1qkbnr/pp3ppp/2ppb3/8/3QPB2/2N5/PPP2PPP/R3KBNR w KQkq -|e1c1",
+      "san": "O-O-O",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 299,
+        "games": 238,
+        "share": 0.7959866220735786,
+        "score": 0.7247899159663865
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 213,
+        "bestSan": "O-O-O",
+        "bestCp": 213
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 Qf6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPB2/2N5/PPP2PPP/R3KBNR b KQkq -|d8f6",
+      "san": "Qf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1515,
+        "games": 190,
+        "share": 0.1254125412541254,
+        "score": 0.3368421052631579
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 Qf6 Qd2",
+      "key": "rnb1kbnr/pp3ppp/2pp1q2/8/3QPB2/2N5/PPP2PPP/R3KBNR w KQkq -|d4d2",
+      "san": "Qd2",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 189,
+        "games": 26,
+        "share": 0.13756613756613756,
+        "score": 0.8461538461538461
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 243,
+        "bestSan": "Qd2",
+        "bestCp": 243
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 c5",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPB2/2N5/PPP2PPP/R3KBNR b KQkq -|c6c5",
+      "san": "c5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1515,
+        "games": 164,
+        "share": 0.10825082508250825,
+        "score": 0.2682926829268293
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d6 Bf4 c5 Qe3",
+      "key": "rnbqkbnr/pp3ppp/3p4/2p5/3QPB2/2N5/PPP2PPP/R3KBNR w KQkq -|d4e3",
+      "san": "Qe3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 163,
+        "games": 27,
+        "share": 0.1656441717791411,
+        "score": 0.7777777777777778
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 322,
+        "bestSan": "Qe3",
+        "bestCp": 322
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qf6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|d8f6",
+      "san": "Qf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 4507,
+        "share": 0.14574440563963265,
+        "score": 0.40048812957621477
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qf6 e5",
+      "key": "rnb1kbnr/pp1p1ppp/2p2q2/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|e4e5",
+      "san": "e5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 4520,
+        "games": 1614,
+        "share": 0.3570796460176991,
+        "score": 0.6353779429987608
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 191,
+        "bestSan": "e5",
+        "bestCp": 191
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qf6 e5 Qe6",
+      "key": "rnb1kbnr/pp1p1ppp/2p2q2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|f6e6",
+      "san": "Qe6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1610,
+        "games": 751,
+        "share": 0.46645962732919255,
+        "score": 0.38948069241011984
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qf6 e5 Qe6 Nge2",
+      "key": "rnb1kbnr/pp1p1ppp/2p1q3/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|g1e2",
+      "san": "Nge2",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 759,
+        "games": 13,
+        "share": 0.017127799736495388,
+        "score": 0.6538461538461539
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 194,
+        "bestSan": "Nge2",
+        "bestCp": 194
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qf6 e5 Qg6",
+      "key": "rnb1kbnr/pp1p1ppp/2p2q2/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR b KQkq -|f6g6",
+      "san": "Qg6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1610,
+        "games": 473,
+        "share": 0.2937888198757764,
+        "score": 0.35517970401691334
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qf6 e5 Qg6 Bd3",
+      "key": "rnb1kbnr/pp1p1ppp/2p3q1/4P3/3Q4/2N5/PPP2PPP/R1B1KBNR w KQkq -|f1d3",
+      "san": "Bd3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 490,
+        "games": 72,
+        "share": 0.1469387755102041,
+        "score": 0.6388888888888888
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 269,
+        "bestSan": "Bd3",
+        "bestCp": 269
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 c5",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|c6c5",
+      "san": "c5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 3638,
+        "share": 0.11764325443021602,
+        "score": 0.3934854315557999
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 c5 Qd3",
+      "key": "rnbqkbnr/pp1p1ppp/8/2p5/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|d4d3",
+      "san": "Qd3",
+      "byPlayer": true,
+      "rule": "decisive",
+      "stats": {
+        "of": 3662,
+        "games": 309,
+        "share": 0.0843801201529219,
+        "score": 0.6925566343042071
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 226,
+        "bestSan": "Qe5+",
+        "bestCp": 300
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 b6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|b7b6",
+      "san": "b6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 1932,
+        "share": 0.06247574699262708,
+        "score": 0.3687888198757764
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 b6 Be3",
+      "key": "rnbqkbnr/p2p1ppp/1pp5/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 2061,
+        "games": 105,
+        "share": 0.050946142649199416,
+        "score": 0.680952380952381
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 217,
+        "bestSan": "Be3",
+        "bestCp": 217
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 h6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|h7h6",
+      "san": "h6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 1157,
+        "share": 0.0374143060406157,
+        "score": 0.39109766637856525
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 h6 Be3",
+      "key": "rnbqkbnr/pp1p1pp1/2p4p/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 1457,
+        "games": 98,
+        "share": 0.06726149622512011,
+        "score": 0.6836734693877551
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 199,
+        "bestSan": "Nf3",
+        "bestCp": 213
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d5",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|d7d5",
+      "san": "d5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 1092,
+        "share": 0.03531237873496314,
+        "score": 0.3342490842490842
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 d5 Bf4",
+      "key": "rnbqkbnr/pp3ppp/2p5/3p4/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 2186,
+        "games": 105,
+        "share": 0.04803293687099726,
+        "score": 0.7285714285714285
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 191,
+        "bestSan": "exd5",
+        "bestCp": 221
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qe7",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 30924,
+        "games": 1084,
+        "share": 0.03505367998965205,
+        "score": 0.38976014760147604
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Qe7 Bf4",
+      "key": "rnb1kbnr/pp1pqppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 2199,
+        "games": 215,
+        "share": 0.09777171441564347,
+        "score": 0.7
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 206,
+        "bestSan": "Bf4",
+        "bestCp": 206
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Be7",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR b KQkq -|f8e7",
+      "san": "Be7",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 30924,
+        "games": 518,
+        "share": 0.01675074375889277,
+        "score": 0.3407335907335907
+      },
+      "eval": null,
+      "lossCp": 217,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 exd4 Qxd4 Be7 Qxg7",
+      "key": "rnbqk1nr/pp1pbppp/2p5/8/3QP3/2N5/PPP2PPP/R1B1KBNR w KQkq -|d4g7",
+      "san": "Qxg7",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 557,
+        "games": 294,
+        "share": 0.5278276481149012,
+        "score": 0.6819727891156463
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 377,
+        "bestSan": "Qxg7",
+        "bestCp": 377
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d7d6",
+      "san": "d6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 6341,
+        "share": 0.1000678586646046,
+        "score": 0.4168900804289544
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|f2f4",
+      "san": "f4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 14325,
+        "games": 361,
+        "share": 0.02520069808027923,
+        "score": 0.6204986149584487
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 76,
+        "bestSan": "f4",
+        "bestCp": 76
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|e5d4",
+      "san": "exd4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 269,
+        "share": 0.26398429833169773,
+        "score": 0.3736059479553903
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3pPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|d1d4",
+      "san": "Qxd4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 269,
+        "games": 261,
+        "share": 0.9702602230483272,
+        "score": 0.6264367816091954
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 80,
+        "bestSan": "Qxd4",
+        "bestCp": 80
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4 Nf6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPP2/2N5/PPP3PP/R1B1KBNR b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 567,
+        "games": 135,
+        "share": 0.23809523809523808,
+        "score": 0.42962962962962964
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4 Nf6 Be3",
+      "key": "rnbqkb1r/pp3ppp/2pp1n2/8/3QPP2/2N5/PPP3PP/R1B1KBNR w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 212,
+        "games": 14,
+        "share": 0.0660377358490566,
+        "score": 0.5
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 87,
+        "bestSan": "Be3",
+        "bestCp": 87
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4 c5",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPP2/2N5/PPP3PP/R1B1KBNR b KQkq -|c6c5",
+      "san": "c5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 567,
+        "games": 116,
+        "share": 0.20458553791887124,
+        "score": 0.375
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4 c5 Qe3",
+      "key": "rnbqkbnr/pp3ppp/3p4/2p5/3QPP2/2N5/PPP3PP/R1B1KBNR w KQkq -|d4e3",
+      "san": "Qe3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 118,
+        "games": 17,
+        "share": 0.1440677966101695,
+        "score": 0.7647058823529411
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 168,
+        "bestSan": "Qe3",
+        "bestCp": 168
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4 Nd7",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3QPP2/2N5/PPP3PP/R1B1KBNR b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 567,
+        "games": 59,
+        "share": 0.10405643738977072,
+        "score": 0.3728813559322034
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exd4 Qxd4 Nd7 Be3",
+      "key": "r1bqkbnr/pp1n1ppp/2pp4/8/3QPP2/2N5/PPP3PP/R1B1KBNR w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 73,
+        "games": 6,
+        "share": 0.0821917808219178,
+        "score": 0.5
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 108,
+        "bestSan": "Be3",
+        "bestCp": 108
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nd7",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 159,
+        "share": 0.1560353287536801,
+        "score": 0.36163522012578614
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nd7 Nf3",
+      "key": "r1bqkbnr/pp1n1ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1138,
+        "games": 563,
+        "share": 0.4947275922671353,
+        "score": 0.6127886323268206
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 71,
+        "bestSan": "Nf3",
+        "bestCp": 71
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nd7 Nf3 Qc7",
+      "key": "r1bqkbnr/pp1n1ppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|d8c7",
+      "san": "Qc7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1399,
+        "games": 387,
+        "share": 0.27662616154395997,
+        "score": 0.4702842377260982
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nd7 Nf3 Qc7 g4",
+      "key": "r1b1kbnr/ppqn1ppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|g2g4",
+      "san": "g4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3585,
+        "games": 14,
+        "share": 0.003905160390516039,
+        "score": 0.8214285714285714
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 78,
+        "bestSan": "g4",
+        "bestCp": 78
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nd7 Nf3 exd4",
+      "key": "r1bqkbnr/pp1n1ppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|e5d4",
+      "san": "exd4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1399,
+        "games": 361,
+        "share": 0.2580414581844174,
+        "score": 0.43351800554016623
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nd7 Nf3 exd4 Nxd4",
+      "key": "r1bqkbnr/pp1n1ppp/2pp4/8/3pPP2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|f3d4",
+      "san": "Nxd4",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 361,
+        "games": 147,
+        "share": 0.407202216066482,
+        "score": 0.5986394557823129
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 52,
+        "bestSan": "Qxd4",
+        "bestCp": 76
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|e5f4",
+      "san": "exf4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 152,
+        "share": 0.1491658488714426,
+        "score": 0.3223684210526316
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3PPp2/2N5/PPP3PP/R1BQKBNR w KQkq -|c1f4",
+      "san": "Bxf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1020,
+        "games": 676,
+        "share": 0.6627450980392157,
+        "score": 0.6331360946745562
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 95,
+        "bestSan": "Bxf4",
+        "bestCp": 95
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4 Nf6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3PPB2/2N5/PPP3PP/R2QKBNR b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 808,
+        "games": 225,
+        "share": 0.2784653465346535,
+        "score": 0.4022222222222222
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4 Nf6 h3",
+      "key": "rnbqkb1r/pp3ppp/2pp1n2/8/3PPB2/2N5/PPP3PP/R2QKBNR w KQkq -|h2h3",
+      "san": "h3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 651,
+        "games": 18,
+        "share": 0.027649769585253458,
+        "score": 0.5277777777777778
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 98,
+        "bestSan": "h3",
+        "bestCp": 98
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4 Be7",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3PPB2/2N5/PPP3PP/R2QKBNR b KQkq -|f8e7",
+      "san": "Be7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 808,
+        "games": 101,
+        "share": 0.125,
+        "score": 0.3910891089108911
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4 Be7 Qf3",
+      "key": "rnbqk1nr/pp2bppp/2pp4/8/3PPB2/2N5/PPP3PP/R2QKBNR w KQkq -|d1f3",
+      "san": "Qf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 246,
+        "games": 10,
+        "share": 0.04065040650406504,
+        "score": 0.65
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 95,
+        "bestSan": "Qf3",
+        "bestCp": 95
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4 Qh4+",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/3PPB2/2N5/PPP3PP/R2QKBNR b KQkq -|d8h4",
+      "san": "Qh4+",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 808,
+        "games": 88,
+        "share": 0.10891089108910891,
+        "score": 0.25
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 exf4 Bxf4 Qh4+ g3",
+      "key": "rnb1kbnr/pp3ppp/2pp4/8/3PPB1q/2N5/PPP3PP/R2QKBNR w KQkq -|g2g3",
+      "san": "g3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 88,
+        "games": 51,
+        "share": 0.5795454545454546,
+        "score": 0.803921568627451
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 167,
+        "bestSan": "g3",
+        "bestCp": 167
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|f7f6",
+      "san": "f6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 130,
+        "share": 0.12757605495583907,
+        "score": 0.38846153846153847
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f6 Nf3",
+      "key": "rnbqkbnr/pp4pp/2pp1p2/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 408,
+        "games": 153,
+        "share": 0.375,
+        "score": 0.630718954248366
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 191,
+        "bestSan": "Nf3",
+        "bestCp": 191
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f6 Nf3 Bg4",
+      "key": "rnbqkbnr/pp4pp/2pp1p2/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|c8g4",
+      "san": "Bg4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1053,
+        "games": 324,
+        "share": 0.3076923076923077,
+        "score": 0.4537037037037037
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f6 Nf3 Bg4 Be3",
+      "key": "rn1qkbnr/pp4pp/2pp1p2/4p3/3PPPb1/2N2N2/PPP3PP/R1BQKB1R w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 361,
+        "games": 25,
+        "share": 0.06925207756232687,
+        "score": 0.8
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 209,
+        "bestSan": "Be3",
+        "bestCp": 209
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f6 Nf3 Nd7",
+      "key": "rnbqkbnr/pp4pp/2pp1p2/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1053,
+        "games": 244,
+        "share": 0.23171889838556506,
+        "score": 0.4036885245901639
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f6 Nf3 Nd7 a4",
+      "key": "r1bqkbnr/pp1n2pp/2pp1p2/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|a2a4",
+      "san": "a4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 505,
+        "games": 1,
+        "share": 0.0019801980198019802,
+        "score": 1
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 246,
+        "bestSan": "a4",
+        "bestCp": 246
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 67,
+        "share": 0.06575073601570167,
+        "score": 0.3283582089552239
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5",
+      "key": "rnbqkb1r/pp3ppp/2pp1n2/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 2046,
+        "games": 922,
+        "share": 0.4506353861192571,
+        "score": 0.6876355748373102
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 120,
+        "bestSan": "dxe5",
+        "bestCp": 120
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5 dxe5",
+      "key": "rnbqkb1r/pp3ppp/2pp1n2/4P3/4PP2/2N5/PPP3PP/R1BQKBNR b KQkq -|d6e5",
+      "san": "dxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 916,
+        "games": 664,
+        "share": 0.7248908296943232,
+        "score": 0.3177710843373494
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5 dxe5 Qxd8+",
+      "key": "rnbqkb1r/pp3ppp/2p2n2/4p3/4PP2/2N5/PPP3PP/R1BQKBNR w KQkq -|d1d8",
+      "san": "Qxd8+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 667,
+        "games": 637,
+        "share": 0.9550224887556222,
+        "score": 0.6962323390894819
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 108,
+        "bestSan": "Qxd8+",
+        "bestCp": 108
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5 dxe5 Qxd8+ Kxd8",
+      "key": "rnbQkb1r/pp3ppp/2p2n2/4p3/4PP2/2N5/PPP3PP/R1B1KBNR b KQkq -|e8d8",
+      "san": "Kxd8",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 633,
+        "games": 633,
+        "share": 1,
+        "score": 0.3056872037914692
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5 dxe5 Qxd8+ Kxd8 Nf3",
+      "key": "rnbk1b1r/pp3ppp/2p2n2/4p3/4PP2/2N5/PPP3PP/R1B1KBNR w KQ -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 643,
+        "games": 35,
+        "share": 0.05443234836702955,
+        "score": 0.7857142857142857
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 82,
+        "bestSan": "fxe5",
+        "bestCp": 106
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5 Ng4",
+      "key": "rnbqkb1r/pp3ppp/2pp1n2/4P3/4PP2/2N5/PPP3PP/R1BQKBNR b KQkq -|f6g4",
+      "san": "Ng4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 916,
+        "games": 126,
+        "share": 0.13755458515283842,
+        "score": 0.3531746031746032
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Nf6 dxe5 Ng4 e6",
+      "key": "rnbqkb1r/pp3ppp/2pp4/4P3/4PPn1/2N5/PPP3PP/R1BQKBNR w KQkq -|e5e6",
+      "san": "e6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 134,
+        "games": 12,
+        "share": 0.08955223880597014,
+        "score": 0.8333333333333334
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 323,
+        "bestSan": "e6",
+        "bestCp": 323
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 48,
+        "share": 0.047105004906771344,
+        "score": 0.4791666666666667
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3",
+      "key": "rnb1kbnr/pp2qppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 189,
+        "games": 114,
+        "share": 0.6031746031746031,
+        "score": 0.5657894736842105
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 136,
+        "bestSan": "Nf3",
+        "bestCp": 136
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3 Nd7",
+      "key": "rnb1kbnr/pp2qppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1017,
+        "games": 337,
+        "share": 0.33136676499508355,
+        "score": 0.47181008902077154
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3 Nd7 Be2",
+      "key": "r1b1kbnr/pp1nqppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|f1e2",
+      "san": "Be2",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 552,
+        "games": 50,
+        "share": 0.09057971014492754,
+        "score": 0.62
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 150,
+        "bestSan": "Bc4",
+        "bestCp": 168
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3 Bg4",
+      "key": "rnb1kbnr/pp2qppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|c8g4",
+      "san": "Bg4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1017,
+        "games": 265,
+        "share": 0.2605703048180924,
+        "score": 0.3849056603773585
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3 Bg4 Be3",
+      "key": "rn2kbnr/pp2qppp/2pp4/4p3/3PPPb1/2N2N2/PPP3PP/R1BQKB1R w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 278,
+        "games": 14,
+        "share": 0.050359712230215826,
+        "score": 0.4642857142857143
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 143,
+        "bestSan": "Be3",
+        "bestCp": 143
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3 f6",
+      "key": "rnb1kbnr/pp2qppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|f7f6",
+      "san": "f6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1017,
+        "games": 212,
+        "share": 0.20845624385447395,
+        "score": 0.37735849056603776
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qe7 Nf3 f6 Bc4",
+      "key": "rnb1kbnr/pp2q1pp/2pp1p2/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R w KQkq -|f1c4",
+      "san": "Bc4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 470,
+        "games": 115,
+        "share": 0.24468085106382978,
+        "score": 0.5956521739130435
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 269,
+        "bestSan": "Bc4",
+        "bestCp": 269
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qh4+",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|d8h4",
+      "san": "Qh4+",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 42,
+        "share": 0.04121687929342493,
+        "score": 0.27380952380952384
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qh4+ g3",
+      "key": "rnb1kbnr/pp3ppp/2pp4/4p3/3PPP1q/2N5/PPP3PP/R1BQKBNR w KQkq -|g2g3",
+      "san": "g3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 42,
+        "games": 41,
+        "share": 0.9761904761904762,
+        "score": 0.7439024390243902
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 131,
+        "bestSan": "g3",
+        "bestCp": 131
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qc7",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|d8c7",
+      "san": "Qc7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1019,
+        "games": 31,
+        "share": 0.03042198233562316,
+        "score": 0.6612903225806451
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qc7 Nf3",
+      "key": "rnb1kbnr/ppq2ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 2027,
+        "games": 846,
+        "share": 0.41736556487419835,
+        "score": 0.6069739952718676
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 83,
+        "bestSan": "Nf3",
+        "bestCp": 83
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qc7 Nf3 Bg4",
+      "key": "rnb1kbnr/ppq2ppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|c8g4",
+      "san": "Bg4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1038,
+        "games": 658,
+        "share": 0.6339113680154143,
+        "score": 0.3974164133738602
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qc7 Nf3 Bg4 Be3",
+      "key": "rn2kbnr/ppq2ppp/2pp4/4p3/3PPPb1/2N2N2/PPP3PP/R1BQKB1R w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 755,
+        "games": 137,
+        "share": 0.1814569536423841,
+        "score": 0.7700729927007299
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 144,
+        "bestSan": "Be3",
+        "bestCp": 144
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 Qc7 Nf3 Nd7",
+      "key": "rnb1kbnr/ppq2ppp/2pp4/4p3/3PPP2/2N2N2/PPP3PP/R1BQKB1R b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1038,
+        "games": 232,
+        "share": 0.22350674373795762,
+        "score": 0.47844827586206895
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "transposition"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f5",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|f7f5",
+      "san": "f5",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 1019,
+        "games": 11,
+        "share": 0.010794896957801767,
+        "score": 0.3181818181818182
+      },
+      "eval": null,
+      "lossCp": 229,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 f5 dxe5",
+      "key": "rnbqkbnr/pp4pp/2pp4/4pp2/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 24,
+        "games": 8,
+        "share": 0.3333333333333333,
+        "score": 1
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 301,
+        "bestSan": "dxe5",
+        "bestCp": 301
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 d5",
+      "key": "rnbqkbnr/pp3ppp/2pp4/4p3/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq -|d6d5",
+      "san": "d5",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 1019,
+        "games": 7,
+        "share": 0.0068694798822374874,
+        "score": 0.5714285714285714
+      },
+      "eval": null,
+      "lossCp": 177,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d6 f4 d5 fxe5",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pp3/3PPP2/2N5/PPP3PP/R1BQKBNR w KQkq -|f4e5",
+      "san": "fxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 27,
+        "games": 10,
+        "share": 0.37037037037037035,
+        "score": 0.7
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 249,
+        "bestSan": "fxe5",
+        "bestCp": 249
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 5336,
+        "share": 0.08420786844887718,
+        "score": 0.3961769115442279
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4p3/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 5528,
+        "games": 2840,
+        "share": 0.5137481910274964,
+        "score": 0.65
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 219,
+        "bestSan": "dxe5",
+        "bestCp": 219
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|b4c3",
+      "san": "Bxc3+",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2931,
+        "games": 1683,
+        "share": 0.5742067553735927,
+        "score": 0.3478906714200832
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/4P3/2b5/PPP2PPP/R1BQKBNR w KQkq -|b2c3",
+      "san": "bxc3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1683,
+        "games": 1667,
+        "share": 0.9904931669637552,
+        "score": 0.6529694061187763
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 313,
+        "bestSan": "bxc3",
+        "bestCp": 313
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3 Qa5",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/4P3/2P5/P1P2PPP/R1BQKBNR b KQkq -|d8a5",
+      "san": "Qa5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1693,
+        "games": 527,
+        "share": 0.3112817483756645,
+        "score": 0.3747628083491461
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3 Qa5 f4",
+      "key": "rnb1k1nr/pp1p1ppp/2p5/q3P3/4P3/2P5/P1P2PPP/R1BQKBNR w KQkq -|f2f4",
+      "san": "f4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 526,
+        "games": 27,
+        "share": 0.051330798479087454,
+        "score": 0.8518518518518519
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 326,
+        "bestSan": "f4",
+        "bestCp": 326
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3 Qe7",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/4P3/2P5/P1P2PPP/R1BQKBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1693,
+        "games": 479,
+        "share": 0.2829297105729474,
+        "score": 0.33820459290187893
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3 Qe7 Nf3",
+      "key": "rnb1k1nr/pp1pqppp/2p5/4P3/4P3/2P5/P1P2PPP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 479,
+        "games": 302,
+        "share": 0.6304801670146137,
+        "score": 0.6655629139072847
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 356,
+        "bestSan": "Nf3",
+        "bestCp": 356
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3 Ne7",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/4P3/2P5/P1P2PPP/R1BQKBNR b KQkq -|g8e7",
+      "san": "Ne7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1693,
+        "games": 272,
+        "share": 0.16066154754873008,
+        "score": 0.37316176470588236
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Bxc3+ bxc3 Ne7 f4",
+      "key": "rnbqk2r/pp1pnppp/2p5/4P3/4P3/2P5/P1P2PPP/R1BQKBNR w KQkq -|f2f4",
+      "san": "f4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 271,
+        "games": 31,
+        "share": 0.11439114391143912,
+        "score": 0.8709677419354839
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 343,
+        "bestSan": "f4",
+        "bestCp": 343
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Qe7",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2931,
+        "games": 382,
+        "share": 0.130330945069942,
+        "score": 0.3730366492146597
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Qe7 Bf4",
+      "key": "rnb1k1nr/pp1pqppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 382,
+        "games": 49,
+        "share": 0.12827225130890052,
+        "score": 0.6224489795918368
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 224,
+        "bestSan": "Bf4",
+        "bestCp": 224
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Qa5",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8a5",
+      "san": "Qa5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2931,
+        "games": 231,
+        "share": 0.07881269191402251,
+        "score": 0.38311688311688313
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Qa5 Nf3",
+      "key": "rnb1k1nr/pp1p1ppp/2p5/q3P3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "decisive",
+      "stats": {
+        "of": 1745,
+        "games": 110,
+        "share": 0.06303724928366762,
+        "score": 0.7
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 293,
+        "bestSan": "f4",
+        "bestCp": 325
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Qh4",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8h4",
+      "san": "Qh4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2931,
+        "games": 193,
+        "share": 0.06584783350392358,
+        "score": 0.33678756476683935
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Qh4 Bd2",
+      "key": "rnb1k1nr/pp1p1ppp/2p5/4P3/1b2P2q/2N5/PPP2PPP/R1BQKBNR w KQkq -|c1d2",
+      "san": "Bd2",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 463,
+        "games": 64,
+        "share": 0.13822894168466524,
+        "score": 0.6640625
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 347,
+        "bestSan": "Bd2",
+        "bestCp": 347
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Ne7",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|g8e7",
+      "san": "Ne7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2931,
+        "games": 149,
+        "share": 0.05083589218696691,
+        "score": 0.348993288590604
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 Ne7 f4",
+      "key": "rnbqk2r/pp1pnppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|f2f4",
+      "san": "f4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 150,
+        "games": 10,
+        "share": 0.06666666666666667,
+        "score": 0.8
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 295,
+        "bestSan": "f4",
+        "bestCp": 295
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 d5",
+      "key": "rnbqk1nr/pp1p1ppp/2p5/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d7d5",
+      "san": "d5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2931,
+        "games": 89,
+        "share": 0.03036506311838963,
+        "score": 0.3202247191011236
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bb4 dxe5 d5 exd6",
+      "key": "rnbqk1nr/pp3ppp/2p5/3pP3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq d6|e5d6",
+      "san": "exd6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 89,
+        "games": 32,
+        "share": 0.3595505617977528,
+        "score": 0.78125
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 292,
+        "bestSan": "exd6",
+        "bestCp": 292
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8d6",
+      "san": "Bd6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 5096,
+        "share": 0.08042040809885272,
+        "score": 0.3741169544740973
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 5555,
+        "games": 2528,
+        "share": 0.4550855085508551,
+        "score": 0.6823575949367089
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 297,
+        "bestSan": "Nf3",
+        "bestCp": 297
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|e5d4",
+      "san": "exd4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 25902,
+        "games": 9363,
+        "share": 0.3614778781561269,
+        "score": 0.3420378083947453
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/8/3pP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|d1d4",
+      "san": "Qxd4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 9357,
+        "games": 5150,
+        "share": 0.5503900822913327,
+        "score": 0.7415533980582524
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 341,
+        "bestSan": "Qxd4",
+        "bestCp": 341
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|d6f8",
+      "san": "Bf8",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 5152,
+        "games": 1408,
+        "share": 0.2732919254658385,
+        "score": 0.3455255681818182
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|f1c4",
+      "san": "Bc4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1777,
+        "games": 784,
+        "share": 0.44119302194710186,
+        "score": 0.701530612244898
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 354,
+        "bestSan": "Bc4",
+        "bestCp": 354
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 Nf6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 821,
+        "games": 145,
+        "share": 0.17661388550548113,
+        "score": 0.296551724137931
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 Nf6 e5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R w KQkq -|e4e5",
+      "san": "e5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 162,
+        "games": 32,
+        "share": 0.19753086419753085,
+        "score": 0.8125
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 592,
+        "bestSan": "e5",
+        "bestCp": 592
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 d6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R b KQkq -|d7d6",
+      "san": "d6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 821,
+        "games": 116,
+        "share": 0.14129110840438489,
+        "score": 0.31896551724137934
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 d6 Bf4",
+      "key": "rnbqkbnr/pp3ppp/2pp4/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 152,
+        "games": 11,
+        "share": 0.07236842105263158,
+        "score": 0.7727272727272727
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 349,
+        "bestSan": "Bf4",
+        "bestCp": 349
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 c5",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R b KQkq -|c6c5",
+      "san": "c5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 821,
+        "games": 101,
+        "share": 0.12302070645554203,
+        "score": 0.24257425742574257
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 c5 Qe5+",
+      "key": "rnbqkbnr/pp1p1ppp/8/2p5/2BQP3/2N2N2/PPP2PPP/R1B1K2R w KQkq -|d4e5",
+      "san": "Qe5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 104,
+        "games": 42,
+        "share": 0.40384615384615385,
+        "score": 0.8571428571428571
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 697,
+        "bestSan": "Qe5+",
+        "bestCp": 697
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 h6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R b KQkq -|h7h6",
+      "san": "h6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 821,
+        "games": 100,
+        "share": 0.1218026796589525,
+        "score": 0.3
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Bf8 Bc4 h6 Ne5",
+      "key": "rnbqkbnr/pp1p1pp1/2p4p/8/2BQP3/2N2N2/PPP2PPP/R1B1K2R w KQkq -|f3e5",
+      "san": "Ne5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 489,
+        "games": 262,
+        "share": 0.5357873210633947,
+        "score": 0.7805343511450382
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 542,
+        "bestSan": "Ne5",
+        "bestCp": 542
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|d8f6",
+      "san": "Qf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 5152,
+        "games": 1120,
+        "share": 0.21739130434782608,
+        "score": 0.26919642857142856
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|e4e5",
+      "san": "e5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1405,
+        "games": 920,
+        "share": 0.6548042704626335,
+        "score": 0.7972826086956522
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 651,
+        "bestSan": "e5",
+        "bestCp": 651
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5 Bxe5",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/4P3/3Q4/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|d6e5",
+      "san": "Bxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 908,
+        "games": 412,
+        "share": 0.45374449339207046,
+        "score": 0.24150485436893204
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5 Bxe5 Qxe5+",
+      "key": "rnb1k1nr/pp1p1ppp/2p2q2/4b3/3Q4/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d4e5",
+      "san": "Qxe5+",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 411,
+        "games": 232,
+        "share": 0.5644768856447688,
+        "score": 0.8146551724137931
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 638,
+        "bestSan": "Nxe5",
+        "bestCp": 651
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5 Qe6",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/4P3/3Q4/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|f6e6",
+      "san": "Qe6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 908,
+        "games": 222,
+        "share": 0.2444933920704846,
+        "score": 0.16441441441441443
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5 Qe6 Qxd6",
+      "key": "rnb1k1nr/pp1p1ppp/2pbq3/4P3/3Q4/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d4d6",
+      "san": "Qxd6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 231,
+        "games": 83,
+        "share": 0.3593073593073593,
+        "score": 0.9036144578313253
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 804,
+        "bestSan": "Qxd6",
+        "bestCp": 804
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5 c5",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/4P3/3Q4/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|c6c5",
+      "san": "c5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 908,
+        "games": 182,
+        "share": 0.20044052863436124,
+        "score": 0.12912087912087913
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qf6 e5 c5 exf6",
+      "key": "rnb1k1nr/pp1p1ppp/3b1q2/2p1P3/3Q4/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|e5f6",
+      "san": "exf6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 182,
+        "games": 69,
+        "share": 0.3791208791208791,
+        "score": 0.9492753623188406
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 1957,
+        "bestSan": "exf6",
+        "bestCp": 1957
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qe7",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 5152,
+        "games": 618,
+        "share": 0.11995341614906832,
+        "score": 0.21359223300970873
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Qe7 Qxg7",
+      "key": "rnb1k1nr/pp1pqppp/2pb4/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d4g7",
+      "san": "Qxg7",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 631,
+        "games": 511,
+        "share": 0.8098256735340729,
+        "score": 0.8111545988258317
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 696,
+        "bestSan": "Qxg7",
+        "bestCp": 696
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Nf6",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 5152,
+        "games": 551,
+        "share": 0.10694875776397515,
+        "score": 0.19056261343012704
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 Nf6 Qxd6",
+      "key": "rnbqk2r/pp1p1ppp/2pb1n2/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d4d6",
+      "san": "Qxd6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 607,
+        "games": 264,
+        "share": 0.43492586490939045,
+        "score": 0.8768939393939394
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 842,
+        "bestSan": "Qxd6",
+        "bestCp": 842
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 f6",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|f7f6",
+      "san": "f6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 5152,
+        "games": 542,
+        "share": 0.10520186335403726,
+        "score": 0.20571955719557194
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 exd4 Qxd4 f6 Qxd6",
+      "key": "rnbqk1nr/pp1p2pp/2pb1p2/8/3QP3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d4d6",
+      "san": "Qxd6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 627,
+        "games": 358,
+        "share": 0.5709728867623605,
+        "score": 0.8715083798882681
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 899,
+        "bestSan": "Qxd6",
+        "bestCp": 899
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 25902,
+        "games": 6782,
+        "share": 0.2618330630839317,
+        "score": 0.44013565319964615
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5",
+      "key": "rnb1k1nr/pp1pqppp/2pb4/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 9462,
+        "games": 3224,
+        "share": 0.3407313464383851,
+        "score": 0.5849875930521092
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 378,
+        "bestSan": "dxe5",
+        "bestCp": 378
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5",
+      "key": "rnb1k1nr/pp1pqppp/2pb4/4P3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d6e5",
+      "san": "Bxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 3222,
+        "games": 3175,
+        "share": 0.9854127870887648,
+        "score": 0.4182677165354331
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5",
+      "key": "rnb1k1nr/pp1pqppp/2p5/4b3/4P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|f3e5",
+      "san": "Nxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3606,
+        "games": 2234,
+        "share": 0.6195230171935663,
+        "score": 0.6045210384959714
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 416,
+        "bestSan": "Nxe5",
+        "bestCp": 416
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5",
+      "key": "rnb1k1nr/pp1pqppp/2p5/4N3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq -|e7e5",
+      "san": "Qxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2234,
+        "games": 2231,
+        "share": 0.9986571172784243,
+        "score": 0.39601075750784404
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3",
+      "key": "rnb1k1nr/pp1p1ppp/2p5/4q3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq -|d1f3",
+      "san": "Qf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 14284,
+        "games": 1492,
+        "share": 0.1044525343041165,
+        "score": 0.6685656836461126
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 401,
+        "bestSan": "Qf3",
+        "bestCp": 401
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6",
+      "key": "rnb1k1nr/pp1p1ppp/2p5/4q3/4P3/2N2Q2/PPP2PPP/R1B1KB1R b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1496,
+        "games": 819,
+        "share": 0.5474598930481284,
+        "score": 0.34737484737484736
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4P3/2N2Q2/PPP2PPP/R1B1KB1R w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 928,
+        "games": 581,
+        "share": 0.6260775862068966,
+        "score": 0.7022375215146299
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 434,
+        "bestSan": "Bf4",
+        "bestCp": 434
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4 Qe6",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4PB2/2N2Q2/PPP2PPP/R3KB1R b KQkq -|e5e6",
+      "san": "Qe6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 587,
+        "games": 130,
+        "share": 0.22146507666098808,
+        "score": 0.34615384615384615
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4 Qh5",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4PB2/2N2Q2/PPP2PPP/R3KB1R b KQkq -|e5h5",
+      "san": "Qh5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 587,
+        "games": 128,
+        "share": 0.21805792163543442,
+        "score": 0.3203125
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4 Qe7",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4PB2/2N2Q2/PPP2PPP/R3KB1R b KQkq -|e5e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 587,
+        "games": 112,
+        "share": 0.19080068143100512,
+        "score": 0.22767857142857142
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4 Qa5",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4PB2/2N2Q2/PPP2PPP/R3KB1R b KQkq -|e5a5",
+      "san": "Qa5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 587,
+        "games": 82,
+        "share": 0.13969335604770017,
+        "score": 0.2804878048780488
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4 Qc5",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4PB2/2N2Q2/PPP2PPP/R3KB1R b KQkq -|e5c5",
+      "san": "Qc5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 587,
+        "games": 73,
+        "share": 0.12436115843270869,
+        "score": 0.3013698630136986
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qe7 dxe5 Bxe5 Nxe5 Qxe5 Qf3 Nf6 Bf4 Qd4",
+      "key": "rnb1k2r/pp1p1ppp/2p2n2/4q3/4PB2/2N2Q2/PPP2PPP/R3KB1R b KQkq -|e5d4",
+      "san": "Qd4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 587,
+        "games": 61,
+        "share": 0.10391822827938671,
+        "score": 0.30327868852459017
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|f7f6",
+      "san": "f6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 25902,
+        "games": 3423,
+        "share": 0.13215195737780866,
+        "score": 0.2988606485539001
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5",
+      "key": "rnbqk1nr/pp1p2pp/2pb1p2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 13715,
+        "games": 6694,
+        "share": 0.48807874589865113,
+        "score": 0.7210935165820137
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 400,
+        "bestSan": "dxe5",
+        "bestCp": 400
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5",
+      "key": "rnbqk1nr/pp1p2pp/2pb1p2/4P3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d6e5",
+      "san": "Bxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 6692,
+        "games": 3809,
+        "share": 0.569187089061566,
+        "score": 0.3145182462588606
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5",
+      "key": "rnbqk1nr/pp1p2pp/2p2p2/4b3/4P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|f3e5",
+      "san": "Nxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 4097,
+        "games": 3230,
+        "share": 0.7883817427385892,
+        "score": 0.7046439628482972
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 660,
+        "bestSan": "Nxe5",
+        "bestCp": 660
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5",
+      "key": "rnbqk1nr/pp1p2pp/2p2p2/4N3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq -|f6e5",
+      "san": "fxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 3230,
+        "games": 3175,
+        "share": 0.9829721362229102,
+        "score": 0.29763779527559053
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+",
+      "key": "rnbqk1nr/pp1p2pp/2p5/4p3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq -|d1h5",
+      "san": "Qh5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3447,
+        "games": 1701,
+        "share": 0.4934725848563969,
+        "score": 0.8133450911228689
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 653,
+        "bestSan": "Qh5+",
+        "bestCp": 653
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ Kf8",
+      "key": "rnbqk1nr/pp1p2pp/2p5/4p2Q/4P3/2N5/PPP2PPP/R1B1KB1R b KQkq -|e8f8",
+      "san": "Kf8",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1693,
+        "games": 1065,
+        "share": 0.629060838747785,
+        "score": 0.2605633802816901
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ Kf8 Bc4",
+      "key": "rnbq1knr/pp1p2pp/2p5/4p2Q/4P3/2N5/PPP2PPP/R1B1KB1R w KQ -|f1c4",
+      "san": "Bc4",
+      "byPlayer": true,
+      "rule": "decisive",
+      "stats": {
+        "of": 1066,
+        "games": 125,
+        "share": 0.11726078799249531,
+        "score": 0.832
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 415,
+        "bestSan": "Qxe5",
+        "bestCp": 628
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ g6",
+      "key": "rnbqk1nr/pp1p2pp/2p5/4p2Q/4P3/2N5/PPP2PPP/R1B1KB1R b KQkq -|g7g6",
+      "san": "g6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1693,
+        "games": 604,
+        "share": 0.3567631423508565,
+        "score": 0.056291390728476824
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ g6 Qxe5+",
+      "key": "rnbqk1nr/pp1p3p/2p3p1/4p2Q/4P3/2N5/PPP2PPP/R1B1KB1R w KQkq -|h5e5",
+      "san": "Qxe5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 604,
+        "games": 595,
+        "share": 0.9850993377483444,
+        "score": 0.946218487394958
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 979,
+        "bestSan": "Qxe5+",
+        "bestCp": 979
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ g6 Qxe5+ Qe7",
+      "key": "rnbqk1nr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KB1R b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 609,
+        "games": 424,
+        "share": 0.6962233169129721,
+        "score": 0.060141509433962265
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ g6 Qxe5+ Ne7",
+      "key": "rnbqk1nr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KB1R b KQkq -|g8e7",
+      "san": "Ne7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 609,
+        "games": 93,
+        "share": 0.15270935960591134,
+        "score": 0.021505376344086023
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 Bxe5 Nxe5 fxe5 Qh5+ g6 Qxe5+ Kf7",
+      "key": "rnbqk1nr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KB1R b KQkq -|e8f7",
+      "san": "Kf7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 609,
+        "games": 64,
+        "share": 0.10509031198686371,
+        "score": 0.0859375
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "depth"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5",
+      "key": "rnbqk1nr/pp1p2pp/2pb1p2/4P3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|f6e5",
+      "san": "fxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 6692,
+        "games": 2642,
+        "share": 0.3947997609085475,
+        "score": 0.22577592732778198
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6",
+      "key": "rnbqk1nr/pp1p2pp/2pb4/4p3/4P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|d1d6",
+      "san": "Qxd6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3660,
+        "games": 1632,
+        "share": 0.4459016393442623,
+        "score": 0.8462009803921569
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 898,
+        "bestSan": "Qxd6",
+        "bestCp": 898
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Qe7",
+      "key": "rnbqk1nr/pp1p2pp/2pQ4/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1506,
+        "games": 576,
+        "share": 0.38247011952191234,
+        "score": 0.203125
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Qe7 Qxe5",
+      "key": "rnb1k1nr/pp1pq1pp/2pQ4/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d6e5",
+      "san": "Qxe5",
+      "byPlayer": true,
+      "rule": "decisive",
+      "stats": {
+        "of": 573,
+        "games": 254,
+        "share": 0.4432809773123909,
+        "score": 0.8366141732283464
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 810,
+        "bestSan": "Qc7",
+        "bestCp": 844
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Nf6",
+      "key": "rnbqk1nr/pp1p2pp/2pQ4/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1506,
+        "games": 294,
+        "share": 0.1952191235059761,
+        "score": 0.13435374149659865
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Nf6 Qxe5+",
+      "key": "rnbqk2r/pp1p2pp/2pQ1n2/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d6e5",
+      "san": "Qxe5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 291,
+        "games": 188,
+        "share": 0.6460481099656358,
+        "score": 0.8936170212765957
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 907,
+        "bestSan": "Qxe5+",
+        "bestCp": 907
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Ne7",
+      "key": "rnbqk1nr/pp1p2pp/2pQ4/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|g8e7",
+      "san": "Ne7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1506,
+        "games": 218,
+        "share": 0.14475431606905712,
+        "score": 0.1353211009174312
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Ne7 Bg5",
+      "key": "rnbqk2r/pp1pn1pp/2pQ4/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|c1g5",
+      "san": "Bg5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 217,
+        "games": 40,
+        "share": 0.18433179723502305,
+        "score": 0.9
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 1065,
+        "bestSan": "Bg5",
+        "bestCp": 1065
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Qf6",
+      "key": "rnbqk1nr/pp1p2pp/2pQ4/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R b KQkq -|d8f6",
+      "san": "Qf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1506,
+        "games": 152,
+        "share": 0.10092961487383798,
+        "score": 0.19078947368421054
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 f6 dxe5 fxe5 Qxd6 Qf6 Qc7",
+      "key": "rnb1k1nr/pp1p2pp/2pQ1q2/4p3/4P3/2N2N2/PPP2PPP/R1B1KB1R w KQkq -|d6c7",
+      "san": "Qc7",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 151,
+        "games": 26,
+        "share": 0.17218543046357615,
+        "score": 0.6538461538461539
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 928,
+        "bestSan": "Qc7",
+        "bestCp": 928
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qf6",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d8f6",
+      "san": "Qf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 25902,
+        "games": 2448,
+        "share": 0.0945100764419736,
+        "score": 0.4270833333333333
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qf6 Be3",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|c1e3",
+      "san": "Be3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 27546,
+        "games": 708,
+        "share": 0.02570246133739926,
+        "score": 0.7168079096045198
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 470,
+        "bestSan": "Be3",
+        "bestCp": 470
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qf6 Be3 h6",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/4p3/3PP3/2N1BN2/PPP2PPP/R2QKB1R b KQkq -|h7h6",
+      "san": "h6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 777,
+        "games": 445,
+        "share": 0.5727155727155727,
+        "score": 0.28876404494382024
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qf6 Be3 h6 dxe5",
+      "key": "rnb1k1nr/pp1p1pp1/2pb1q1p/4p3/3PP3/2N1BN2/PPP2PPP/R2QKB1R w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 617,
+        "games": 241,
+        "share": 0.3905996758508914,
+        "score": 0.7717842323651453
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 619,
+        "bestSan": "dxe5",
+        "bestCp": 619
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qf6 Be3 Ne7",
+      "key": "rnb1k1nr/pp1p1ppp/2pb1q2/4p3/3PP3/2N1BN2/PPP2PPP/R2QKB1R b KQkq -|g8e7",
+      "san": "Ne7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 777,
+        "games": 88,
+        "share": 0.11325611325611326,
+        "score": 0.32954545454545453
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Qf6 Be3 Ne7 h4",
+      "key": "rnb1k2r/pp1pnppp/2pb1q2/4p3/3PP3/2N1BN2/PPP2PPP/R2QKB1R w KQkq -|h2h4",
+      "san": "h4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 109,
+        "games": 9,
+        "share": 0.08256880733944955,
+        "score": 1
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 442,
+        "bestSan": "h4",
+        "bestCp": 442
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6",
+      "key": "rnbqk1nr/pp1p1ppp/2pb4/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 25902,
+        "games": 656,
+        "share": 0.025326229634777236,
+        "score": 0.2530487804878049
+      },
+      "eval": null,
+      "lossCp": 313,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5",
+      "key": "rnbqk2r/pp1p1ppp/2pb1n2/4p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 2163,
+        "games": 1716,
+        "share": 0.7933425797503467,
+        "score": 0.7788461538461539
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 620,
+        "bestSan": "dxe5",
+        "bestCp": 620
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bxe5",
+      "key": "rnbqk2r/pp1p1ppp/2pb1n2/4P3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d6e5",
+      "san": "Bxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1669,
+        "games": 842,
+        "share": 0.5044937088076693,
+        "score": 0.25415676959619954
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bxe5 Nxe5",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/4b3/4P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|f3e5",
+      "san": "Nxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 859,
+        "games": 852,
+        "share": 0.9918509895227008,
+        "score": 0.7458920187793427
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 629,
+        "bestSan": "Nxe5",
+        "bestCp": 629
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bxe5 Nxe5 Qe7",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/4N3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 853,
+        "games": 321,
+        "share": 0.37631887456037516,
+        "score": 0.2632398753894081
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "punished"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bxe5 Nxe5 d6",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/4N3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq -|d7d6",
+      "san": "d6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 853,
+        "games": 174,
+        "share": 0.20398593200468934,
+        "score": 0.22988505747126436
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "punished"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bxe5 Nxe5 O-O",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/4N3/4P3/2N5/PPP2PPP/R1BQKB1R b KQkq -|e8g8",
+      "san": "O-O",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 853,
+        "games": 162,
+        "share": 0.1899179366940211,
+        "score": 0.2716049382716049
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "punished"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bb4",
+      "key": "rnbqk2r/pp1p1ppp/2pb1n2/4P3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d6b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1669,
+        "games": 318,
+        "share": 0.19053325344517674,
+        "score": 0.2248427672955975
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Bb4 exf6",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/4P3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|e5f6",
+      "san": "exf6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 324,
+        "games": 303,
+        "share": 0.9351851851851852,
+        "score": 0.7904290429042904
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 741,
+        "bestSan": "exf6",
+        "bestCp": 741
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Nxe4",
+      "key": "rnbqk2r/pp1p1ppp/2pb1n2/4P3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|f6e4",
+      "san": "Nxe4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1669,
+        "games": 280,
+        "share": 0.1677651288196525,
+        "score": 0.18035714285714285
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Bd6 Nf3 Nf6 dxe5 Nxe4 exd6",
+      "key": "rnbqk2r/pp1p1ppp/2pb4/4P3/4n3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|e5d6",
+      "san": "exd6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 279,
+        "games": 114,
+        "share": 0.40860215053763443,
+        "score": 0.8596491228070176
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 773,
+        "bestSan": "exd6",
+        "bestCp": 773
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qf6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8f6",
+      "san": "Qf6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 4602,
+        "share": 0.07262455221171904,
+        "score": 0.391025641025641
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qf6 dxe5",
+      "key": "rnb1kbnr/pp1p1ppp/2p2q2/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "decisive",
+      "stats": {
+        "of": 5137,
+        "games": 1870,
+        "share": 0.3640256959314775,
+        "score": 0.6655080213903743
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 209,
+        "bestSan": "Nf3",
+        "bestCp": 281
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qf6 dxe5 Qxe5",
+      "key": "rnb1kbnr/pp1p1ppp/2p2q2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6e5",
+      "san": "Qxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1870,
+        "games": 1858,
+        "share": 0.9935828877005347,
+        "score": 0.335037674919268
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qf6 dxe5 Qxe5 Be2",
+      "key": "rnb1kbnr/pp1p1ppp/2p5/4q3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|f1e2",
+      "san": "Be2",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 31202,
+        "games": 70,
+        "share": 0.002243445932953016,
+        "score": 0.7642857142857142
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 195,
+        "bestSan": "Nf3",
+        "bestCp": 222
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f7f6",
+      "san": "f6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 4375,
+        "share": 0.06904224596398756,
+        "score": 0.3326857142857143
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5",
+      "key": "rnbqkbnr/pp1p2pp/2p2p2/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 7209,
+        "games": 3074,
+        "share": 0.4264114301567485,
+        "score": 0.7324333116460637
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 320,
+        "bestSan": "dxe5",
+        "bestCp": 320
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5",
+      "key": "rnbqkbnr/pp1p2pp/2p2p2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6e5",
+      "san": "fxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 3178,
+        "games": 2824,
+        "share": 0.8886091881686595,
+        "score": 0.26274787535410765
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+",
+      "key": "rnbqkbnr/pp1p2pp/2p5/4p3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1h5",
+      "san": "Qh5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3774,
+        "games": 1437,
+        "share": 0.38076311605723373,
+        "score": 0.8883089770354906
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 726,
+        "bestSan": "Qh5+",
+        "bestCp": 726
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6",
+      "key": "rnbqkbnr/pp1p2pp/2p5/4p2Q/4P3/2N5/PPP2PPP/R1B1KBNR b KQkq -|g7g6",
+      "san": "g6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1415,
+        "games": 820,
+        "share": 0.5795053003533569,
+        "score": 0.1
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+",
+      "key": "rnbqkbnr/pp1p3p/2p3p1/4p2Q/4P3/2N5/PPP2PPP/R1B1KBNR w KQkq -|h5e5",
+      "san": "Qxe5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 819,
+        "games": 810,
+        "share": 0.989010989010989,
+        "score": 0.9037037037037037
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 760,
+        "bestSan": "Qxe5+",
+        "bestCp": 760
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Qe7",
+      "key": "rnbqkbnr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 769,
+        "games": 442,
+        "share": 0.5747724317295189,
+        "score": 0.10294117647058823
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Qe7 Qxh8",
+      "key": "rnb1kbnr/pp1pq2p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR w KQkq -|e5h8",
+      "san": "Qxh8",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 441,
+        "games": 434,
+        "share": 0.9841269841269841,
+        "score": 0.8986175115207373
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 754,
+        "bestSan": "Qxh8",
+        "bestCp": 754
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Ne7",
+      "key": "rnbqkbnr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR b KQkq -|g8e7",
+      "san": "Ne7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 769,
+        "games": 146,
+        "share": 0.18985695708712613,
+        "score": 0.1095890410958904
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Ne7 Qxh8",
+      "key": "rnbqkb1r/pp1pn2p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR w KQkq -|e5h8",
+      "san": "Qxh8",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 146,
+        "games": 145,
+        "share": 0.9931506849315068,
+        "score": 0.8896551724137931
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 949,
+        "bestSan": "Qxh8",
+        "bestCp": 949
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Be7",
+      "key": "rnbqkbnr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR b KQkq -|f8e7",
+      "san": "Be7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 769,
+        "games": 100,
+        "share": 0.13003901170351106,
+        "score": 0.05
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Be7 Qxh8",
+      "key": "rnbqk1nr/pp1pb2p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR w KQkq -|e5h8",
+      "san": "Qxh8",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 100,
+        "games": 100,
+        "share": 1,
+        "score": 0.95
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 1012,
+        "bestSan": "Qxh8",
+        "bestCp": 1012
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Kf7",
+      "key": "rnbqkbnr/pp1p3p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR b KQkq -|e8f7",
+      "san": "Kf7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 769,
+        "games": 81,
+        "share": 0.10533159947984395,
+        "score": 0.14814814814814814
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ g6 Qxe5+ Kf7 Qxh8",
+      "key": "rnbq1bnr/pp1p1k1p/2p3p1/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR w KQ -|e5h8",
+      "san": "Qxh8",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 80,
+        "games": 55,
+        "share": 0.6875,
+        "score": 0.8818181818181818
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 891,
+        "bestSan": "Qxh8",
+        "bestCp": 891
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ Ke7",
+      "key": "rnbqkbnr/pp1p2pp/2p5/4p2Q/4P3/2N5/PPP2PPP/R1B1KBNR b KQkq -|e8e7",
+      "san": "Ke7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1415,
+        "games": 595,
+        "share": 0.4204946996466431,
+        "score": 0.1319327731092437
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ Ke7 Qxe5+",
+      "key": "rnbq1bnr/pp1pk1pp/2p5/4p2Q/4P3/2N5/PPP2PPP/R1B1KBNR w KQ -|h5e5",
+      "san": "Qxe5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 612,
+        "games": 508,
+        "share": 0.8300653594771242,
+        "score": 0.9015748031496063
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 738,
+        "bestSan": "Qxe5+",
+        "bestCp": 738
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7",
+      "key": "rnbq1bnr/pp1pk1pp/2p5/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR b KQ -|e7f7",
+      "san": "Kf7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 508,
+        "games": 508,
+        "share": 1,
+        "score": 0.0984251968503937
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+",
+      "key": "rnbq1bnr/pp1p1kpp/2p5/4Q3/4P3/2N5/PPP2PPP/R1B1KBNR w KQ -|f1c4",
+      "san": "Bc4+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 510,
+        "games": 440,
+        "share": 0.8627450980392157,
+        "score": 0.9102272727272728
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 706,
+        "bestSan": "Bc4+",
+        "bestCp": 706
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 Bb4",
+      "key": "rnbqkbnr/pp1p2pp/2p2p2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 3178,
+        "games": 106,
+        "share": 0.03335431088735054,
+        "score": 0.38207547169811323
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 Bb4 Bf4",
+      "key": "rnbqk1nr/pp1p2pp/2p2p2/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|c1f4",
+      "san": "Bf4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 152,
+        "games": 4,
+        "share": 0.02631578947368421,
+        "score": 1
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 318,
+        "bestSan": "Bf4",
+        "bestCp": 318
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 g6",
+      "key": "rnbqkbnr/pp1p2pp/2p2p2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|g7g6",
+      "san": "g6",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 3178,
+        "games": 35,
+        "share": 0.011013215859030838,
+        "score": 0.22857142857142856
+      },
+      "eval": null,
+      "lossCp": 158,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 f6 dxe5 g6 exf6",
+      "key": "rnbqkbnr/pp1p3p/2p2pp1/4P3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|e5f6",
+      "san": "exf6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 40,
+        "games": 26,
+        "share": 0.65,
+        "score": 0.8076923076923077
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 474,
+        "bestSan": "exf6",
+        "bestCp": 474
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d7d5",
+      "san": "d5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 2855,
+        "share": 0.045054997080499315,
+        "score": 0.3711033274956217
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pp3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 37827,
+        "games": 17310,
+        "share": 0.45760964390514713,
+        "score": 0.6104563835932987
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 194,
+        "bestSan": "dxe5",
+        "bestCp": 194
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 d4",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d5d4",
+      "san": "d4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 7228,
+        "share": 0.38237316828016715,
+        "score": 0.4333148865522966
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 d4 Bc4",
+      "key": "rnbqkbnr/pp3ppp/2p5/4P3/3pP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|f1c4",
+      "san": "Bc4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 7226,
+        "games": 241,
+        "share": 0.033351785220038746,
+        "score": 0.7759336099585062
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 241,
+        "bestSan": "Bc4",
+        "bestCp": 241
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bb4",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 3514,
+        "share": 0.18589641855790087,
+        "score": 0.40779738190096754
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bb4 Qd4",
+      "key": "rnbqk1nr/pp3ppp/2p5/3pP3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d4",
+      "san": "Qd4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3541,
+        "games": 121,
+        "share": 0.034171138096582884,
+        "score": 0.6239669421487604
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 204,
+        "bestSan": "Qd4",
+        "bestCp": 204
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 dxe4",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d5e4",
+      "san": "dxe4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 2157,
+        "share": 0.11410887160768132,
+        "score": 0.3245248029670839
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 dxe4 Qxd8+",
+      "key": "rnbqkbnr/pp3ppp/2p5/4P3/4p3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d8",
+      "san": "Qxd8+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 2218,
+        "games": 1427,
+        "share": 0.6433724075743913,
+        "score": 0.7263489838822705
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 290,
+        "bestSan": "Qxd8+",
+        "bestCp": 290
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 dxe4 Qxd8+ Kxd8",
+      "key": "rnbQkbnr/pp3ppp/2p5/4P3/4p3/2N5/PPP2PPP/R1B1KBNR b KQkq -|e8d8",
+      "san": "Kxd8",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1413,
+        "games": 1413,
+        "share": 1,
+        "score": 0.27636234961075723
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 dxe4 Qxd8+ Kxd8 Bg5+",
+      "key": "rnbk1bnr/pp3ppp/2p5/4P3/4p3/2N5/PPP2PPP/R1B1KBNR w KQ -|c1g5",
+      "san": "Bg5+",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 2707,
+        "games": 195,
+        "share": 0.07203546361285557,
+        "score": 0.7923076923076923
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 278,
+        "bestSan": "Nxe4",
+        "bestCp": 290
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Nd7",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 1925,
+        "share": 0.1018356874570174,
+        "score": 0.33480519480519483
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Nd7 exd5",
+      "key": "r1bqkbnr/pp1n1ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|e4d5",
+      "san": "exd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1925,
+        "games": 1148,
+        "share": 0.5963636363636363,
+        "score": 0.6720383275261324
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 343,
+        "bestSan": "exd5",
+        "bestCp": 343
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Nd7 exd5 Nxe5",
+      "key": "r1bqkbnr/pp1n1ppp/2p5/3PP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|d7e5",
+      "san": "Nxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1181,
+        "games": 764,
+        "share": 0.6469093988145639,
+        "score": 0.3494764397905759
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Nd7 exd5 Nxe5 Qe2",
+      "key": "r1bqkbnr/pp3ppp/2p5/3Pn3/8/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1e2",
+      "san": "Qe2",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1178,
+        "games": 146,
+        "share": 0.12393887945670629,
+        "score": 0.7431506849315068
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 331,
+        "bestSan": "Qe2",
+        "bestCp": 331
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Nd7 exd5 cxd5",
+      "key": "r1bqkbnr/pp1n1ppp/2p5/3PP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|c6d5",
+      "san": "cxd5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1181,
+        "games": 379,
+        "share": 0.32091447925486877,
+        "score": 0.31398416886543534
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Nd7 exd5 cxd5 Nf3",
+      "key": "r1bqkbnr/pp1n1ppp/8/3pP3/8/2N5/PPP2PPP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 450,
+        "games": 41,
+        "share": 0.09111111111111111,
+        "score": 0.7073170731707317
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 360,
+        "bestSan": "Nf3",
+        "bestCp": 360
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Be6",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|c8e6",
+      "san": "Be6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 958,
+        "share": 0.05067978627731048,
+        "score": 0.4279749478079332
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Be6 Nf3",
+      "key": "rn1qkbnr/pp3ppp/2p1b3/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "practical",
+      "stats": {
+        "of": 1408,
+        "games": 411,
+        "share": 0.2919034090909091,
+        "score": 0.6046228710462287
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 232,
+        "bestSan": "f4",
+        "bestCp": 232
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Be6 Nf3 Bb4",
+      "key": "rn1qkbnr/pp3ppp/2p1b3/3pP3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|f8b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 585,
+        "games": 178,
+        "share": 0.30427350427350425,
+        "score": 0.36235955056179775
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Be6 Nf3 Bb4 exd5",
+      "key": "rn1qk1nr/pp3ppp/2p1b3/3pP3/1b2P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|e4d5",
+      "san": "exd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 185,
+        "games": 47,
+        "share": 0.25405405405405407,
+        "score": 0.7446808510638298
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 259,
+        "bestSan": "exd5",
+        "bestCp": 259
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Be6 Nf3 Nd7",
+      "key": "rn1qkbnr/pp3ppp/2p1b3/3pP3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|b8d7",
+      "san": "Nd7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 585,
+        "games": 99,
+        "share": 0.16923076923076924,
+        "score": 0.36363636363636365
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Be6 Nf3 Nd7 exd5",
+      "key": "r2qkbnr/pp1n1ppp/2p1b3/3pP3/4P3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|e4d5",
+      "san": "exd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 102,
+        "games": 54,
+        "share": 0.5294117647058824,
+        "score": 0.6759259259259259
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 239,
+        "bestSan": "exd5",
+        "bestCp": 239
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f7f6",
+      "san": "f6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 950,
+        "share": 0.050256573030735864,
+        "score": 0.3357894736842105
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5",
+      "key": "rnbqkbnr/pp4pp/2p2p2/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|e4d5",
+      "san": "exd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 973,
+        "games": 319,
+        "share": 0.3278520041109969,
+        "score": 0.7068965517241379
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 397,
+        "bestSan": "exd5",
+        "bestCp": 397
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5 fxe5",
+      "key": "rnbqkbnr/pp4pp/2p2p2/3PP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6e5",
+      "san": "fxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 534,
+        "games": 266,
+        "share": 0.49812734082397003,
+        "score": 0.2669172932330827
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5 fxe5 Qh5+",
+      "key": "rnbqkbnr/pp4pp/2p5/3Pp3/8/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1h5",
+      "san": "Qh5+",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 395,
+        "games": 102,
+        "share": 0.2582278481012658,
+        "score": 0.8137254901960784
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 489,
+        "bestSan": "Qh5+",
+        "bestCp": 489
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5 cxd5",
+      "key": "rnbqkbnr/pp4pp/2p2p2/3PP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|c6d5",
+      "san": "cxd5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 534,
+        "games": 142,
+        "share": 0.26591760299625467,
+        "score": 0.27816901408450706
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5 cxd5 Qxd5",
+      "key": "rnbqkbnr/pp4pp/5p2/3pP3/8/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d5",
+      "san": "Qxd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 651,
+        "games": 104,
+        "share": 0.1597542242703533,
+        "score": 0.8894230769230769
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 546,
+        "bestSan": "Qxd5",
+        "bestCp": 546
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5 Bb4",
+      "key": "rnbqkbnr/pp4pp/2p2p2/3PP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 534,
+        "games": 54,
+        "share": 0.10112359550561797,
+        "score": 0.2222222222222222
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 f6 exd5 Bb4 Qd4",
+      "key": "rnbqk1nr/pp4pp/2p2p2/3PP3/1b6/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d4",
+      "san": "Qd4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 63,
+        "games": 1,
+        "share": 0.015873015873015872,
+        "score": 1
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 388,
+        "bestSan": "Qd4",
+        "bestCp": 388
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bc5",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8c5",
+      "san": "Bc5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 18903,
+        "games": 689,
+        "share": 0.036449240861238956,
+        "score": 0.34107402031930334
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bc5 exd5",
+      "key": "rnbqk1nr/pp3ppp/2p5/2bpP3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|e4d5",
+      "san": "exd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 726,
+        "games": 513,
+        "share": 0.7066115702479339,
+        "score": 0.6793372319688109
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 399,
+        "bestSan": "exd5",
+        "bestCp": 399
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bc5 exd5 cxd5",
+      "key": "rnbqk1nr/pp3ppp/2p5/2bPP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|c6d5",
+      "san": "cxd5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 870,
+        "games": 349,
+        "share": 0.4011494252873563,
+        "score": 0.2808022922636103
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bc5 exd5 cxd5 Qxd5",
+      "key": "rnbqk1nr/pp3ppp/8/2bpP3/8/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d5",
+      "san": "Qxd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 540,
+        "games": 216,
+        "share": 0.4,
+        "score": 0.8310185185185185
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 462,
+        "bestSan": "Qxd5",
+        "bestCp": 462
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bc5 exd5 Qb6",
+      "key": "rnbqk1nr/pp3ppp/2p5/2bPP3/8/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8b6",
+      "san": "Qb6",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 870,
+        "games": 135,
+        "share": 0.15517241379310345,
+        "score": 0.3962962962962963
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Bc5 exd5 Qb6 Qd2",
+      "key": "rnb1k1nr/pp3ppp/1qp5/2bPP3/8/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1d2",
+      "san": "Qd2",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 198,
+        "games": 9,
+        "share": 0.045454545454545456,
+        "score": 0.8888888888888888
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 440,
+        "bestSan": "Qd2",
+        "bestCp": 440
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Qe7",
+      "key": "rnbqkbnr/pp3ppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 18903,
+        "games": 473,
+        "share": 0.025022483203724275,
+        "score": 0.35517970401691334
+      },
+      "eval": null,
+      "lossCp": 184,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Qe7 Nf3",
+      "key": "rnb1kbnr/pp2qppp/2p5/3pP3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|g1f3",
+      "san": "Nf3",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 480,
+        "games": 217,
+        "share": 0.45208333333333334,
+        "score": 0.6589861751152074
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 399,
+        "bestSan": "Nf3",
+        "bestCp": 399
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Qe7 Nf3 dxe4",
+      "key": "rnb1kbnr/pp2qppp/2p5/3pP3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|d5e4",
+      "san": "dxe4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 573,
+        "games": 246,
+        "share": 0.4293193717277487,
+        "score": 0.2967479674796748
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Qe7 Nf3 dxe4 Nxe4",
+      "key": "rnb1kbnr/pp2qppp/2p5/4P3/4p3/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|c3e4",
+      "san": "Nxe4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 246,
+        "games": 230,
+        "share": 0.9349593495934959,
+        "score": 0.7
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 455,
+        "bestSan": "Nxe4",
+        "bestCp": 455
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Qe7 Nf3 Bg4",
+      "key": "rnb1kbnr/pp2qppp/2p5/3pP3/4P3/2N2N2/PPP2PPP/R1BQKB1R b KQkq -|c8g4",
+      "san": "Bg4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 573,
+        "games": 191,
+        "share": 0.3333333333333333,
+        "score": 0.3586387434554974
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 d5 dxe5 Qe7 Nf3 Bg4 exd5",
+      "key": "rn2kbnr/pp2qppp/2p5/3pP3/4P1b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq -|e4d5",
+      "san": "exd5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 203,
+        "games": 94,
+        "share": 0.4630541871921182,
+        "score": 0.6808510638297872
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 398,
+        "bestSan": "exd5",
+        "bestCp": 398
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qe7",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|d8e7",
+      "san": "Qe7",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 63367,
+        "games": 2684,
+        "share": 0.042356431581106885,
+        "score": 0.4090909090909091
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qe7 dxe5",
+      "key": "rnb1kbnr/pp1pqppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 4201,
+        "games": 1090,
+        "share": 0.25946203284932157,
+        "score": 0.6931192660550459
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 210,
+        "bestSan": "dxe5",
+        "bestCp": 210
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Qe7 dxe5 Qxe5",
+      "key": "rnb1kbnr/pp1pqppp/2p5/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|e7e5",
+      "san": "Qxe5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 1151,
+        "games": 1130,
+        "share": 0.9817549956559514,
+        "score": 0.3110619469026549
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": "transposition"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -|g8f6",
+      "san": "Nf6",
+      "byPlayer": false,
+      "rule": "punish",
+      "stats": {
+        "of": 63367,
+        "games": 646,
+        "share": 0.010194580775482506,
+        "score": 0.3080495356037152
+      },
+      "eval": null,
+      "lossCp": 319,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d4e5",
+      "san": "dxe5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 3622,
+        "games": 2356,
+        "share": 0.650469353948095,
+        "score": 0.7406621392190152
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 407,
+        "bestSan": "dxe5",
+        "bestCp": 407
+      },
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Ng8",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6g8",
+      "san": "Ng8",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2312,
+        "games": 1292,
+        "share": 0.5588235294117647,
+        "score": 0.3014705882352941
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Ng8 Bc4",
+      "key": "rnbqkbnr/pp1p1ppp/2p5/4P3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|f1c4",
+      "san": "Bc4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 1309,
+        "games": 254,
+        "share": 0.19404125286478227,
+        "score": 0.7598425196850394
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 456,
+        "bestSan": "Bc4",
+        "bestCp": 456
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Nxe4",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6e4",
+      "san": "Nxe4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2312,
+        "games": 335,
+        "share": 0.1448961937716263,
+        "score": 0.23582089552238805
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Nxe4 Nxe4",
+      "key": "rnbqkb1r/pp1p1ppp/2p5/4P3/4n3/2N5/PPP2PPP/R1BQKBNR w KQkq -|c3e4",
+      "san": "Nxe4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 354,
+        "games": 348,
+        "share": 0.9830508474576272,
+        "score": 0.7586206896551724
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 612,
+        "bestSan": "Nxe4",
+        "bestCp": 612
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Ng4",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6g4",
+      "san": "Ng4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2312,
+        "games": 285,
+        "share": 0.12326989619377163,
+        "score": 0.25263157894736843
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Ng4 Qxg4",
+      "key": "rnbqkb1r/pp1p1ppp/2p5/4P3/4P1n1/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1g4",
+      "san": "Qxg4",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 281,
+        "games": 219,
+        "share": 0.7793594306049823,
+        "score": 0.7785388127853882
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 712,
+        "bestSan": "Qxg4",
+        "bestCp": 712
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Bb4",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8b4",
+      "san": "Bb4",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2312,
+        "games": 113,
+        "share": 0.048875432525951557,
+        "score": 0.2168141592920354
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Bb4 exf6",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/4P3/1b2P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|e5f6",
+      "san": "exf6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 114,
+        "games": 77,
+        "share": 0.6754385964912281,
+        "score": 0.8311688311688312
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 682,
+        "bestSan": "exf6",
+        "bestCp": 682
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Bc5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f8c5",
+      "san": "Bc5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2312,
+        "games": 83,
+        "share": 0.035899653979238756,
+        "score": 0.2710843373493976
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Bc5 exf6",
+      "key": "rnbqk2r/pp1p1ppp/2p2n2/2b1P3/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|e5f6",
+      "san": "exf6",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 84,
+        "games": 65,
+        "share": 0.7738095238095238,
+        "score": 0.7538461538461538
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 704,
+        "bestSan": "exf6",
+        "bestCp": 704
+      },
+      "lossCp": null,
+      "end": "few-games"
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Nh5",
+      "key": "rnbqkb1r/pp1p1ppp/2p2n2/4P3/4P3/2N5/PPP2PPP/R1BQKBNR b KQkq -|f6h5",
+      "san": "Nh5",
+      "byPlayer": false,
+      "rule": "covered",
+      "stats": {
+        "of": 2312,
+        "games": 79,
+        "share": 0.034169550173010384,
+        "score": 0.0949367088607595
+      },
+      "eval": null,
+      "lossCp": null,
+      "end": null
+    },
+    {
+      "path": "e4 e5 Nc3 c6 d4 Nf6 dxe5 Nh5 Qxh5",
+      "key": "rnbqkb1r/pp1p1ppp/2p5/4P2n/4P3/2N5/PPP2PPP/R1BQKBNR w KQkq -|d1h5",
+      "san": "Qxh5",
+      "byPlayer": true,
+      "rule": "engine",
+      "stats": {
+        "of": 78,
+        "games": 67,
+        "share": 0.8589743589743589,
+        "score": 0.9253731343283582
+      },
+      "eval": {
+        "source": "stockfish",
+        "depth": 18,
+        "cp": 735,
+        "bestSan": "Qxh5",
+        "bestCp": 735
+      },
+      "lossCp": null,
+      "end": "few-games"
+    }
+  ]
+}

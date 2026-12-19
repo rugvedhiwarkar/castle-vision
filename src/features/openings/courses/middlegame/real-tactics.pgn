@@ -1,0 +1,49 @@
+[Event "Middlegame: Real games: tactics: check, and the queen falls"]
+[Site "https://lichess.org/B2KQicDK"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r4b1r/pbpkpppp/1p6/8/4n1q1/3P1N2/PPPB1PPP/1R1Q1RK1 w - - 0 13"]
+
+{Five tactics from games between players rated 800 to 1400. Each was there on the board, and the player didn't see it.} {Players rated
+about 1390 and 1110. Your knight stands between your queen and mine.} 13. Ne5+ {[%ask Move it with check.] [%cal Gd1g4,Ge5d7] Knight to e5,
+check, and your queen now attacks mine: a discovered attack, and the knight forks my queen as well. In the real game, White took the knight on
+e4.}
+
+[Event "Middlegame: Real games: tactics: a fork with discovered check"]
+[Site "https://lichess.org/cLt7xtAJ"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "3r3r/2p1qp2/Bp3k1p/6p1/3N4/Pb5P/nB3PP1/R4RK1 w - - 0 27"]
+
+{Players rated about 1250 and 1140. Your bishop on b2 aims at my king, and your own knight is in the way.} 27. Nc6+ {[%ask Where should the
+knight go?] [%cal Gb2f6,Gc6e7,Gc6d8] Knight to c6. The bishop gives check, and the knight attacks my queen and my rook. In the real game, White
+took my bishop on b3.}
+
+[Event "Middlegame: Real games: tactics: the loose bishop"]
+[Site "https://lichess.org/CJceybSo"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r6r/pp3kp1/5n1p/2B1p3/4P3/2PR1bP1/PP5P/2K2B1R w - - 2 21"]
+
+{Players rated about 1160 and 1240. The simplest tactic of all is still a tactic.} 21. Rxf3 {[%ask Scan your captures.] Rook takes f3. My bishop
+had no guard. In the real game, White gave a check on d7, and it lost material.}
+
+[Event "Middlegame: Real games: tactics: pin the queen"]
+[Site "https://lichess.org/cRwMu53k"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "2kr1b1r/pp1q3p/2pp1p2/4p3/2B1P1n1/1Q1P3b/PPP2P1P/RNB1R1K1 w - - 0 16"]
+
+{Players rated about 990 and 1250. My queen and king stand on one diagonal, with your bishop close by.} 16. Be6 {[%ask Two of my pieces are on one
+line.] [%cal Ge6d7,Gd7c8] Bishop to e6. My queen is pinned. If she takes the bishop, your queen takes her, with check. In the real game, White moved
+the rook to d1.}
+
+[Event "Middlegame: Real games: tactics: queen and rook"]
+[Site "https://lichess.org/CxPI0goh"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "r2qk2r/1bp1b2p/p1n1p1p1/1p1pN2B/1P1Pn3/2P1P3/P5PP/RNBQ1RK1 w kq - 0 13"]
+
+{The last one, from players rated about 1230 and 1370. My pawn has just attacked your bishop. Don't move it yet.} 13. Nf7 {[%ask Find two big
+targets for your knight.] [%cal Gf7d8,Gf7h8,Gh5f7] Knight to f7. It attacks my queen and my rook, and your bishop guards it. In the real game, the bishop
+went to g4.}

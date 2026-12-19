@@ -1,0 +1,66 @@
+{
+  "set": "adv-structure-review",
+  "title": "The structure tells you the plan: review",
+  "exercises": [
+    {
+      "id": "adv-structure-review-b4ABtIOB-15",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 c5 Qd5 Nf6 Qb3 d6 Bc4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/b4ABtIOB"
+      },
+      "note": "Scotch Game (C45); played b6 (-565), best d5 (-101)"
+    },
+    {
+      "id": "adv-structure-review-3n0ge6l9-15",
+      "moves": "b4 e5 Bb2 Nc6 b5 Nd4 e3 Bc5 exd4 Bxd4 Bxd4 exd4 Nf3 Qf6 Be2",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/3n0ge6l9"
+      },
+      "note": "Polish Opening (A00); played Ne7 (-487), best d3 (-29)"
+    },
+    {
+      "id": "adv-structure-review-lRhIb5NU-14",
+      "moves": "e4 e5 Nf3 d6 Bc4 Nc6 d4 Bg4 h3 Bxf3 Qxf3 Qf6 Qb3 Nxd4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/lRhIb5NU"
+      },
+      "note": "Philidor Defense #3 (C41); played Qa4+ (-43), best Qxb7 (239)"
+    },
+    {
+      "id": "adv-structure-review-Zl3PxBp8-13",
+      "moves": "d4 d5 f3 e6 Be3 Be7 Bf2 Nc6 c3 e5 dxe5 Nxe5 g4",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Zl3PxBp8"
+      },
+      "note": "Queen's Pawn Game (D00); played Bg5 (35), best h5 (249)"
+    },
+    {
+      "id": "adv-structure-review-Sno5vx8N-16",
+      "moves": "e4 e6 Nf3 b6 d4 Bb7 Nc3 Bb4 Bd2 Bxc3 Bxc3 Bxe4 d5 Nf6 Bd3 exd5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/Sno5vx8N"
+      },
+      "note": "French Defense: Knight Variation (C00); played Bxf6 (-277), best Bxe4 (-83)"
+    },
+    {
+      "id": "adv-structure-review-2yS26xS9-16",
+      "moves": "e4 Nf6 Nc3 d5 exd5 Nxd5 Nxd5 Qxd5 Nf3 Bg4 Be2 e5 O-O Bd6 c4 Qa5",
+      "principles": ["read-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2yS26xS9"
+      },
+      "note": "Alekhine Defense: Scandinavian Variation (B02); played d3 (39), best d4 (199)"
+    }
+  ]
+}

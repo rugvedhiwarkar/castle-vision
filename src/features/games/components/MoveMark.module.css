@@ -1,0 +1,21 @@
+.mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 50%;
+  background: var(--mark-bg);
+  color: var(--mark-fg);
+  font-family: system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.large {
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  font-size: 0.8rem;
+}

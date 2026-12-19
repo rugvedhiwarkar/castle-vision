@@ -1,0 +1,195 @@
+{
+  "chapter": "deflection",
+  "title": "Deflection and decoy",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), depth 18",
+  "sources": {
+    "positions": [
+      {
+        "source": "https://lichess.org/training/xkn0s"
+      },
+      {
+        "source": "https://lichess.org/training/RrXjn"
+      }
+    ],
+    "masterGame": {
+      "game": "Adams v Torre, New Orleans, 1920, from move 18 (moves only; very probably composed)",
+      "checkedAgainst": [
+        "https://www.chesshistory.com/winter/extra/adamstorre.html",
+        "https://invisiblechess.substack.com/p/invisible-chess-culture-club-6"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "line": "deflection/1",
+      "start": "5rk1/pp2R3/2b1Qr1p/2qp2p1/8/2PB3P/PP4P1/5R1K b - - 4 24",
+      "moves": [
+        {
+          "san": "Rxe6",
+          "uci": "f6e6",
+          "by": "coach",
+          "score": -9998,
+          "best": "R8f7",
+          "bestScore": -9990
+        },
+        {
+          "san": "Bh7+",
+          "uci": "d3h7",
+          "by": "player",
+          "score": 9999,
+          "best": "Bh7+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kh8",
+          "uci": "g8h8",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kh8",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rxf8#",
+          "uci": "f1f8",
+          "by": "player",
+          "score": 9999,
+          "best": "Rxf8#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "deflection/2",
+      "start": "3r1r2/ppp2p2/1b3Rkp/4q1pN/2Q5/8/PPP3PP/2K2R2 b - - 5 23",
+      "moves": [
+        {
+          "san": "Kxh5",
+          "uci": "g6h5",
+          "by": "coach",
+          "score": -9998,
+          "best": "Kh7",
+          "bestScore": -479
+        },
+        {
+          "san": "g4+",
+          "uci": "g2g4",
+          "by": "player",
+          "score": 9999,
+          "best": "g4+",
+          "bestScore": 9998
+        },
+        {
+          "san": "Kh4",
+          "uci": "h5h4",
+          "by": "coach",
+          "score": -9999,
+          "best": "Kh4",
+          "bestScore": -9999
+        },
+        {
+          "san": "Rxh6#",
+          "uci": "f6h6",
+          "by": "player",
+          "score": 9999,
+          "best": "Rxh6#",
+          "bestScore": 9999
+        }
+      ]
+    },
+    {
+      "line": "deflection/3",
+      "start": "2r1r1k1/1p1q1ppp/3p1b2/p2P4/3Q4/5N2/PP2RPPP/4R1K1 w - - 0 18",
+      "moves": [
+        {
+          "san": "Qg4",
+          "uci": "d4g4",
+          "by": "player",
+          "score": 67,
+          "best": "Qg4",
+          "bestScore": 38
+        },
+        {
+          "san": "Qb5",
+          "uci": "d7b5",
+          "by": "coach",
+          "score": -463,
+          "best": "Qb5",
+          "bestScore": -52
+        },
+        {
+          "san": "Qc4",
+          "uci": "g4c4",
+          "by": "player",
+          "score": 572,
+          "best": "Qc4",
+          "bestScore": 525
+        },
+        {
+          "san": "Qd7",
+          "uci": "b5d7",
+          "by": "coach",
+          "score": -541,
+          "best": "Qd7",
+          "bestScore": -553
+        },
+        {
+          "san": "Qc7",
+          "uci": "c4c7",
+          "by": "player",
+          "score": 527,
+          "best": "Qc7",
+          "bestScore": 554
+        },
+        {
+          "san": "Qb5",
+          "uci": "d7b5",
+          "by": "coach",
+          "score": -550,
+          "best": "Qb5",
+          "bestScore": -547
+        },
+        {
+          "san": "a4",
+          "uci": "a2a4",
+          "by": "player",
+          "score": 555,
+          "best": "a4",
+          "bestScore": 558
+        },
+        {
+          "san": "Qxa4",
+          "uci": "b5a4",
+          "by": "coach",
+          "score": -557,
+          "best": "Qxa4",
+          "bestScore": -540
+        },
+        {
+          "san": "Re4",
+          "uci": "e2e4",
+          "by": "player",
+          "score": 553,
+          "best": "Re4",
+          "bestScore": 548
+        },
+        {
+          "san": "Qb5",
+          "uci": "a4b5",
+          "by": "coach",
+          "score": -674,
+          "best": "Qxe4",
+          "bestScore": -549
+        },
+        {
+          "san": "Qxb7",
+          "uci": "c7b7",
+          "by": "player",
+          "score": 717,
+          "best": "Qxb7",
+          "bestScore": 699
+        }
+      ]
+    }
+  ]
+}

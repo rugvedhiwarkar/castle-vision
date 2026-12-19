@@ -1,0 +1,72 @@
+{
+  "set": "making-plan",
+  "title": "Making a plan",
+  "date": "2026-11-18",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "making-plan-IOHZOKbG-39",
+      "source": "https://lichess.org/IOHZOKbG",
+      "idea": "plan",
+      "position": "2kr1r2/ppp3pp/8/8/5p2/2P4P/PP1N3n/R1K4R b - - 2 20"
+    },
+    {
+      "id": "making-plan-k3xxLyaG-24",
+      "source": "https://lichess.org/k3xxLyaG",
+      "idea": "plan",
+      "position": "r3kbnr/2p1pppp/p5q1/1p2P3/3Q1P2/2P5/PP1PN1bP/R1B1KB1R w KQkq - 0 13"
+    },
+    {
+      "id": "making-plan-ios6c2tU-43",
+      "source": "https://lichess.org/ios6c2tU",
+      "idea": "plan",
+      "position": "r5k1/pp3p1p/2p5/4r1pN/1P6/P2Q3P/1q3PP1/3R2K1 b - - 1 22"
+    },
+    {
+      "id": "making-plan-LvJ8C7W5-43",
+      "source": "https://lichess.org/LvJ8C7W5",
+      "idea": "plan",
+      "position": "r2k1r2/pQpn1p1p/8/8/4n3/1P6/P1PPN2P/R3K1Bq b Q - 0 22"
+    },
+    {
+      "id": "making-plan-mJb4pzJQ-29",
+      "source": "https://lichess.org/mJb4pzJQ",
+      "idea": "plan",
+      "position": "r1bqr3/ppp2pk1/5n2/6p1/3p4/6P1/PPPQBPP1/R3K1NR b Q - 1 15"
+    },
+    {
+      "id": "making-plan-jXHHrmp8-38",
+      "source": "https://lichess.org/jXHHrmp8",
+      "idea": "plan",
+      "position": "1rbr2k1/p4pbp/6p1/2NBn3/4Q3/2P1B1P1/Pq3P1P/R4RK1 w - - 5 20"
+    },
+    {
+      "id": "making-plan-K5IheD42-30",
+      "source": "https://lichess.org/K5IheD42",
+      "idea": "plan",
+      "position": "r2qk2r/pp5p/3p1p1b/3Ppp2/5P2/4Q3/PP2N1PP/R4RK1 w kq - 1 16"
+    },
+    {
+      "id": "making-plan-LTxfT1to-28",
+      "source": "https://lichess.org/LTxfT1to",
+      "idea": "plan",
+      "position": "rn4k1/pppq1r1N/3p1pp1/4p3/4P1n1/3P4/PPP5/RN1QKB1R w KQ - 1 15"
+    },
+    {
+      "id": "making-plan-mE7cLGTt-70",
+      "source": "https://lichess.org/mE7cLGTt",
+      "idea": "plan",
+      "position": "4rb1k/2q5/5p1p/3Q3R/p1PPB3/N6P/8/7K w - - 1 36"
+    },
+    {
+      "id": "making-plan-Ngt9f9Cl-51",
+      "source": "https://lichess.org/Ngt9f9Cl",
+      "idea": "plan",
+      "position": "6k1/r1p3p1/b1r1pn2/P2p4/1P1P1P2/3PP3/3NK3/R6R b - - 0 26"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[Event "The Vienna Game: Caro-Kann, 3...Bg4 and the rest"]
+[Annotator "Castle Vision"]
+
+{In this lesson I play the Caro-Kann again, but I don't take your e4 pawn. I pin your knight with my bishop, push
+my d-pawn past you, or attack with my knight.} {Your answers are simple. Break pins with your bishop, punish my pawn when it runs too far,
+and kick my knight when it comes forward.} {Several of my moves here are small
+mistakes. You'll learn to win a pawn against them.}
+1. e4 {Start with your king's pawn.} c6 {I answer with the Caro-Kann: pawn to c6.} 2. Nc3 {Bring your knight to
+c3.} d5 {I strike at your e4 pawn with pawn to d5.} 3. Nf3 {Bring your other knight to f3.} Bg4 {[%cal Rg4d1] I pin
+your knight to your queen. Almost three players in ten do this.} (3... d4 {[%cal Rd4c3] I push my d-pawn and kick
+your knight. About one player in nine does this.} 4. Ne2 {[%cal Be2g3,Be2f4] Step back to e2. From there your
+knight can come to g3 or f4, and your c-pawn is free to attack my d4 pawn. You're clearly better.} c5 {I support my
+d4 pawn with pawn to c5. Three players in four do this.} (4... Bg4 {[%cal Rg4f3] I pin your knight. About one
+player in twelve does this.} 5. Nexd4 {[%ask My d4 pawn is guarded only by my queen. Take it with your knight.]
+Knight takes d4. Your other knight still guards it, so you've won a pawn. You're clearly better.}) (4... d3 {I push
+my pawn one step further. About one player in sixteen does this.} 5. Nc3 {Go back to c3 with your knight. If my
+pawn takes on c2, take back with your queen. My pawn is gone, and you're clearly better.}) (4... e5 {I push my
+e-pawn to e5. About one player in twenty does this.} 5. Nxe5 {[%ask My e5 pawn is unguarded. Take it.] Knight
+takes e5. You've won a pawn, and you're clearly better.}) 5. c3 {[%cal Rc3d4] Attack my d4 pawn with your c-pawn.
+If I push it on to d3, jump your knight to f4 and win it. You're clearly better.}) (3... Nf6 {[%cal Rf6e4] I
+attack your e4 pawn with my knight. About one player in seventeen does this.} 4. e5 {[%cal Re5f6] Push your pawn
+to e5 and kick my knight. You have a small edge.} Ne4 {My knight jumps forward to e4. About half of players do
+this.} (4... Nfd7 {My knight retreats to d7. About a quarter of players do this.} 5. d4 {Take the centre with your
+d-pawn. My pieces are cramped, and you're clearly better.}) (4... Ng4 {My knight jumps to g4. About one player in
+seven does this.} 5. h3 {[%cal Rh3g4,Yg4h6] Kick my knight with your h-pawn. Its best square is h6, on the edge
+of the board. You're clearly better.}) (4... Ng8 {My knight goes all the way home. About one player in fourteen
+does this.} 5. d4 {[%ask Take the centre.] Pawn to d4. You're clearly better.}) (4... d4 {I push my d-pawn and kick
+your knight. That's rare.} 5. Ne2 {Step back to e2. You're clearly better.}) 5. Ne2 {Step back to e2 and keep your
+knight. Next, push your d-pawn to d4. You have a small edge.}) (3... e6 {I play pawn to e6. That's rare.} 4. d4
+{[%cal Rd4d5,Re4d5] Take the centre with your d-pawn. If I take on e4, take back with your knight. If I pin with my
+bishop on b4, push to e5. You have a small edge.}) 4. Be2 {[%cal Rg4e2] Break the pin with your bishop on e2. Your
+knight is free again.} {Bishop to e2. You have a small edge.} e6 {I play pawn to e6. Almost half of players do
+this.} (4... Bxf3 {I take your knight. About one player in five does this.} 5. Bxf3 {Take back with your bishop.
+You have both bishops now, and I've given one of mine away. Castle next. You have a small edge.}) (4... Nf6 {I
+develop my knight. About one player in eight does this.} 5. h3 {Ask my bishop what it wants with your h-pawn. If I
+take your knight, take back with your bishop. If I retreat to h5, push to e5. The game is level.}) (4... dxe4 {I
+take your e4 pawn. About one player in eleven does this.} 5. Nxe4 {[%ask Take back.] Knight takes e4. Develop and
+castle next. You have a small edge.}) (4... d4 {[%cal Rd4c3] I push my d-pawn and kick your knight. About one
+player in twenty does this.} 5. Nxd4 {[%ask Your bishop on e2 has unpinned your knight on f3. Take my pawn with
+it.] Knight takes d4. If my queen takes your knight, your bishop takes mine on g4. If I trade bishops first, take
+back with your knight. Either way, you've won a pawn, and the computer says you're winning.}) (4... Nd7 {I bring
+my knight to d7. About one player in twenty-five does this.} 5. exd5 {[%csl Rd5,Rd7] Take on d5. If my c-pawn
+takes back, your knight takes d5: my knight on d7 blocks my queen from guarding it. You're clearly better.}) 5. d4
+{Take the centre with your d-pawn. Next, castle. If my bishop pins your knight on c3, castle anyway. You have a
+small edge.} *

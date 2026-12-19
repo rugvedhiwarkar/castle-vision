@@ -1,0 +1,50 @@
+[Event "Opening Principles: When the rules bend, safe material"]
+[Annotator "Castle Vision"]
+
+{The rules are guides, not laws. Strong players break them when there's a good reason. The rule for this chapter:
+safe material beats a rule. If you can win material safely, take it, even with your queen, even with a piece that
+has moved before.} {The key word is safe. You play Black. I'll grab your pawn on e5.} 1. e4 e5 2. Nf3 Nf6 {Knight
+to f6: the Petrov Defence. You attack my pawn instead of defending yours.} 3. Nxe5 {I take your pawn.} d6 {[%ask Don't
+grab my pawn on e4 yet. First chase my knight away.] Pawn to d6. My knight must move. If you take on e4 at once, my
+queen goes to e2 and attacks your knight. If it runs back to f6, my knight jumps to c6 with discovered check, and you
+lose your queen.} 4. Nf3 {My knight goes back.} Nxe4 {[%ask Now my pawn on e4 is safe to take. Take it.] Knight
+takes e4. Material is even again, and this time it was safe.} 5. d4 d5 {Pawn to d5 guards your knight. A solid,
+level position.}
+
+[Event "Opening Principles: When the rules bend, the early queen that wins"]
+[Annotator "Castle Vision"]
+
+{Here a queen comes out early, and it's the right move, because it wins material. You play Black and set the Blackburne Shilling trap from the chapter on classic traps. Against a careful player, the knight move to d4 just loses time. Watch what
+happens when I grab the pawn.} 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4!? {Knight to d4. A trap, not a good move.} 4. Nxe5 {I
+take the pawn that looked free.} Qg5 {[%ask Bring your queen out early. She attacks my knight and my pawn on g2.]
+Queen to g5! The queen breaks a rule, but she attacks two things.} 5. Nxf7 {My
+knight takes f7. It forks your queen and rook.} Qxg2 {[%ask Ignore my knight. Take the pawn on g2, attacking my
+rook.] Queen takes g2.} 6. Rf1 {My rook escapes.} Qxe4+ {[%ask Check me with your queen.] Queen takes e4, check.} 7.
+Be2 {I block with the bishop.} Nf3# {[%ask Mate in one, with your knight.] Knight to f3. Checkmate! Rules bend when
+material or mate is at stake.}
+
+[Event "Opening Principles: When the rules bend, what a gambit is"]
+[Annotator "Castle Vision"]
+
+{A gambit offers material for time. The King's Gambit is the oldest of all: I offer you my f-pawn.} 1. e4 e5 2. f4
+{Pawn to f4. Free, if you want it.} exf4 {[%ask Accept the gambit. Take the pawn.] Pawn takes f4. Safe material:
+nothing can take back.} 3. Nf3 {I develop, to stop your queen checking on h4.} d5!? {[%ask Now give a pawn back, to
+open lines for your pieces.] Pawn to d5! You return the pawn to develop faster.} 4. exd5 Nf6 {[%ask Develop, and
+attack my pawn.] Knight to f6.} 5. Bc4 Nxd5 {[%ask Take the pawn back.] Knight takes d5. Even material, and your
+pieces are out. Stockfish likes Black a little. A gambit gives material for time; when the time runs out, the material
+counts again.}
+
+[Event "Opening Principles: When the rules bend, the knight that moved three times"]
+[Site "Paris"]
+[Date "1924.??.??"]
+[White "Amédée Gibaud"]
+[Black "Frédéric Lazard"]
+[Annotator "Castle Vision"]
+
+{To finish, a famous game said to have been played in Paris in 1924. The historian Edward Winter found it was probably
+a casual game, perhaps not even between these two players. But it shows the point of this chapter in five moves. You
+play Black.} 1. d4 Nf6 2. Nd2 e5!? {A gambit pawn.} 3. dxe5 Ng4 {[%ask The knight moves again, to win the pawn back.]
+Knight to g4.} 4. h3 {White chases the knight. A mistake.} Ne3 {[%ask Move the knight a third time! Look at f2, d1 and
+the diagonal to the king.] Knight to e3! It attacks the queen. If the f-pawn takes it, queen to h4 is check, and after
+pawn to g3, queen takes g3 is mate. White resigned here.} {One knight moved three times, and the game was over. Rules
+bend when there's a reason as strong as that.}

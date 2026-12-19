@@ -1,0 +1,92 @@
+{
+  "set": "adv-lead",
+  "title": "A lead in development",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-lead-kRwWhFe8-8",
+      "source": "https://lichess.org/kRwWhFe8",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "r1bqkbnr/pppp1p1p/2n1p3/4P3/5p2/6P1/PPPP3P/RNBQKBNR w KQkq - 0 5"
+    },
+    {
+      "id": "adv-lead-bzmo0p0S-6",
+      "source": "https://lichess.org/bzmo0p0S",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
+    },
+    {
+      "id": "adv-lead-aaYsoIpf-6",
+      "source": "https://lichess.org/aaYsoIpf",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "rnb1kbnr/pppq1ppp/3p4/4p3/3P1B2/2N5/PPP1PPPP/R2QKBNR w KQkq - 0 4"
+    },
+    {
+      "id": "adv-lead-pRwn8pUq-8",
+      "source": "https://lichess.org/pRwn8pUq",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "rnbqkbnr/1p1ppp2/p6p/2p3p1/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5"
+    },
+    {
+      "id": "adv-lead-lm8krNmw-6",
+      "source": "https://lichess.org/lm8krNmw",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/3PB3/PPP2PPP/RN1QKBNR w KQkq - 3 4"
+    },
+    {
+      "id": "adv-lead-8QQQykh5-7",
+      "source": "https://lichess.org/8QQQykh5",
+      "principles": [
+        "closed-when-behind"
+      ],
+      "position": "rnbqkbnr/ppp2p1p/4p3/3pP1p1/5P2/5N2/PPPP2PP/RNBQKB1R b KQkq - 1 4"
+    },
+    {
+      "id": "adv-lead-jL0lkEPy-6",
+      "source": "https://lichess.org/jL0lkEPy",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "rnb1kbnr/pp1p1ppp/2p2q2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4"
+    },
+    {
+      "id": "adv-lead-0AmRNitl-7",
+      "source": "https://lichess.org/0AmRNitl",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4pP2/4P3/3P4/PPP3PP/RNBQKBNR b KQkq - 0 4"
+    },
+    {
+      "id": "adv-lead-Zth75YwU-6",
+      "source": "https://lichess.org/Zth75YwU",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "rnbqkbnr/ppp2p1p/3p2p1/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+    },
+    {
+      "id": "adv-lead-o4oVTalY-8",
+      "source": "https://lichess.org/o4oVTalY",
+      "principles": [
+        "open-when-ahead"
+      ],
+      "position": "r1bqkbnr/p2ppp1p/1pn3p1/2p5/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5"
+    }
+  ]
+}

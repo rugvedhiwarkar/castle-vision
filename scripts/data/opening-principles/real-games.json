@@ -1,0 +1,106 @@
+{
+  "set": "real-games",
+  "title": "Real games",
+  "exercises": [
+    {
+      "id": "real-nS20V1I4-21",
+      "moves": "e3 d5 d4 c6 c4 Qa5+ Bd2 Qb6 Nc3 Qxb2 cxd5 cxd5 Nxd5 Qa3 Nc7+ Kd8 Nxa8 Qd6 Nf3 b6 Ng5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/nS20V1I4"
+      },
+      "note": "early-queen: played Qc6, best Nh6, loss 243"
+    },
+    {
+      "id": "real-yj61EwiC-16",
+      "moves": "e4 c6 f4 d5 Nc3 d4 Nce2 d3 cxd3 Qxd3 Ng3 Qd6 d3 e5 Nf5 Qb4+",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/yj61EwiC"
+      },
+      "note": "early-queen: played Qd2, best Bd2, loss 177"
+    },
+    {
+      "id": "real-aVrYNQRs-17",
+      "moves": "e4 d5 e5 d4 d3 e6 a3 Nc6 b4 Nxe5 Bf4 f6 Bxe5 fxe5 Qh5+ g6 Qxe5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/aVrYNQRs"
+      },
+      "note": "early-queen: played Qd5, best Nf6, loss 569"
+    },
+    {
+      "id": "real-EkyySxSV-15",
+      "moves": "e4 e6 Bc4 d5 exd5 exd5 Bb5+ c6 Bd3 Nf6 Nf3 c5 Bb5+ Bd7 Qe2+",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/EkyySxSV"
+      },
+      "note": "same-piece-twice: played Ne4, best Be7, loss 317"
+    },
+    {
+      "id": "real-5VBbzaUd-15",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 Ng5 Qxg5 g3 Nf6 Nc3 Ng4 O-O Qf6 Qxg4",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/5VBbzaUd"
+      },
+      "note": "same-piece-twice: played Nd4, best d5, loss 721"
+    },
+    {
+      "id": "real-x5wOldKr-14",
+      "moves": "b3 e5 Bb2 Bb4 e3 Nf6 f4 exf4 exf4 d6 Qe2+ Be6 Qf2 Bc5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/x5wOldKr"
+      },
+      "note": "early-queen: played Qg3, best d4, loss 113"
+    },
+    {
+      "id": "real-8oEWeCyI-15",
+      "moves": "e4 e5 Nf3 d5 Bd3 Nf6 Qe2 c5 Nxe5 d4 c4 Qd6 f4 Nc6 Nxc6",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/8oEWeCyI"
+      },
+      "note": "early-queen: played Qxc6, best Bg4, loss 143"
+    },
+    {
+      "id": "real-nHkbwaOu-3",
+      "moves": "d4 Nf6 Nc3",
+      "principles": ["one-move-per-piece"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/nHkbwaOu"
+      },
+      "note": "same-piece-twice: played Ng4, best d5, loss 125"
+    },
+    {
+      "id": "real-ApP4tlg3-12",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Na5 Bd5 c6 Bxf7+ Kxf7 Ng5+ Ke8",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ApP4tlg3"
+      },
+      "note": "early-queen: played Qf3, best d4, loss 567"
+    },
+    {
+      "id": "real-OfcQzl6M-11",
+      "moves": "e4 e5 Bb5 a6 Bc4 Nf6 g4 Nxe4 g5 Nxg5 Qh5",
+      "principles": ["queen-home"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/OfcQzl6M"
+      },
+      "note": "early-queen: played Qf6, best d5, loss 248"
+    }
+  ]
+}

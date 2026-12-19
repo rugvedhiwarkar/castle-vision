@@ -1,0 +1,24 @@
+[Event "The Vienna Game: 1...Nc6"]
+[Annotator "Castle Vision"]
+
+{Against knight to c6 on the first move, your knight comes to c3 as usual. If my e-pawn then comes to e5, it's the
+Vienna again.} {Against my other moves, you take the whole centre with pawn to d4. My knight on c6 is then often in
+the way, and your pawns can kick it.}
+1. e4 {Start with your king's pawn.} Nc6 {I play knight to c6. It's called the Nimzowitsch Defence, after Aron Nimzowitsch, a great player and writer of the 1920s.} 2. Nc3 {[%cal Bc3e4,Bc3d5] Develop your knight to c3, as in the Vienna.} {Knight to c3.
+The game is level.} e5 {I play pawn to e5. About four players in nine do this. Now it's the Vienna with 2...Nc6.} (2...
+Nf6 {I develop my other knight. About one player in five does this.} 3. d4 {[%cal Bd4e5,Bd4d5] Take the centre with
+your d-pawn. You have a small edge.} e5 {I hit your centre with pawn to e5. About a third of players do this.} (3...
+d5 {I hit e4 with pawn to d5. About a quarter of players do this.} 4. e5 {[%ask Kick my knight with your e-pawn.] Pawn
+to e5. You're clearly better.}) (3... e6 {I play pawn to e6. About one player in five does this.} 4. d5 {[%cal Rd5c6]
+Push your d-pawn and kick my knight. You have a small edge.}) (3... d6 {I play pawn to d6. About one player in eight does this.} 4. d5
+{[%ask My knight on c6 is in the way of your d-pawn. Kick it.] Pawn to d5. You're clearly better.}) 4. dxe5 {Take on
+e5.} Nxe5 {I take back with my knight. Almost all players do this.} 5. f4 {[%cal Rf4e5] Push your f-pawn and kick my
+knight again. Your pawns take the centre, and you're clearly better.}) (2... e6 {I play pawn to e6. About one player
+in nine does this.} 3. d4 {Take the centre with your d-pawn. If my d-pawn comes to d5, it's the French: push your
+e-pawn to e5. You have a small edge.}) (2... d6 {I play pawn to d6. About one player in fifteen does this.} 3. d4 {Take
+the centre with your d-pawn. If my e-pawn comes to e5, push your d-pawn to d5 and kick my knight. You have a small
+edge.}) (2... b6 {I prepare my bishop on b7. About one player in twenty-six does this.} 3. d4 {Take the centre with
+your d-pawn. You're clearly better.}) (2... g6 {I play pawn to g6. About one player in thirty does this.} 3. d4 {Take
+the centre with your d-pawn. You're clearly better.}) (2... a6 {I play pawn to a6. About one player in thirty-three
+does this.} 3. d4 {Take the centre with your d-pawn. You're clearly better.}) 3. Bc4 $5 {[%cal Bc4f7] So develop your
+bishop to c4, aiming at f7, as in the 2...Nc6 lessons.} *

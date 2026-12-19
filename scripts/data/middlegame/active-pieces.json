@@ -1,0 +1,198 @@
+{
+  "set": "active-pieces",
+  "title": "Active pieces",
+  "exercises": [
+    {
+      "id": "active-pieces-G4Rqxh0Z-42",
+      "fen": "4Rn2/pp2Rpkp/2p3p1/3p4/N2q2B1/7P/PPP2bPN/5K2 w - - 2 22",
+      "lastMove": "b6d4",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "a4c3",
+        "reply": "f2g3"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/G4Rqxh0Z"
+      },
+      "note": "best Nf3 (378), second -156; played Nc3 (-420); players 1379/1353"
+    },
+    {
+      "id": "active-pieces-NfcaDpkx-45",
+      "fen": "4r1k1/pp4p1/2p2p1p/4N3/3P1p2/2P5/PP1nRPPP/6K1 b - - 1 23",
+      "lastMove": "e1e2",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "f6e5",
+        "reply": "e2d2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/NfcaDpkx"
+      },
+      "note": "best Nc4 (513), second 113; played fxe5 (76); players 1329/1381"
+    },
+    {
+      "id": "active-pieces-LN3O3DMd-51",
+      "fen": "5rk1/5p1p/p5p1/1p6/2nQR1bq/P7/2P2PPP/R5K1 b - - 5 26",
+      "lastMove": "e1e4",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "h4d8",
+        "reply": "e4g4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/LN3O3DMd"
+      },
+      "note": "best Rd8 (378), second 0; played Qd8 (-340); players 1327/1301"
+    },
+    {
+      "id": "active-pieces-1lPJ6HLu-46",
+      "fen": "5rk1/3n2p1/rBp1b1p1/P2pPq2/1p6/6QP/4NPP1/R4RK1 w - - 1 24",
+      "lastMove": "b8d7",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "b6c7",
+        "reply": "c6c5"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/1lPJ6HLu"
+      },
+      "note": "best Nd4 (320), second 25; played Bc7 (-153); players 1344/1274"
+    },
+    {
+      "id": "active-pieces-FptZEYG7-36",
+      "fen": "rn3rk1/p3bppp/1pq1p3/2p1P3/5P2/B1QP4/P3B1PP/R4R1K w - - 2 19",
+      "lastMove": "a4c6",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "f1d1",
+        "reply": "c6a4"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FptZEYG7"
+      },
+      "note": "best Bf3 (542), second 259; played Rfd1 (-93); players 1155/1222"
+    },
+    {
+      "id": "active-pieces-b5T3JkAh-36",
+      "fen": "r3qkn1/pbppp2Q/1p4p1/5pNp/2P2P2/P3P3/1b1PK1PP/RN5R w - - 0 19",
+      "lastMove": "g7b2",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "a1a2",
+        "reply": "b2g7"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/b5T3JkAh"
+      },
+      "note": "best Nc3 (105), second -131; played Ra2 (-579); players 1341/1081"
+    },
+    {
+      "id": "active-pieces-CJnOeRgy-47",
+      "fen": "r2qr3/2p1kp2/p3b2Q/P2p2N1/3P4/8/1P2N1PP/2R2n1K b - - 0 24",
+      "lastMove": "g7h6",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "e8g8",
+        "reply": "g5e6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/CJnOeRgy"
+      },
+      "note": "best Rh8 (327), second 112; played Rg8 (-245); players 1351/1331"
+    },
+    {
+      "id": "active-pieces-6NuLUbc6-27",
+      "fen": "1n1qkbnr/1pp1pb2/3p4/rN1P3p/p3PN2/5Q2/PPP3PP/2KR1B1R b k - 3 14",
+      "lastMove": "e1c1",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "c7c6",
+        "reply": "f4e6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/6NuLUbc6"
+      },
+      "note": "best Bh6 (286), second 85; played c6 (-41); players 1268/1232"
+    },
+    {
+      "id": "active-pieces-23VkulDo-29",
+      "fen": "N5nr/1p1kb1p1/p1np3p/2q2b2/2B4P/5P2/PPPB1P2/R2QK2R b KQ - 0 15",
+      "lastMove": "c7a8",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "c5e5",
+        "reply": "c4e2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/23VkulDo"
+      },
+      "note": "best Nf6 (262), second 63; played Qe5+ (-140); players 1071/1044"
+    },
+    {
+      "id": "active-pieces-KbeP7Tm5-38",
+      "fen": "r3k3/4ppr1/1pp3p1/p2p4/Pn2n1pP/NP2P1PN/2PP1PK1/R6R w q - 0 20",
+      "lastMove": "h5g4",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "h3f4",
+        "reply": "e4d2"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KbeP7Tm5"
+      },
+      "note": "best Ng5 (-57), second -251; played Nf4 (-235); players 1327/1123"
+    },
+    {
+      "id": "active-pieces-03uc5za6-48",
+      "fen": "r3k1r1/1p1qb1p1/p1p4p/PPPb4/5Q2/N7/5PPP/3RR1K1 w q - 0 25",
+      "lastMove": "c7c6",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "b5c6",
+        "reply": "d7c6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/03uc5za6"
+      },
+      "note": "best Nc4 (264), second 87; played bxc6 (77); players 1316/1294"
+    },
+    {
+      "id": "active-pieces-oO1LNXbA-48",
+      "fen": "2r3k1/2N3bp/p5p1/1p2npB1/8/2pB1P1P/P1P2PK1/R7 w - - 1 25",
+      "lastMove": "e8c8",
+      "idea": "worst-piece",
+      "card": "worst-piece",
+      "trap": {
+        "move": "c7a6",
+        "reply": "h7h6"
+      },
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/oO1LNXbA"
+      },
+      "note": "best Nd5 (362), second 205; played Nxa6 (219); players 1339/1336"
+    }
+  ]
+}

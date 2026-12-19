@@ -1,0 +1,18 @@
+[Event "First Moves: The knight"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/8/8/1N5K w - - 0 1"]
+
+{The knight moves in an L: two squares in a straight line, then one to the side.} {[%cal Gb1a3,Gb1c3,Gb1d2]
+From b1 it can go to a3, c3 or d2.} {Every time a knight moves, it lands on a square of the other colour. b1 is
+light, and a3, c3 and d2 are all dark.} 1. Nc3 {[%ask Knight to c3.] Two up and one across: c3.} Kg8 {My move.}
+2. Ne4 {[%ask Now to e4.] One up and two across: e4. The L can lie either way.} Kf7 {From the middle of the board
+a knight reaches eight squares. From a corner, only two.} 3. Nc5 {[%ask Now to c5.] Good: c5.} Kf6
+
+[Event "First Moves: The knight jumps"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/4p3/8/PPPPPPPP/1N5K w - - 0 1"]
+
+{The knight is the only piece that jumps. Pieces in between can't stop it.} 1. Nc3 {Jump over your pawns, to c3.}
+Kg8 {I wait.} 2. Nxe4 {[%ask Take my pawn.] Knight takes e4: it lands on the pawn, like every other piece.} Kf8

@@ -1,0 +1,60 @@
+{
+  "set": "adv-closed-games-review",
+  "title": "Closed and flank openings: review",
+  "date": "2026-11-21",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "adv-closed-games-review-FliTKvbf-13",
+      "source": "https://lichess.org/FliTKvbf",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r2qkbnr/pp3ppp/2n5/2Pp4/8/3PB3/PPP2PPP/RN1QKB1R b KQkq - 0 7"
+    },
+    {
+      "id": "adv-closed-games-review-6LcNyjF0-14",
+      "source": "https://lichess.org/6LcNyjF0",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bq1rk1/ppp2pbp/2nppnp1/8/2PPPP2/P1N1B3/1P4PP/R2QKBNR w KQ - 1 8"
+    },
+    {
+      "id": "adv-closed-games-review-fVWQhPQe-14",
+      "source": "https://lichess.org/fVWQhPQe",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "2kr1bnr/1bppqppp/1pn1p3/p7/2BPPB2/2N2P2/PPP1N1PP/R2QK2R w KQ - 0 8"
+    },
+    {
+      "id": "adv-closed-games-review-suBkEeN8-14",
+      "source": "https://lichess.org/suBkEeN8",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1b1k2r/ppppqpp1/2nbp2p/8/3PP1N1/8/PPP2PPP/RN1QKB1R w KQkq - 1 8"
+    },
+    {
+      "id": "adv-closed-games-review-KL1DJbQE-13",
+      "source": "https://lichess.org/KL1DJbQE",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "r1bqkb1r/pp3ppp/2pppn2/2n5/4P3/1P1P2P1/PBPN1PBP/R2QK1NR b KQkq - 1 7"
+    },
+    {
+      "id": "adv-closed-games-review-do51rhAN-13",
+      "source": "https://lichess.org/do51rhAN",
+      "principles": [
+        "read-pawns"
+      ],
+      "position": "rn1qkb1r/pp3ppp/4pn2/3p1b2/3P4/1QN3P1/PP2PPBP/R1B1K1NR b KQkq - 1 7"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[Event "Opening Principles: Punish the rule-breaker, the Englund Gambit"]
+[Annotator "Castle Vision"]
+
+{When your opponent breaks a rule, how do you punish it? Not with tricks. Develop your pieces with tempo: each move
+brings out a piece and makes a threat, so your opponent has to answer instead of developing. The rule: punish
+rule-breakers by developing with tempo.} {Here I play an odd gambit, the Englund, and bring my queen out early.
+You're White.} 1. d4 e5 {Pawn to e5: a gambit. I offer you a pawn.} 2. dxe5 {Take it.} Nc6 {I attack your pawn.} 3.
+Nf3 {Knight to f3 guards it, and develops.} Qe7 {[%cal Ye7e5] My queen comes out early, to win the pawn back.} 4. Bg5
+{[%ask Develop a piece and attack my queen at the same time.] Bishop to g5! It develops and hits my queen.} {Careful
+with the other bishop move, bishop to f4. It walks into my trap: queen to b4 with check, then my queen takes b2, and
+if you're not careful she ends on c1 with mate. That's the Englund's trick.} f6 {I block with a pawn.} 5. exf6 {Take
+it.} Nxf6 6. Nc3 {[%ask One more developing move.] Knight to c3.
+You're a pawn up, with three pieces out. Stockfish gives you two pawns' worth.}
+
+[Event "Opening Principles: Punish the rule-breaker, an odd opening"]
+[Annotator "Castle Vision"]
+
+{What do you do against a strange first move? Nothing special. Follow the rules, and the strange move becomes a wasted
+move. Here I put a knight on the rim at once.} 1. e4 Na6 {Knight to a6. A knight on the rim.} 2. d4 {Pawn to d4. Two
+centre pawns.} Nb4 {My knight moves again. It eyes c2.} 3. a3 {[%ask My knight has moved twice. Chase it with a
+pawn.] Pawn to a3. My knight must run again.} Nc6 {Three moves, and my knight is only on c6.} 4. Nf3
+{[%ask Now simply develop.] Knight to f3. You have the big centre and a piece out. I have nothing but a tired knight.
+Stockfish gives you about a pawn and a half.}

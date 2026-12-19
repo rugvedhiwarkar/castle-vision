@@ -1,0 +1,106 @@
+{
+  "set": "pawns",
+  "title": "Few pawn moves",
+  "exercises": [
+    {
+      "id": "few-pawns-PYcMoq2J-8",
+      "moves": "e4 e5 d4 Nc6 c3 exd4 Nf3 Qf6",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/PYcMoq2J"
+      },
+      "note": "edge-pawn: played h3, best cxd4"
+    },
+    {
+      "id": "few-pawns-OftVQNad-8",
+      "moves": "e4 Nc6 d4 d5 e5 Bf5 a3 f6",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/OftVQNad"
+      },
+      "note": "edge-pawn: played h3, best f4"
+    },
+    {
+      "id": "few-pawns-TtS3gi6r-7",
+      "moves": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/TtS3gi6r"
+      },
+      "note": "edge-pawn: played a6, best Nc6"
+    },
+    {
+      "id": "few-pawns-KgZH0GRm-6",
+      "moves": "d3 e5 f4 Nf6 fxe5 Ng8",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/KgZH0GRm"
+      },
+      "note": "edge-pawn: played h3, best Nf3"
+    },
+    {
+      "id": "few-pawns-jE4AmgbZ-5",
+      "moves": "e4 Nf6 Nc3 e5 Nf3",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/jE4AmgbZ"
+      },
+      "note": "edge-pawn: played h5, best Nc6"
+    },
+    {
+      "id": "few-pawns-RTHNwg4m-3",
+      "moves": "e4 Nf6 Nc3",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/RTHNwg4m"
+      },
+      "note": "edge-pawn: played h5, best d5"
+    },
+    {
+      "id": "few-pawns-T7Wxui6F-6",
+      "moves": "d4 d5 g4 Nc6 f4 e6",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/T7Wxui6F"
+      },
+      "note": "edge-pawn: played h3, best Nf3"
+    },
+    {
+      "id": "few-pawns-fTY0oNzh-7",
+      "moves": "e3 Nc6 Qf3 b6 Bb5 a6 Bc4",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/fTY0oNzh"
+      },
+      "note": "edge-pawn: played a5, best Nf6"
+    },
+    {
+      "id": "few-pawns-sZVc0JQg-7",
+      "moves": "e4 e6 Nc3 d5 Bb5+ Bd7 Qe2",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/sZVc0JQg"
+      },
+      "note": "edge-pawn: played a6, best d4"
+    },
+    {
+      "id": "few-pawns-2tb0Y4S2-5",
+      "moves": "e4 e5 Nf3 Bc5 Bc4",
+      "principles": ["few-pawns"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2tb0Y4S2"
+      },
+      "note": "edge-pawn: played a6, best Nc6"
+    }
+  ]
+}

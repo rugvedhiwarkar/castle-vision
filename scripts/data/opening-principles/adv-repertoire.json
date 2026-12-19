@@ -1,0 +1,106 @@
+{
+  "set": "adv-repertoire",
+  "title": "Choosing and learning your repertoire",
+  "exercises": [
+    {
+      "id": "adv-repertoire-IdYjdcwS-14",
+      "moves": "d4 d5 Nc3 Nc6 Bf4 e6 Nb5 Rb8 Bxc7 Qe7 Bxb8 Qb4+ Nc3 Qxb2",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/IdYjdcwS"
+      },
+      "note": "Queen's Pawn Game: Chigorin Variation (D00); played Na4 (-747), best Bf4 (60)"
+    },
+    {
+      "id": "adv-repertoire-LIXnukTG-14",
+      "moves": "d4 Nf6 c4 e6 f3 d5 b3 c5 Nc3 cxd4 Qxd4 Nc6 Qf2 Nb4",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/LIXnukTG"
+      },
+      "note": "Indian Game: East Indian Defense (E00); played Rb1 (-615), best e3 (-108)"
+    },
+    {
+      "id": "adv-repertoire-gu3Y8ZHm-14",
+      "moves": "d4 Nc6 Nc3 e6 a3 Qh4 Be3 Nf6 Qd2 e5 Bg5 Qxd4 Qc1 Ne4",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/gu3Y8ZHm"
+      },
+      "note": "Mikenas Defense (A40); played Nxe4 (-192), best e3 (157)"
+    },
+    {
+      "id": "adv-repertoire-HBgt8FmV-14",
+      "moves": "e4 c6 Bc4 e6 d3 Nf6 e5 Nd5 h4 Qa5+ c3 b5 b4 Qb6",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/HBgt8FmV"
+      },
+      "note": "Caro-Kann Defense: Hillbilly Attack (B00); played Qf3 (-301), best Bxd5 (22)"
+    },
+    {
+      "id": "adv-repertoire-2Rl3XB3B-14",
+      "moves": "e4 Nc6 d4 e5 d5 Nce7 Nf3 Ng6 Bb5 Nf6 Bg5 Be7 O-O h6",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/2Rl3XB3B"
+      },
+      "note": "Nimzowitsch Defense: Kennedy Variation, Linksspringer Variation (B00); played Bh4 (-107), best Bxf6 (47)"
+    },
+    {
+      "id": "adv-repertoire-FHAkSFut-14",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nge7 Nc3 d6 d3 Bd7 Bc4 Bg4 h3 Bh5",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/FHAkSFut"
+      },
+      "note": "Ruy Lopez: Cozio Defense (C60); played Be3 (62), best Nxe5 (209)"
+    },
+    {
+      "id": "adv-repertoire-4005A4vs-14",
+      "moves": "c4 e5 a3 Nf6 Nc3 e4 e3 c6 Nge2 d5 cxd5 cxd5 d4 Nc6",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/4005A4vs"
+      },
+      "note": "English Opening: King's English Variation (A20); played Ng3 (-149), best Nf4 (-9)"
+    },
+    {
+      "id": "adv-repertoire-ivGlK4ae-14",
+      "moves": "e4 e5 f4 d5 fxe5 Qh4+ Ke2 Qxe4+ Kf2 Qf4+ Nf3 Bg4 d4 Bxf3",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/ivGlK4ae"
+      },
+      "note": "King's Gambit Declined: Falkbeer Countergambit (C31); played Bxf4 (-191), best gxf3 (-56)"
+    },
+    {
+      "id": "adv-repertoire-0ccnqHK8-14",
+      "moves": "d4 c5 d5 Qa5+ c3 Qb6 e4 d6 Be3 Qxb2 Nd2 Qxc3 Nf3 Bg4",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/0ccnqHK8"
+      },
+      "note": "Old Benoni Defense #2 (A43); played Rc1 (91), best Rb1 (199)"
+    },
+    {
+      "id": "adv-repertoire-eo0WA3K8-14",
+      "moves": "e4 c5 d4 cxd4 c3 Nc6 Bc4 Nf6 Qf3 d6 Ne2 Bd7 cxd4 Bg4",
+      "principles": ["understand-openings"],
+      "source": {
+        "kind": "game",
+        "url": "https://lichess.org/eo0WA3K8"
+      },
+      "note": "Sicilian Defense: Smith-Morra Gambit (B21); played Qe3 (-9), best Qb3 (98)"
+    }
+  ]
+}

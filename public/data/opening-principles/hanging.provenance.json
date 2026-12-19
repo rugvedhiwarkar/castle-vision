@@ -1,0 +1,92 @@
+{
+  "set": "hanging",
+  "title": "Hanging pieces",
+  "date": "2026-11-17",
+  "engine": "Stockfish 19 lite (stockfish.js), every legal move, the position after it searched to depth 13",
+  "sources": {
+    "games": "Lichess database, lichess_db_standard_rated_2015-01.pgn.zst (CC0), sha256 9061f9dc0ab0d8710886d1745b5ca83a27b61fe5e504f9dcd549218fa3598f57",
+    "puzzles": "Lichess puzzle database (CC0)"
+  },
+  "exercises": [
+    {
+      "id": "loose-0VDbLyWv-6",
+      "source": "https://lichess.org/0VDbLyWv",
+      "principles": [
+        "loose"
+      ],
+      "position": "r1bqkbnr/1ppp1ppp/2n5/p3p3/P3P2P/8/1PPP1PP1/RNBQKBNR w KQkq - 1 4"
+    },
+    {
+      "id": "loose-fqG1b4p9-9",
+      "source": "https://lichess.org/fqG1b4p9",
+      "principles": [
+        "loose"
+      ],
+      "position": "r1bqkbnr/2pp1ppp/p1n5/1p1Bp3/4P3/1P6/PBPP1PPP/RN1QK1NR b KQkq - 1 5"
+    },
+    {
+      "id": "loose-UCQSFwhR-6",
+      "source": "https://lichess.org/UCQSFwhR",
+      "principles": [
+        "loose"
+      ],
+      "position": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+    },
+    {
+      "id": "loose-X3HGpsIO-6",
+      "source": "https://lichess.org/X3HGpsIO",
+      "principles": [
+        "loose"
+      ],
+      "position": "rnbqkb1r/pppp1ppp/4p3/4P3/6n1/5N2/PPPP1PPP/RNBQKB1R w KQkq - 1 4"
+    },
+    {
+      "id": "loose-v23Iomch-8",
+      "source": "https://lichess.org/v23Iomch",
+      "principles": [
+        "loose"
+      ],
+      "position": "rn1qkb1r/pbp1pppp/1p3n2/3p4/2B1P3/2NP4/PPP2PPP/R1BQK1NR w KQkq - 0 5"
+    },
+    {
+      "id": "loose-OH1BcPDn-8",
+      "source": "https://lichess.org/OH1BcPDn",
+      "principles": [
+        "loose"
+      ],
+      "position": "rnbqk1nr/pppp1pb1/4p2p/6p1/1P2P3/N4N2/P1PP1PPP/R1BQKB1R w KQkq - 1 5"
+    },
+    {
+      "id": "loose-bOUzW86u-9",
+      "source": "https://lichess.org/bOUzW86u",
+      "principles": [
+        "loose"
+      ],
+      "position": "rnbqkbnr/ppppp3/5p2/6p1/2B1P2p/2NP3P/PPP2PP1/R1BQK1NR b KQkq - 1 5"
+    },
+    {
+      "id": "loose-iyMEtKPD-9",
+      "source": "https://lichess.org/iyMEtKPD",
+      "principles": [
+        "loose"
+      ],
+      "position": "rnbqkb1r/pp2pppp/2P5/1B6/6n1/2N5/PPPP1PPP/R1BQK1NR b KQkq - 0 5"
+    },
+    {
+      "id": "loose-Mlbt0cAE-6",
+      "source": "https://lichess.org/Mlbt0cAE",
+      "principles": [
+        "loose"
+      ],
+      "position": "rnb1k1nr/pppp1ppp/5q2/2b1N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4"
+    },
+    {
+      "id": "loose-9494oSOT-6",
+      "source": "https://lichess.org/9494oSOT",
+      "principles": [
+        "loose"
+      ],
+      "position": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 4 4"
+    }
+  ]
+}

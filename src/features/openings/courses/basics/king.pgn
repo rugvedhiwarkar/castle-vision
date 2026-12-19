@@ -1,0 +1,28 @@
+[Event "First Moves: The king"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/8/8/4K3 w - - 0 1"]
+
+{The king is the most important piece: lose it and you lose the game. But it's slow. It moves one square at a
+time, in any direction.} {[%csl Gd1,Gd2,Ge2,Gf2,Gf1] From e1 your king can go to any of these five squares.}
+1. Ke2 {[%ask Move your king one step forward, to e2.] One step to e2.} Kg7 {Mine steps out too.} 2. Kd3 {[%ask
+Now one step diagonally, to d3.] Diagonally to d3. Any direction, one square.} Kf6 {And mine to f6.}
+
+[Event "First Moves: The king, never into danger"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "4r2k/8/8/8/8/8/3K4/8 w - - 0 1"]
+
+{[%cal Re8e1] One rule makes the king special: it may never move to a square where it could be taken. My rook on
+e8 controls the whole e-file, so your king can't step onto it. The board won't even let you try.} 1. Kd3 {So
+step straight up the d-file, to d3.} Kg8 {I wait.} 2. Kd4 {[%ask Keep going up the d-file.] To d4. The e-file
+stays out of bounds while my rook watches it.} Kf8
+
+[Event "First Moves: The king, capturing"]
+[Annotator "Castle Vision"]
+[SetUp "1"]
+[FEN "7k/8/8/8/8/2n5/3K4/8 w - - 0 1"]
+
+{The king captures like the others, but only a piece that nothing guards: it may not step into danger, even to
+take something.} 1. Kxc3 {[%ask Nothing guards my knight on c3. Take it with your king.] King takes c3. A free
+knight.} Kg7
