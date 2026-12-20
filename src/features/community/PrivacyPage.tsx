@@ -4,7 +4,7 @@ import { ABOUT_PATH } from '@/features/about/paths'
 import styles from './PrivacyPage.module.css'
 
 /** When this page last changed in substance; players are told what changed and when. */
-const UPDATED = '19 December 2026'
+const UPDATED = '20 December 2026'
 
 /** What Castle Vision keeps, where, who else sees what, and how to delete it: plainly, for every player. */
 export function PrivacyPage() {
@@ -45,9 +45,9 @@ export function PrivacyPage() {
           the totals.
         </p>
         <p>
-          The human-like opponent, Maia, is downloaded once from <strong>GitHub</strong>, which sees your
-          address while it does. Some things you choose to do ask other services directly from your browser,
-          with only what that needs:
+          The human-like opponent, Maia, is downloaded once from Cloudflare too, so no one else sees that.
+          Some things you choose to do ask other services directly from your browser, with only what that
+          needs:
         </p>
         <ul className={styles.list}>
           <li>

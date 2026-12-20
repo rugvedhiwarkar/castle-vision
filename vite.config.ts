@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { securityHeadersFile } from './vite.headers.ts'
+import { securityHeadersFile, workerPolicyHash } from './vite.headers.ts'
 import { precacheManifest, SERVICE_WORKER } from './vite.precache.ts'
 import { sharedBuild } from './vite.shared.ts'
 
@@ -14,6 +14,7 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 export default defineConfig({
   define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(version) },
   plugins: [react(), precacheManifest(), sharedBuild(), securityHeadersFile()],
+  worker: { plugins: () => [workerPolicyHash()] },
   build: {
     rolldownOptions: {
       input: { index: 'index.html', sw: 'src/sw/sw.ts' },

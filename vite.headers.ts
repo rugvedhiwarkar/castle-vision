@@ -66,6 +66,26 @@ export function headersFile(headers: Readonly<Record<string, string>>): string {
   return ['/*', ...lines, ''].join('\n')
 }
 
+/**
+ * A web worker runs under the policy its own script arrived with, and the service worker keeps that
+ * script, headers included, for as long as its name is unchanged. Mixing the policy into worker file
+ * names makes a policy change reach workers too: the Maia worker otherwise stayed on a policy that
+ * blocked the model's new host.
+ */
+export function workerPolicyHash(): Plugin {
+  let policy = ''
+  return {
+    name: 'castle-vision:worker-policy-hash',
+    apply: 'build',
+    configResolved(config) {
+      policy = contentSecurityPolicy(loadEnv(config.mode, config.envDir || process.cwd(), 'VITE_'))
+    },
+    augmentChunkHash(chunk) {
+      return chunk.isEntry ? policy : undefined
+    },
+  }
+}
+
 /** Writes `_headers` into every build, from the build's own environment. */
 export function securityHeadersFile(): Plugin {
   let env: Record<string, string> = {}

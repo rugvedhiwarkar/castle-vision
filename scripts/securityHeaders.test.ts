@@ -1,5 +1,8 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { contentSecurityPolicy, headersFile, securityHeaders } from '../vite.headers.ts'
+import { contentSecurityPolicy, headersFile, securityHeaders, workerPolicyHash } from '../vite.headers.ts'
 
 const directive = (policy: string, name: string): string[] =>
   policy
@@ -52,5 +55,36 @@ describe('headersFile', () => {
     expect(path).toBe('/*')
     expect(lines.every((line) => /^ {2}[A-Za-z-]+: \S/.test(line))).toBe(true)
     expect(file).toContain('  X-Content-Type-Options: nosniff\n')
+  })
+})
+
+/** The string the plugin mixes into a chunk's hash, for a build whose environment sets these values. */
+function hashInput(env: string, chunk: { isEntry: boolean }): string | undefined {
+  const dir = mkdtempSync(join(tmpdir(), 'cv-env-'))
+  try {
+    writeFileSync(join(dir, '.env.beta'), env)
+    const plugin = workerPolicyHash()
+    const configResolved = plugin.configResolved as (config: { mode: string; envDir: string }) => void
+    const augment = plugin.augmentChunkHash as (chunk: { isEntry: boolean }) => string | undefined
+    configResolved({ mode: 'beta', envDir: dir })
+    return augment(chunk)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+describe('workerPolicyHash', () => {
+  it('renames a worker whenever the policy it runs under changes', () => {
+    const before = hashInput('VITE_MAIA_URL=https://raw.githubusercontent.com/maia3.onnx\n', {
+      isEntry: true,
+    })
+    const after = hashInput('VITE_MAIA_URL=https://models.castlevision.app/maia3.onnx\n', { isEntry: true })
+    expect(before).toContain('https://raw.githubusercontent.com')
+    expect(after).toContain('https://models.castlevision.app')
+    expect(after).not.toBe(before)
+  })
+
+  it('leaves the chunks a worker imports to their content hash', () => {
+    expect(hashInput('', { isEntry: false })).toBeUndefined()
   })
 })
