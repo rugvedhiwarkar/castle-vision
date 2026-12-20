@@ -64,6 +64,17 @@ export type BackgroundFit = (typeof BACKGROUND_FITS)[number]
 export const BACKGROUND_BLUR = { min: 0, max: 24, step: 1 } as const
 export const BACKGROUND_DIM = { min: 0, max: 0.85, step: 0.05 } as const
 
+/**
+ * The pane the pages rest on over a background: `framed` floats inside the window with a margin and rounded corners,
+ * `full` reaches every edge under the top bar. The pages inside keep their width either way.
+ */
+export const PANEL_SIZES = ['framed', 'full'] as const
+export type PanelSize = (typeof PANEL_SIZES)[number]
+
+/** How much of the theme colour the pane holds; below a half, text over a bright picture would lose its contrast. */
+export const PANEL_OPACITY = { min: 0.5, max: 1, step: 0.05 } as const
+export const PANEL_BLUR = { min: 0, max: 48, step: 2 } as const
+
 /** Board width the player can drag to, in CSS pixels (never wider than the space available). */
 export const BOARD_SIZE = { min: 240, max: 1000 } as const
 
@@ -94,6 +105,10 @@ export interface Preferences {
   backgroundDim: number
   /** Frosted, see-through panels (Lichess's transparent look). */
   glass: boolean
+  /** The pane under the pages over a background: its size, how solid it is (0.5–1) and its frost in px. */
+  panelSize: PanelSize
+  panelOpacity: number
+  panelBlur: number
   /** Wooden move, capture and check sounds. */
   sound: boolean
   /** Sound volume, 0–1. */
@@ -122,6 +137,9 @@ export const DEFAULT_PREFERENCES: Preferences = {
   backgroundBlur: 0,
   backgroundDim: 0.35,
   glass: true,
+  panelSize: 'framed',
+  panelOpacity: 0.7,
+  panelBlur: 32,
   sound: true,
   soundVolume: 0.7,
   engineStrength: 'lite',

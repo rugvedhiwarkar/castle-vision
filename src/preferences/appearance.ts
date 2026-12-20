@@ -64,6 +64,16 @@ export function appearanceVariables(
   return variables
 }
 
+/** The page pane's look over a background (AppLayout.module.css); pure so it can be unit-tested. */
+export function panelVariables(
+  preferences: Pick<Preferences, 'panelOpacity' | 'panelBlur'>,
+): Record<string, string> {
+  return {
+    '--panel-opacity': `${Math.round(preferences.panelOpacity * 100)}%`,
+    '--panel-blur': `${preferences.panelBlur}px`,
+  }
+}
+
 /** Object URL of the uploaded background currently in use, revoked when replaced. */
 let uploadedUrl: string | null = null
 /** Guards against an older async load finishing after a newer one. */
@@ -271,6 +281,8 @@ export function applyAppearance(
   if (preferences.glass) root.dataset.glass = ''
   else delete root.dataset.glass
   glassOn = preferences.glass
+  root.dataset.panel = preferences.panelSize
+  for (const [name, value] of Object.entries(panelVariables(preferences))) root.style.setProperty(name, value)
 
   if (preferences.boardSize === null) root.style.removeProperty('--board-size')
   else root.style.setProperty('--board-size', `${preferences.boardSize}px`)

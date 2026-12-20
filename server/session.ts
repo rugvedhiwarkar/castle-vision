@@ -1,9 +1,11 @@
+import { ACCOUNT_ID } from './accounts'
 import { base64url } from './env'
 
 /**
- * A signed session: the Discord user id and when it was issued, with an HMAC over both, so the
- * server keeps no session table. A deleted account fails at the database lookup, not here: its
- * sessions stay refused after a new sign-in, being older than the new account row.
+ * A signed session: the account id and when it was issued, with an HMAC over both, so the server keeps no session
+ * table. A deleted account fails at the database lookup, not here; its id is random, so no later account takes it.
+ * Sessions from before accounts (a Discord id in place of the account id) no longer parse, so those players sign in
+ * once more.
  */
 
 /** How long a sign-in lasts. */
@@ -31,14 +33,13 @@ function equal(a: string, b: string): boolean {
   return difference === 0
 }
 
-export async function signSession(secret: string, userId: string, issuedAt: number): Promise<string> {
-  const payload = `${userId}.${issuedAt}`
+export async function signSession(secret: string, accountId: string, issuedAt: number): Promise<string> {
+  const payload = `${accountId}.${issuedAt}`
   return `${payload}.${await hmac(secret, payload)}`
 }
 
 export interface Session {
-  userId: string
-  /** When the session was signed, so one from before the account was last created can be refused. */
+  accountId: string
   issuedAt: number
 }
 
@@ -48,9 +49,9 @@ export async function verifySession(
   token: string | null,
   now: number,
 ): Promise<Session | null> {
-  const [userId, issued, signature, ...rest] = token?.split('.') ?? []
-  if (!userId || !issued || !signature || rest.length > 0 || !/^\d+$/.test(userId)) return null
+  const [accountId, issued, signature, ...rest] = token?.split('.') ?? []
+  if (!accountId || !issued || !signature || rest.length > 0 || !ACCOUNT_ID.test(accountId)) return null
   const issuedAt = Number(issued)
   if (!Number.isSafeInteger(issuedAt) || issuedAt > now || now - issuedAt > SESSION_MS) return null
-  return equal(signature, await hmac(secret, `${userId}.${issued}`)) ? { userId, issuedAt } : null
+  return equal(signature, await hmac(secret, `${accountId}.${issued}`)) ? { accountId, issuedAt } : null
 }

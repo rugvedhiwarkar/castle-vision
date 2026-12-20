@@ -1,5 +1,5 @@
 import { useId, useState, type ChangeEvent } from 'react'
-import { Blend, Droplets, ImageUp, Link2, Maximize, Wallpaper } from 'lucide-react'
+import { Blend, Droplets, Expand, ImageUp, Layers, Link2, Maximize, Snowflake, Wallpaper } from 'lucide-react'
 import { ChoiceGrid } from '@/components/ui/ChoiceGrid'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Slider } from '@/components/ui/Slider'
@@ -9,8 +9,11 @@ import { backgroundTargetEdge, prepareBackgroundImage } from '@/preferences/back
 import {
   BACKGROUND_BLUR,
   BACKGROUND_DIM,
+  PANEL_BLUR,
+  PANEL_OPACITY,
   type BackgroundFit,
   type BackgroundKind,
+  type PanelSize,
   type Preferences,
 } from '@/preferences/model'
 import { BACKGROUND_GRADIENTS } from '@/preferences/themes'
@@ -28,6 +31,11 @@ const KIND_OPTIONS: readonly { value: BackgroundKind; label: string }[] = [
 const FIT_OPTIONS: readonly { value: BackgroundFit; label: string }[] = [
   { value: 'fit', label: 'whole picture' },
   { value: 'fill', label: 'fill screen' },
+]
+
+const PANEL_SIZE_OPTIONS: readonly { value: PanelSize; label: string }[] = [
+  { value: 'framed', label: 'framed' },
+  { value: 'full', label: 'full screen' },
 ]
 
 /** Very high-resolution photos are welcome: anything beyond screen size is scaled down once on upload. */
@@ -273,6 +281,49 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
               {...BACKGROUND_DIM}
               format={percent}
               onChange={(backgroundDim) => update({ backgroundDim: Math.round(backgroundDim * 100) / 100 })}
+            />
+          </SettingRow>
+          <SettingRow
+            icon={Expand}
+            title="page panel"
+            description={
+              preferences.panelSize === 'full'
+                ? 'The panel under the pages reaches every edge of the window.'
+                : 'The panel under the pages floats inside the window, with the picture around it.'
+            }
+          >
+            <SegmentedControl
+              label="Page panel size"
+              hideLabel
+              value={preferences.panelSize}
+              options={PANEL_SIZE_OPTIONS}
+              onChange={(panelSize) => update({ panelSize })}
+            />
+          </SettingRow>
+          <SettingRow
+            icon={Layers}
+            title="panel opacity"
+            description="How much of the picture shows through the panel. More opacity, easier reading."
+          >
+            <Slider
+              label="Panel opacity"
+              value={preferences.panelOpacity}
+              {...PANEL_OPACITY}
+              format={percent}
+              onChange={(panelOpacity) => update({ panelOpacity: Math.round(panelOpacity * 100) / 100 })}
+            />
+          </SettingRow>
+          <SettingRow
+            icon={Snowflake}
+            title="panel frost"
+            description="How much the panel blurs what shows through it."
+          >
+            <Slider
+              label="Panel frost"
+              value={preferences.panelBlur}
+              {...PANEL_BLUR}
+              format={(value) => `${value}px`}
+              onChange={(panelBlur) => update({ panelBlur })}
             />
           </SettingRow>
         </>

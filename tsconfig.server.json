@@ -6,5 +6,6 @@
     "types": []
   },
   "include": ["server", "functions"],
-  "exclude": []
+  // Tests and their SQLite helper need Node's types; tsconfig.test.json checks them.
+  "exclude": ["server/**/*.test.ts", "server/testing"]
 }

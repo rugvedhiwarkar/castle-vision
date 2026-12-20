@@ -1,216 +1,389 @@
 import { describe, expect, it } from 'vitest'
-import { currentAccount, deleteAccount, finishSignIn, signOut, startSignIn } from './auth'
-import { sessionCookie } from './cookies'
+import { ACCOUNT_ID } from './accounts'
+import { currentAccount, deleteAccount, finishSignIn, signOut, startSignIn, unlinkIdentity } from './auth'
+import { OAUTH_COOKIE, sessionCookie } from './cookies'
 import { avatarUrl } from './discord'
-import { whenConfigured, type Database, type Deps, type Env, type Statement } from './env'
+import { whenConfigured, type Deps, type Env } from './env'
+import { codeChallenge, type ProviderId } from './oauth'
 import { signSession, verifySession } from './session'
+import { migrationFiles, sqliteDb } from './testing/sqlite'
 
 const PROFILE = '0f8fad5b-d9cb-469f-a165-70867728950e'
-const ORIGIN = 'https://castle-vision.pages.dev'
+const OTHER_PROFILE = '9b2c1f0e-1111-4222-8333-444455556666'
+const ORIGIN = 'https://castlevision.app'
 const NOW = 1_800_000_000_000
+const VERIFIER = 'state-1state-1'
 
-/** The players table in memory, answering the three statements the server sends. */
-function memoryDb() {
-  const rows = new Map<string, { id: string; name: string; avatar_url: string; created_at: number }>()
-  const db: Database = {
-    prepare: (query) => {
-      let values: unknown[] = []
-      const statement: Statement = {
-        bind: (...bound) => {
-          values = bound
-          return statement
-        },
-        first: async <T>() => (rows.get(String(values[0])) ?? null) as T | null,
-        run: async () => {
-          if (query.startsWith('INSERT')) {
-            const [id = '', name = '', avatar = ''] = values.map(String)
-            // As the upsert does: a later sign-in keeps when the account was created.
-            const created = rows.get(id)?.created_at ?? Number(values[3])
-            rows.set(id, { id, name, avatar_url: avatar, created_at: created })
-          } else if (query.startsWith('DELETE')) rows.delete(String(values[0]))
-          return {}
-        },
+const DISCORD_ASHA = { id: '80351110224678912', username: 'asha', global_name: 'Asha', avatar: 'abc' }
+const GOOGLE_ASHA = { sub: '1098765', name: 'Asha Rao', picture: 'https://lh3.googleusercontent.com/a/asha' }
+const LICHESS_ASHA = { id: 'asharao', username: 'AshaRao' }
+
+/** Each provider answering the code exchange and who signed in, as the given player; Lichess revocations recorded. */
+function providersAs(
+  people: { discord?: object; google?: object; lichess?: object } = {
+    discord: DISCORD_ASHA,
+    google: GOOGLE_ASHA,
+    lichess: LICHESS_ASHA,
+  },
+) {
+  const revoked: string[] = []
+  const fetchImpl: typeof fetch = async (input, init) => {
+    const url = String(input)
+    if (url === 'https://discord.com/api/v10/oauth2/token' || url === 'https://oauth2.googleapis.com/token')
+      return Response.json({ access_token: 'token-1', token_type: 'Bearer' })
+    if (url === 'https://lichess.org/api/token') {
+      if (init?.method === 'DELETE') {
+        revoked.push(new Headers(init.headers).get('authorization') ?? '')
+        return new Response(null, { status: 204 })
       }
-      return statement
-    },
+      return Response.json({ access_token: 'lichess-token', token_type: 'Bearer' })
+    }
+    const user =
+      url === 'https://discord.com/api/v10/users/@me'
+        ? people.discord
+        : url === 'https://openidconnect.googleapis.com/v1/userinfo'
+          ? people.google
+          : url === 'https://lichess.org/api/account'
+            ? people.lichess
+            : undefined
+    return user ? Response.json(user) : new Response(null, { status: 404 })
   }
-  return { db, rows }
+  return { fetch: fetchImpl, revoked }
 }
 
-const env = (db: Database): Env => ({
-  DB: db,
-  DISCORD_CLIENT_ID: 'client-1',
-  DISCORD_CLIENT_SECRET: 'secret-1',
-  SESSION_SECRET: 'a long random session secret',
-})
-
-/** Discord answering the token exchange and who signed in. */
-const discord: typeof fetch = async (input) => {
-  const url = String(input)
-  if (url.endsWith('/oauth2/token')) return Response.json({ access_token: 'token-1', token_type: 'Bearer' })
-  if (url.endsWith('/users/@me')) {
-    return Response.json({ id: '80351110224678912', username: 'asha', global_name: 'Asha', avatar: 'abc' })
+function setup({ google = true }: { google?: boolean } = {}) {
+  const { db, sqlite } = sqliteDb()
+  const env: Env = {
+    DB: db,
+    SESSION_SECRET: 'a long random session secret',
+    DISCORD_CLIENT_ID: 'discord-client',
+    DISCORD_CLIENT_SECRET: 'discord-secret',
+    ...(google ? { GOOGLE_CLIENT_ID: 'google-client', GOOGLE_CLIENT_SECRET: 'google-secret' } : {}),
   }
-  return new Response(null, { status: 404 })
+  let accounts = 0
+  const deps: Deps = {
+    fetch: providersAs().fetch,
+    now: () => NOW,
+    randomToken: () => 'state-1',
+    newAccountId: () => (accounts += 1).toString(16).padStart(32, 'a'),
+  }
+  return { env, deps, sqlite }
 }
-
-const deps: Deps = { fetch: discord, now: () => NOW, randomToken: () => 'state-1' }
 
 const cookiesOf = (response: Response): string[] => response.headers.getSetCookie()
+const cookieValue = (response: Response, name: string): string | undefined => {
+  const cookie = cookiesOf(response).find((each) => each.startsWith(`${name}=`))
+  return cookie && decodeURIComponent(cookie.slice(name.length + 1).split(';')[0] ?? '')
+}
+const resultOf = (response: Response) => {
+  const location = new URL(response.headers.get('location') ?? '', ORIGIN)
+  return {
+    path: location.pathname,
+    account: location.searchParams.get('account'),
+    with: location.searchParams.get('with'),
+  }
+}
+
+const start = (provider: string, query: string, env: Env, deps: Deps) =>
+  startSignIn(new Request(`${ORIGIN}/api/auth/${provider}/start?${query}`), env, deps, provider)
+
+/** The provider's redirect back to us, carrying the state cookie and any session cookies given. */
+const callback = (provider: string, query: string, cookies: Record<string, string>) =>
+  new Request(`${ORIGIN}/api/auth/${provider}/callback?${query}`, {
+    headers: {
+      cookie: Object.entries(cookies)
+        .map(([name, value]) => `${name}=${encodeURIComponent(value)}`)
+        .join('; '),
+    },
+  })
+
+/** A whole sign-in (or link) from the profile, returning the finishing response. */
+async function signIn(
+  provider: ProviderId,
+  env: Env,
+  deps: Deps,
+  { profile = PROFILE, link = false, session }: { profile?: string; link?: boolean; session?: string } = {},
+) {
+  const started = await start(provider, `profile=${profile}${link ? '&link=1' : ''}`, env, deps)
+  return finishSignIn(
+    callback(provider, 'code=c1&state=state-1', {
+      [OAUTH_COOKIE]: cookieValue(started, OAUTH_COOKIE) ?? '',
+      ...(session === undefined ? {} : { [sessionCookie(profile)]: session }),
+    }),
+    env,
+    deps,
+    provider,
+  )
+}
+
+const sessionOf = (response: Response, profile = PROFILE) =>
+  cookieValue(response, sessionCookie(profile)) ?? ''
+
+/** A request from `profile`, carrying its session cookie when given one. */
+const asking = (method: string, session?: string, profile = PROFILE, body?: unknown) =>
+  new Request(`${ORIGIN}/api/me`, {
+    method,
+    headers: {
+      'x-castle-profile': profile,
+      ...(session === undefined
+        ? {}
+        : { cookie: `${sessionCookie(profile)}=${encodeURIComponent(session)}` }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+
+interface MeBody {
+  account: {
+    id: string
+    name: string
+    avatarUrl: string | null
+    identities: { provider: string; name: string }[]
+  } | null
+  providers: string[]
+}
+
+const me = async (env: Env, deps: Deps, session?: string, profile = PROFILE): Promise<MeBody> =>
+  (await currentAccount(asking('GET', session, profile), env, deps)).json() as Promise<MeBody>
+
+const count = (sqlite: ReturnType<typeof setup>['sqlite'], table: 'accounts' | 'identities') =>
+  (sqlite.prepare(`SELECT count(*) AS n FROM ${table}`).get() as { n: number }).n
 
 describe('startSignIn', () => {
-  it('sends the player to Discord asking only for identify, with a state remembered in a cookie', () => {
-    const response = startSignIn(
-      new Request(`${ORIGIN}/api/auth/discord/start?profile=${PROFILE}`),
-      env(memoryDb().db),
-      deps,
-    )
-    expect(response.status).toBe(302)
+  it('sends the player to Discord asking only for identify, with a state remembered in a cookie', async () => {
+    const { env, deps } = setup()
+    const response = await start('discord', `profile=${PROFILE}`, env, deps)
     const location = new URL(response.headers.get('location') ?? '')
     expect(location.origin + location.pathname).toBe('https://discord.com/oauth2/authorize')
-    expect(Object.fromEntries(location.searchParams)).toMatchObject({
-      client_id: 'client-1',
+    expect(Object.fromEntries(location.searchParams)).toEqual({
+      response_type: 'code',
+      client_id: 'discord-client',
       scope: 'identify',
       state: 'state-1',
       redirect_uri: `${ORIGIN}/api/auth/discord/callback`,
     })
     expect(cookiesOf(response)[0]).toMatch(
-      /^cv_oauth=state-1\.0f8fad5b[^;]*; Path=\/api\/auth; Max-Age=600; HttpOnly; SameSite=Lax; Secure$/,
+      /^cv_oauth=state-1\.0f8fad5b[^;]*\.discord\.sign-in\.state-1state-1; Path=\/api\/auth; Max-Age=600; HttpOnly; SameSite=Lax; Secure$/,
     )
   })
 
-  it("signs in a device's first profile, whose id is `default`", async () => {
-    const start = startSignIn(
-      new Request(`${ORIGIN}/api/auth/discord/start?profile=default`),
-      env(memoryDb().db),
-      deps,
-    )
-    expect(start.status).toBe(302)
-    const finish = await finishSignIn(
-      callback('code=c1&state=state-1', 'state-1.default'),
-      env(memoryDb().db),
-      deps,
-    )
-    expect(finish.headers.get('location')).toBe('/profile?community=signed-in')
-    expect(cookiesOf(finish).some((cookie) => cookie.startsWith(`${sessionCookie('default')}=`))).toBe(true)
+  it('asks Google for openid and profile only, with PKCE, letting the player choose an account', async () => {
+    const { env, deps } = setup()
+    const response = await start('google', `profile=${PROFILE}`, env, deps)
+    const location = new URL(response.headers.get('location') ?? '')
+    expect(location.origin + location.pathname).toBe('https://accounts.google.com/o/oauth2/v2/auth')
+    expect(Object.fromEntries(location.searchParams)).toEqual({
+      response_type: 'code',
+      client_id: 'google-client',
+      scope: 'openid profile',
+      redirect_uri: `${ORIGIN}/api/auth/google/callback`,
+      code_challenge_method: 'S256',
+      code_challenge: await codeChallenge(VERIFIER),
+      state: 'state-1',
+      prompt: 'select_account',
+    })
   })
 
-  it('refuses a request without a profile', () => {
-    expect(
-      startSignIn(new Request(`${ORIGIN}/api/auth/discord/start?profile=nope`), env(memoryDb().db), deps)
-        .status,
-    ).toBe(400)
+  it('asks Lichess for no scopes, with PKCE', async () => {
+    const { env, deps } = setup()
+    const response = await start('lichess', `profile=${PROFILE}`, env, deps)
+    const location = new URL(response.headers.get('location') ?? '')
+    expect(location.origin + location.pathname).toBe('https://lichess.org/oauth')
+    expect(location.searchParams.has('scope')).toBe(false)
+    expect(location.searchParams.get('client_id')).toBe('castle-vision')
+    expect(location.searchParams.get('code_challenge')).toBe(await codeChallenge(VERIFIER))
+  })
+
+  it('remembers a link request, and signs in a device’s first profile, whose id is `default`', async () => {
+    const { env, deps } = setup()
+    const linking = await start('google', `profile=${PROFILE}&link=1`, env, deps)
+    expect(cookieValue(linking, OAUTH_COOKIE)).toContain('.google.link.')
+    expect((await start('discord', 'profile=default', env, deps)).status).toBe(302)
+  })
+
+  it('refuses an unknown provider or profile, and says when a provider is not set up here', async () => {
+    const { env, deps } = setup({ google: false })
+    expect((await start('apple', `profile=${PROFILE}`, env, deps)).status).toBe(404)
+    expect((await start('discord', 'profile=nope', env, deps)).status).toBe(400)
+    expect(resultOf(await start('google', `profile=${PROFILE}`, env, deps))).toEqual({
+      path: '/profile',
+      account: 'unavailable',
+      with: 'google',
+    })
   })
 })
 
-const callback = (query: string, state = `state-1.${PROFILE}`) =>
-  new Request(`${ORIGIN}/api/auth/discord/callback?${query}`, { headers: { cookie: `cv_oauth=${state}` } })
-
 describe('finishSignIn', () => {
-  it('saves the player and signs the profile in', async () => {
-    const { db, rows } = memoryDb()
-    const response = await finishSignIn(callback('code=c1&state=state-1'), env(db), deps)
-    expect(response.headers.get('location')).toBe('/profile?community=signed-in')
-    expect(rows.get('80351110224678912')).toEqual({
-      id: '80351110224678912',
+  it('makes an account on a first sign-in and signs the profile in', async () => {
+    const { env, deps, sqlite } = setup()
+    const response = await signIn('discord', env, deps)
+    expect(resultOf(response)).toEqual({ path: '/profile', account: 'signed-in', with: 'discord' })
+    expect(cookiesOf(response).find((cookie) => cookie.startsWith(sessionCookie(PROFILE)))).toContain(
+      'HttpOnly',
+    )
+    expect(cookiesOf(response).some((cookie) => cookie.startsWith(`${OAUTH_COOKIE}=;`))).toBe(true)
+    expect((await me(env, deps, sessionOf(response))).account).toEqual({
+      id: expect.stringMatching(ACCOUNT_ID),
       name: 'Asha',
-      avatar_url: avatarUrl('80351110224678912', 'abc'),
-      created_at: NOW,
+      avatarUrl: avatarUrl(DISCORD_ASHA.id, 'abc'),
+      identities: [{ provider: 'discord', name: 'Asha' }],
     })
-    const session = cookiesOf(response).find((cookie) => cookie.startsWith(sessionCookie(PROFILE)))
-    expect(session).toContain('HttpOnly')
-    expect(cookiesOf(response).some((cookie) => cookie.startsWith('cv_oauth=;'))).toBe(true)
+    expect(count(sqlite, 'accounts')).toBe(1)
   })
 
-  it('refuses a state that does not match, and a cancelled sign-in', async () => {
-    const { db, rows } = memoryDb()
-    expect(
-      (await finishSignIn(callback('code=c1&state=forged'), env(db), deps)).headers.get('location'),
-    ).toBe('/profile?community=expired')
-    expect(
-      (await finishSignIn(callback('error=access_denied&state=state-1'), env(db), deps)).headers.get(
-        'location',
-      ),
-    ).toBe('/profile?community=cancelled')
-    expect(rows.size).toBe(0)
+  it('opens the same account on later sign-ins, showing how the player last signed in', async () => {
+    const { env, deps } = setup()
+    const first = sessionOf(await signIn('google', env, deps))
+    const renamed = { ...deps, fetch: providersAs({ google: { ...GOOGLE_ASHA, name: 'Asha R.' } }).fetch }
+    const second = sessionOf(await signIn('google', env, renamed))
+    const before = (await me(env, deps, first)).account
+    expect((await me(env, deps, second)).account).toMatchObject({
+      id: before?.id,
+      name: 'Asha R.',
+      avatarUrl: GOOGLE_ASHA.picture,
+      identities: [{ provider: 'google', name: 'Asha R.' }],
+    })
   })
 
-  it('reports Discord refusing the code', async () => {
-    const refusing: Deps = {
+  it('reads who signed in with Lichess, shows no picture, and revokes the token at once', async () => {
+    const { env, deps } = setup()
+    const lichess = providersAs()
+    const session = sessionOf(await signIn('lichess', env, { ...deps, fetch: lichess.fetch }))
+    expect((await me(env, deps, session)).account).toMatchObject({ name: 'AshaRao', avatarUrl: null })
+    expect(lichess.revoked).toEqual(['Bearer lichess-token'])
+
+    const silent = providersAs({})
+    expect(resultOf(await signIn('lichess', env, { ...deps, fetch: silent.fetch })).account).toBe('failed')
+    expect(silent.revoked).toEqual(['Bearer lichess-token'])
+  })
+
+  it('refuses a forged state, a state for another provider, and a cancelled or refused sign-in', async () => {
+    const { env, deps, sqlite } = setup()
+    const state = cookieValue(await start('discord', `profile=${PROFILE}`, env, deps), OAUTH_COOKIE) ?? ''
+    const finish = async (provider: string, query: string, using = deps) =>
+      resultOf(await finishSignIn(callback(provider, query, { [OAUTH_COOKIE]: state }), env, using, provider))
+        .account
+    expect(await finish('discord', 'code=c1&state=forged')).toBe('expired')
+    expect(await finish('google', 'code=c1&state=state-1')).toBe('expired')
+    expect(await finish('discord', 'error=access_denied&state=state-1')).toBe('cancelled')
+    const refusing = {
       ...deps,
       fetch: async () => Response.json({ error: 'invalid_grant' }, { status: 400 }),
     }
-    const response = await finishSignIn(callback('code=c1&state=state-1'), env(memoryDb().db), refusing)
-    expect(response.headers.get('location')).toBe('/profile?community=failed')
+    expect(await finish('discord', 'code=c1&state=state-1', refusing)).toBe('failed')
+    expect(count(sqlite, 'accounts')).toBe(0)
   })
 })
 
-/** A request from `profile`, carrying the first profile's session cookie when given a token. */
-const asking = async (method = 'GET', token?: string, profile = PROFILE) =>
-  new Request(`${ORIGIN}/api/me`, {
-    method,
-    headers: {
-      'x-castle-profile': profile,
-      ...(token === undefined ? {} : { cookie: `${sessionCookie(PROFILE)}=${encodeURIComponent(token)}` }),
-    },
+describe('ways to sign in', () => {
+  it('adds another way to the signed-in account, which then opens it on its own', async () => {
+    const { env, deps } = setup()
+    const session = sessionOf(await signIn('discord', env, deps))
+    expect(resultOf(await signIn('google', env, deps, { link: true, session }))).toMatchObject({
+      account: 'linked',
+      with: 'google',
+    })
+    const account = (await me(env, deps, session)).account
+    expect(account?.identities).toEqual([
+      { provider: 'discord', name: 'Asha' },
+      { provider: 'google', name: 'Asha Rao' },
+    ])
+    const viaGoogle = sessionOf(await signIn('google', env, deps, { profile: OTHER_PROFILE }), OTHER_PROFILE)
+    expect((await me(env, deps, viaGoogle, OTHER_PROFILE)).account?.id).toBe(account?.id)
   })
+
+  it('refuses a way in that already opens another account, and linking while signed out', async () => {
+    const { env, deps } = setup()
+    await signIn('google', env, deps, { profile: OTHER_PROFILE })
+    const session = sessionOf(await signIn('discord', env, deps))
+    expect(resultOf(await signIn('google', env, deps, { link: true, session })).account).toBe('taken')
+    expect((await me(env, deps, session)).account?.identities).toHaveLength(1)
+    expect(resultOf(await signIn('lichess', env, deps, { link: true })).account).toBe('expired')
+  })
+
+  it('removes a way in while another remains', async () => {
+    const { env, deps } = setup()
+    const session = sessionOf(await signIn('discord', env, deps))
+    await signIn('lichess', env, deps, { link: true, session })
+    const unlink = (provider: unknown, as: string | undefined) =>
+      unlinkIdentity(asking('POST', as, PROFILE, { provider }), env, deps)
+
+    const removed = await unlink('discord', session)
+    expect(removed.status).toBe(200)
+    expect(await removed.json()).toMatchObject({ account: { identities: [{ provider: 'lichess' }] } })
+    expect((await unlink('lichess', session)).status).toBe(409)
+    expect((await unlink('google', session)).status).toBe(404)
+    expect((await unlink('apple', session)).status).toBe(400)
+    expect((await unlink('lichess', undefined)).status).toBe(401)
+  })
+})
 
 describe('the account', () => {
-  it('answers who is signed in on the profile, and nobody without a valid session', async () => {
-    const { db } = memoryDb()
-    await finishSignIn(callback('code=c1&state=state-1'), env(db), deps)
-    const token = await signSession(env(db).SESSION_SECRET, '80351110224678912', NOW)
-    expect(await (await currentAccount(await asking('GET', token), env(db), deps)).json()).toEqual({
-      account: { id: '80351110224678912', name: 'Asha', avatarUrl: avatarUrl('80351110224678912', 'abc') },
+  it('answers who is signed in on the profile, and the ways to sign in offered here', async () => {
+    const { env, deps } = setup({ google: false })
+    const session = sessionOf(await signIn('discord', env, deps))
+    expect((await me(env, deps)).providers).toEqual(['discord', 'lichess'])
+    expect((await me(env, deps, session)).account?.name).toBe('Asha')
+    expect((await me(env, deps, `${session}x`)).account).toBeNull()
+    // Another profile on the device presenting this profile's session is not signed in.
+    const borrowed = new Request(`${ORIGIN}/api/me`, {
+      headers: { 'x-castle-profile': OTHER_PROFILE, cookie: `${sessionCookie(PROFILE)}=${session}` },
     })
-    expect(await (await currentAccount(await asking('GET', `${token}x`), env(db), deps)).json()).toEqual({
-      account: null,
-    })
-    const other = '9b2c1f0e-1111-4222-8333-444455556666'
-    expect(await (await currentAccount(await asking('GET', token, other), env(db), deps)).json()).toEqual({
-      account: null,
-    })
+    expect(await (await currentAccount(borrowed, env, deps)).json()).toMatchObject({ account: null })
   })
 
-  it('signs out by forgetting the session cookie', async () => {
-    const response = signOut(await asking('POST'))
+  it('signs out by forgetting the session cookie', () => {
+    const response = signOut(asking('POST'))
     expect(cookiesOf(response)[0]).toMatch(new RegExp(`^${sessionCookie(PROFILE)}=; Path=/api; Max-Age=0`))
   })
 
-  it('deletes the player and signs out', async () => {
-    const { db, rows } = memoryDb()
-    await finishSignIn(callback('code=c1&state=state-1'), env(db), deps)
-    const token = await signSession(env(db).SESSION_SECRET, '80351110224678912', NOW)
-    expect((await deleteAccount(await asking('DELETE', token), env(db), deps)).status).toBe(200)
-    expect(rows.size).toBe(0)
-    expect((await deleteAccount(await asking('DELETE', token), env(db), deps)).status).toBe(401)
+  it('deletes the account with every way in, and keeps its old sessions refused after a new sign-in', async () => {
+    const { env, deps, sqlite } = setup()
+    const old = sessionOf(await signIn('discord', env, deps))
+    await signIn('lichess', env, deps, { link: true, session: old })
+    expect((await deleteAccount(asking('DELETE', old), env, deps)).status).toBe(200)
+    expect(count(sqlite, 'accounts') + count(sqlite, 'identities')).toBe(0)
+    expect((await deleteAccount(asking('DELETE', old), env, deps)).status).toBe(401)
+    const fresh = sessionOf(await signIn('discord', env, deps))
+    expect((await me(env, deps, old)).account).toBeNull()
+    expect((await me(env, deps, fresh)).account?.identities).toEqual([{ provider: 'discord', name: 'Asha' }])
   })
+})
 
-  it('keeps a deleted account’s old sessions refused after the player signs in again', async () => {
-    const { db } = memoryDb()
-    await finishSignIn(callback('code=c1&state=state-1'), env(db), deps)
-    const old = await signSession(env(db).SESSION_SECRET, '80351110224678912', NOW)
-    await deleteAccount(await asking('DELETE', old), env(db), deps)
-    const later: Deps = { ...deps, now: () => NOW + 60_000 }
-    await finishSignIn(callback('code=c2&state=state-1'), env(db), later)
-    expect(await (await currentAccount(await asking('GET', old), env(db), later)).json()).toEqual({
-      account: null,
-    })
-    const fresh = await signSession(env(db).SESSION_SECRET, '80351110224678912', NOW + 60_000)
-    expect(await (await currentAccount(await asking('GET', fresh), env(db), later)).json()).toMatchObject({
-      account: { id: '80351110224678912' },
-    })
+describe('the accounts migration', () => {
+  it('turns every Discord player into an account the same Discord sign-in opens', async () => {
+    const { db, sqlite, migrate } = sqliteDb(migrationFiles('0001_players.sql'))
+    sqlite
+      .prepare('INSERT INTO players (id, name, avatar_url, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
+      .run(DISCORD_ASHA.id, 'Asha', 'https://cdn.discordapp.com/avatars/1/abc.png', 1, 2)
+    migrate(migrationFiles().filter((file) => file > '0001_players.sql'))
+
+    const account = sqlite.prepare('SELECT * FROM accounts').get() as { id: string }
+    expect(account).toMatchObject({ name: 'Asha', created_at: 1, updated_at: 2 })
+    expect(account.id).toMatch(ACCOUNT_ID)
+    expect(sqlite.prepare('SELECT provider, user_id, account_id FROM identities').all()).toEqual([
+      { provider: 'discord', user_id: DISCORD_ASHA.id, account_id: account.id },
+    ])
+    expect(sqlite.prepare("SELECT name FROM sqlite_master WHERE name = 'players'").get()).toBeUndefined()
+
+    const { env, deps } = setup()
+    const migrated = { ...env, DB: db }
+    const session = sessionOf(await signIn('discord', migrated, deps))
+    expect((await me(migrated, deps, session)).account?.id).toBe(account.id)
   })
 })
 
 describe('sessions', () => {
-  it('last thirty days, and only with the right secret', async () => {
-    const token = await signSession('secret', '42', NOW)
-    expect(await verifySession('secret', token, NOW + 1000)).toEqual({ userId: '42', issuedAt: NOW })
+  const id = 'a'.repeat(32)
+
+  it('last thirty days, only with the right secret, and only for an account id', async () => {
+    const token = await signSession('secret', id, NOW)
+    expect(await verifySession('secret', token, NOW + 1000)).toEqual({ accountId: id, issuedAt: NOW })
     expect(await verifySession('other secret', token, NOW)).toBeNull()
     expect(await verifySession('secret', token, NOW + 31 * 24 * 60 * 60 * 1000)).toBeNull()
-    expect(await verifySession('secret', token.replace('42.', '43.'), NOW)).toBeNull()
+    expect(await verifySession('secret', token.replace(id, 'b'.repeat(32)), NOW)).toBeNull()
     expect(await verifySession('secret', null, NOW)).toBeNull()
+    // A session from before accounts names a Discord id: those players sign in once more.
+    expect(await verifySession('secret', await signSession('secret', DISCORD_ASHA.id, NOW), NOW)).toBeNull()
   })
 })
 
@@ -226,10 +399,13 @@ describe('avatarUrl', () => {
 })
 
 describe('whenConfigured', () => {
-  it('answers 503 until the database and every secret are set', async () => {
+  it('answers 503 until the database and the session secret are set', async () => {
     const response = await whenConfigured({ DISCORD_CLIENT_ID: 'client-1' }, () => new Response('ok'))
     expect(response.status).toBe(503)
-    const ready = await whenConfigured(env(memoryDb().db), () => new Response('ok'))
+    const ready = await whenConfigured(
+      { DB: sqliteDb().db, SESSION_SECRET: 'secret' },
+      () => new Response('ok'),
+    )
     expect(await ready.text()).toBe('ok')
   })
 })

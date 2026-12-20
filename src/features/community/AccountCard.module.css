@@ -14,6 +14,12 @@
   font-weight: 600;
 }
 
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .note,
 .small,
 .result,
@@ -21,7 +27,8 @@
   margin: 0;
 }
 
-.note {
+.note,
+.muted {
   color: var(--color-text-muted);
 }
 
@@ -44,31 +51,53 @@
   gap: var(--space-2);
 }
 
-/* Discord's own blurple, as its sign-in buttons use, with white text for contrast. */
-.discord {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
-  background: #5865f2;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.discord:hover {
-  background: #4752c4;
-}
-
 .account {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-.avatar {
+.avatar,
+.initial {
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: 50%;
+}
+
+/* Lichess has no pictures: the name's initial stands in. */
+.initial {
+  display: inline-grid;
+  place-items: center;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 700;
+}
+
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.remove {
+  padding-block: var(--space-1);
+  font-size: 0.85rem;
 }
 
 .danger.danger,

@@ -1,43 +1,56 @@
 /**
- * The community server (docs/plans/community-and-coach.md, Part 5): Cloudflare Pages Functions under
- * `functions/api`, on the same address as the app, so the beta's invite-only gate covers it and its
- * cookies need no cross-site setup. The logic lives here, free of Cloudflare's types, and is tested
- * with fakes; `functions/` only hands requests to it.
+ * The community server (docs/plans/community-and-coach.md, Part 5, and accounts-and-cloud-save.md): Cloudflare Pages
+ * Functions under `functions/api`, on the same address as the app, so its cookies need no cross-site setup. The logic
+ * lives here, free of Cloudflare's types, and is tested against SQLite; `functions/` only hands requests to it.
  */
 
 /** The slice of Cloudflare D1 the server uses. */
 export interface Database {
   prepare: (query: string) => Statement
+  /** Runs the statements in one transaction: all of them, or none. */
+  batch: (statements: Statement[]) => Promise<unknown[]>
 }
 
 export interface Statement {
   bind: (...values: unknown[]) => Statement
   first: <T = Record<string, unknown>>() => Promise<T | null>
+  all: <T = Record<string, unknown>>() => Promise<{ results: T[] }>
   run: () => Promise<unknown>
 }
 
-/** What Cloudflare passes in: the database binding and the secrets set with Wrangler. */
+/**
+ * What Cloudflare passes in: the database binding and the secrets set with Wrangler. Each way to sign in works once its
+ * own secrets are set; Lichess needs none.
+ */
 export interface Env {
   DB: Database
-  DISCORD_CLIENT_ID: string
-  DISCORD_CLIENT_SECRET: string
   /** Signs session cookies; a long random string, never in Git. */
   SESSION_SECRET: string
+  DISCORD_CLIENT_ID?: string | undefined
+  DISCORD_CLIENT_SECRET?: string | undefined
+  GOOGLE_CLIENT_ID?: string | undefined
+  GOOGLE_CLIENT_SECRET?: string | undefined
 }
 
 /** What a handler needs besides the request, injectable for tests. */
 export interface Deps {
   fetch: typeof fetch
   now: () => number
-  /** Random bytes as base64url, for OAuth states. */
+  /** Random bytes as base64url, for OAuth states and PKCE verifiers. */
   randomToken: () => string
+  /** A new account's id (`ACCOUNT_ID` in accounts.ts). */
+  newAccountId: () => string
 }
 
 export const defaultDeps = (): Deps => ({
   fetch: (input, init) => fetch(input, init),
   now: () => Date.now(),
   randomToken: () => base64url(crypto.getRandomValues(new Uint8Array(24))),
+  newAccountId: () => hex(crypto.getRandomValues(new Uint8Array(16))),
 })
+
+const hex = (bytes: Uint8Array): string =>
+  Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
 
 export function base64url(bytes: Uint8Array): string {
   let binary = ''
@@ -49,14 +62,14 @@ export function base64url(bytes: Uint8Array): string {
 export interface PagesContext {
   request: Request
   env: Partial<Env>
+  /** A dynamic route's parts, such as `[provider]` in `functions/api/auth/[provider]/start.ts`. */
+  params: Record<string, string | string[]>
 }
 
-/** The environment once the database and every secret are set; null before (docs/plans/community-and-coach.md). */
+/** The environment once the database and the session secret are set; null before (docs/plans/community-and-coach.md). */
 export function configured(env: Partial<Env>): Env | null {
-  const { DB, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, SESSION_SECRET } = env
-  return DB && DISCORD_CLIENT_ID && DISCORD_CLIENT_SECRET && SESSION_SECRET
-    ? { DB, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, SESSION_SECRET }
-    : null
+  const { DB, SESSION_SECRET } = env
+  return DB && SESSION_SECRET ? { ...env, DB, SESSION_SECRET } : null
 }
 
 /** Runs `handler` once the server is set up; until then the app sees the community as unavailable. */

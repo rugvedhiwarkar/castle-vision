@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { appearanceVariables, defaultBackgroundUrl } from './appearance'
+import { appearanceVariables, defaultBackgroundUrl, panelVariables } from './appearance'
 import { offeredPieceSets } from './catalog'
 import { BOARD_THEMES, DEFAULT_PREFERENCES, PIECE_SETS, animationMs } from './model'
 import { preferencesSchema } from './persistence'
@@ -43,6 +43,22 @@ describe('preferencesSchema', () => {
     expect(preferencesSchema.parse({ boardSize: 720 }).boardSize).toBe(720)
     expect(preferencesSchema.parse({ boardSize: 10 }).boardSize).toBeNull()
     expect(preferencesSchema.parse({ boardSize: null }).boardSize).toBeNull()
+  })
+
+  it('keeps the page pane readable: framed or full, at least half solid', () => {
+    const saved = { panelSize: 'full', panelOpacity: 0.55, panelBlur: 10 }
+    expect(preferencesSchema.parse(saved)).toMatchObject(saved)
+    const broken = preferencesSchema.parse({ panelSize: 'huge', panelOpacity: 0.2, panelBlur: 99 })
+    expect(broken).toMatchObject({ panelSize: 'framed', panelOpacity: 0.7, panelBlur: 32 })
+  })
+})
+
+describe('panelVariables', () => {
+  it('gives the pane its opacity as a percentage and its blur in pixels', () => {
+    expect(panelVariables({ panelOpacity: 0.85, panelBlur: 12 })).toEqual({
+      '--panel-opacity': '85%',
+      '--panel-blur': '12px',
+    })
   })
 })
 

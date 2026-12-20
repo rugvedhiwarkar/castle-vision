@@ -3,7 +3,7 @@ import { ChartColumn, Download, Plus, Trash2, Upload } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { SwatchPicker } from '@/components/ui/SwatchPicker'
-import { CommunityAccount } from '@/features/community/CommunityAccount'
+import { AccountCard } from '@/features/community/AccountCard'
 import { gamesSettingsStore } from '@/features/games/store'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { currentBrowser, storageRisk, type StorageRisk } from '@/lib/storage/keepData'
@@ -50,7 +50,7 @@ export function ProfilePage() {
         </p>
       </header>
       <YourProfile key={profile.id} profile={profile} />
-      <CommunityAccount key={`community-${profile.id}`} profileId={profile.id} />
+      <AccountCard key={`account-${profile.id}`} profileId={profile.id} />
       <Profiles profiles={profilesOf(state)} activeId={profile.id} />
       <Backup />
     </div>

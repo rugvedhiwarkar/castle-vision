@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { CONTACT_EMAIL } from '@/app/contact'
 import { ABOUT_PATH } from '@/features/about/paths'
+import { ACCOUNT_PATH } from './paths'
 import styles from './PrivacyPage.module.css'
 
 /** When this page last changed in substance; players are told what changed and when. */
@@ -67,28 +68,43 @@ export function PrivacyPage() {
       </section>
 
       <section>
-        <h2>The community, if you sign in</h2>
+        <h2>Your account, if you sign in</h2>
         <p>
-          Signing in with Discord is optional and only for the community. Discord tells Castle Vision your
-          Discord id, your display name and your avatar: nothing else, not your email or your servers. We keep
-          those three, with when you first and last signed in, on Cloudflare. Discord’s sign-in token is used
-          once to read them and then thrown away.
+          Signing in is optional; training never needs it. You can sign in with Discord, Google or Lichess,
+          and link more than one of them to the same Castle Vision account. Each tells Castle Vision only who
+          you are there, never your email:
+        </p>
+        <ul className={styles.list}>
+          <li>
+            <strong>Discord</strong>: your Discord id, display name and avatar (not your servers).
+          </li>
+          <li>
+            <strong>Google</strong>: your Google account id, name and profile picture.
+          </li>
+          <li>
+            <strong>Lichess</strong>: your Lichess id and username (signing in is separate from the Lichess
+            connection above, and reads nothing else).
+          </li>
+        </ul>
+        <p>
+          We keep, on Cloudflare: an account number of our own, which of these you linked with the id and name
+          each gave, the name and picture you last signed in with, and when you first and last signed in. Each
+          service’s sign-in token is used once to read those details and then thrown away.
         </p>
         <p>
           A cookie that scripts cannot read keeps you signed in on that profile for 30 days. Apart from one
           that lasts ten minutes while you sign in, it is the only cookie Castle Vision sets. As the community
           grows, what you post or play there will be kept too, and this page will say so.
         </p>
-        <p>You need to be 13 or older to sign in, which is Discord’s own rule.</p>
+        <p>You need to be 13 or older to sign in.</p>
       </section>
 
       <section>
         <h2>Deleting it</h2>
         <p>
-          On the <Link to="/profile#community">profile page</Link>, choose Delete my community account:
-          everything the community keeps about you is removed at once. Signing out keeps your account for next
-          time. Deleting a profile, or clearing this site’s data in your browser, removes what is on your
-          device.
+          On the <Link to={ACCOUNT_PATH}>profile page</Link>, choose Delete my account: everything Castle
+          Vision keeps about your account is removed at once. Signing out keeps your account for next time.
+          Deleting a profile, or clearing this site’s data in your browser, removes what is on your device.
         </p>
       </section>
 
@@ -96,7 +112,7 @@ export function PrivacyPage() {
         <h2>Questions</h2>
         <p>
           Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> about anything on this page, or to
-          ask what the community keeps about you.
+          ask what your account holds.
         </p>
       </section>
 

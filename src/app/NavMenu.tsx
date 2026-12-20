@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import { NavLink, useLocation } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { cx } from '@/lib/cx'
 import { menuFocusTarget } from './menuKeys'
 import type { PageLink } from './sections'
@@ -194,6 +194,25 @@ export function MenuItem({ page }: { page: PageLink }) {
     >
       <MenuItemContent icon={<page.icon size={18} />} label={page.label} description={page.description} />
     </NavLink>
+  )
+}
+
+/** A link in a menu that is not a page of its own, such as a card on one: it is never marked as the current page. */
+export function LinkMenuItem({
+  to,
+  icon,
+  label,
+  description,
+}: {
+  to: string
+  icon: ReactNode
+  label: string
+  description: string
+}) {
+  return (
+    <Link to={to} className={styles.item}>
+      <MenuItemContent icon={icon} label={label} description={description} />
+    </Link>
   )
 }
 

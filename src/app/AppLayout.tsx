@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useId, useState } from 'react'
-import { Info, MessageSquare, Menu, Settings, UserRound, X } from 'lucide-react'
+import { CircleUserRound, Info, LogIn, MessageSquare, Menu, Settings, UserRound, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useMatches } from 'react-router'
 import { ActionBarSlot } from '@/components/ui/actionBarSlot'
 import { Logo } from '@/components/ui/Logo'
@@ -9,8 +9,11 @@ import { Avatar } from '@/features/profiles/components/Avatar'
 import { activeProfile } from '@/features/profiles/model'
 import { cx } from '@/lib/cx'
 import { ABOUT_PATH } from '@/features/about/paths'
+import { accountLink, type AccountLink } from '@/features/community/account'
+import { useAccount } from '@/features/community/accountStore'
+import { ACCOUNT_PATH } from '@/features/community/paths'
 import { FEEDBACK_URL } from './buildConfig'
-import { ExternalMenuItem, MenuExpander, MenuItem, MenuSidePages, NavMenu } from './NavMenu'
+import { ExternalMenuItem, LinkMenuItem, MenuExpander, MenuItem, MenuSidePages, NavMenu } from './NavMenu'
 import { UpdateBar } from './UpdateBar'
 import { HOME, NAV, entryContains, sectionContains, type Section } from './sections'
 import styles from './AppLayout.module.css'
@@ -57,6 +60,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const wide = useMatches().some((match) => (match.handle as RouteHandle | undefined)?.wide)
   const profile = activeProfile(useProfiles())
+  const account = accountLink(useAccount(profile.id))
 
   useEffect(() => {
     if (!drawerOpen) return
@@ -108,13 +112,23 @@ export function AppLayout() {
             }
           >
             <ul className={styles.menuList}>
+              {account && (
+                <li>
+                  <LinkMenuItem
+                    to={ACCOUNT_PATH}
+                    icon={<AccountIcon account={account} size={18} />}
+                    label={account.label}
+                    description={account.description}
+                  />
+                </li>
+              )}
               <li>
                 <MenuItem
                   page={{
                     path: '/profile',
                     label: 'Profile',
                     icon: UserRound,
-                    description: 'Profiles, backups and community',
+                    description: 'Your level, profiles and backups',
                   }}
                 />
               </li>
@@ -181,6 +195,12 @@ export function AppLayout() {
             <Avatar profile={profile} size={22} />
             {profile.name}
           </NavLink>
+          {account && (
+            <Link to={ACCOUNT_PATH} className={styles.drawerItem} onClick={closeDrawer}>
+              <AccountIcon account={account} size={18} />
+              {account.signedIn ? account.description : account.label}
+            </Link>
+          )}
           <NavLink to="/preferences" className={drawerItemClass} onClick={closeDrawer}>
             <Settings size={18} aria-hidden="true" />
             Preferences
@@ -216,6 +236,11 @@ export function AppLayout() {
       <div ref={setActionBarSlot} className={cx(styles.actionBarSlot, wide && styles.wide)} />
     </div>
   )
+}
+
+function AccountIcon({ account, size }: { account: AccountLink; size: number }) {
+  const Icon = account.signedIn ? CircleUserRound : LogIn
+  return <Icon size={size} aria-hidden="true" />
 }
 
 /** A menu's sections in a list; the sub-pages of one that has them open in a column to its right. */

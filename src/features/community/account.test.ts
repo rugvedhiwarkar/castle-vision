@@ -1,30 +1,60 @@
 import { describe, expect, it, vi } from 'vitest'
-import { accountStateOf, fetchAccount, signInMessage, signInUrl } from './account'
+import {
+  accountLink,
+  accountStateOf,
+  addableProviders,
+  fetchAccount,
+  removeSignInMethod,
+  signInMessage,
+  signInUrl,
+  type AccountState,
+} from './account'
 
 const ACCOUNT = {
-  id: '80351110224678912',
+  id: '0123456789abcdef0123456789abcdef',
   name: 'Asha',
   avatarUrl: 'https://cdn.discordapp.com/avatars/8/a.png',
+  identities: [{ provider: 'discord' as const, name: 'Asha' }],
 }
+const PROVIDERS = ['discord', 'google', 'lichess'] as const
 const PROFILE = '0f8fad5b-d9cb-469f-a165-70867728950e'
 
 describe('accountStateOf', () => {
-  it('reads who is signed in, or nobody', () => {
-    expect(accountStateOf(200, { account: ACCOUNT })).toEqual({ phase: 'signed-in', account: ACCOUNT })
-    expect(accountStateOf(200, { account: null })).toEqual({ phase: 'signed-out' })
+  it('reads who is signed in, or nobody, and the ways to sign in offered', () => {
+    expect(accountStateOf(200, { account: ACCOUNT, providers: PROVIDERS })).toEqual({
+      phase: 'signed-in',
+      account: ACCOUNT,
+      providers: PROVIDERS,
+    })
+    expect(accountStateOf(200, { account: null, providers: ['lichess'] })).toEqual({
+      phase: 'signed-out',
+      providers: ['lichess'],
+    })
   })
 
-  it('treats anything else as no community here', () => {
+  it('accepts a Lichess account without a picture, and leaves out ways it does not know', () => {
+    const lichess = { ...ACCOUNT, avatarUrl: null, identities: [{ provider: 'lichess', name: 'asha' }] }
+    expect(accountStateOf(200, { account: lichess, providers: ['lichess', 'apple'] })).toMatchObject({
+      phase: 'signed-in',
+      providers: ['lichess'],
+    })
+  })
+
+  it('treats anything else as no accounts here', () => {
     expect(accountStateOf(503, { error: 'not running' })).toEqual({ phase: 'unavailable' })
     expect(accountStateOf(200, null)).toEqual({ phase: 'unavailable' })
-    expect(accountStateOf(200, { account: { id: 'x' } })).toEqual({ phase: 'unavailable' })
+    expect(accountStateOf(200, { account: { id: 'x' }, providers: [] })).toEqual({ phase: 'unavailable' })
+    // The server from before accounts answered without providers; the page loaded before a deploy may meet it.
+    expect(accountStateOf(200, { account: null })).toEqual({ phase: 'unavailable' })
   })
 })
 
 describe('fetchAccount', () => {
   it('asks for this profile’s account', async () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => Response.json({ account: ACCOUNT }))
-    expect(await fetchAccount(PROFILE, { fetch })).toEqual({ phase: 'signed-in', account: ACCOUNT })
+    const fetch = vi.fn<typeof globalThis.fetch>(async () =>
+      Response.json({ account: ACCOUNT, providers: PROVIDERS }),
+    )
+    expect(await fetchAccount(PROFILE, { fetch })).toMatchObject({ phase: 'signed-in', account: ACCOUNT })
     expect(fetch.mock.calls[0]?.[1]?.headers).toEqual({ 'x-castle-profile': PROFILE })
   })
 
@@ -39,29 +69,86 @@ describe('fetchAccount', () => {
 })
 
 describe('signInUrl', () => {
-  it('starts the sign-in for the profile', () => {
-    expect(signInUrl(PROFILE)).toBe(`/api/auth/discord/start?profile=${PROFILE}`)
+  it('starts a sign-in, or adds a way in, for the profile', () => {
+    expect(signInUrl('google', PROFILE)).toBe(`/api/auth/google/start?profile=${PROFILE}`)
+    expect(signInUrl('lichess', PROFILE, { link: true })).toBe(
+      `/api/auth/lichess/start?profile=${PROFILE}&link=1`,
+    )
+  })
+})
+
+describe('addableProviders', () => {
+  it('offers the ways in the account does not have yet', () => {
+    expect(addableProviders(ACCOUNT, PROVIDERS)).toEqual(['google', 'lichess'])
+    expect(addableProviders(ACCOUNT, ['discord'])).toEqual([])
+  })
+})
+
+describe('removeSignInMethod', () => {
+  it('returns the account as it is now, and says when the server refuses', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => Response.json({ account: ACCOUNT }))
+    expect(await removeSignInMethod(PROFILE, 'google', fetch)).toEqual(ACCOUNT)
+    expect(JSON.parse(String(fetch.mock.calls[0]?.[1]?.body))).toEqual({ provider: 'google' })
+    const refusing = vi.fn<typeof globalThis.fetch>(async () =>
+      Response.json({ error: 'last' }, { status: 409 }),
+    )
+    await expect(removeSignInMethod(PROFILE, 'discord', refusing)).rejects.toThrow(
+      /Discord could not be removed/,
+    )
   })
 })
 
 describe('signInMessage', () => {
-  const signedIn = { phase: 'signed-in', account: ACCOUNT } as const
-  const signedOut = { phase: 'signed-out' } as const
+  const signedIn: AccountState = { phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS] }
+  const signedOut: AccountState = { phase: 'signed-out', providers: [...PROVIDERS] }
 
-  it('says a sign-in worked only while the account is signed in', () => {
-    expect(signInMessage('signed-in', signedIn)).toBe('You are signed in with Discord.')
-    expect(signInMessage('signed-in', signedOut)).toBeNull()
+  it('names the way the player signed in or added, only while signed in', () => {
+    expect(signInMessage('signed-in', 'google', signedIn)).toBe('You are signed in with Google.')
+    expect(signInMessage('linked', 'lichess', signedIn)).toBe('Lichess is now another way to sign in.')
+    expect(signInMessage('taken', 'google', signedIn)).toMatch(/That Google account already signs in/)
+    expect(signInMessage('signed-in', 'google', signedOut)).toBeNull()
   })
 
-  it('reports a failed sign-in only while signed out', () => {
-    expect(signInMessage('cancelled', signedOut)).toMatch(/cancelled/)
-    expect(signInMessage('cancelled', signedIn)).toBeNull()
+  it('reports a cancelled sign-in only while signed out, and other failures either way', () => {
+    expect(signInMessage('cancelled', 'discord', signedOut)).toMatch(/cancelled/)
+    expect(signInMessage('cancelled', 'discord', signedIn)).toBeNull()
+    expect(signInMessage('failed', 'lichess', signedIn)).toBe(
+      'Lichess could not sign you in just now. Try again.',
+    )
+    expect(signInMessage('unavailable', 'google', signedOut)).toMatch(/Google is not available yet/)
   })
 
-  it('says nothing without a known result, or before the account is known', () => {
-    expect(signInMessage(null, signedOut)).toBeNull()
-    expect(signInMessage('forged', signedOut)).toBeNull()
-    expect(signInMessage('toString', signedOut)).toBeNull()
-    expect(signInMessage('signed-in', { phase: 'loading' })).toBeNull()
+  it('says nothing without a known result and provider, or before the account is known', () => {
+    expect(signInMessage(null, 'google', signedOut)).toBeNull()
+    expect(signInMessage('forged', 'google', signedOut)).toBeNull()
+    expect(signInMessage('toString', 'google', signedOut)).toBeNull()
+    expect(signInMessage('failed', 'apple', signedOut)).toBeNull()
+    expect(signInMessage('failed', null, signedOut)).toBeNull()
+    expect(signInMessage('signed-in', 'google', { phase: 'loading' })).toBeNull()
+  })
+})
+
+describe('accountLink', () => {
+  it('offers to sign in with the ways the server has, or names who is signed in', () => {
+    expect(accountLink({ phase: 'signed-out', providers: [...PROVIDERS] })).toEqual({
+      signedIn: false,
+      label: 'Sign in',
+      description: 'With Discord, Google or Lichess',
+    })
+    expect(accountLink({ phase: 'signed-out', providers: ['discord', 'lichess'] })?.description).toBe(
+      'With Discord or Lichess',
+    )
+    expect(accountLink({ phase: 'signed-out', providers: ['lichess'] })?.description).toBe('With Lichess')
+    expect(accountLink({ phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS] })).toEqual({
+      signedIn: true,
+      label: 'Account',
+      description: 'Signed in as Asha',
+    })
+  })
+
+  it('offers nothing while the account is unknown, or when no way to sign in is on', () => {
+    expect(accountLink({ phase: 'loading' })).toBeNull()
+    expect(accountLink({ phase: 'unavailable' })).toBeNull()
+    expect(accountLink({ phase: 'signed-out', providers: [] })).toBeNull()
   })
 })

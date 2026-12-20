@@ -274,14 +274,16 @@
    */
   --shell-block: calc(var(--top-bar-height) + 2 * var(--space-6) + var(--action-bar-block));
 
-  max-width: 1180px;
+  --content-max: 1180px;
+
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--space-6) var(--space-5) calc(var(--space-6) + var(--action-bar-block));
 }
 
 /* Pages that use the whole width of wide screens (RouteHandle.wide). */
 .wide {
-  max-width: 1680px;
+  --content-max: 1680px;
 }
 
 /*
@@ -297,13 +299,29 @@
   width: calc(100% - 2 * var(--space-4));
   margin-block: var(--space-4);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
-  -webkit-backdrop-filter: blur(32px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(32px) saturate(var(--glass-saturate));
+  /* How solid and how frosted the pane is: the player's choice in Preferences (panelVariables). */
+  background: color-mix(in srgb, var(--color-bg) var(--panel-opacity, 70%), transparent);
+  -webkit-backdrop-filter: blur(var(--panel-blur, 32px)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--panel-blur, 32px)) saturate(var(--glass-saturate));
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     inset 0 0 0 1px var(--glass-edge),
     var(--glass-shadow);
+}
+
+/*
+ * A full-screen pane reaches every edge under the top bar. Its padding keeps the page inside as wide as in a framed
+ * pane, so layouts do not change with it.
+ */
+:global(:root[data-background][data-panel='full']) .content {
+  --shell-block: calc(var(--top-bar-height) + 2 * var(--space-6) + var(--action-bar-block));
+
+  width: 100%;
+  max-width: none;
+  margin-block: 0;
+  padding-inline: max(var(--space-5), (100% - var(--content-max)) / 2 + var(--space-5));
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .loading {
@@ -341,6 +359,17 @@
 /* With a bar, the pane reaches the window's bottom edge, so the bar rests inside it, not across its edge. */
 :global(:root[data-background]) .shell:has([data-action-bar]) .content {
   min-height: calc(100dvh - var(--top-bar-height) - 2 * var(--space-4));
+}
+
+/* A full-screen pane always reaches the bottom edge, as wide as the window: the bar lines up as without a picture. */
+/* With .shell, this outranks the framed pane's rule for pages with a bar just above. */
+:global(:root[data-background][data-panel='full']) .shell .content {
+  min-height: calc(100dvh - var(--top-bar-height));
+}
+
+:global(:root[data-background][data-panel='full']) .actionBarSlot {
+  inset-block-end: var(--space-3);
+  width: auto;
 }
 
 .actionBarSlot:empty {
@@ -413,5 +442,15 @@
     --shell-block: calc(
       var(--top-bar-height) + var(--space-4) + var(--space-6) + 2 * var(--space-4) + var(--action-bar-block)
     );
+  }
+
+  :global(:root[data-background][data-panel='full']) .content {
+    --shell-block: calc(var(--top-bar-height) + var(--space-4) + var(--space-6) + var(--action-bar-block));
+
+    padding-inline: var(--space-4);
+  }
+
+  :global(:root[data-background][data-panel='full']) .actionBarSlot {
+    inset-block-end: var(--space-2);
   }
 }

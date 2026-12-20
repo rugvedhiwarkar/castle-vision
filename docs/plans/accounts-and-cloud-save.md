@@ -72,6 +72,21 @@ it.
 Done when: a player can sign in with each of the three on the beta, link and unlink them, and the testers' Discord
 accounts came through the migration.
 
+**As built (step 1, 2026-12-20).** `migrations/0002_accounts.sql` makes `accounts` and `identities` and moves every
+Discord player across (tested on Node's SQLite with the real migrations, `server/testing/sqlite.ts`). The providers are
+`server/discord.ts`, `google.ts` and `lichess.ts` behind one contract (`server/oauth.ts`; which are on is
+`server/providers.ts`, each once its secrets are set, Lichess always); the routes are `functions/api/auth/[provider]/`
+`start` and `callback`, so Discord's callback address is unchanged, plus `POST /api/auth/unlink`. Sessions carry the
+account id; older ones no longer parse. The account takes the name and picture of the way the player last signed in.
+Google and Lichess use PKCE; the Lichess token is revoked as soon as it has said who signed in. `GET /api/me` also lists
+the ways to sign in the server offers, and the app's **Account** card (`src/features/community/AccountCard.tsx`) shows
+only those. Choices made while building: no foreign key between the tables (the migration writes identities first; the
+server deletes both together), and the sign-in buttons use the app's own style rather than each provider's artwork.
+Live on 2026-12-20: migration 0002 applied to the live database, then deployed. Google sign-in is a Google Cloud project
+owned by a separate Google account made for Castle Vision (not the owner's personal one), asking only `openid profile`,
+with hello@castlevision.app as the developer contact and redirect addresses for castlevision.app, castle-vision.pages.dev
+and localhost:4173.
+
 ## Part 2. Cloud save
 
 ### What travels
