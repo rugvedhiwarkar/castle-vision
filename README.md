@@ -268,16 +268,11 @@ them; `npm run data:opening-exercises` scores them with the Foundation's. `npm r
 Lichess explorer at 1200–1800, rapid and classical, for the lessons' plain-words statistics.
 `node scripts/check-advanced-lesson.ts <chapter>` checks a lesson with Stockfish, its guesses' near moves included.
 
-## Strategy course (replaced)
+## Strategy course (removed)
 
-Replaced by Middlegame: Foundation and the other course plans; kept here for its history.
-
-The Chess Strategy course (`src/features/openings/courses/strategy/`) is built on the ideas of Edward
-Lasker's _Chess Strategy_ (1915, [Project Gutenberg #5614](https://gutenberg.org/ebooks/5614)): its order,
-principles, positions and games, explained in the coach's own words and checked with an engine. The
-book's text is not used: it is public domain in the United States but still protected in India and the EU.
-It is a lesson course rather than a repertoire: each chapter may take either side and start from its own
-position, and only its questions come back in the daily review. See `docs/plans/strategy-course.md`.
+A course on the ideas of Edward Lasker's _Chess Strategy_ (1915,
+[Project Gutenberg #5614](https://gutenberg.org/ebooks/5614)) was started and then removed; Middlegame: Foundation and
+the other course plans took its place. Its book tool stays for future courses built on old books:
 
 `npm run data:book -- .cache/books/lasker-chess-strategy.txt` reads the book's text diagrams and its games
 in English descriptive notation ("Kt-KB3") into positions and standard moves, for writing lessons. Output
