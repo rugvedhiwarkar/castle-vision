@@ -1,18 +1,13 @@
 import type { ReactNode } from 'react'
-import { ArrowLeft, Check, RotateCcw, SkipForward, ThumbsDown, ThumbsUp } from 'lucide-react'
-import { Link } from 'react-router'
+import { ExerciseLayout } from '@/features/exercises/ExerciseLayout'
+import { Check, RotateCcw, SkipForward, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
 import { KeyHint } from '@/components/ui/KeyHint'
-import { CoachPortrait } from '@/features/coach/CoachPortrait'
-import { COACH } from '@/features/coach/persona'
-import styles from '@/features/endgames/pages/PlayoutPage.module.css'
-import screen from '@/features/principles/components/PracticeScreen.module.css'
 import { NEXT_KEYSHORTCUTS } from '@/hooks/nextKey'
 import { useNextKey } from '@/hooks/useNextKey'
-import { cx } from '@/lib/cx'
 import { squaresAnswer } from '../exercises'
 import type { BasicsRun } from '../useBasicsRun'
 import { remarkFor, waitingRemark } from '../words'
@@ -54,68 +49,17 @@ export function BasicsScreen({ run, title, back, summary }: BasicsScreenProps) {
   const several = exercise?.kind === 'squares' && squaresAnswer(exercise).length > 1
 
   return (
-    <div className={styles.layout}>
-      <div className={screen.stage}>
-        <p className={cx(styles.status, styles[tone])} aria-live="polite">
-          <span className={cx(styles.turn, turn === 'white' ? styles.white : styles.black)} aria-hidden />
-          {status}
-        </p>
-        {finished ? (
-          summary
-        ) : (
-          <Chessboard
-            resizable
-            fen={board.fen}
-            orientation={board.orientation}
-            turnColor={board.turnColor}
-            check={board.check}
-            lastMove={board.lastMove}
-            movable={board.movable}
-            highlights={board.highlights}
-            shapes={board.shapes}
-            revision={run.revision}
-            onMove={run.move}
-            onSquareSelect={board.selecting ? (square) => run.act({ type: 'tap', square }) : undefined}
-            label={`${title}: ${exercise.prompt}`}
-            overlay={
-              run.pendingPromotion && (
-                <PromotionPicker color={turn} onSelect={run.promote} onCancel={run.cancelPromotion} />
-              )
-            }
-          />
-        )}
-      </div>
-
-      <aside className={styles.panel}>
-        <header className={styles.header}>
-          <Link to={back.to} className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {back.label}
-          </Link>
-          <h1 className={styles.title}>{title}</h1>
-        </header>
-
-        <section className={styles.coach} aria-labelledby="basics-coach">
-          <div className={styles.coachHeader}>
-            <CoachPortrait speaking={false} className={styles.portrait} />
-            <h2 id="basics-coach" className={styles.coachName}>
-              {COACH.name}
-            </h2>
-          </div>
-          <p className={styles.remark} aria-live="polite">
-            {finished ? 'That’s the set. Look over your results.' : remark}
-          </p>
-        </section>
-
-        {!finished && (
-          <p className={styles.progress}>
-            Exercise {run.index + 1} of {run.total}
-            {(exercise.kind === 'reach' || exercise.kind === 'capture') &&
-              ` · ${run.moves} ${run.moves === 1 ? 'move' : 'moves'}`}
-          </p>
-        )}
-
-        {!finished && (
+    <ExerciseLayout
+      title={title}
+      back={back}
+      status={{ text: status, tone, turn }}
+      remark={finished ? 'That’s the set. Look over your results.' : remark}
+      progress={
+        !finished &&
+        `Exercise ${run.index + 1} of ${run.total}${exercise.kind === 'reach' || exercise.kind === 'capture' ? ` · ${run.moves} ${run.moves === 1 ? 'move' : 'moves'}` : ''}`
+      }
+      actions={
+        !finished && (
           <ActionBar
             label="Exercise controls"
             start={
@@ -159,8 +103,33 @@ export function BasicsScreen({ run, title, back, summary }: BasicsScreenProps) {
               </Button>
             )}
           </ActionBar>
-        )}
-      </aside>
-    </div>
+        )
+      }
+    >
+      {finished ? (
+        summary
+      ) : (
+        <Chessboard
+          resizable
+          fen={board.fen}
+          orientation={board.orientation}
+          turnColor={board.turnColor}
+          check={board.check}
+          lastMove={board.lastMove}
+          movable={board.movable}
+          highlights={board.highlights}
+          shapes={board.shapes}
+          revision={run.revision}
+          onMove={run.move}
+          onSquareSelect={board.selecting ? (square) => run.act({ type: 'tap', square }) : undefined}
+          label={`${title}: ${exercise.prompt}`}
+          overlay={
+            run.pendingPromotion && (
+              <PromotionPicker color={turn} onSelect={run.promote} onCancel={run.cancelPromotion} />
+            )
+          }
+        />
+      )}
+    </ExerciseLayout>
   )
 }

@@ -1,0 +1,31 @@
+.row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.soon {
+  display: grid;
+  place-items: center;
+  block-size: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--color-surface-hover);
+}
+
+.soon {
+  opacity: 0.45;
+  cursor: default;
+}

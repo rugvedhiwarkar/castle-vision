@@ -1,140 +1,110 @@
-import { use } from 'react'
-import { ArrowLeft } from 'lucide-react'
-import { Link, useParams } from 'react-router'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ProgressBar } from '@/components/ui/ProgressBar'
+import { use, useState } from 'react'
+import { useParams, useSearchParams } from 'react-router'
+import { Chessboard } from '@/components/chessboard/Chessboard'
+import { BoardLayout } from '@/components/ui/BoardLayout'
+import { testKey, testResultsStore } from '@/features/endgames/drills/tests'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { useWallClock } from '@/hooks/useWallClock'
-import { chapterTestPath } from '@/features/endgames/paths'
-import { testKey, testResultsStore, type TestResult } from '@/features/endgames/drills/tests'
-import { ChapterCard } from '../components/ChapterCard'
-import { CourseExtras } from '../components/CourseExtras'
-import { ResetCourse } from '../components/ResetCourse'
-import { chapterSide } from '../course'
+import { ChapterDetails } from '../components/ChapterDetails'
+import { CourseInfo } from '../components/CourseInfo'
+import { CourseOutline } from '../components/CourseOutline'
+import { chapterSide, type Course } from '../course'
 import { findCourse } from '../courses'
 import { loadOpeningNames } from '../openingNames'
-import { drillPath } from '../paths'
+import { chapterToContinue } from '../outline'
+import { courseChapterPath } from '../paths'
 import { memoryStore } from '../persistence'
-import { progressOf } from '../progress'
 import { repertoireFor } from '../repertoire'
-import styles from './CoursePage.module.css'
+import { useCourseOutline } from '../useCourseOutline'
 
 export function CoursePage() {
   const { courseId = '' } = useParams()
   const course = findCourse(courseId)
+  return course ? <CourseView key={course.id} course={course} /> : null
+}
+
+/** A course: its chapters, the chosen one on the board, and its lesson or the course's own information beside it. */
+function CourseView({ course }: { course: Course }) {
+  const [params, setParams] = useSearchParams()
   const names = use(loadOpeningNames())
   const [memory] = usePersistentState(memoryStore)
   const [tests] = usePersistentState(testResultsStore)
   const now = useWallClock()
-  if (!course) return null
+  const outline = useCourseOutline(course)
+  const [line, setLine] = useState<{ chapterId: string; id: string } | null>(null)
 
+  const asked = params.get('chapter')
+  const entry = outline.chapters.find(({ chapter }) => chapter.id === asked) ?? chapterToContinue(outline)
+  if (!entry) return null
+
+  const { chapter } = entry
   const repertoire = repertoireFor(course)
-  const reviewNoun =
-    course.kind === 'lessons' ? { one: 'idea', many: 'ideas' } : { one: 'move', many: 'moves' }
-  const progress = progressOf(repertoire.cards, memory, now)
-  const compiledById = new Map(repertoire.chapters.map((compiled) => [compiled.chapter.id, compiled]))
+  const compiled = repertoire.chapters.find((candidate) => candidate.chapter.id === chapter.id)
+  const selected =
+    line?.chapterId === chapter.id ? compiled?.lines.find((candidate) => candidate.id === line.id) : undefined
+  const shown = selected?.moves.at(-1) ?? compiled?.trunk.at(-1)
+  // In the address, so that choosing a chapter closes it.
+  const infoOpen = params.has('info')
+  const toggleInfo = () =>
+    setParams(infoOpen ? { chapter: chapter.id } : { chapter: chapter.id, info: '' }, {
+      replace: true,
+      preventScrollReset: true,
+    })
 
   return (
-    <div className={styles.page}>
-      <Link to="/courses" className={styles.back}>
-        <ArrowLeft size={16} aria-hidden="true" />
-        All courses
-      </Link>
-
-      <header className={styles.intro}>
-        <h1 className={styles.title}>{course.title}</h1>
-        <p className={styles.side}>
-          {course.category === 'basics'
-            ? 'Lessons for anyone new to chess'
-            : course.kind === 'lessons'
-              ? 'Lessons from both sides of the board'
-              : `You play ${course.side === 'white' ? 'White' : 'Black'}`}
-        </p>
-        <p className={styles.lead}>{course.description}</p>
-        {progress.total > 0 && (
-          <div className={styles.progress}>
-            <ProgressBar value={progress.learnt / progress.total} label={`${course.title} progress`} />
-            <span className={styles.progressText}>
-              {progress.learnt} / {progress.total} moves learnt
-              {progress.due > 0 && ` · ${progress.due} due`}
-            </span>
-          </div>
-        )}
-        {progress.learnt > 0 && (
-          <div className={styles.actions}>
-            {progress.due > 0 && (
-              <ButtonLink to={drillPath(course.id)} variant="primary">
-                Review {progress.due} due {progress.due === 1 ? reviewNoun.one : reviewNoun.many}
-              </ButtonLink>
-            )}
-            <ButtonLink to={drillPath(course.id, true)}>Practise learnt {reviewNoun.many}</ButtonLink>
-            <ResetCourse courseTitle={course.title} cards={repertoire.cards} learnt={progress.learnt} />
-          </div>
-        )}
-      </header>
-
-      <ol className={styles.chapters}>
-        {course.chapters.map((chapter, index) => {
-          const compiled = compiledById.get(chapter.id)
-          return compiled ? (
-            <ChapterCard
-              key={chapter.id}
-              courseId={course.id}
-              number={index + 1}
-              compiled={compiled}
-              side={chapterSide(course, chapter)}
-              names={names}
-              memory={memory}
-              now={now}
-              explorer={course.category === 'openings'}
-              notation={course.category !== 'basics'}
-            />
-          ) : (
-            <li key={chapter.id} className={styles.planned}>
-              <span className={styles.plannedNumber}>{index + 1}</span>
-              <div>
-                <h3 className={styles.plannedTitle}>{chapter.title}</h3>
-                <p className={styles.plannedSummary}>{chapter.summary}</p>
-              </div>
-              {chapter.test ? (
-                <TestLink
-                  courseId={course.id}
-                  chapterId={chapter.id}
-                  result={tests[testKey(course.id, chapter.id)]}
+    <BoardLayout
+      label="Chapter board"
+      order={['left', 'board', 'right']}
+      fill
+      left={{
+        label: 'Course',
+        content: (
+          <CourseOutline
+            course={course}
+            outline={outline}
+            currentId={chapter.id}
+            linkTo={(choice) => courseChapterPath(course.id, choice.chapter.id)}
+            home={{ infoOpen, onToggleInfo: toggleInfo }}
+          />
+        ),
+      }}
+      right={{
+        label: 'Chapter',
+        content: (
+          <ChapterDetails
+            key={chapter.id}
+            course={course}
+            entry={entry}
+            compiled={compiled}
+            result={tests[testKey(course.id, chapter.id)]}
+            names={names}
+            memory={memory}
+            now={now}
+            selected={selected}
+            info={
+              infoOpen && (
+                <CourseInfo
+                  course={course}
+                  chapters={repertoire.chapters}
+                  memory={memory}
+                  now={now}
+                  onClose={toggleInfo}
                 />
-              ) : (
-                <span className={styles.soon}>Coming soon</span>
-              )}
-            </li>
-          )
-        })}
-      </ol>
-
-      <CourseExtras course={course} chapters={repertoire.chapters} memory={memory} now={now} />
-    </div>
-  )
-}
-
-/** A test chapter's way in, with the best score so far. */
-function TestLink({
-  courseId,
-  chapterId,
-  result,
-}: {
-  courseId: string
-  chapterId: string
-  result?: TestResult
-}) {
-  return (
-    <div className={styles.test}>
-      {result && (
-        <span className={styles.testScore}>
-          Best {result.best} / {result.total}
-        </span>
-      )}
-      <ButtonLink to={chapterTestPath(courseId, chapterId)} variant={result ? 'secondary' : 'primary'}>
-        {result ? 'Take it again' : 'Take the test'}
-      </ButtonLink>
-    </div>
+              )
+            }
+            onSelectLine={(id) => setLine(id === null ? null : { chapterId: chapter.id, id })}
+          />
+        ),
+      }}
+    >
+      <Chessboard
+        resizable
+        // Example positions share no moves: the board then shows where the first one starts.
+        fen={shown?.fenAfter ?? compiled?.lines[0]?.moves[0]?.fenBefore}
+        orientation={chapterSide(course, chapter)}
+        lastMove={shown ? [shown.uci.from, shown.uci.to] : null}
+        label={`${chapter.title}: ${selected ? 'end of the selected line' : 'where the lines branch'}`}
+      />
+    </BoardLayout>
   )
 }

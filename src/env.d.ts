@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_SHARED_BUILD?: string
+  readonly VITE_SIGN_IN_REQUIRED?: string
   readonly VITE_FEEDBACK_URL?: string
   readonly VITE_MAIA_URL?: string
   readonly VITE_SOURCE_URL?: string

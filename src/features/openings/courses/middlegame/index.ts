@@ -119,7 +119,10 @@ export const middlegameFoundation: Course = {
       'by link. Every position was checked with Stockfish.',
   ],
   parts: [
-    { title: 'How to think', chapters: ['scan', 'candidates', 'calculate', 'solving'] },
+    {
+      title: 'How to think',
+      chapters: ['scan', 'candidates', 'calculate', 'solving', 'real-think', 'test-think'],
+    },
     {
       title: 'Tactics',
       chapters: [
@@ -131,6 +134,8 @@ export const middlegameFoundation: Course = {
         'deflection',
         'trapped',
         'in-between',
+        'real-tactics',
+        'test-tactics',
       ],
       woodpecker: [
         'fork',
@@ -144,8 +149,27 @@ export const middlegameFoundation: Course = {
       ],
     },
     {
+      title: 'Plans',
+      chapters: [
+        'active-pieces',
+        'outposts',
+        'weak-pawns',
+        'open-files',
+        'making-plan',
+        'real-plans',
+        'test-plans',
+      ],
+    },
+    {
       title: 'Attack',
-      chapters: ['mating-patterns', 'king-centre', 'castled-king', 'sacrifices'],
+      chapters: [
+        'mating-patterns',
+        'king-centre',
+        'castled-king',
+        'sacrifices',
+        'real-attack',
+        'test-attack',
+      ],
       woodpecker: [
         'back-rank',
         'smothered',
@@ -159,6 +183,17 @@ export const middlegameFoundation: Course = {
         'castled-king',
         'weak-f7',
         'sacrifice',
+      ],
+    },
+    {
+      title: 'Defence',
+      chapters: [
+        'blunder-check',
+        'stop-tactics',
+        'defend-attack',
+        'save-lost',
+        'real-defence',
+        'test-defence',
       ],
     },
   ],

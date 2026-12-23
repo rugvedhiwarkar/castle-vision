@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { pick, shuffle, type Rng } from '@/lib/random'
+import { countUsage } from '@/features/usage/usage'
 
 /**
  * Test chapters (docs/plans/endgame-course.md, "Chapters"): drill positions mixed from the
@@ -58,12 +59,19 @@ const resultSchema = z.object({
 /** Results by `<course id>/<chapter id>`. */
 export const testResultsStore = createPersistentStore({
   key: 'endgames.tests',
+  cloud: true,
   version: 1,
   schema: z.record(z.string().min(1), resultSchema),
   fallback: {},
 })
 
 export const testKey = (courseId: string, chapterId: string): string => `${courseId}/${chapterId}`
+
+/** Saves a finished test's score, and counts it among the anonymous usage counts by course. */
+export function saveTestResult(key: string, right: number, total: number): void {
+  testResultsStore.set((results) => recordTest(results, key, right, total))
+  countUsage('test-finished', key.slice(0, key.indexOf('/')))
+}
 
 export function recordTest(
   results: Readonly<Record<string, TestResult>>,

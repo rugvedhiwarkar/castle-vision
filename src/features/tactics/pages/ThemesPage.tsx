@@ -1,146 +1,130 @@
-import { use, useMemo } from 'react'
-import { Play, Shuffle, X } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { use } from 'react'
+import { useSearchParams } from 'react-router'
+import { Chessboard } from '@/components/chessboard/Chessboard'
+import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { usePersistentState } from '@/hooks/usePersistentState'
-import { ThemeSelector } from '../components/ThemeSelector'
+import { ThemeChoice } from '../components/ThemeChoice'
+import { ThemeGroups } from '../components/ThemeGroups'
+import { preparePuzzle } from '../puzzle'
 import { loadPuzzlePool } from '../puzzlePool'
-import { countByTheme, themeName, toggleTheme, type ThemeMatch } from '../themeFilter'
-import { themeTrainerPath } from '../themeQuery'
-import { isProvisional } from '../trainer/glicko'
+import { themeName, toggleTheme, type ThemeMatch } from '../themeFilter'
+import { examplePuzzle, parseThemeMenu, themeTitle } from '../themeMenu'
+import { themeTrainerPath, type ThemeQuery } from '../themeQuery'
 import { trainerProgressStore, trainerSettingsStore } from '../trainer/persistence'
-import { matchingPuzzles } from '../trainer/selection'
-import styles from './ThemesPage.module.css'
 
 const MODE_OPTIONS: readonly { value: 'one' | 'several'; label: string }[] = [
-  { value: 'one', label: 'one theme' },
-  { value: 'several', label: 'several themes' },
+  { value: 'one', label: 'One Theme' },
+  { value: 'several', label: 'Several' },
 ]
 
 const MATCH_OPTIONS: readonly { value: ThemeMatch; label: string }[] = [
-  { value: 'any', label: 'any theme' },
-  { value: 'all', label: 'all themes' },
+  { value: 'any', label: 'Any of These' },
+  { value: 'all', label: 'All of These' },
 ]
 
-const pickHref = (key: string) => themeTrainerPath({ themes: [key], match: 'any' })
+/** The names of a selection, shortened so that a long one stays a title. */
+function selectionTitle(themes: readonly string[]): string {
+  const names = themes.map((key) => themeTitle(themeName(key)))
+  if (names.length === 0) return 'Several Themes'
+  return names.length > 2 ? `${names.slice(0, 2).join(', ')} +${names.length - 2}` : names.join(', ')
+}
 
 /**
- * The theme menu, after lichess.org/training/themes. By default a theme is a link that
- * starts training it; "several themes" turns the menu into toggles to combine motives.
+ * `/puzzles/themes?group=&theme=`: every puzzle theme by group, with an example of what is chosen on the board.
+ * One theme at a time, or several combined, which are kept in the trainer's settings between visits.
  */
 export function ThemesPage() {
-  const pool = use(loadPuzzlePool())
-  const navigate = useNavigate()
-  const [settings, setSettings] = usePersistentState(trainerSettingsStore)
-  const [progress] = usePersistentState(trainerProgressStore)
-  const { glicko, history } = progress
-  const { themes, match, multiSelect } = settings
+  const { puzzles } = use(loadPuzzlePool())
+  const [params] = useSearchParams()
+  const [{ themes, match, multiSelect }, setSettings] = usePersistentState(trainerSettingsStore)
+  const [{ glicko }] = usePersistentState(trainerProgressStore)
+  const menu = parseThemeMenu(params)
+  if (!menu) return null
 
-  const counts = useMemo(() => countByTheme(pool.puzzles), [pool])
-  const available = useMemo(
-    () => matchingPuzzles(pool.puzzles, { themes, match }).length,
-    [pool, themes, match],
-  )
-  const selectedNames = themes.map(themeName)
-  const solved = history.filter((round) => round.solved).length
+  const chosen: ThemeQuery = multiSelect ? { themes, match } : { themes: [menu.theme.key], match: 'any' }
+  const puzzle = examplePuzzle(puzzles, chosen, glicko.rating)
+  const example = puzzle && preparePuzzle(puzzle)
+  const title = multiSelect ? selectionTitle(themes) : themeTitle(menu.theme.name)
+  const ready = example !== null && chosen.themes.length > 0
 
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <h1 className={styles.title}>puzzle themes</h1>
-        <p className={styles.lead}>
-          {multiSelect
-            ? 'Select every motive you want in the mix, then start. Puzzles adapt to your rating.'
-            : 'Pick a motive to train it straight away. Puzzles come from the Lichess database and adapt to your rating.'}
-        </p>
-      </header>
-
-      <section className={styles.bar} aria-label="Training options">
-        <div className={styles.rating}>
-          <span className={styles.ratingValue}>
-            {Math.round(glicko.rating)}
-            {isProvisional(glicko) && <span title="Provisional: needs more puzzles">?</span>}
-          </span>
-          <span className={styles.ratingLabel}>
-            puzzle rating · {history.length} played
-            {history.length > 0 && ` · ${Math.round((solved / history.length) * 100)}% solved`}
-          </span>
-        </div>
-
-        <SegmentedControl
-          label="Train"
-          value={multiSelect ? 'several' : 'one'}
-          options={MODE_OPTIONS}
-          onChange={(mode) => setSettings((current) => ({ ...current, multiSelect: mode === 'several' }))}
-        />
-
-        {multiSelect && themes.length > 1 && (
-          <SegmentedControl
-            label="Puzzles must have"
-            value={match}
-            options={MATCH_OPTIONS}
-            onChange={(next) => setSettings((current) => ({ ...current, match: next }))}
-          />
-        )}
-
-        <div className={styles.start}>
-          {multiSelect ? (
-            <>
-              <p className={styles.selection} aria-live="polite">
-                {themes.length === 0
-                  ? 'Nothing selected yet.'
-                  : `${selectedNames.slice(0, 4).join(', ')}${selectedNames.length > 4 ? ` +${selectedNames.length - 4}` : ''}`}
-                {themes.length > 0 && (
-                  <span className={styles.available}> · {available.toLocaleString()} puzzles</span>
-                )}
-              </p>
-              <div className={styles.startButtons}>
-                {themes.length > 0 && (
-                  <Button onClick={() => setSettings((current) => ({ ...current, themes: [] }))}>
-                    <X size={16} aria-hidden="true" />
-                    clear
-                  </Button>
-                )}
-                <Button
-                  variant="primary"
-                  disabled={themes.length === 0 || available === 0}
-                  onClick={() => void navigate(themeTrainerPath({ themes, match }))}
-                >
-                  <Play size={16} aria-hidden="true" />
-                  start
+    <BoardLayout
+      label="Example puzzle"
+      order={['left', 'board', 'right']}
+      fill
+      left={{
+        label: 'Theme groups',
+        content: <ThemeGroups currentId={menu.group.id} selected={multiSelect ? themes : []} />,
+      }}
+      right={{
+        label: 'Themes',
+        content: (
+          <>
+            <SegmentedControl
+              label="Train"
+              hideLabel
+              quiet
+              value={multiSelect ? 'several' : 'one'}
+              options={MODE_OPTIONS}
+              onChange={(mode) => setSettings((current) => ({ ...current, multiSelect: mode === 'several' }))}
+            />
+            <ThemeChoice
+              title={title}
+              group={menu.group}
+              selected={chosen.themes}
+              onToggle={
+                multiSelect
+                  ? (key) =>
+                      setSettings((current) => ({ ...current, themes: toggleTheme(current.themes, key) }))
+                  : undefined
+              }
+            >
+              {!multiSelect && <p>{menu.theme.description}</p>}
+              {multiSelect && themes.length < 2 && <p>Choose themes from any group.</p>}
+              {multiSelect && themes.length > 1 && (
+                <SegmentedControl
+                  label="Puzzles must have"
+                  hideLabel
+                  value={match}
+                  options={MATCH_OPTIONS}
+                  onChange={(next) => setSettings((current) => ({ ...current, match: next }))}
+                />
+              )}
+              {!example && <p role="status">No puzzle has all of these.</p>}
+            </ThemeChoice>
+            <ActionBar label="Start training">
+              {multiSelect && themes.length > 0 ? (
+                <Button onClick={() => setSettings((current) => ({ ...current, themes: [] }))}>Clear</Button>
+              ) : (
+                <ButtonLink to="/puzzles" title="Puzzles from every theme">
+                  Mix
+                </ButtonLink>
+              )}
+              {ready ? (
+                <ButtonLink variant="primary" to={themeTrainerPath(chosen)}>
+                  Start
+                </ButtonLink>
+              ) : (
+                <Button variant="primary" disabled>
+                  Start
                 </Button>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className={styles.selection}>Not sure? The healthy mix serves a bit of everything.</p>
-              <ButtonLink to="/puzzles">
-                <Shuffle size={16} aria-hidden="true" />
-                healthy mix
-              </ButtonLink>
-            </>
-          )}
-        </div>
-      </section>
-
-      <ThemeSelector
-        selected={themes}
-        counts={counts}
-        pickHref={multiSelect ? undefined : pickHref}
-        onToggle={(key) =>
-          setSettings((current) => ({ ...current, themes: toggleTheme(current.themes, key) }))
-        }
+              )}
+            </ActionBar>
+          </>
+        ),
+      }}
+    >
+      <Chessboard
+        resizable
+        fen={example?.startFen}
+        orientation={example?.player ?? 'white'}
+        lastMove={example && [example.setupMove.from, example.setupMove.to]}
+        label={`${title}: an example puzzle`}
       />
-
-      <p className={styles.credit}>
-        Puzzles and theme descriptions from the{' '}
-        <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noreferrer">
-          Lichess puzzle database
-        </a>{' '}
-        (CC0).
-      </p>
-    </div>
+    </BoardLayout>
   )
 }

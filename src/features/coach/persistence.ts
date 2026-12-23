@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { later, mergeLists, mergeRecords, newestEntries } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { walkthroughSchema } from './walkthrough'
 
@@ -48,6 +49,7 @@ export function migrateCoachSettings(data: unknown, fromVersion: number): unknow
 
 export const coachSettingsStore = createPersistentStore({
   key: 'coach.settings',
+  cloud: false,
   version: 2,
   schema: settingsSchema,
   migrate: migrateCoachSettings,
@@ -84,9 +86,11 @@ export const NOTE_LIMIT = 200
 /** Written commentary by subject (a game's analysis, or a day's report). */
 export const coachNotesStore = createPersistentStore({
   key: 'coach.notes',
+  cloud: true,
   version: 1,
   schema: z.record(z.string(), noteSchema),
   fallback: {},
+  merge: (versions) => newestEntries(mergeRecords(versions, later), NOTE_LIMIT),
 })
 
 /** Adds a note, dropping the oldest beyond {@link NOTE_LIMIT}. */
@@ -110,9 +114,11 @@ export type SavedWalkthrough = z.output<typeof savedWalkthroughSchema>
 /** Game reviews the coach's AI wrote, by game and analysis, so none is paid for twice. */
 export const coachWalkthroughsStore = createPersistentStore({
   key: 'coach.walkthroughs',
+  cloud: true,
   version: 1,
   schema: z.record(z.string(), savedWalkthroughSchema),
   fallback: {},
+  merge: (versions) => newestEntries(mergeRecords(versions, later), NOTE_LIMIT),
 })
 
 /** Adds a walkthrough, dropping the oldest beyond {@link NOTE_LIMIT}. */
@@ -146,10 +152,31 @@ export type AnswerEntry = z.output<typeof answerEntrySchema>
 /** The player's questions to the coach in game reviews, and his answers, by game. */
 export const coachAnswersStore = createPersistentStore({
   key: 'coach.answers',
+  cloud: true,
   version: 1,
   schema: z.record(z.string(), z.array(answerEntrySchema).max(ANSWERS_PER_GAME)),
   fallback: {},
+  // Questions asked on two devices all stay, in the order they were asked.
+  merge: (versions) =>
+    newestGames(
+      mergeRecords(versions, (local, remote, base) =>
+        mergeLists({ base, local, remote }, (entry) => `${entry.at}|${entry.question}`)
+          .toSorted((a, b) => a.at - b.at)
+          .slice(-ANSWERS_PER_GAME),
+      ),
+    ),
 })
+
+/** The games with the newest questions, within {@link GAMES_WITH_ANSWERS}. */
+function newestGames(saved: Readonly<Record<string, readonly AnswerEntry[]>>): Record<string, AnswerEntry[]> {
+  const newest = (entries: readonly AnswerEntry[]) => Math.max(...entries.map((answer) => answer.at))
+  return Object.fromEntries(
+    Object.entries(saved)
+      .toSorted(([, a], [, b]) => newest(b) - newest(a))
+      .slice(0, GAMES_WITH_ANSWERS)
+      .map(([id, entries]) => [id, [...entries]]),
+  )
+}
 
 /** Adds an answer to a game's conversation, keeping the newest per game and the newest games. */
 export function withAnswer(
@@ -157,12 +184,5 @@ export function withAnswer(
   gameId: string,
   entry: AnswerEntry,
 ): Record<string, AnswerEntry[]> {
-  const updated = { ...saved, [gameId]: [...(saved[gameId] ?? []), entry].slice(-ANSWERS_PER_GAME) }
-  const newest = (entries: readonly AnswerEntry[]) => Math.max(...entries.map((answer) => answer.at))
-  return Object.fromEntries(
-    Object.entries(updated)
-      .toSorted(([, a], [, b]) => newest(b) - newest(a))
-      .slice(0, GAMES_WITH_ANSWERS)
-      .map(([id, entries]) => [id, [...entries]]),
-  )
+  return newestGames({ ...saved, [gameId]: [...(saved[gameId] ?? []), entry].slice(-ANSWERS_PER_GAME) })
 }

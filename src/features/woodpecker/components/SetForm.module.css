@@ -1,0 +1,105 @@
+/* The parts of the new-set page's two panels. */
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.back {
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.card {
+  composes: glass from global;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.input {
+  min-width: 0;
+  padding: 5px var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 0.93rem;
+}
+
+.range {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.hint strong {
+  color: var(--color-text);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.day {
+  padding: 7px 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font-size: 0.82rem;
+  color: var(--color-text);
+}
+
+.day:hover:not(.dayOn) {
+  background: var(--color-surface-hover);
+}
+
+.dayOn {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}

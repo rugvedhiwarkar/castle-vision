@@ -34,6 +34,22 @@ export const endgameFundamentals: Course = {
     'A short introduction and fourteen lessons on the endings every club player must know, each followed by drills ' +
     'and by play-outs against perfect defence, with a test after each part and a final test. Viktor defends the ' +
     'lost side with the tablebase behind him, so what you learn holds against anyone.',
+  parts: [
+    { title: 'The mates', chapters: ['ladder', 'queen-mate', 'rook-mate', 'stalemate', 'test-mates'] },
+    {
+      title: 'King and pawn',
+      chapters: [
+        'square',
+        'opposition',
+        'key-squares',
+        'rook-pawn',
+        'more-pawns',
+        'queen-v-pawn',
+        'test-pawns',
+      ],
+    },
+    { title: 'Rook endings', chapters: ['cut-off', 'philidor', 'lucena', 'rook-rules', 'test-rooks'] },
+  ],
   chapters: [
     {
       id: 'introduction',

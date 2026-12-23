@@ -6,7 +6,7 @@ import { DrillScreen } from '../drills/DrillScreen'
 import { DrillSummary } from '../drills/DrillSummary'
 import { useDrillRun, type DrillAnswer } from '../drills/useDrillRun'
 import { ENDGAMES_PATH } from '../paths'
-import styles from './EndgamesPage.module.css'
+import styles from './ReviewPage.module.css'
 
 /** Grades the ending's card by the answer: a miss again, slower hard, right good. */
 function recordAnswer({ ending, verdict }: DrillAnswer) {
@@ -25,7 +25,7 @@ export function ReviewPage() {
     return (
       <div className={styles.page}>
         <header className={styles.intro}>
-          <h1 className={styles.title}>endgame review</h1>
+          <h1 className={styles.title}>Endgame Review</h1>
           <p className={styles.lead}>
             Nothing is due. Endings you miss in drills or play-outs come back here.
           </p>
@@ -39,5 +39,5 @@ export function ReviewPage() {
 
 function Review({ queue }: { queue: readonly Ending[] }) {
   const run = useDrillRun(queue, { onAnswer: recordAnswer })
-  return <DrillScreen run={run} title="Endgame review" summary={<DrillSummary answers={run.answers} />} />
+  return <DrillScreen run={run} title="Endgame Review" summary={<DrillSummary answers={run.answers} />} />
 }

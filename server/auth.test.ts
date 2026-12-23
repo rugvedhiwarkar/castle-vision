@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { ACCOUNT_ID } from './accounts'
+import { ACCOUNT_ID, createAccount } from './accounts'
 import { currentAccount, deleteAccount, finishSignIn, signOut, startSignIn, unlinkIdentity } from './auth'
 import { OAUTH_COOKIE, sessionCookie } from './cookies'
 import { avatarUrl } from './discord'
 import { whenConfigured, type Deps, type Env } from './env'
 import { codeChallenge, type ProviderId } from './oauth'
+import { UNUSED_AFTER_MS } from './retention'
 import { signSession, verifySession } from './session'
 import { migrationFiles, sqliteDb } from './testing/sqlite'
 
@@ -162,7 +163,7 @@ describe('startSignIn', () => {
       redirect_uri: `${ORIGIN}/api/auth/discord/callback`,
     })
     expect(cookiesOf(response)[0]).toMatch(
-      /^cv_oauth=state-1\.0f8fad5b[^;]*\.discord\.sign-in\.state-1state-1; Path=\/api\/auth; Max-Age=600; HttpOnly; SameSite=Lax; Secure$/,
+      /^cv_oauth=state-1\.0f8fad5b[^;]*\.discord\.sign-in\.state-1state-1\.profile; Path=\/api\/auth; Max-Age=600; HttpOnly; SameSite=Lax; Secure$/,
     )
   })
 
@@ -213,8 +214,42 @@ describe('startSignIn', () => {
 })
 
 describe('finishSignIn', () => {
+  it('comes back to the welcome when it started there, and to the profile page otherwise', async () => {
+    const { env, deps } = setup({ google: false })
+    const fromWelcome = await start('discord', `profile=${PROFILE}&return=welcome`, env, deps)
+    const state = cookieValue(fromWelcome, OAUTH_COOKIE) ?? ''
+    const back = (query: string, cookie = state) =>
+      finishSignIn(callback('discord', query, { [OAUTH_COOKIE]: cookie }), env, deps, 'discord')
+    expect(resultOf(await back('code=c1&state=state-1'))).toEqual({
+      path: '/welcome',
+      account: 'signed-in',
+      with: 'discord',
+    })
+    expect(resultOf(await back('error=access_denied&state=state-1')).path).toBe('/welcome')
+    expect(resultOf(await start('google', `profile=${PROFILE}&return=welcome`, env, deps)).path).toBe(
+      '/welcome',
+    )
+    // Only the app's own pages: anything else in the address comes back to the profile page.
+    const elsewhere = await start('discord', `profile=${PROFILE}&return=https://evil.example`, env, deps)
+    expect(cookieValue(elsewhere, OAUTH_COOKIE)).toMatch(/\.profile$/)
+    // A sign-in begun before the return page was remembered still finishes, on the profile page.
+    const older = state.split('.').slice(0, 5).join('.')
+    expect(resultOf(await back('code=c1&state=state-1', older))).toMatchObject({
+      path: '/profile',
+      account: 'signed-in',
+    })
+    expect(resultOf(await back('code=c1&state=state-1', `${state}.extra`)).account).toBe('expired')
+  })
+
   it('makes an account on a first sign-in and signs the profile in', async () => {
     const { env, deps, sqlite } = setup()
+    // An account nobody has used for two years: any sign-in deletes it (the two-year rule).
+    await createAccount(env.DB, {
+      id: 'f'.repeat(32),
+      provider: 'google',
+      user: { id: 'gone', name: 'Gone', avatarUrl: null },
+      now: NOW - UNUSED_AFTER_MS - 1,
+    })
     const response = await signIn('discord', env, deps)
     expect(resultOf(response)).toEqual({ path: '/profile', account: 'signed-in', with: 'discord' })
     expect(cookiesOf(response).find((cookie) => cookie.startsWith(sessionCookie(PROFILE)))).toContain(
@@ -228,6 +263,29 @@ describe('finishSignIn', () => {
       identities: [{ provider: 'discord', name: 'Asha' }],
     })
     expect(count(sqlite, 'accounts')).toBe(1)
+    expect(sqlite.prepare('SELECT event, detail, count FROM usage_daily').all()).toEqual([
+      { event: 'account-created', detail: 'discord', count: 1 },
+      { event: 'signed-in', detail: 'discord', count: 1 },
+    ])
+  })
+
+  it('counts a new account for the link that brought the player, and only for a link of ours', async () => {
+    const { env, deps, sqlite } = setup()
+    const signInBy = async (via: string) => {
+      const started = await start('discord', `profile=${PROFILE}&via=${via}`, env, deps)
+      const cookie = cookieValue(started, OAUTH_COOKIE) ?? ''
+      const request = callback('discord', 'code=c1&state=state-1', { [OAUTH_COOKIE]: cookie })
+      return resultOf(await finishSignIn(request, env, deps, 'discord')).account
+    }
+    const counted = () =>
+      sqlite.prepare("SELECT detail, count FROM usage_daily WHERE event = 'account-from'").all()
+    expect(await signInBy('club-pune')).toBe('signed-in')
+    expect(counted()).toEqual([{ detail: 'club-pune', count: 1 }])
+    // The account exists now, so coming by another link makes nothing new to count.
+    expect(await signInBy('reddit')).toBe('signed-in')
+    expect(counted()).toEqual([{ detail: 'club-pune', count: 1 }])
+    const unknown = await start('discord', `profile=${PROFILE}&via=evil.example`, env, deps)
+    expect(cookieValue(unknown, OAUTH_COOKIE)).toMatch(/\.profile$/)
   })
 
   it('opens the same account on later sign-ins, showing how the player last signed in', async () => {
@@ -271,6 +329,11 @@ describe('finishSignIn', () => {
     }
     expect(await finish('discord', 'code=c1&state=state-1', refusing)).toBe('failed')
     expect(count(sqlite, 'accounts')).toBe(0)
+    // Forged returns are not counted: nobody was signing in.
+    expect(sqlite.prepare('SELECT event, detail, count FROM usage_daily ORDER BY detail').all()).toEqual([
+      { event: 'sign-in-failed', detail: 'cancelled', count: 1 },
+      { event: 'sign-in-failed', detail: 'failed', count: 1 },
+    ])
   })
 })
 
@@ -407,5 +470,48 @@ describe('whenConfigured', () => {
       () => new Response('ok'),
     )
     expect(await ready.text()).toBe('ok')
+  })
+})
+
+describe('renewing a sign-in', () => {
+  const DAY = 24 * 60 * 60 * 1000
+  const ACCOUNT = 'b'.repeat(32)
+
+  const askAfter = async (days: number) => {
+    const { env, deps } = setup()
+    const user = { id: '1', name: 'Asha', avatarUrl: null }
+    await createAccount(env.DB, { id: ACCOUNT, provider: 'discord', user, now: NOW })
+    const session = await signSession(env.SESSION_SECRET, ACCOUNT, NOW)
+    const now = NOW + days * DAY
+    const response = await currentAccount(asking('GET', session), env, { ...deps, now: () => now })
+    const renewed = cookieValue(response, sessionCookie(PROFILE)) ?? null
+    return { renewed: renewed && (await verifySession(env.SESSION_SECRET, renewed, now)), now }
+  }
+
+  it('starts the thirty days again on a visit after a week', async () => {
+    const { renewed, now } = await askAfter(8)
+    expect(renewed).toEqual({ accountId: ACCOUNT, issuedAt: now })
+  })
+
+  it('leaves a fresh sign-in alone, and never revives one that has ended', async () => {
+    expect((await askAfter(1)).renewed).toBeNull()
+    expect((await askAfter(31)).renewed).toBeNull()
+  })
+})
+
+describe('signing in from a page that needs an account', () => {
+  it('comes back to the step that goes on to that page', async () => {
+    const { env, deps } = setup()
+    const response = await start('discord', `profile=${PROFILE}&return=gate`, env, deps)
+    const cookie = cookieValue(response, OAUTH_COOKIE) ?? ''
+    const back = await finishSignIn(
+      new Request(`${ORIGIN}/api/auth/discord/callback?error=access_denied&state=state-1`, {
+        headers: { cookie: `${OAUTH_COOKIE}=${encodeURIComponent(cookie)}` },
+      }),
+      env,
+      deps,
+      'discord',
+    )
+    expect(resultOf(back)).toEqual({ path: '/signed-in', account: 'cancelled', with: 'discord' })
   })
 })

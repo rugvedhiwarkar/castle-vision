@@ -32,22 +32,27 @@ export type AccountState =
   /** No account server answers here: a local copy, or offline. */
   | { phase: 'unavailable' }
   | { phase: 'signed-out'; providers: Provider[] }
-  | { phase: 'signed-in'; account: Account; providers: Provider[] }
+  /** `cloudSave`: whether this server keeps saves (docs/plans/accounts-and-cloud-save.md, Part 2). */
+  | { phase: 'signed-in'; account: Account; providers: Provider[]; cloudSave: boolean }
 
 /** Ways to sign in a newer server offers are left out, not mistaken for a broken answer. */
 const providersSchema = z
   .array(z.string())
   .transform((ids) => ids.filter((id) => providerSchema.safeParse(id).success) as Provider[])
 
-const meSchema = z.object({ account: accountSchema.nullable(), providers: providersSchema })
+const meSchema = z.object({
+  account: accountSchema.nullable(),
+  providers: providersSchema,
+  cloudSave: z.boolean().catch(false),
+})
 
 /** The account state from the server's answer to GET /api/me. */
 export function accountStateOf(status: number, body: unknown): AccountState {
   if (status !== 200) return { phase: 'unavailable' }
   const parsed = meSchema.safeParse(body)
   if (!parsed.success) return { phase: 'unavailable' }
-  const { account, providers } = parsed.data
-  return account ? { phase: 'signed-in', account, providers } : { phase: 'signed-out', providers }
+  const { account, providers, cloudSave } = parsed.data
+  return account ? { phase: 'signed-in', account, providers, cloudSave } : { phase: 'signed-out', providers }
 }
 
 /** Every request names the profile asking: each profile on a device signs in on its own. */
@@ -70,16 +75,26 @@ export async function fetchAccount(
 
 /**
  * Where the browser goes to sign in with `provider`, or to add it as another way into the signed-in account; it comes
- * back to the profile page.
+ * back to the profile page, to the welcome when it started there, or by way of `/signed-in` to a page that needs an
+ * account. `via` is the link the player first came by, for the server to count an account made from it.
  */
-export function signInUrl(provider: Provider, profileId: string, { link = false } = {}): string {
-  const query = new URLSearchParams({ profile: profileId, ...(link ? { link: '1' } : {}) })
+export function signInUrl(
+  provider: Provider,
+  profileId: string,
+  {
+    link = false,
+    from = 'profile',
+    via = null,
+  }: { link?: boolean; from?: 'profile' | 'welcome' | 'gate'; via?: string | null } = {},
+): string {
+  const query = new URLSearchParams({
+    profile: profileId,
+    ...(link ? { link: '1' } : {}),
+    ...(from === 'profile' ? {} : { return: from }),
+    ...(via === null ? {} : { via }),
+  })
   return `/api/auth/${provider}/start?${query}`
 }
-
-/** The ways to sign in the player can still add to the account. */
-export const addableProviders = (account: Account, offered: readonly Provider[]): Provider[] =>
-  offered.filter((provider) => !account.identities.some((identity) => identity.provider === provider))
 
 /** Removes a way to sign in, returning the account as it is now; the last way in cannot be removed. */
 export async function removeSignInMethod(

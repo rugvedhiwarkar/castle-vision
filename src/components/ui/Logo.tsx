@@ -1,6 +1,6 @@
 /**
  * The tab icon doubles as the logo, so the top bar, the welcome, the tab and the installed app
- * (its icons are drawn from the same file by scripts/build-app-icons.ps1) always match.
+ * (its icons are made from the same drawing by scripts/build-app-icons.py) always match.
  */
 const LOGO_URL = `${import.meta.env.BASE_URL}favicon.svg`
 

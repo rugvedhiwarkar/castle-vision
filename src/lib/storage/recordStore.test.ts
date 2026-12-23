@@ -14,6 +14,7 @@ function setup(
   const backend = memoryBackend(initial)
   const store = createRecordStore({
     name: 'test',
+    cloud: true,
     version: 2,
     schema,
     id: (item) => item.id,
@@ -107,6 +108,7 @@ describe('createRecordStore', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     const store = createRecordStore({
       name: 't',
+      cloud: true,
       version: 1,
       schema,
       id: (item) => item.id,

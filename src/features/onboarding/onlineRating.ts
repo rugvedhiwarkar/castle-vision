@@ -17,6 +17,8 @@ export const RATING_SITE_NAMES: Readonly<Record<RatingSite, string>> = {
   chesscom: 'Chess.com',
 }
 
+export const RATING_SITE_OPTIONS = RATING_SITES.map((value) => ({ value, label: RATING_SITE_NAMES[value] }))
+
 export type RatingSpeed = 'rapid' | 'blitz' | 'classical'
 
 export interface OnlineRating {

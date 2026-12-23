@@ -96,6 +96,34 @@ export const viennaCourse: Course = {
     'A complete White repertoire after 1.e4. Against 1...e5 you play the Vienna and its gambit, 3.f4; against ' +
     'the Sicilian, French, Caro-Kann and the rest, set-ups in the same spirit. Every line is chosen from what ' +
     'club players really play on Lichess and checked with Stockfish.',
+  parts: [
+    {
+      title: 'The Vienna Gambit',
+      chapters: ['gambit-ng8', 'gambit-qe7', 'gambit-d6', 'gambit-nc6', 'gambit-d5'],
+    },
+    {
+      title: 'Other replies to 1...e5',
+      chapters: ['nc6-bc5', 'nc6-other', 'bc5', 'd6', 'bb4', 'c6', 'model-games-e5', 'test-e5'],
+    },
+    {
+      title: 'Sicilian and French',
+      chapters: ['sicilian-nc6', 'sicilian-other', 'french-nf6', 'french-bb4', 'french-other'],
+    },
+    {
+      title: 'Caro-Kann and Scandinavian',
+      chapters: [
+        'caro-kann-dxe4',
+        'caro-kann-other',
+        'scandinavian-qa5',
+        'scandinavian-checks',
+        'scandinavian-nf6',
+      ],
+    },
+    {
+      title: 'Other defences',
+      chapters: ['pirc', 'modern', 'alekhine', 'nimzowitsch', 'traps', 'model-games-other', 'test-other'],
+    },
+  ],
   chapters: [
     {
       id: 'introduction',

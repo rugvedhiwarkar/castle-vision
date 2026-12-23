@@ -9,14 +9,9 @@
 }
 
 .title {
-  margin: 0 0 var(--space-2);
+  margin: 0;
   font-size: 2rem;
   font-weight: 500;
-}
-
-.lead {
-  margin: 0;
-  color: var(--color-text-muted);
 }
 
 .meta {
@@ -113,13 +108,14 @@
 }
 
 .themeValue {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.9rem;
 }
 
 .bigNumber {
   margin: 0;
-  font: 700 2.2rem/1 var(--font-mono);
+  font: 700 2.2rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent);
 }
 
@@ -160,7 +156,7 @@
 }
 
 .table .numeric {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
@@ -184,7 +180,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .barTrack {

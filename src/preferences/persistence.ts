@@ -66,6 +66,7 @@ export const preferencesSchema = z.object({
 
 export const preferencesStore = createPersistentStore({
   key: 'preferences',
+  cloud: true,
   version: 1,
   schema: preferencesSchema,
   fallback: D,
@@ -79,6 +80,7 @@ const hexColor = z.string().regex(/^#[0-9a-f]{6}$/i)
  */
 export const pictureThemeStore = createPersistentStore({
   key: 'ui.pictureTheme',
+  cloud: false,
   version: 1,
   schema: z
     .object({

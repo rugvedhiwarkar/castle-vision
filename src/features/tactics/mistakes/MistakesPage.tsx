@@ -1,9 +1,13 @@
 import { use, useState } from 'react'
 import { ArrowLeft, Cpu, Play, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router'
+import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { KeyHint } from '@/components/ui/KeyHint'
 import { StatTile } from '@/components/ui/StatTile'
+import { useBesideBoard } from '@/components/ui/useBesideBoard'
 import { AnalyseButton } from '@/features/analysis/components/AnalyseButton'
 import { gamePath } from '@/features/games/paths'
 import { useOwnPuzzles } from '@/features/games/puzzles/store'
@@ -67,11 +71,7 @@ function Overview({ lookup, onStart }: { lookup: PuzzleLookup; onStart: (scope: 
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.title}>blunder puzzles</h1>
-        <p className={styles.lead}>
-          Every puzzle you miss is saved here. Solve it cleanly to clear it; miss it again and it comes back
-          later. Turning a mistake into a pattern you know is where the improvement is.
-        </p>
+        <h1 className={styles.title}>Blunder Puzzles</h1>
       </header>
 
       <div className={styles.sources}>
@@ -90,7 +90,7 @@ function Overview({ lookup, onStart }: { lookup: PuzzleLookup; onStart: (scope: 
           </p>
           <Button variant="primary" disabled={missed === 0} onClick={() => onStart('lichess')}>
             <Play size={16} aria-hidden="true" />
-            start review
+            Start review
           </Button>
         </section>
 
@@ -115,7 +115,7 @@ function Overview({ lookup, onStart }: { lookup: PuzzleLookup; onStart: (scope: 
           </p>
           <Button variant="primary" disabled={fromGames === 0} onClick={() => onStart('games')}>
             <Play size={16} aria-hidden="true" />
-            start review
+            Start review
           </Button>
         </section>
       </div>
@@ -123,7 +123,7 @@ function Overview({ lookup, onStart }: { lookup: PuzzleLookup; onStart: (scope: 
       {pending.length > 0 && (
         <section aria-labelledby="queue-title" className={styles.queue}>
           <h2 id="queue-title" className={styles.queueTitle}>
-            waiting for review
+            Waiting for review
           </h2>
           <ul className={styles.list}>
             {pending.slice(0, LIST_LIMIT).map((mistake) => (
@@ -172,6 +172,9 @@ function ReviewSession({
   scope: ReviewScope
   onExit: () => void
 }) {
+  const [assistsSlot, setAssistsSlot] = useState<HTMLDivElement | null>(null)
+  const [statusSlot, setStatusSlot] = useState<HTMLDivElement | null>(null)
+  const beside = useBesideBoard()
   const review = useMistakeReview(lookup, scope)
   const { puzzle, line, finished, tally } = review
   const { records: ownPuzzles } = useOwnPuzzles()
@@ -189,72 +192,103 @@ function ReviewSession({
         </p>
         <div className={styles.actions}>
           <ButtonLink to="/puzzles" variant="primary">
-            keep solving
+            Keep solving
           </ButtonLink>
-          <Button onClick={onExit}>back</Button>
+          <Button onClick={onExit}>Back</Button>
         </div>
       </div>
     )
   }
 
   return (
-    <div className={styles.layout}>
-      <section className={styles.stage} aria-label="Puzzle">
-        <PuzzleBoard key={`${puzzle.id}-${review.attempt}`} line={line} onFinish={review.onFinish} />
-      </section>
-
-      <aside className={styles.panel} aria-label="Review">
-        <button type="button" className={styles.back} onClick={onExit}>
-          <ArrowLeft size={14} aria-hidden="true" />
-          Blunder puzzles
-        </button>
-        <dl className={styles.stats}>
-          <StatTile label="Left" value={review.remaining} />
-          <StatTile label="Fixed" value={tally.fixed} tone={tally.fixed > 0 ? 'success' : 'neutral'} />
-        </dl>
-
-        {finished && (
-          <div className={styles.result} role="status">
-            <p className={finished.solved ? styles.solved : styles.failed}>
-              {finished.solved ? 'Fixed' : 'Missed again'} in {formatSeconds(finished.ms)}
-            </p>
-            <p className={styles.meta}>
-              {finished.solved ? 'Cleared from your blunder puzzles.' : 'It will come back after the others.'}
-            </p>
-            <p className={styles.meta}>
-              Puzzle rated {puzzle.rating}
-              {ideaThemes(puzzle.themes).length > 0 && (
-                <> · {ideaThemes(puzzle.themes).slice(0, 4).map(themeName).join(', ')}</>
+    <BoardLayout
+      label="Puzzle"
+      order={['board', 'left', 'right']}
+      fill
+      left={{
+        label: 'Review',
+        content: (
+          <>
+            <header className={styles.header}>
+              <button type="button" className={styles.back} onClick={onExit}>
+                <ArrowLeft size={16} aria-hidden="true" />
+                Blunder Puzzles
+              </button>
+              <h1 className={styles.reviewTitle}>
+                {scope === 'games' ? 'From your games' : 'Missed puzzles'}
+              </h1>
+            </header>
+            {beside && <div ref={setStatusSlot} />}
+          </>
+        ),
+      }}
+      right={{
+        label: 'Results',
+        content: (
+          <>
+            <dl className={styles.stats}>
+              <StatTile label="Left" value={review.remaining} />
+              <StatTile label="Fixed" value={tally.fixed} tone={tally.fixed > 0 ? 'success' : 'neutral'} />
+            </dl>
+            {finished && (
+              <div className={styles.result} role="status">
+                <p className={finished.solved ? styles.solved : styles.failed}>
+                  {finished.solved ? 'Fixed' : 'Missed again'} in {formatSeconds(finished.ms)}
+                </p>
+                <p className={styles.meta}>
+                  {finished.solved
+                    ? 'Cleared from your blunder puzzles.'
+                    : 'It will come back after the others.'}
+                </p>
+                <p className={styles.meta}>
+                  Puzzle rated {puzzle.rating}
+                  {ideaThemes(puzzle.themes).length > 0 && (
+                    <> · {ideaThemes(puzzle.themes).slice(0, 4).map(themeName).join(', ')}</>
+                  )}
+                </p>
+                {own && played && <p className={styles.meta}>In your game you played {played}.</p>}
+                <AnalyseButton
+                  block
+                  game={puzzleAnalysis(line)}
+                  title={own ? 'A position from your game' : `Puzzle ${puzzle.id}`}
+                />
+                {own ? (
+                  <Link className={styles.meta} to={gamePath(own.gameId)}>
+                    See the whole game
+                  </Link>
+                ) : (
+                  <a
+                    className={styles.meta}
+                    href={`https://lichess.org/training/${puzzle.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    This puzzle on Lichess ↗
+                  </a>
+                )}
+              </div>
+            )}
+            <ActionBar
+              label="Puzzle controls"
+              start={<div ref={setAssistsSlot} className={styles.assists} />}
+            >
+              {review.awaitingNext && (
+                <Button variant="primary" onClick={review.next}>
+                  Next <KeyHint>Enter</KeyHint>
+                </Button>
               )}
-            </p>
-            {own && played && <p className={styles.meta}>In your game you played {played}.</p>}
-            <AnalyseButton
-              block
-              game={puzzleAnalysis(line)}
-              title={own ? 'A position from your game' : `Puzzle ${puzzle.id}`}
-            />
-            {own ? (
-              <Link className={styles.meta} to={gamePath(own.gameId)}>
-                See the whole game
-              </Link>
-            ) : (
-              <a
-                className={styles.meta}
-                href={`https://lichess.org/training/${puzzle.id}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                This puzzle on Lichess ↗
-              </a>
-            )}
-            {review.awaitingNext && (
-              <Button variant="primary" block onClick={review.next}>
-                Next <kbd className={styles.kbd}>Enter</kbd>
-              </Button>
-            )}
-          </div>
-        )}
-      </aside>
-    </div>
+            </ActionBar>
+          </>
+        ),
+      }}
+    >
+      <PuzzleBoard
+        key={`${puzzle.id}-${review.attempt}`}
+        line={line}
+        assistsTarget={assistsSlot}
+        statusTarget={statusSlot}
+        onFinish={review.onFinish}
+      />
+    </BoardLayout>
   )
 }

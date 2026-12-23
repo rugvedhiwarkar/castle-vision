@@ -20,7 +20,20 @@ export type OnboardingState = z.output<typeof onboardingSchema>
 
 export const onboardingStore = createPersistentStore({
   key: 'onboarding',
+  cloud: true,
   version: 1,
   schema: onboardingSchema,
   fallback: { status: 'pending', at: null, levelCardDismissed: false },
+  // A welcome finished on either device is finished; a card put away on either stays away.
+  merge: ({ local, remote }) => {
+    const settled =
+      local.status === 'pending'
+        ? remote
+        : remote.status === 'pending'
+          ? local
+          : (remote.at ?? 0) > (local.at ?? 0)
+            ? remote
+            : local
+    return { ...settled, levelCardDismissed: local.levelCardDismissed || remote.levelCardDismissed }
+  },
 })

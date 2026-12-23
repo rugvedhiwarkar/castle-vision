@@ -18,7 +18,7 @@ export const PERIODS = [
   { id: '7d', label: '7 days', days: 7 },
   { id: '30d', label: '30 days', days: 30 },
   { id: '90d', label: '90 days', days: 90 },
-  { id: 'all', label: 'all time', days: null },
+  { id: 'all', label: 'All time', days: null },
 ] as const
 
 export type PeriodId = (typeof PERIODS)[number]['id']

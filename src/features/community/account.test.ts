@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   accountLink,
   accountStateOf,
-  addableProviders,
   fetchAccount,
   removeSignInMethod,
   signInMessage,
@@ -21,10 +20,15 @@ const PROFILE = '0f8fad5b-d9cb-469f-a165-70867728950e'
 
 describe('accountStateOf', () => {
   it('reads who is signed in, or nobody, and the ways to sign in offered', () => {
-    expect(accountStateOf(200, { account: ACCOUNT, providers: PROVIDERS })).toEqual({
+    expect(accountStateOf(200, { account: ACCOUNT, providers: PROVIDERS, cloudSave: true })).toEqual({
       phase: 'signed-in',
       account: ACCOUNT,
       providers: PROVIDERS,
+      cloudSave: true,
+    })
+    // An older server says nothing of cloud save: it has none.
+    expect(accountStateOf(200, { account: ACCOUNT, providers: PROVIDERS })).toMatchObject({
+      cloudSave: false,
     })
     expect(accountStateOf(200, { account: null, providers: ['lichess'] })).toEqual({
       phase: 'signed-out',
@@ -74,13 +78,12 @@ describe('signInUrl', () => {
     expect(signInUrl('lichess', PROFILE, { link: true })).toBe(
       `/api/auth/lichess/start?profile=${PROFILE}&link=1`,
     )
-  })
-})
-
-describe('addableProviders', () => {
-  it('offers the ways in the account does not have yet', () => {
-    expect(addableProviders(ACCOUNT, PROVIDERS)).toEqual(['google', 'lichess'])
-    expect(addableProviders(ACCOUNT, ['discord'])).toEqual([])
+    expect(signInUrl('google', PROFILE, { via: 'reddit' })).toBe(
+      `/api/auth/google/start?profile=${PROFILE}&via=reddit`,
+    )
+    expect(signInUrl('discord', PROFILE, { from: 'welcome' })).toBe(
+      `/api/auth/discord/start?profile=${PROFILE}&return=welcome`,
+    )
   })
 })
 
@@ -99,7 +102,12 @@ describe('removeSignInMethod', () => {
 })
 
 describe('signInMessage', () => {
-  const signedIn: AccountState = { phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS] }
+  const signedIn: AccountState = {
+    phase: 'signed-in',
+    account: ACCOUNT,
+    providers: [...PROVIDERS],
+    cloudSave: true,
+  }
   const signedOut: AccountState = { phase: 'signed-out', providers: [...PROVIDERS] }
 
   it('names the way the player signed in or added, only while signed in', () => {
@@ -139,7 +147,9 @@ describe('accountLink', () => {
       'With Discord or Lichess',
     )
     expect(accountLink({ phase: 'signed-out', providers: ['lichess'] })?.description).toBe('With Lichess')
-    expect(accountLink({ phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS] })).toEqual({
+    expect(
+      accountLink({ phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS], cloudSave: true }),
+    ).toEqual({
       signedIn: true,
       label: 'Account',
       description: 'Signed in as Asha',

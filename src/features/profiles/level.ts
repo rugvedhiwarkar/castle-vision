@@ -11,6 +11,8 @@ export type LevelBandId = (typeof LEVEL_BAND_IDS)[number]
 export interface LevelBand {
   id: LevelBandId
   label: string
+  /** One word, for the five side by side. */
+  shortLabel: string
   description: string
   /** The pieces climb in value with the band. */
   icon: LucideIcon
@@ -41,6 +43,7 @@ export const LEVEL_BANDS: readonly LevelBand[] = [
   {
     id: 'new',
     label: 'New to chess',
+    shortLabel: 'New',
     description: 'Learning how the pieces move',
     icon: ChessPawn,
     range: [LEVEL_RATING.min, LEVEL_RATING.min],
@@ -49,6 +52,7 @@ export const LEVEL_BANDS: readonly LevelBand[] = [
   {
     id: 'beginner',
     label: 'Beginner',
+    shortLabel: 'Beginner',
     description: 'You know the rules',
     icon: ChessKnight,
     range: [400, 800],
@@ -57,6 +61,7 @@ export const LEVEL_BANDS: readonly LevelBand[] = [
   {
     id: 'improving',
     label: 'Improving',
+    shortLabel: 'Improving',
     description: 'You play regularly and want to get better',
     icon: ChessBishop,
     range: [800, 1300],
@@ -65,6 +70,7 @@ export const LEVEL_BANDS: readonly LevelBand[] = [
   {
     id: 'club',
     label: 'Club player',
+    shortLabel: 'Club',
     description: 'You know the basics of every phase',
     icon: ChessRook,
     range: [1300, 1800],
@@ -73,6 +79,7 @@ export const LEVEL_BANDS: readonly LevelBand[] = [
   {
     id: 'strong',
     label: 'Strong',
+    shortLabel: 'Strong',
     description: 'You calculate well and know your openings',
     icon: ChessQueen,
     range: [1800, null],

@@ -59,8 +59,7 @@ export function DashboardPage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.title}>puzzle dashboard</h1>
-        <p className={styles.lead}>How your puzzle training is going, and which themes need work.</p>
+        <h1 className={styles.title}>Puzzle Dashboard</h1>
       </header>
 
       <SegmentedControl
@@ -95,14 +94,14 @@ export function DashboardPage() {
         <section className={styles.empty}>
           <p>No rated puzzles in this period yet.</p>
           <ButtonLink to="/puzzles" variant="primary">
-            solve puzzles
+            Solve puzzles
           </ButtonLink>
         </section>
       ) : (
         <>
           <section className={styles.card} aria-labelledby="rating-title">
             <h2 id="rating-title" className={styles.cardTitle}>
-              rating
+              Rating
             </h2>
             <RatingChart points={rounds} />
           </section>
@@ -110,13 +109,13 @@ export function DashboardPage() {
           <div className={styles.split}>
             <ThemeList
               id="strengths"
-              title="strengths"
+              title="Strengths"
               empty={`Themes you beat your overall performance in appear here after ${MIN_THEME_ROUNDS} puzzles.`}
               stats={strengths}
             />
             <ThemeList
               id="weaknesses"
-              title="needs work"
+              title="Needs work"
               empty={`Themes below your overall performance appear here after ${MIN_THEME_ROUNDS} puzzles.`}
               stats={weaknesses}
             />
@@ -124,7 +123,7 @@ export function DashboardPage() {
 
           <section className={styles.card} aria-labelledby="themes-title">
             <h2 id="themes-title" className={styles.cardTitle}>
-              every theme
+              Every theme
             </h2>
             <ThemeTable stats={themes} />
           </section>
@@ -134,7 +133,7 @@ export function DashboardPage() {
       <div className={styles.split}>
         <section className={styles.card} aria-labelledby="storm-title">
           <h2 id="storm-title" className={styles.cardTitle}>
-            <Zap size={16} aria-hidden="true" /> puzzle storm
+            <Zap size={16} aria-hidden="true" /> Puzzle Storm
           </h2>
           <dl className={styles.miniTiles}>
             <StatTile label="Today" value={storm.today ?? '—'} />
@@ -147,7 +146,7 @@ export function DashboardPage() {
         </section>
         <section className={styles.card} aria-labelledby="mistakes-title">
           <h2 id="mistakes-title" className={styles.cardTitle}>
-            <TriangleAlert size={16} aria-hidden="true" /> blunder puzzles
+            <TriangleAlert size={16} aria-hidden="true" /> Blunder Puzzles
           </h2>
           <p className={styles.bigNumber}>{pending.length}</p>
           <p className={styles.meta}>missed puzzles waiting to be fixed</p>

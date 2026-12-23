@@ -36,12 +36,9 @@ export function CourseCard({ course, memory, now, suitsYou = false }: CourseCard
           )}
         </div>
       </div>
-      <p className={styles.tagline}>{course.tagline}</p>
       <p className={styles.meta}>
-        For players about {course.level.min}–{course.level.max} ·{' '}
-        {ready
-          ? `${written} of ${course.chapters.length} ${course.kind === 'lessons' ? 'lessons' : 'chapters'} ready · ${progress.total} moves to learn`
-          : `${course.chapters.length} chapters planned · coming soon`}
+        Rated {course.level.min}–{course.level.max} ·{' '}
+        {ready ? `${written} ${course.kind === 'lessons' ? 'lessons' : 'chapters'}` : 'coming soon'}
       </p>
       {ready && (
         <div className={styles.progress}>

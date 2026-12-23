@@ -14,7 +14,10 @@ import { useAccount } from '@/features/community/accountStore'
 import { ACCOUNT_PATH } from '@/features/community/paths'
 import { FEEDBACK_URL } from './buildConfig'
 import { ExternalMenuItem, LinkMenuItem, MenuExpander, MenuItem, MenuSidePages, NavMenu } from './NavMenu'
+import { SocialLinks } from './SocialLinks'
+import { titleAt } from './pageMeta'
 import { UpdateBar } from './UpdateBar'
+import { CloudBar } from '@/features/cloud/CloudSave'
 import { HOME, NAV, entryContains, sectionContains, type Section } from './sections'
 import styles from './AppLayout.module.css'
 
@@ -61,6 +64,11 @@ export function AppLayout() {
   const wide = useMatches().some((match) => (match.handle as RouteHandle | undefined)?.wide)
   const profile = activeProfile(useProfiles())
   const account = accountLink(useAccount(profile.id))
+
+  // The page first opened arrives with its own title, which would otherwise stay on every page after it.
+  useEffect(() => {
+    document.title = titleAt(pathname)
+  }, [pathname])
 
   useEffect(() => {
     if (!drawerOpen) return
@@ -128,7 +136,6 @@ export function AppLayout() {
                     path: '/profile',
                     label: 'Profile',
                     icon: UserRound,
-                    description: 'Your level, profiles and backups',
                   }}
                 />
               </li>
@@ -138,7 +145,6 @@ export function AppLayout() {
                     path: '/preferences',
                     label: 'Preferences',
                     icon: Settings,
-                    description: 'Board, theme and sound',
                   }}
                 />
               </li>
@@ -148,7 +154,6 @@ export function AppLayout() {
                     path: ABOUT_PATH,
                     label: 'About',
                     icon: Info,
-                    description: 'The beta, source code and credits',
                   }}
                 />
               </li>
@@ -158,10 +163,12 @@ export function AppLayout() {
                     href={FEEDBACK_URL}
                     icon={<MessageSquare size={18} />}
                     label="Send feedback"
-                    description="Tell us what to improve"
                   />
                 </li>
               )}
+              <li className={styles.social}>
+                <SocialLinks />
+              </li>
             </ul>
           </NavMenu>
         </div>
@@ -215,12 +222,16 @@ export function AppLayout() {
               Send feedback
             </a>
           )}
+          <div className={styles.social}>
+            <SocialLinks />
+          </div>
         </div>
       </aside>
 
       {drawerOpen && <div className={styles.scrim} aria-hidden="true" onClick={closeDrawer} />}
 
       <UpdateBar />
+      <CloudBar />
 
       <main className={styles.main}>
         <div className={cx(styles.content, wide && styles.wide)}>

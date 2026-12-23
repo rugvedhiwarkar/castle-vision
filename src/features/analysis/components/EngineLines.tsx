@@ -35,7 +35,7 @@ function statusText(status: EngineStatus, analysis: EngineAnalysis | null): stri
     case 'ready':
       if (!analysis) return 'Thinking…'
       return [
-        `depth ${analysis.depth}/${ANALYSIS_DEPTH}`,
+        `Depth ${analysis.depth}/${ANALYSIS_DEPTH}`,
         analysis.nps ? `${formatNps(analysis.nps)} nodes/s` : null,
         analysis.done ? 'done' : null,
       ]

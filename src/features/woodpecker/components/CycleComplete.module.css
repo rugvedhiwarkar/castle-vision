@@ -39,7 +39,7 @@
 
 .metrics dd {
   margin: 0;
-  font: 700 1.3rem var(--font-mono);
+  font: 700 1.3rem var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 

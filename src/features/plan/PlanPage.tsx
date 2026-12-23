@@ -1,178 +1,123 @@
-import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router'
+import { useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
+import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
+import { ButtonLink } from '@/components/ui/ButtonLink'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { CoachCard } from '@/features/coach/CoachCard'
-import { historyStore, settingsStore, squareBookStore } from '@/features/coordinates/persistence'
-import { coordinateWarmup } from '@/features/coordinates/progress'
+import { COACH } from '@/features/coach/persona'
 import { useCommentary } from '@/features/coach/useCommentary'
-import { themeName } from '@/features/tactics/themeFilter'
-import { themeTrainerPath } from '@/features/tactics/themeQuery'
+import { settingsStore } from '@/features/coordinates/persistence'
+import { PracticeDetails } from '@/features/exercises/PracticeDetails'
+import { PracticePicker } from '@/features/exercises/PracticePicker'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { useWallClock } from '@/hooks/useWallClock'
 import { startOfDay } from '@/lib/time'
-import type { Insights } from './insights'
+import { InsightsPanel } from './InsightsPanel'
 import { planSettingsStore } from './persistence'
 import { DAILY_MINUTES } from './plan'
+import { SessionBoard, WarmupBoard } from './SessionBoard'
+import { sessionPath } from './paths'
 import { usePlan } from './usePlan'
+import { useTodayRows } from './useTodayRows'
 import styles from './PlanPage.module.css'
-import { COACH } from '@/features/coach/persona'
 
-const MINUTE_OPTIONS = DAILY_MINUTES.map((minutes) => ({ value: minutes, label: `${minutes} min` }))
+const MINUTE_OPTIONS = DAILY_MINUTES.map((minutes) => ({ value: minutes, label: String(minutes) }))
 
-const PHASE_LABELS = { opening: 'Opening', middlegame: 'Middlegame', endgame: 'Endgame' } as const
-
-/** Today's sessions, why they were chosen, and the coach's word on it. */
+/** `/plan?session=`: today's sessions, what the chosen one starts with, and the coach's word on the plan. */
 export function PlanPage() {
   const now = useWallClock()
+  const [params] = useSearchParams()
   const [settings, setSettings] = usePersistentState(planSettingsStore)
-  const { insights, plan, facts } = usePlan(settings, now)
-  const [coordinateRounds] = usePersistentState(historyStore)
-  const [squareBook] = usePersistentState(squareBookStore)
-  const warmup = coordinateWarmup(coordinateRounds, squareBook, now)
+  const { insights, plan, facts, today, starts } = usePlan(settings, now)
   // One report a day: asking again the same day rewrites it.
   const commentary = useCommentary(`week:${startOfDay(now)}`, facts)
+  const [insightsOpen, setInsightsOpen] = useState(false)
+
+  const { rows, warmup } = useTodayRows(plan, today, now)
+  const asked = params.get('session')
+  const row = rows.find(({ id }) => id === asked) ?? rows.find(({ status }) => status !== 'done') ?? rows[0]
+  if (!row) return null
+  // None for the warm-up, which every plan starts with.
+  const session = plan.find(({ kind }) => kind === row.id)
+  const { detail, reason, to } = session ?? { ...warmup, to: '/coordinates' }
 
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <h1 className={styles.title}>training plan</h1>
-        <p className={styles.lead}>
-          Today’s sessions, built from your games and your training. The plan changes as you improve.
-        </p>
-      </header>
-
-      <section className={styles.card} aria-labelledby="today-plan">
-        <div className={styles.cardHeader}>
-          <h2 id="today-plan" className={styles.cardTitle}>
-            Today
-          </h2>
-          <SegmentedControl
-            label="Time today"
-            hideLabel
-            value={settings.minutes}
-            options={MINUTE_OPTIONS}
-            onChange={(minutes) => setSettings({ ...settings, minutes })}
-          />
-        </div>
-        <ol className={styles.sessions}>
-          <li>
-            <Link
-              to="/coordinates"
-              className={styles.session}
-              // The link opens the trainer already set up for the warm-up.
-              onClick={() => settingsStore.set((current) => ({ ...current, ...warmup.settings }))}
-            >
-              <span className={styles.minutes}>1′</span>
-              <span className={styles.sessionText}>
-                <span className={styles.sessionTitle}>Coordinates warm-up</span>
-                <span className={styles.muted}>{warmup.detail}</span>
-                {warmup.reason && <span className={styles.reason}>{warmup.reason}</span>}
-              </span>
-              <ArrowRight size={18} className={styles.go} aria-hidden="true" />
-            </Link>
-          </li>
-          {plan.map((session) => (
-            <li key={session.kind}>
-              <Link to={session.to} className={styles.session}>
-                <span className={styles.minutes}>{session.minutes}′</span>
-                <span className={styles.sessionText}>
-                  <span className={styles.sessionTitle}>{session.title}</span>
-                  <span className={styles.muted}>{session.detail}</span>
-                  {session.reason && <span className={styles.reason}>{session.reason}</span>}
-                </span>
-                <ArrowRight size={18} className={styles.go} aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <CoachCard title={`${COACH.name}’s report`} commentary={commentary} />
-
-      <InsightsCard insights={insights} />
-    </div>
-  )
-}
-
-function InsightsCard({ insights }: { insights: Insights }) {
-  if (insights.gamesAnalysed === 0) {
-    return (
-      <section className={styles.card} aria-labelledby="insights-title">
-        <h2 id="insights-title" className={styles.cardTitle}>
-          What your games say
-        </h2>
-        <p className={styles.muted}>
-          <Link to="/games">Import your games</Link> and, once Stockfish has analysed them, this shows where
-          you lose points, the tactics you miss and how you handle the clock.
-        </p>
-      </section>
-    )
-  }
-  const worst = Math.max(1, ...insights.phases.map((phase) => phase.averageLoss))
-  const { timeTrouble, conversion } = insights
-  return (
-    <section className={styles.card} aria-labelledby="insights-title">
-      <h2 id="insights-title" className={styles.cardTitle}>
-        What your games say
-      </h2>
-      <p className={styles.muted}>From {insights.gamesAnalysed} analysed games.</p>
-
-      <h3 className={styles.subTitle}>Winning chances lost per move</h3>
-      <dl className={styles.bars}>
-        {insights.phases.map((phase) => (
-          <div key={phase.phase} className={styles.bar}>
-            <dt>
-              {PHASE_LABELS[phase.phase]}
-              {phase.phase === insights.weakestPhase && <span className={styles.badge}>weakest</span>}
-            </dt>
-            <dd>
-              <span className={styles.track}>
-                <span
-                  className={styles.fill}
-                  style={{ inlineSize: `${(phase.averageLoss / worst) * 100}%` }}
+    <BoardLayout
+      label="Session board"
+      order={['left', 'board', 'right']}
+      fill
+      left={{
+        label: 'Plan',
+        content: (
+          <PracticePicker
+            title="Training Plan"
+            itemsLabel="Today"
+            items={rows.map(({ id, title, status, minutes }) => ({
+              id,
+              title,
+              status,
+              to: sessionPath(id),
+              note: `${minutes} min`,
+            }))}
+            currentId={row.id}
+          >
+            <SegmentedControl
+              label="Minutes today"
+              hideLabel
+              quiet
+              value={settings.minutes}
+              options={MINUTE_OPTIONS}
+              onChange={(minutes) => setSettings({ ...settings, minutes })}
+            />
+          </PracticePicker>
+        ),
+      }}
+      right={{
+        label: 'Session',
+        content: (
+          <>
+            {insightsOpen ? (
+              <InsightsPanel insights={insights} onClose={() => setInsightsOpen(false)} />
+            ) : (
+              <>
+                <PracticeDetails
+                  part={row.minutes === 1 ? '1 minute' : `${row.minutes} minutes`}
+                  title={row.title}
+                  summary={detail}
+                  note={reason}
                 />
-              </span>
-              <span className={styles.value}>
-                {phase.moves === 0 ? '—' : `${phase.averageLoss.toFixed(1)}%`}
-                <span className={styles.muted}> · {phase.errors} errors</span>
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      {insights.missedThemes.length > 0 && (
-        <>
-          <h3 className={styles.subTitle}>Tactics you missed</h3>
-          <ul className={styles.chips}>
-            {insights.missedThemes.slice(0, 6).map(({ theme, count }) => (
-              <li key={theme} className={styles.chip}>
-                <Link to={themeTrainerPath({ themes: [theme], match: 'any' })}>{themeName(theme)}</Link> ×{' '}
-                {count}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-
-      <dl className={styles.facts}>
-        {timeTrouble && (
-          <div>
-            <dt className={styles.muted}>Mistakes in time trouble</dt>
-            <dd>
-              {timeTrouble.inTimeTrouble} of {timeTrouble.errors}
-            </dd>
-          </div>
-        )}
-        {conversion && conversion.winningGames > 0 && (
-          <div>
-            <dt className={styles.muted}>Winning positions converted</dt>
-            <dd>
-              {conversion.won} of {conversion.winningGames}
-            </dd>
-          </div>
-        )}
-      </dl>
-    </section>
+                <CoachCard title={`${COACH.name}’s report`} commentary={commentary} />
+                {insights.gamesAnalysed > 0 ? (
+                  <button type="button" className={styles.insights} onClick={() => setInsightsOpen(true)}>
+                    What your games say
+                  </button>
+                ) : (
+                  <Link to="/games" className={styles.insights}>
+                    Import your games
+                  </Link>
+                )}
+              </>
+            )}
+            <ActionBar label="Session">
+              <ButtonLink
+                to={to}
+                variant="primary"
+                // The warm-up opens the coordinates trainer already set up for it.
+                onClick={
+                  session
+                    ? undefined
+                    : () => settingsStore.set((current) => ({ ...current, ...warmup.settings }))
+                }
+              >
+                Start
+              </ButtonLink>
+            </ActionBar>
+          </>
+        ),
+      }}
+    >
+      {session ? <SessionBoard session={session} starts={starts} /> : <WarmupBoard warmup={warmup} />}
+    </BoardLayout>
   )
 }

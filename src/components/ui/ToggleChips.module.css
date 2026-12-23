@@ -43,3 +43,13 @@
   background: var(--color-accent);
   color: var(--color-accent-contrast);
 }
+
+.stacked {
+  flex-direction: column;
+}
+
+.stacked .chip {
+  padding: 7px var(--space-3);
+  font-size: 0.88rem;
+  text-align: start;
+}

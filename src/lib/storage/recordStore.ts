@@ -1,5 +1,7 @@
 import type { z } from 'zod'
+import { declareStore } from './cloud'
 import { STORAGE_NAMESPACE } from './names'
+import { reportStorageChange } from './storageEvents'
 
 /**
  * A collection of validated, versioned records too large for localStorage (such as games
@@ -39,6 +41,8 @@ export interface RecordStore<T> {
 export interface RecordStoreOptions<S extends z.ZodType> {
   /** Names the collection (and its broadcast channel). */
   name: string
+  /** Whether the records travel in the player's cloud save, record by record. */
+  cloud: boolean
   /** Bump when the schema changes incompatibly; older records go through `migrate`. */
   version: number
   schema: S
@@ -70,8 +74,10 @@ export function createRecordStore<S extends z.ZodType>({
   migrate,
   backend,
   order,
+  cloud,
 }: RecordStoreOptions<S>): RecordStore<z.output<S>> {
   type T = z.output<S>
+  declareStore({ kind: 'records', key: name, scope: 'profile', cloud, schema })
   const listeners = new Set<() => void>()
   let byId = new Map<string, T>()
   let snapshot: RecordSnapshot<T> = { status: 'loading', records: [] }
@@ -128,8 +134,13 @@ export function createRecordStore<S extends z.ZodType>({
 
   channel?.addEventListener('message', () => void load())
 
+  const report = (key: string) => {
+    if (cloud) reportStorageChange({ part: name, key })
+  }
+
   const write = async (records: readonly T[]) => {
     await backend().putMany(records.map((record) => [id(record), { v: version, data: record }] as const))
+    for (const record of records) report(id(record))
     announce()
   }
 
@@ -160,6 +171,7 @@ export function createRecordStore<S extends z.ZodType>({
       if (!byId.delete(key)) return
       publish(snapshot.status)
       await backend().delete(key)
+      report(key)
       announce()
     },
   }

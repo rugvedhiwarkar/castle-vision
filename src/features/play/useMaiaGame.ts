@@ -24,6 +24,7 @@ import {
 } from './game'
 import { acceptsDraw, chooseMove, thinkingDelayMs } from './maiaPlay'
 import { currentGameStore, gameHistoryStore, HISTORY_LIMIT, type PlaySettings } from './persistence'
+import { countUsage } from '@/features/usage/usage'
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
@@ -41,6 +42,7 @@ function commitGame(update: (game: Game) => Game | null) {
     gameHistoryStore.set((history) =>
       [next, ...history.filter((game) => game.id !== next.id)].slice(0, HISTORY_LIMIT),
     )
+    countUsage('game-finished', next.opponent)
   }
 }
 

@@ -26,8 +26,6 @@ export interface PageLink {
   path: string
   label: string
   icon: LucideIcon
-  /** One line under the label in the menus; keep it to about 25 characters. */
-  description: string
   /** Active only on this exact path, not on paths beneath it. */
   end?: boolean
 }
@@ -61,22 +59,20 @@ export const entryContains = (entry: NavEntry, pathname: string): boolean =>
     : sectionContains(entry.section, pathname)
 
 export const PUZZLE_PAGES: readonly PageLink[] = [
-  { path: '/puzzles', label: 'Puzzles', icon: Shuffle, description: 'Random, at your level', end: true },
-  { path: '/puzzles/themes', label: 'Puzzle themes', icon: LayoutGrid, description: 'Drill chosen motifs' },
-  { path: '/puzzles/storm', label: 'Puzzle Storm', icon: Zap, description: 'Race the clock' },
+  { path: '/puzzles', label: 'Puzzles', icon: Shuffle, end: true },
+  { path: '/puzzles/themes', label: 'Puzzle Themes', icon: LayoutGrid },
+  { path: '/puzzles/storm', label: 'Puzzle Storm', icon: Zap },
   {
     path: '/puzzles/dashboard',
-    label: 'Puzzle dashboard',
+    label: 'Puzzle Dashboard',
     icon: ChartColumn,
-    description: 'Your rating and weak spots',
   },
   {
     path: '/puzzles/mistakes',
-    label: 'Blunder puzzles',
+    label: 'Blunder Puzzles',
     icon: TriangleAlert,
-    description: 'Retry your misses',
   },
-  { path: WOODPECKER_PATH, label: 'Woodpecker', icon: Bird, description: 'One set, faster each time' },
+  { path: WOODPECKER_PATH, label: 'Woodpecker', icon: Bird },
 ]
 
 /** Home has no entry of its own in the top bar: the logo leads there. */
@@ -84,7 +80,6 @@ export const HOME: Section = {
   path: '/',
   label: 'Home',
   icon: House,
-  description: 'Today at a glance',
   end: true,
 }
 
@@ -93,51 +88,47 @@ export const NAV: readonly NavEntry[] = [
     kind: 'link',
     section: {
       path: '/plan',
-      label: 'Training plan',
+      label: 'Training Plan',
       shortLabel: 'Plan',
       icon: CalendarClock,
-      description: 'What to train next',
     },
   },
   {
     kind: 'menu',
     label: 'Train',
     sections: [
-      { path: '/coordinates', label: 'Coordinates', icon: Grid3x3, description: 'Name and find squares' },
+      { path: '/coordinates', label: 'Coordinates', icon: Grid3x3 },
       {
         path: '/puzzles',
         label: 'Puzzles',
         icon: Puzzle,
-        description: 'Tactics at your level',
         children: PUZZLE_PAGES,
       },
-      { path: '/courses', label: 'Courses', icon: GraduationCap, description: 'Lessons for every level' },
+      { path: '/courses', label: 'Courses', icon: GraduationCap },
       {
         path: '/opening-practice',
-        label: 'Opening practice',
+        label: 'Opening Practice',
         icon: Flag,
-        description: 'Rules of the first moves',
       },
-      { path: '/endgames', label: 'Endgames', icon: Crown, description: 'Win the basic endings' },
+      { path: '/endgames', label: 'Endgames', icon: Crown },
     ],
   },
   {
     kind: 'link',
-    section: { path: '/play', label: 'Play', icon: Bot, description: 'Maia or the coach' },
+    section: { path: '/play', label: 'Play', icon: Bot },
   },
   {
     kind: 'menu',
     label: 'Analyse',
     sections: [
-      { path: '/games', label: 'Your games', icon: Swords, description: 'Import and review games' },
-      { path: '/analysis', label: 'Analysis board', icon: Cpu, description: 'Any position, with Stockfish' },
+      { path: '/games', label: 'Your Games', icon: Swords },
+      { path: '/analysis', label: 'Analysis Board', icon: Cpu },
       {
         path: '/openings/explorer',
-        label: 'Opening explorer',
+        label: 'Opening Explorer',
         icon: Compass,
-        description: 'Popular moves and results',
       },
-      { path: '/stats', label: 'Your stats', icon: TrendingUp, description: 'Progress over time' },
+      { path: '/stats', label: 'Your Stats', icon: TrendingUp },
     ],
   },
 ]

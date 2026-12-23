@@ -1,4 +1,4 @@
-import { DATA_CACHE, shellCache, staleShellCaches, strategyFor } from './strategy'
+import { DATA_CACHE, isPageInstead, shellCache, staleShellCaches, strategyFor } from './strategy'
 
 /**
  * Castle Vision's service worker: makes the installed app open and work offline. The app's
@@ -26,8 +26,9 @@ const APP_PAGE = BASE
  */
 const MATCH: CacheQueryOptions = { ignoreVary: true }
 
-/** Only complete, same-origin answers are worth keeping. */
-const cacheable = (response: Response): boolean => response.ok && response.type === 'basic'
+/** Only complete, same-origin files are worth keeping. */
+const cacheable = (response: Response): boolean =>
+  response.ok && response.type === 'basic' && !isPageInstead(response)
 
 async function store(cacheName: string, request: Request, response: Response): Promise<void> {
   if (!cacheable(response)) return
@@ -37,25 +38,44 @@ async function store(cacheName: string, request: Request, response: Response): P
 
 async function cacheFirst(request: Request, cacheName: string): Promise<Response> {
   const cached = await caches.match(request, MATCH)
-  if (cached) return cached
-  const response = await fetch(request)
+  if (cached && !isPageInstead(cached)) return cached
+  let response = await fetch(request)
+  // The browser's own cache may hold the wrong answer for hours: ask the host itself.
+  if (isPageInstead(response)) response = await fetch(request, { cache: 'reload' })
   await store(cacheName, request, response.clone())
   return response
 }
 
 async function staleWhileRevalidate(event: FetchEvent): Promise<Response> {
   const cached = await caches.match(event.request, MATCH)
-  const refreshed = fetch(event.request).then(async (response) => {
+  // Checked with the host each time, or a changed file could stay out of date for as long as the browser keeps it.
+  const refreshed = fetch(event.request, { cache: 'no-cache' }).then(async (response) => {
     await store(DATA_CACHE, event.request, response.clone())
     return response
   })
-  if (cached) {
+  if (cached && !isPageInstead(cached)) {
     // Refresh in the background, keeping the worker alive until it is done.
     event.waitUntil(refreshed.catch(() => undefined))
     return cached
   }
   return refreshed
 }
+
+/**
+ * Caches a build's page and files. If the host does not have them all yet the install fails, and the browser tries
+ * again at its next check, while the build before this one keeps working.
+ */
+async function cacheShell(): Promise<void> {
+  const cache = await caches.open(SHELL)
+  await cache.addAll([BASE, ...files.map((file) => `${BASE}${file}`)].map(fresh))
+  const saved = await Promise.all(files.map((file) => cache.match(`${BASE}${file}`, MATCH)))
+  if (saved.every((response) => response && !isPageInstead(response))) return
+  await caches.delete(SHELL)
+  throw new Error('The host does not have every file of this build yet')
+}
+
+/** Asked of the host, not of the browser's cache. */
+const fresh = (url: string): Request => new Request(url, { cache: 'no-cache' })
 
 /** Every page is the same single-page app, so the cached app page stands in for any of them. */
 const cachedAppPage = async (): Promise<Response | undefined> =>
@@ -72,10 +92,20 @@ async function navigation(request: Request): Promise<Response> {
   }
 }
 
+/** The Static Routing API, where the browser has it (Chromium); TypeScript's library does not know it yet. */
+interface RoutingInstallEvent extends ExtendableEvent {
+  addRoutes?: (rules: { condition: { urlPattern: string }; source: 'network' }) => Promise<void>
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(SHELL).then((cache) => cache.addAll([BASE, ...files.map((file) => `${BASE}${file}`)])),
-  )
+  // The server's routes go straight to the network. A request that passes through here can be dropped when its page
+  // is closing, which is when the usage counts are sent. Without routing, the fetch handler lets them through as before.
+  const routed = (event as RoutingInstallEvent).addRoutes?.({
+    condition: { urlPattern: `${BASE}api/*` },
+    source: 'network',
+  })
+  if (routed) event.waitUntil(routed.catch(() => undefined))
+  event.waitUntil(cacheShell())
 })
 
 self.addEventListener('activate', (event) => {

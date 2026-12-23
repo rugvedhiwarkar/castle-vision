@@ -1,8 +1,11 @@
 import { use, useState } from 'react'
 import { Flag, Play, RotateCcw, TriangleAlert, Zap } from 'lucide-react'
+import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { StatTile } from '@/components/ui/StatTile'
+import { useBesideBoard } from '@/components/ui/useBesideBoard'
 import { AnalysisDialog } from '@/features/analysis/components/AnalysisDialog'
 import { useHotkeys } from '@/hooks/useHotkeys'
 import { cx } from '@/lib/cx'
@@ -47,6 +50,8 @@ function StormSession({ pool, launched: initiallyLaunched, onRestart }: StormSes
   const storm = useStorm(pool)
   const { state, line, remaining, now, records, finished } = storm
   const [launched, setLaunched] = useState(initiallyLaunched)
+  const [statusSlot, setStatusSlot] = useState<HTMLDivElement | null>(null)
+  const beside = useBesideBoard()
   const score = state.results.filter((result) => result.solved).length
 
   useHotkeys(
@@ -65,7 +70,7 @@ function StormSession({ pool, launched: initiallyLaunched, onRestart }: StormSes
         <span className={styles.introIcon} aria-hidden="true">
           <Zap size={30} />
         </span>
-        <h1 className={styles.title}>puzzle storm</h1>
+        <h1 className={styles.title}>Puzzle Storm</h1>
         <p className={styles.lead}>
           Solve as many puzzles as you can in {STORM_DURATION_MS / 60_000} minutes. They start easy and get
           harder as you go.
@@ -82,7 +87,7 @@ function StormSession({ pool, launched: initiallyLaunched, onRestart }: StormSes
         </dl>
         <Button variant="primary" onClick={() => setLaunched(true)}>
           <Play size={16} aria-hidden="true" />
-          start <kbd className={styles.kbd}>Enter</kbd>
+          Start <kbd className={styles.kbd}>Enter</kbd>
         </Button>
       </div>
     )
@@ -99,84 +104,104 @@ function StormSession({ pool, launched: initiallyLaunched, onRestart }: StormSes
   const current = state.run[state.index]
 
   return (
-    <div className={styles.layout}>
-      <section className={styles.stage} aria-label="Puzzle">
-        {line && current ? (
-          <PuzzleBoard
-            key={`${state.index}-${current.id}`}
-            line={line}
-            onStart={storm.onStart}
-            onCorrectMove={storm.onCorrectMove}
-            onFinish={storm.onFinish}
-            setupDelayMs={state.index === 0 ? 400 : 120}
-            replyDelayMs={180}
-            revealSolution={false}
-            assists={false}
-          />
-        ) : (
-          <p>Out of puzzles.</p>
-        )}
-      </section>
-
-      <aside className={styles.panel} aria-label="Storm">
-        <div
-          className={cx(styles.clock, remaining <= 20_000 && state.phase === 'playing' && styles.clockLow)}
-        >
-          <span
-            className={styles.clockValue}
-            role="timer"
-            aria-label={`${Math.ceil(remaining / 1000)} seconds left`}
-          >
-            {formatClock(remaining)}
-          </span>
-          {change && (
-            <span
-              key={change.at}
-              className={cx(styles.clockChange, change.ms > 0 ? styles.gain : styles.loss)}
-              aria-live="polite"
+    <BoardLayout
+      label="Puzzle"
+      order={['left', 'board', 'right']}
+      fill
+      left={{
+        label: 'Clock and score',
+        content: (
+          <>
+            <div
+              className={cx(
+                styles.clock,
+                remaining <= 20_000 && state.phase === 'playing' && styles.clockLow,
+              )}
             >
-              {change.ms > 0 ? '+' : '−'}
-              {Math.abs(change.ms / 1000)}s
-            </span>
-          )}
-        </div>
+              <span
+                className={styles.clockValue}
+                role="timer"
+                aria-label={`${Math.ceil(remaining / 1000)} seconds left`}
+              >
+                {formatClock(remaining)}
+              </span>
+              {change && (
+                <span
+                  key={change.at}
+                  className={cx(styles.clockChange, change.ms > 0 ? styles.gain : styles.loss)}
+                  aria-live="polite"
+                >
+                  {change.ms > 0 ? '+' : '−'}
+                  {Math.abs(change.ms / 1000)}s
+                </span>
+              )}
+            </div>
 
-        <div className={styles.score}>
-          <span className={styles.scoreValue} aria-live="polite">
-            {score}
-          </span>
-          <span className={styles.scoreLabel}>puzzles solved</span>
-        </div>
+            <div className={styles.score}>
+              <span className={styles.scoreValue} aria-live="polite">
+                {score}
+              </span>
+              <span className={styles.scoreLabel}>puzzles solved</span>
+            </div>
 
-        <div className={styles.combo}>
-          <div className={styles.comboHead}>
-            <span>
-              combo <strong className={styles.comboValue}>{state.combo}</strong>
-            </span>
-            <span className={styles.comboNext}>
-              +{milestone.seconds}s at {milestone.at}
-            </span>
-          </div>
-          <div
-            className={styles.comboTrack}
-            role="progressbar"
-            aria-label="Progress to the next time bonus"
-            aria-valuemin={milestone.from}
-            aria-valuemax={milestone.at}
-            aria-valuenow={state.combo}
-          >
-            <div className={styles.comboFill} style={{ width: `${comboProgress * 100}%` }} />
-          </div>
-        </div>
+            {beside && <div ref={setStatusSlot} />}
+          </>
+        ),
+      }}
+      right={{
+        label: 'Combo',
+        content: (
+          <>
+            <div className={styles.combo}>
+              <div className={styles.comboHead}>
+                <span>
+                  combo <strong className={styles.comboValue}>{state.combo}</strong>
+                </span>
+                <span className={styles.comboNext}>
+                  +{milestone.seconds}s at {milestone.at}
+                </span>
+              </div>
+              <div
+                className={styles.comboTrack}
+                role="progressbar"
+                aria-label="Progress to the next time bonus"
+                aria-valuemin={milestone.from}
+                aria-valuemax={milestone.at}
+                aria-valuenow={state.combo}
+              >
+                <div className={styles.comboFill} style={{ width: `${comboProgress * 100}%` }} />
+              </div>
+            </div>
 
-        <ResultStrip results={state.results} />
+            <ResultStrip results={state.results} />
 
-        <Button onClick={storm.end} disabled={state.phase !== 'playing'}>
-          <Flag size={16} aria-hidden="true" />
-          end run
-        </Button>
-      </aside>
-    </div>
+            <ActionBar label="Storm controls">
+              <Button onClick={storm.end} disabled={state.phase !== 'playing'}>
+                <Flag size={16} aria-hidden="true" />
+                End run
+              </Button>
+            </ActionBar>
+          </>
+        ),
+      }}
+    >
+      {line && current ? (
+        <PuzzleBoard
+          key={`${state.index}-${current.id}`}
+          line={line}
+          onStart={storm.onStart}
+          onCorrectMove={storm.onCorrectMove}
+          onFinish={storm.onFinish}
+          setupDelayMs={state.index === 0 ? 400 : 120}
+          replyDelayMs={180}
+          revealSolution={false}
+          assists={false}
+          statusTarget={statusSlot}
+        />
+      ) : (
+        <p>Out of puzzles.</p>
+      )}
+    </BoardLayout>
   )
 }
 
@@ -269,12 +294,12 @@ function StormSummaryView({
       <div className={styles.summaryActions}>
         <Button variant="primary" onClick={onRestart}>
           <RotateCcw size={16} aria-hidden="true" />
-          play again <kbd className={styles.kbd}>Enter</kbd>
+          Play again <kbd className={styles.kbd}>Enter</kbd>
         </Button>
         {missed > 0 && (
           <ButtonLink to="/puzzles/mistakes">
             <TriangleAlert size={16} aria-hidden="true" />
-            review {missed} missed
+            Review {missed} missed
           </ButtonLink>
         )}
       </div>

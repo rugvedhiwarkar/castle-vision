@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { greeting, todayTasks, trainingStreak, weeklyMovers } from './summary'
+import { greeting, trainingStreak, weekDays, weeklyMovers } from './summary'
 
 const DAY = 86_400_000
 /** Noon on a Wednesday, local time. */
@@ -33,39 +33,20 @@ describe('trainingStreak', () => {
   })
 })
 
-describe('todayTasks', () => {
-  const base = {
-    woodpecker: [],
-    openings: { learnt: 0, due: 0 },
-    blunderPuzzles: 0,
-    games: { imported: 3, waiting: 0 },
-  }
+const trained = (activity: number[], now = NOW) =>
+  weekDays(activity, now)
+    .map((day) => (day.trained ? 'x' : day.today ? 't' : '.'))
+    .join('')
 
-  it('lists each area’s goal for today and ticks the finished ones', () => {
-    const tasks = todayTasks({
-      woodpecker: [
-        { id: 's1', name: 'Forks', done: 20, goal: 20 },
-        { id: 's2', name: 'Pins', done: 4, goal: 10 },
-      ],
-      openings: { learnt: 30, due: 1 },
-      blunderPuzzles: 2,
-      games: { imported: 3, waiting: 1 },
-    })
-    expect(tasks.map(({ id, detail, done }) => [id, detail, done])).toEqual([
-      ['woodpecker:s1', '20/20 puzzles today', true],
-      ['woodpecker:s2', '4/10 puzzles today', false],
-      ['openings', '1 move due', false],
-      ['blunders', '2 puzzles to fix', false],
-    ])
+describe('weekDays', () => {
+  it('runs from Monday to Sunday with the days trained', () => {
+    expect(trained([daysAgo(2), daysAgo(1), daysAgo(1, 20)])).toBe('xxt....')
+    expect(trained([daysAgo(0), daysAgo(3)])).toBe('..x....')
   })
 
-  it('suggests importing games until there are some, and skips openings not started', () => {
-    expect(todayTasks({ ...base, games: { imported: 0, waiting: 0 } }).map((task) => task.id)).toEqual([
-      'games',
-    ])
-    expect(todayTasks({ ...base, openings: { learnt: 5, due: 0 } })).toEqual([
-      expect.objectContaining({ id: 'openings', detail: 'Nothing due', done: true }),
-    ])
+  it('counts Sunday as the end of the week, not its start', () => {
+    const sunday = new Date(2026, 10, 15, 12).getTime()
+    expect(trained([daysAgo(0)], sunday)).toBe('..x...t')
   })
 })
 

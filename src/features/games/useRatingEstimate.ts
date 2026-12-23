@@ -4,6 +4,7 @@ import { maiaEngine } from '@/features/play/engine'
 import { useEngineStatus } from '@/features/play/useMaiaGame'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { opposite, type Color } from '@/lib/chess/square'
+import { later, mergeRecords, newestEntries } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import type { Game } from './model'
 import { estimateRatings, type FitMove } from './ratingFit'
@@ -23,9 +24,11 @@ const ESTIMATE_LIMIT = 300
 /** Game ratings by game id. */
 export const ratingEstimatesStore = createPersistentStore({
   key: 'games.ratingEstimates',
+  cloud: true,
   version: 1,
   schema: z.record(z.string(), estimateSchema),
   fallback: {},
+  merge: (versions) => newestEntries(mergeRecords(versions, later), ESTIMATE_LIMIT),
 })
 
 export function withEstimate(

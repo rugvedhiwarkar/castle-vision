@@ -41,7 +41,7 @@
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
   color: var(--color-text-muted);
   text-overflow: ellipsis;
@@ -58,7 +58,7 @@
   flex: none;
   align-items: center;
   gap: 2px;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
 }
 
@@ -123,7 +123,7 @@ button.line:hover {
   border-radius: var(--radius-sm);
   background: #2a2b2e;
   color: #f4f4f0;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
@@ -137,7 +137,7 @@ button.line:hover {
 .moves {
   min-width: 0;
   overflow: hidden;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

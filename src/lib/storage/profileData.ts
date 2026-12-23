@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { BlobStore } from './blobStore'
+import { CLOUD_BLOB_PREFIX, SYNC_BOOKKEEPING_KEYS } from './cloud'
 import type { EnumerableStorage } from './legacyData'
 import { RECORD_COLLECTIONS, type RecordCollection } from './names'
 import type { RecordBackend } from './recordStore'
@@ -47,7 +48,8 @@ export const backupSchema = z.object({
     name: z.string(),
     color: z.string(),
     ratingGoal: z.number().nullable(),
-    /** Checked by the profile store on restore; backups from before levels have none. */
+    /** Both checked by the profile store on restore; backups from before them have none. */
+    avatar: z.unknown().optional(),
     level: z.unknown().optional(),
   }),
   /** Raw stored strings (versioned envelopes), so restoring needs no knowledge of each store. */
@@ -75,6 +77,12 @@ export function fromBase64(base64: string): Uint8Array<ArrayBuffer> {
   return bytes
 }
 
+/**
+ * A backup holds the player's progress, not this device's link to an account: restored as a new profile, a copy of the
+ * link would sync a second profile with the same account. Older files may still hold it, so restoring skips it too.
+ */
+const isProfileData = (key: string): boolean => !SYNC_BOOKKEEPING_KEYS.has(key)
+
 export async function collectBackup(
   namespace: string,
   deps: ProfileStorage,
@@ -82,7 +90,7 @@ export async function collectBackup(
   now: number,
 ): Promise<Backup> {
   const keyValues: Record<string, string> = {}
-  for (const key of profileKeys(deps.storage, namespace)) {
+  for (const key of profileKeys(deps.storage, namespace).filter(isProfileData)) {
     const value = deps.storage.getItem(`${namespace}:${key}`)
     if (value !== null) keyValues[key] = value
   }
@@ -93,11 +101,13 @@ export async function collectBackup(
     }),
   )
   const blobs = await Promise.all(
-    (await deps.blobs.entries()).map(async ([key, blob]) => ({
-      key,
-      type: blob.type,
-      base64: toBase64(new Uint8Array(await blob.arrayBuffer())),
-    })),
+    (await deps.blobs.entries())
+      .filter(([key]) => !key.startsWith(CLOUD_BLOB_PREFIX))
+      .map(async ([key, blob]) => ({
+        key,
+        type: blob.type,
+        base64: toBase64(new Uint8Array(await blob.arrayBuffer())),
+      })),
   )
   return { format: BACKUP_FORMAT, version: 1, exportedAt: now, profile, keyValues, records, blobs }
 }
@@ -135,15 +145,15 @@ const isCollection = (name: string): name is RecordCollection =>
  */
 export async function restoreBackup(backup: Backup, namespace: string, deps: ProfileStorage): Promise<void> {
   for (const [key, value] of Object.entries(backup.keyValues))
-    deps.storage.setItem(`${namespace}:${key}`, value)
+    if (isProfileData(key)) deps.storage.setItem(`${namespace}:${key}`, value)
   await Promise.all(
     Object.entries(backup.records).map(([collection, entries]) =>
       isCollection(collection) && entries.length > 0 ? deps.records(collection).putMany(entries) : undefined,
     ),
   )
   await Promise.all(
-    backup.blobs.map(({ key, type, base64 }) =>
-      deps.blobs.put(key, new Blob([fromBase64(base64)], { type })),
-    ),
+    backup.blobs
+      .filter(({ key }) => !key.startsWith(CLOUD_BLOB_PREFIX))
+      .map(({ key, type, base64 }) => deps.blobs.put(key, new Blob([fromBase64(base64)], { type }))),
   )
 }

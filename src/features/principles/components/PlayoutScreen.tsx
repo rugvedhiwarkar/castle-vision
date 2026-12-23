@@ -1,21 +1,17 @@
 import type { ReactNode } from 'react'
-import { ArrowLeft, Flag, Lightbulb, RotateCcw, Undo2 } from 'lucide-react'
-import { Link } from 'react-router'
+import { ExerciseLayout } from '@/features/exercises/ExerciseLayout'
+import { Flag, Lightbulb, RotateCcw, Undo2 } from 'lucide-react'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
 import { KeyHint } from '@/components/ui/KeyHint'
-import { CoachPortrait } from '@/features/coach/CoachPortrait'
 import { COACH } from '@/features/coach/persona'
-import styles from '@/features/endgames/pages/PlayoutPage.module.css'
 import { NEXT_KEYSHORTCUTS } from '@/hooks/nextKey'
 import { useNextKey } from '@/hooks/useNextKey'
-import { cx } from '@/lib/cx'
 import type { Color } from '@/lib/chess/square'
 import type { BoutGrade } from '../playout'
 import type { useOpeningPlayout } from '../useOpeningPlayout'
-import screen from './PracticeScreen.module.css'
 
 const GRADE_LABELS: Record<BoutGrade, string> = { clean: 'Clean', solved: 'Solved', missed: 'Missed' }
 
@@ -29,7 +25,7 @@ interface PlayoutScreenProps {
   back: { to: string; label: string }
   moveLimit: number
   boardLabel: string
-  belowBoard?: ReactNode
+  facts?: ReactNode
 }
 
 /** A play-out against Maia on screen: the board, the coach's word and the retry buttons. */
@@ -42,7 +38,7 @@ export function PlayoutScreen({
   back,
   moveLimit,
   boardLabel,
-  belowBoard,
+  facts,
 }: PlayoutScreenProps) {
   const { phase, board, engineStatus } = playout
 
@@ -82,62 +78,17 @@ export function PlayoutScreen({
   useNextKey(phase.kind === 'stopped' ? playout.retry : playout.restart, over || phase.kind === 'stopped')
 
   return (
-    <div className={styles.layout}>
-      <div className={screen.stage}>
-        <p className={cx(styles.status, styles[tone])} aria-live="polite">
-          <span className={cx(styles.turn, side === 'white' ? styles.white : styles.black)} aria-hidden />
-          {status}
-        </p>
-        <Chessboard
-          resizable
-          fen={board.fen}
-          orientation={side}
-          turnColor={board.turnColor}
-          check={board.check}
-          lastMove={board.lastMove}
-          movable={board.movable}
-          highlights={board.highlights}
-          shapes={board.shapes}
-          revision={board.revision}
-          onMove={playout.move}
-          label={boardLabel}
-          overlay={
-            playout.pendingPromotion && (
-              <PromotionPicker color={side} onSelect={playout.promote} onCancel={playout.cancelPromotion} />
-            )
-          }
-        />
-        {belowBoard}
-      </div>
-
-      <aside className={styles.panel}>
-        <header className={styles.header}>
-          <Link to={back.to} className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {back.label}
-          </Link>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.goal}>{goal}</p>
-          {note}
-        </header>
-
-        <section className={styles.coach} aria-labelledby="playout-coach">
-          <div className={styles.coachHeader}>
-            <CoachPortrait speaking={phase.kind === 'checking'} className={styles.portrait} />
-            <h2 id="playout-coach" className={styles.coachName}>
-              {COACH.name}
-            </h2>
-          </div>
-          <p className={styles.remark} aria-live="polite">
-            {playout.remark || (phase.kind === 'player' ? 'Your move.' : '…')}
-          </p>
-        </section>
-
-        <p className={styles.progress}>
-          Your moves: {playout.playerMoves} of {moveLimit}
-          {playout.stops > 0 ? ` · stops ${playout.stops}` : ''}
-        </p>
-
+    <ExerciseLayout
+      title={title}
+      back={back}
+      goal={goal}
+      note={note}
+      status={{ text: status, tone, turn: side }}
+      remark={playout.remark || (phase.kind === 'player' ? 'Your move.' : '…')}
+      speaking={phase.kind === 'checking'}
+      progress={`Your moves: ${playout.playerMoves} of ${moveLimit}${playout.stops > 0 ? ` · stops ${playout.stops}` : ''}`}
+      facts={facts}
+      actions={
         <ActionBar
           label="Play-out controls"
           start={
@@ -172,7 +123,27 @@ export function PlayoutScreen({
             </Button>
           )}
         </ActionBar>
-      </aside>
-    </div>
+      }
+    >
+      <Chessboard
+        resizable
+        fen={board.fen}
+        orientation={side}
+        turnColor={board.turnColor}
+        check={board.check}
+        lastMove={board.lastMove}
+        movable={board.movable}
+        highlights={board.highlights}
+        shapes={board.shapes}
+        revision={board.revision}
+        onMove={playout.move}
+        label={boardLabel}
+        overlay={
+          playout.pendingPromotion && (
+            <PromotionPicker color={side} onSelect={playout.promote} onCancel={playout.cancelPromotion} />
+          )
+        }
+      />
+    </ExerciseLayout>
   )
 }

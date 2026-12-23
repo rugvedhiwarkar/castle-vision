@@ -18,22 +18,9 @@
   font-weight: 500;
 }
 
-.lead {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.sectionHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
 }
 
@@ -43,12 +30,6 @@
   gap: var(--space-2);
   margin: 0;
   font-size: 1.05rem;
-}
-
-.sectionText {
-  margin: var(--space-1) 0 0;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
 }
 
 .list {

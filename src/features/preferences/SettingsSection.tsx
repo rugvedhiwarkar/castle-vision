@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { ChevronDown, type LucideIcon } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import { sectionContentId } from './sectionIds'
@@ -61,6 +61,49 @@ export function SettingRow({ icon: Icon, title, description, children, stacked =
         {description && <span className={styles.description}>{description}</span>}
       </div>
       <div className={styles.control}>{children}</div>
+    </div>
+  )
+}
+
+interface CollapsibleSettingRowProps {
+  icon: LucideIcon
+  title: string
+  /** What is chosen now, so a closed row still says it. */
+  current: string
+  open: boolean
+  onToggle: () => void
+  children: ReactNode
+}
+
+/** A setting whose control is long enough to fold away: its title opens and closes it. */
+export function CollapsibleSettingRow({
+  icon: Icon,
+  title,
+  current,
+  open,
+  onToggle,
+  children,
+}: CollapsibleSettingRowProps) {
+  const contentId = useId()
+  return (
+    <div className={cx(styles.row, styles.stacked)}>
+      <button
+        type="button"
+        className={styles.rowToggle}
+        aria-expanded={open}
+        aria-controls={contentId}
+        onClick={onToggle}
+      >
+        <span className={styles.title}>
+          <Icon size={16} aria-hidden="true" />
+          {title}
+        </span>
+        <span className={styles.current}>{current}</span>
+        <ChevronDown size={16} aria-hidden="true" className={cx(styles.chevron, !open && styles.collapsed)} />
+      </button>
+      <div id={contentId} className={styles.control} hidden={!open}>
+        {open && children}
+      </div>
     </div>
   )
 }

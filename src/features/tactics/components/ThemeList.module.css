@@ -1,0 +1,52 @@
+/* Two columns of short rows: the longest group, 19 mate patterns, fits beside the board on a laptop. */
+.themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Every button is the same size, also when a long name takes two lines in a narrow window. */
+  grid-auto-rows: 1fr;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.themes > li {
+  display: grid;
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  min-block-size: 28px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-align: start;
+  text-decoration: none;
+}
+
+.theme:hover:not(.chosen, :disabled) {
+  background: var(--color-surface-hover);
+}
+
+.theme:disabled {
+  opacity: 0.4;
+}
+
+.chosen {
+  background: var(--color-accent);
+  font-weight: 600;
+  color: var(--color-accent-contrast);
+}
+
+/* Fingers need more room, and a phone's page scrolls anyway. */
+@media (max-width: 760px) {
+  .theme {
+    min-block-size: 42px;
+  }
+}

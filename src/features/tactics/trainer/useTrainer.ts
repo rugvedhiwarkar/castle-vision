@@ -3,15 +3,15 @@ import { useAnalysisOpen } from '@/features/analysis/openState'
 import { focusKind, isNextKey } from '@/hooks/nextKey'
 import { useHotkeys } from '@/hooks/useHotkeys'
 import { usePersistentState } from '@/hooks/usePersistentState'
-import { defaultRng } from '@/lib/random'
 import { usePreferences } from '@/preferences/usePreferences'
 import { preparePuzzle, type Puzzle } from '../puzzle'
 import type { PuzzlePool } from '../puzzlePool'
 import type { ThemeQuery } from '../themeQuery'
 import type { PuzzleOutcome } from '../usePuzzleRunner'
 import { ratePuzzleAttempt } from './glicko'
+import { nextPuzzle } from './nextPuzzle'
 import { HISTORY_LIMIT, trainerProgressStore, trainerSettingsStore, type Round } from './persistence'
-import { difficultyOffset, pickPuzzle } from './selection'
+import { countUsage } from '@/features/usage/usage'
 
 const AUTO_ADVANCE_MS = 900
 
@@ -20,20 +20,6 @@ export interface FinishedRound extends Round {
   delta: number
   /** A hint or the solution was used, so the puzzle was rated as a miss. */
   assisted: boolean
-}
-
-/** Chooses the next puzzle from the stored settings and progress (read fresh, not from render). */
-function nextPuzzle(pool: PuzzlePool, { themes, match }: ThemeQuery): Puzzle | null {
-  const { difficulty, playAs } = trainerSettingsStore.get()
-  const { glicko, history } = trainerProgressStore.get()
-  return pickPuzzle(pool.puzzles, {
-    themes,
-    match,
-    playAs,
-    target: Math.round(glicko.rating + difficultyOffset(difficulty)),
-    played: new Set(history.map((round) => round.puzzleId)),
-    rng: defaultRng,
-  })
 }
 
 /**
@@ -78,6 +64,7 @@ export function useTrainer(pool: PuzzlePool, query: ThemeQuery) {
         glicko: after,
         history: [stored, ...current.history].slice(0, HISTORY_LIMIT),
       }))
+      if (round.solved) countUsage('puzzle-solved', '')
       setFinished(round)
       setSession((rounds) => [...rounds, round])
     },

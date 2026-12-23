@@ -37,8 +37,7 @@ export function AnalysisPage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.title}>analysis board</h1>
-        <p className={styles.lead}>Play any moves and see what Stockfish thinks. Arrow keys step, F flips.</p>
+        <h1 className={styles.title}>Analysis Board</h1>
       </header>
 
       <AnalysisBoard key={fen} game={{ fen }}>

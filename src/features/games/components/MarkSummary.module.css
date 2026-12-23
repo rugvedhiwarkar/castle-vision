@@ -31,7 +31,7 @@
 }
 
 .accuracy {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -48,7 +48,7 @@
 }
 
 .table td.count {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .table td.rating {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .phaseAccuracy {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   color: var(--color-text-muted);
 }

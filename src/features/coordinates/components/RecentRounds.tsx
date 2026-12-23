@@ -1,6 +1,6 @@
-import { useId } from 'react'
 import { DRILL_LABELS, type RoundResult } from '../model'
 import { stepById } from '../path'
+import { Fold } from '@/components/ui/Fold'
 import styles from './RecentRounds.module.css'
 
 interface RecentRoundsProps {
@@ -20,14 +20,11 @@ const describeRound = (round: RoundResult): string =>
       ].join(' · ')
 
 export function RecentRounds({ history, limit = 6 }: RecentRoundsProps) {
-  const headingId = useId()
   if (history.length === 0) return null
 
   return (
-    <section aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.heading}>
-        Recent rounds
-      </h2>
+    <Fold title="Recent rounds">
+      {' '}
       <ol className={styles.list}>
         {history.slice(0, limit).map((round) => (
           <li key={round.id} className={styles.item}>
@@ -40,6 +37,6 @@ export function RecentRounds({ history, limit = 6 }: RecentRoundsProps) {
           </li>
         ))}
       </ol>
-    </section>
+    </Fold>
   )
 }

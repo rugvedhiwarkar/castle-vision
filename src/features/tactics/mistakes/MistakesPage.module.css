@@ -9,7 +9,7 @@
 }
 
 .title {
-  margin: 0 0 var(--space-2);
+  margin: 0;
   font-size: 2rem;
   font-weight: 500;
 }
@@ -66,7 +66,8 @@
 
 .count {
   margin: 0;
-  font: 700 2.4rem/1 var(--font-mono);
+  font: 700 2.4rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent);
 }
 
@@ -124,7 +125,7 @@
 }
 
 .rowRating {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .rowThemes {
@@ -160,30 +161,20 @@
 }
 
 /* ---------- Review ---------- */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: var(--space-6);
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-}
-
-.stage {
-  width: min(100%, var(--board-size, 640px), max(300px, 100dvh - var(--shell-block, 0px) - 106px));
-  min-width: 0;
-  margin-inline: auto;
-}
-
-.panel {
+.header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-1);
+}
+
+.reviewTitle {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* Where the puzzle board puts Hint and Show solution, at the start of the action bar. */
+.assists {
+  display: contents;
 }
 
 .back {
@@ -232,14 +223,6 @@
 .failed {
   font-weight: 700;
   color: var(--color-danger);
-}
-
-.kbd {
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  background: rgb(0 0 0 / 0.15);
-  font: 600 0.72rem var(--font-mono);
-  opacity: 0.8;
 }
 
 .done {

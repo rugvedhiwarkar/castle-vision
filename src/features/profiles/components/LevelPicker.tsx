@@ -1,16 +1,14 @@
-import { useState } from 'react'
 import { ChoiceGrid } from '@/components/ui/ChoiceGrid'
 import {
   bandRatingText,
   LEVEL_BANDS,
   LEVEL_RATING,
   levelBand,
-  levelFromBand,
-  levelFromRating,
   levelSourceText,
   type Level,
   type LevelBandId,
 } from '../level'
+import { useLevelChoice } from '../useLevelChoice'
 import styles from './LevelPicker.module.css'
 
 const BAND_OPTIONS = LEVEL_BANDS.map(({ id, label }) => ({ value: id, label }))
@@ -25,28 +23,7 @@ interface LevelPickerProps {
 /** The level as a band to recognise yourself in, or a rating for those who know theirs. */
 export function LevelPicker({ value, onChange, hideLabel = false }: LevelPickerProps) {
   const band = value ? levelBand(value.band) : null
-  const [typed, setTyped] = useState(() => typedText(value))
-  // A level set elsewhere (the puzzles, a site's rating) shows in the box too.
-  const [shown, setShown] = useState(value)
-  if (shown !== value) {
-    setShown(value)
-    setTyped(typedText(value))
-  }
-
-  const saveTyped = () => {
-    const rating = Number.parseInt(typed, 10)
-    if (!Number.isFinite(rating)) return setTyped(typedText(value))
-    const level = levelFromRating(rating, 'typed')
-    setTyped(String(level.rating))
-    if (level.rating !== value?.rating || level.band !== value.band) onChange(level)
-  }
-
-  const chooseBand = (id: LevelBandId | '') => {
-    if (id === '') return
-    const level = levelFromBand(id)
-    setTyped(id === 'new' ? '' : String(level.rating))
-    onChange(level)
-  }
+  const { typed, type, saveTyped, chooseBand } = useLevelChoice(value, onChange)
 
   return (
     <div className={styles.root}>
@@ -78,7 +55,7 @@ export function LevelPicker({ value, onChange, hideLabel = false }: LevelPickerP
           inputMode="numeric"
           value={typed}
           placeholder="For example 1100"
-          onChange={(event) => setTyped(event.target.value.replace(/\D/g, '').slice(0, 4))}
+          onChange={(event) => type(event.target.value)}
           onBlur={saveTyped}
           onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
         />
@@ -89,8 +66,6 @@ export function LevelPicker({ value, onChange, hideLabel = false }: LevelPickerP
     </div>
   )
 }
-
-const typedText = (level: Level | null): string => (level && level.band !== 'new' ? String(level.rating) : '')
 
 function BandIcon({ id }: { id: LevelBandId | '' }) {
   if (id === '') return null

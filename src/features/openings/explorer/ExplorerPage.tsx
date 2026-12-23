@@ -2,6 +2,8 @@ import { use, useCallback, useEffect, useMemo, useState } from 'react'
 import { FlipVertical2, SkipBack, StepBack } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { Chessboard, type MovableConfig } from '@/components/chessboard/Chessboard'
+import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { AnalyseButton } from '@/features/analysis/components/AnalyseButton'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -95,127 +97,158 @@ export function ExplorerPage() {
   const last = line.at(-1)
 
   return (
-    <div className={styles.layout}>
-      <section className={styles.stage} aria-label="Explorer board">
-        <Chessboard
-          resizable
-          fen={fen}
-          orientation={orientation}
-          turnColor={sideToMove(fen)}
-          check={isInCheck(fen)}
-          lastMove={last ? [last.uci.from, last.uci.to] : null}
-          movable={movable}
-          onMove={onMove}
-          label="Explorer board: play moves for either side"
-        />
-        <div className={styles.controls}>
-          <Button
-            onClick={() => goTo([])}
-            disabled={line.length === 0}
-            aria-label="Back to the start"
-            title="Start"
-          >
-            <SkipBack size={16} aria-hidden="true" />
-          </Button>
-          <Button onClick={back} disabled={line.length === 0} aria-label="Take back a move" title="Back (←)">
-            <StepBack size={16} aria-hidden="true" />
-          </Button>
-          <Button
-            onClick={() => setOrientation((side) => (side === 'white' ? 'black' : 'white'))}
-            aria-label="Flip the board"
-            title="Flip"
-          >
-            <FlipVertical2 size={16} aria-hidden="true" />
-          </Button>
-          <AnalyseButton
-            label="Analyse"
-            title="Opening analysis"
-            game={() => ({
-              fen: INITIAL_FEN,
-              moves: line.map((move) => toUci(move.uci)),
-              ply: line.length,
-              orientation,
-            })}
-          />
-        </div>
-        <MoveTrail line={line} onJump={(ply) => goTo(line.slice(0, ply))} />
-      </section>
-
-      <aside className={styles.panel} aria-label="Opening explorer">
-        <header className={styles.header}>
-          <h1 className={styles.title}>Opening explorer</h1>
-          <p className={styles.opening}>
-            {opening ? `${opening.eco} · ${opening.name}` : 'Starting position'}
-          </p>
-        </header>
-
-        {!auth ? (
-          <ConnectLichess reason="The explorer shows which moves real players choose in this position, and how they score. It reads the Lichess game database, which needs a free Lichess account." />
-        ) : (
+    <BoardLayout
+      label="Explorer board"
+      order={['board', 'right', 'left']}
+      fill
+      left={{
+        label: 'Opening Explorer',
+        content: (
           <>
-            <SegmentedControl
-              label="Games from"
-              value={settings.database}
-              options={DATABASE_OPTIONS}
-              onChange={(database) => setSettings({ ...settings, database })}
-            />
-            {settings.database === 'lichess' && (
-              <div className={styles.filters}>
-                <ToggleChips
-                  label="Player ratings"
-                  options={RATING_OPTIONS}
-                  selected={settings.ratings}
-                  onChange={(ratings) => setSettings({ ...settings, ratings })}
+            <header className={styles.header}>
+              <h1 className={styles.title}>Opening Explorer</h1>
+              <p className={styles.opening}>
+                {opening ? `${opening.eco} · ${opening.name}` : 'Starting position'}
+              </p>
+            </header>
+            {!auth ? (
+              <ConnectLichess reason="The explorer shows which moves real players choose in this position, and how they score. It reads the Lichess game database, which needs a free Lichess account." />
+            ) : (
+              <div className={styles.card}>
+                <SegmentedControl
+                  label="Games from"
+                  value={settings.database}
+                  options={DATABASE_OPTIONS}
+                  onChange={(database) => setSettings({ ...settings, database })}
                 />
-                <ToggleChips
-                  label="Time controls"
-                  options={SPEED_OPTIONS}
-                  selected={settings.speeds}
-                  onChange={(speeds) => setSettings({ ...settings, speeds })}
-                />
+                {settings.database === 'lichess' && (
+                  <div className={styles.filters}>
+                    <ToggleChips
+                      label="Player ratings"
+                      options={RATING_OPTIONS}
+                      selected={settings.ratings}
+                      onChange={(ratings) => setSettings({ ...settings, ratings })}
+                    />
+                    <ToggleChips
+                      label="Time controls"
+                      options={SPEED_OPTIONS}
+                      selected={settings.speeds}
+                      onChange={(speeds) => setSettings({ ...settings, speeds })}
+                    />
+                  </div>
+                )}
+
+                <p className={styles.account}>
+                  Connected to Lichess as {auth.username} ·{' '}
+                  <button type="button" className={styles.link} onClick={() => void disconnect()}>
+                    Disconnect
+                  </button>
+                </p>
               </div>
             )}
-
-            <div
-              className={cx(styles.results, status.kind === 'loading' && styles.loading)}
-              aria-busy={status.kind === 'loading'}
-            >
-              {status.kind === 'error' && status.problem !== 'unauthorized' && (
-                <p className={styles.problem}>{PROBLEMS[status.problem]}</p>
-              )}
-              {answer?.stale && <p className={styles.note}>Offline: showing statistics saved earlier.</p>}
-              {answer ? (
-                answer.position.total === 0 && marks.size === 0 ? (
-                  <p className={styles.note}>No games reached this position with these filters.</p>
-                ) : (
-                  <ExplorerTable
-                    fen={fen}
-                    position={answer.position}
-                    marks={marks}
-                    onPlay={(uci) => playUci(parseUci(uci))}
-                  />
-                )
-              ) : (
-                status.kind === 'loading' && <p className={styles.note}>Loading…</p>
-              )}
-            </div>
-
-            <p className={styles.account}>
-              Connected to Lichess as {auth.username} ·{' '}
-              <button type="button" className={styles.link} onClick={() => void disconnect()}>
-                Disconnect
-              </button>
-            </p>
           </>
-        )}
-      </aside>
-    </div>
+        ),
+      }}
+      right={{
+        label: 'Moves',
+        content: (
+          <>
+            <MoveTrail line={line} listed={auth !== null} onJump={(ply) => goTo(line.slice(0, ply))} />
+            {auth && (
+              <div
+                className={cx(styles.results, status.kind === 'loading' && styles.loading)}
+                aria-busy={status.kind === 'loading'}
+              >
+                {status.kind === 'error' && status.problem !== 'unauthorized' && (
+                  <p className={styles.problem}>{PROBLEMS[status.problem]}</p>
+                )}
+                {answer?.stale && <p className={styles.note}>Offline: showing statistics saved earlier.</p>}
+                {answer ? (
+                  answer.position.total === 0 && marks.size === 0 ? (
+                    <p className={styles.note}>No games reached this position with these filters.</p>
+                  ) : (
+                    <ExplorerTable
+                      fen={fen}
+                      position={answer.position}
+                      marks={marks}
+                      onPlay={(uci) => playUci(parseUci(uci))}
+                    />
+                  )
+                ) : (
+                  status.kind === 'loading' && <p className={styles.note}>Loading…</p>
+                )}
+              </div>
+            )}
+            <ActionBar
+              label="Board controls"
+              start={
+                <>
+                  <Button
+                    onClick={() => goTo([])}
+                    disabled={line.length === 0}
+                    aria-label="Back to the start"
+                    title="Start"
+                  >
+                    <SkipBack size={16} aria-hidden="true" />
+                  </Button>
+                  <Button
+                    onClick={back}
+                    disabled={line.length === 0}
+                    aria-label="Take back a move"
+                    title="Back (←)"
+                  >
+                    <StepBack size={16} aria-hidden="true" />
+                  </Button>
+                  <Button
+                    onClick={() => setOrientation((side) => (side === 'white' ? 'black' : 'white'))}
+                    aria-label="Flip the board"
+                    title="Flip"
+                  >
+                    <FlipVertical2 size={16} aria-hidden="true" />
+                  </Button>
+                </>
+              }
+            >
+              <AnalyseButton
+                label="Analyse"
+                title="Opening analysis"
+                game={() => ({
+                  fen: INITIAL_FEN,
+                  moves: line.map((move) => toUci(move.uci)),
+                  ply: line.length,
+                  orientation,
+                })}
+              />
+            </ActionBar>
+          </>
+        ),
+      }}
+    >
+      <Chessboard
+        resizable
+        fen={fen}
+        orientation={orientation}
+        turnColor={sideToMove(fen)}
+        check={isInCheck(fen)}
+        lastMove={last ? [last.uci.from, last.uci.to] : null}
+        movable={movable}
+        onMove={onMove}
+        label="Explorer board: play moves for either side"
+      />
+    </BoardLayout>
   )
 }
 
-function MoveTrail({ line, onJump }: { line: readonly PlayedMove[]; onJump: (ply: number) => void }) {
+interface MoveTrailProps {
+  line: readonly PlayedMove[]
+  /** Whether a list of moves to pick from is shown too. */
+  listed: boolean
+  onJump: (ply: number) => void
+}
+
+function MoveTrail({ line, listed, onJump }: MoveTrailProps) {
   if (line.length === 0)
-    return <p className={styles.trail}>Play a move on the board or pick one from the list.</p>
+    return <p className={styles.trail}>Play a move on the board{listed && ' or pick one from the list'}.</p>
   return (
     <ol className={styles.trail} aria-label="Moves played">
       {line.map((move, index) => {

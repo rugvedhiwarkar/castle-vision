@@ -39,7 +39,7 @@
 
 .value {
   min-width: 4ch;
-  font: 500 0.88rem var(--font-mono);
+  font: 500 0.88rem var(--font-sans);
   font-variant-numeric: tabular-nums;
   text-align: right;
   color: var(--color-text);

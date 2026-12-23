@@ -48,6 +48,9 @@ async function readActivity(): Promise<ProfileActivity> {
   }
 }
 
+/** Whether this profile holds any training worth keeping, as the first cloud sync weighs it. */
+export const profileHasProgress = async (): Promise<boolean> => hasHistory(await readActivity())
+
 /** Home's check, run before it renders; reads the stores only while the answer is still open. */
 export async function shouldShowWelcome(now = Date.now()): Promise<boolean> {
   const state = onboardingStore.get()

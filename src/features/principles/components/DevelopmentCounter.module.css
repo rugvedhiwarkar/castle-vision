@@ -2,8 +2,8 @@
   composes: glass from global;
   width: 100%;
   margin: 0;
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid transparent;
   border-collapse: separate;
   border-spacing: var(--space-2) 0;
   border-radius: var(--radius-md);
@@ -24,6 +24,9 @@
 .counter thead th {
   font-weight: 500;
   font-size: 0.75rem;
+  line-height: 1.25;
+  vertical-align: bottom;
+  white-space: normal;
 }
 
 .name {

@@ -25,6 +25,12 @@
   background: var(--color-surface);
 }
 
+/* Over a background without glass, panels are see-through but clear: frost what scrolls behind the bar. */
+:global(:root[data-background]:not([data-glass])) .topBar {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
 .brandRow {
   display: flex;
   flex: none;
@@ -191,7 +197,6 @@
   padding: 0 var(--space-3);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
-  text-transform: lowercase;
   color: var(--color-text-muted);
 }
 
@@ -252,6 +257,10 @@
   background: var(--color-surface-raised);
 }
 
+.social {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+}
+
 .drawerFooter {
   display: flex;
   flex-direction: column;
@@ -274,6 +283,9 @@
    */
   --shell-block: calc(var(--top-bar-height) + 2 * var(--space-6) + var(--action-bar-block));
 
+  /* Where sticky parts of a page stop: just where they start, below the top bar. */
+  --sticky-top: calc(var(--top-bar-height) + var(--space-6));
+
   --content-max: 1180px;
 
   max-width: var(--content-max);
@@ -281,8 +293,9 @@
   padding: var(--space-6) var(--space-5) calc(var(--space-6) + var(--action-bar-block));
 }
 
-/* Pages that use the whole width of wide screens (RouteHandle.wide). */
-.wide {
+/* Pages that use the whole width of wide screens: RouteHandle.wide, and every board with side panels. */
+.wide,
+.content:has([data-board-layout]) {
   --content-max: 1680px;
 }
 
@@ -403,7 +416,6 @@
     width: min(260px, 85vw);
     padding: var(--space-5) var(--space-3);
     overflow-y: auto;
-    background: var(--color-surface);
     box-shadow: var(--shadow-lg);
     transform: translateX(-105%);
     /* Hidden once slid out, so its links leave the tab order and screen-reader tree. */
@@ -411,6 +423,8 @@
     transition:
       transform 220ms var(--ease-out),
       visibility 0s linear 220ms;
+    /* Opaque, like the top bar's menus: the page behind would show through its links. */
+    background: var(--surface-solid);
   }
 
   .open {

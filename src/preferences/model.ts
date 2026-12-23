@@ -51,7 +51,7 @@ const ANIMATION_MS: Record<AnimationSpeed, number> = { off: 0, fast: 120, normal
 export const animationMs = (speed: AnimationSpeed): number => ANIMATION_MS[speed]
 
 /**
- * What sits behind the app: nothing, the built-in default picture (public/backgrounds),
+ * What sits behind the app: nothing, the built-in picture (public/backgrounds),
  * a built-in gradient, an uploaded image or an image link.
  */
 export const BACKGROUND_KINDS = ['none', 'default', 'gradient', 'upload', 'url'] as const
@@ -118,9 +118,9 @@ export interface Preferences {
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
-  appTheme: 'dev',
-  boardTheme: 'wood4',
-  pieceSet: 'maestro',
+  appTheme: 'castle_vision_green',
+  boardTheme: 'castle-wood',
+  pieceSet: 'castle',
   showCoordinates: true,
   showLegalMoves: true,
   highlightLastMove: true,
@@ -130,16 +130,16 @@ export const DEFAULT_PREFERENCES: Preferences = {
   arrowThickness: 6,
   autoAdvance: true,
   boardSize: null,
-  backgroundKind: 'default',
-  backgroundGradient: 'aurora',
+  backgroundKind: 'gradient',
+  backgroundGradient: 'mist',
   backgroundUrl: '',
   backgroundFit: 'fill',
   backgroundBlur: 0,
-  backgroundDim: 0.35,
-  glass: true,
-  panelSize: 'framed',
-  panelOpacity: 0.7,
-  panelBlur: 32,
+  backgroundDim: 0.1,
+  glass: false,
+  panelSize: 'full',
+  panelOpacity: 0.6,
+  panelBlur: 8,
   sound: true,
   soundVolume: 0.7,
   engineStrength: 'lite',

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Flag, GraduationCap, Handshake, RotateCcw, Undo2 } from 'lucide-react'
+import { ArrowLeft, Check, Copy, Flag, GraduationCap, Handshake, RotateCcw, Undo2 } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
-import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { AnalyseButton } from '@/features/analysis/components/AnalyseButton'
 import { useClipboard } from '@/hooks/useClipboard'
@@ -57,7 +57,7 @@ function outcomeHeadline(game: Game): { text: string; tone: 'success' | 'danger'
 }
 
 /** A game in progress or just finished: board, players, moves and game actions. */
-export function GameScreen({ game }: { game: Game }) {
+export function GameScreen({ game, onBack }: { game: Game; onBack: () => void }) {
   const controller = useMaiaGame(game)
   const { timeline, board, engine } = controller
   const commentary = useGameCoachCommentary(game, timeline)
@@ -140,16 +140,169 @@ export function GameScreen({ game }: { game: Game }) {
       <Player
         name="You"
         color={game.playerColor}
-        detail={String(game.playerRating)}
+        detail={`${game.takebacks > 0 ? `${game.takebacks} takeback${game.takebacks === 1 ? '' : 's'} · ` : ''}${game.playerRating}`}
         active={!over && !controller.maiaToMove}
       />
     ),
   }
 
   return (
-    <div className={styles.layout}>
-      <section className={styles.stage} aria-label="Game">
-        {players[topPlayer]}
+    <>
+      <h1 className="visually-hidden">Game against {name}</h1>
+      <BoardLayout
+        label="Game"
+        order={['board', 'left', 'right']}
+        fill
+        left={{
+          label: 'Opponent',
+          content: (
+            <>
+              <button type="button" className={styles.back} onClick={onBack}>
+                <ArrowLeft size={16} aria-hidden="true" />
+                Play
+              </button>
+
+              {over && game.outcome ? (
+                <div className={styles.result} role="status">
+                  <p className={cx(styles.headline, styles[headline.tone])}>
+                    {headline.text} <span className={styles.score}>{resultOf(game.outcome)}</span>
+                  </p>
+                  <p className={styles.reason}>{describeTermination(game.outcome.termination)}</p>
+                </div>
+              ) : (
+                <p
+                  className={cx(styles.status, controller.inferenceError && styles.statusError)}
+                  aria-live="polite"
+                >
+                  {status}
+                </p>
+              )}
+
+              {over && (
+                <OpeningCheck
+                  startFen={timeline.fens[0] ?? INITIAL_FEN}
+                  moves={game.moves}
+                  sans={timeline.sans}
+                  color={game.playerColor}
+                />
+              )}
+
+              {controller.notice && (
+                <p className={styles.notice} role="status">
+                  {controller.notice}
+                </p>
+              )}
+
+              {(engine.phase === 'loading' || engine.phase === 'error') && (
+                <EngineStatus status={engine} onRetry={controller.retry} />
+              )}
+              {controller.inferenceError && engine.phase === 'ready' && (
+                <Button onClick={controller.retry}>Ask Maia again</Button>
+              )}
+
+              {commentary && (
+                <GameCoachPanel
+                  commentary={commentary}
+                  shownPly={controller.shownPly}
+                  onSelect={controller.review}
+                  fill
+                />
+              )}
+
+              {over ? (
+                <div className={styles.controls} role="group" aria-label="Game over">
+                  <Button
+                    variant="primary"
+                    onClick={() =>
+                      void reviewPlayedGame(game).then((path) => {
+                        if (path) void navigate(path)
+                      })
+                    }
+                  >
+                    <GraduationCap size={16} aria-hidden="true" />
+                    Review with {COACH.name}
+                  </Button>
+                  <Button onClick={closeGame}>New game</Button>
+                  <Button
+                    onClick={() => startGame({ ...settings, ...rematch }, maia)}
+                    title={`You play ${maia} this time`}
+                  >
+                    <RotateCcw size={16} aria-hidden="true" />
+                    Rematch
+                  </Button>
+                  {pgnButton}
+                  <AnalyseButton
+                    label="Analyse"
+                    title={`Your game against ${name}`}
+                    game={() => ({
+                      fen: INITIAL_FEN,
+                      moves: game.moves,
+                      ply: controller.shownPly,
+                      orientation: game.playerColor,
+                    })}
+                  />
+                </div>
+              ) : (
+                <div className={styles.controls} role="group" aria-label="Game controls">
+                  <Button onClick={controller.undo} disabled={!controller.canTakeBack}>
+                    <Undo2 size={16} aria-hidden="true" />
+                    Takeback
+                  </Button>
+                  <Button
+                    onClick={() => void controller.offerDraw()}
+                    disabled={!controller.canOfferDraw}
+                    title={
+                      timeline.sans.length < MIN_DRAW_PLY
+                        ? `${name} only considers draws after move ${MIN_DRAW_PLY / 2}.`
+                        : undefined
+                    }
+                  >
+                    <Handshake size={16} aria-hidden="true" />
+                    Draw
+                  </Button>
+                  {pgnButton}
+                  {confirmingResign ? (
+                    <Button
+                      className={styles.confirmResign}
+                      aria-label="Confirm resign"
+                      onClick={() => {
+                        cancelResign()
+                        controller.resign()
+                      }}
+                    >
+                      <Flag size={16} aria-hidden="true" />
+                      Confirm
+                    </Button>
+                  ) : (
+                    <Button onClick={() => setConfirmingResign(true)}>
+                      <Flag size={16} aria-hidden="true" />
+                      Resign
+                    </Button>
+                  )}
+                </div>
+              )}
+            </>
+          ),
+        }}
+        right={{
+          label: 'Moves',
+          content: (
+            <>
+              {players[topPlayer]}
+              <MoveList
+                sans={timeline.sans}
+                shownPly={controller.shownPly}
+                onSelect={controller.review}
+                fill
+              />
+              {players[topPlayer === 'maia' ? 'you' : 'maia']}
+              <p className={styles.keys}>
+                <kbd>←</kbd> <kbd>→</kbd> review moves · <kbd>F</kbd> flip board
+              </p>
+            </>
+          ),
+        }}
+      >
         <Chessboard
           resizable
           fen={board.fen}
@@ -171,152 +324,7 @@ export function GameScreen({ game }: { game: Game }) {
             )
           }
         />
-        {players[topPlayer === 'maia' ? 'you' : 'maia']}
-      </section>
-
-      <aside className={styles.panel} aria-label="Game controls">
-        <header className={styles.header}>
-          <h1 className={styles.title}>vs {name}</h1>
-          <p className={styles.subtitle}>
-            You play {game.playerColor}
-            {game.takebacks > 0 && ` · ${game.takebacks} takeback${game.takebacks === 1 ? '' : 's'}`}
-          </p>
-        </header>
-
-        {over && game.outcome ? (
-          <div className={styles.result} role="status">
-            <p className={cx(styles.headline, styles[headline.tone])}>
-              {headline.text} <span className={styles.score}>{resultOf(game.outcome)}</span>
-            </p>
-            <p className={styles.reason}>{describeTermination(game.outcome.termination)}</p>
-          </div>
-        ) : (
-          <p
-            className={cx(styles.status, controller.inferenceError && styles.statusError)}
-            aria-live="polite"
-          >
-            {status}
-          </p>
-        )}
-
-        {over && (
-          <OpeningCheck
-            startFen={timeline.fens[0] ?? INITIAL_FEN}
-            moves={game.moves}
-            sans={timeline.sans}
-            color={game.playerColor}
-          />
-        )}
-
-        {controller.notice && (
-          <p className={styles.notice} role="status">
-            {controller.notice}
-          </p>
-        )}
-
-        {(engine.phase === 'loading' || engine.phase === 'error') && (
-          <EngineStatus status={engine} onRetry={controller.retry} />
-        )}
-        {controller.inferenceError && engine.phase === 'ready' && (
-          <Button onClick={controller.retry}>Ask Maia again</Button>
-        )}
-
-        {commentary && (
-          <GameCoachPanel
-            commentary={commentary}
-            shownPly={controller.shownPly}
-            onSelect={controller.review}
-            fill
-          />
-        )}
-
-        <MoveList sans={timeline.sans} shownPly={controller.shownPly} onSelect={controller.review} fill />
-
-        {over ? (
-          <ActionBar
-            label="Game over"
-            start={
-              <>
-                {pgnButton}
-                <AnalyseButton
-                  label="Analyse"
-                  title={`Your game against ${name}`}
-                  game={() => ({
-                    fen: INITIAL_FEN,
-                    moves: game.moves,
-                    ply: controller.shownPly,
-                    orientation: game.playerColor,
-                  })}
-                />
-              </>
-            }
-          >
-            <Button onClick={closeGame}>New game</Button>
-            <Button onClick={() => startGame({ ...settings, ...rematch }, maia)}>
-              <RotateCcw size={16} aria-hidden="true" />
-              Rematch as {maia}
-            </Button>
-            <Button
-              variant="primary"
-              onClick={() =>
-                void reviewPlayedGame(game).then((path) => {
-                  if (path) void navigate(path)
-                })
-              }
-            >
-              <GraduationCap size={16} aria-hidden="true" />
-              Review with {COACH.name}
-            </Button>
-          </ActionBar>
-        ) : (
-          <ActionBar
-            label="Game controls"
-            start={
-              <>
-                <Button onClick={controller.undo} disabled={!controller.canTakeBack}>
-                  <Undo2 size={16} aria-hidden="true" />
-                  Takeback
-                </Button>
-                <Button
-                  onClick={() => void controller.offerDraw()}
-                  disabled={!controller.canOfferDraw}
-                  title={
-                    timeline.sans.length < MIN_DRAW_PLY
-                      ? `${name} only considers draws after move ${MIN_DRAW_PLY / 2}.`
-                      : undefined
-                  }
-                >
-                  <Handshake size={16} aria-hidden="true" />
-                  Draw
-                </Button>
-                {pgnButton}
-              </>
-            }
-          >
-            {confirmingResign ? (
-              <Button
-                className={styles.confirmResign}
-                onClick={() => {
-                  cancelResign()
-                  controller.resign()
-                }}
-              >
-                <Flag size={16} aria-hidden="true" />
-                Confirm resign
-              </Button>
-            ) : (
-              <Button onClick={() => setConfirmingResign(true)}>
-                <Flag size={16} aria-hidden="true" />
-                Resign
-              </Button>
-            )}
-          </ActionBar>
-        )}
-
-        <p className={styles.keys}>
-          <kbd>←</kbd> <kbd>→</kbd> review moves · <kbd>F</kbd> flip board
-        </p>
-      </aside>
-    </div>
+      </BoardLayout>
+    </>
   )
 }

@@ -18,6 +18,8 @@ const PREFIX = 'castle-vision'
 /** The app's code and page for one build; replaced as a whole on update. */
 export const shellCache = (version: string): string => `${PREFIX}-shell-${version}`
 
+const isShellCache = (name: string): boolean => name.startsWith(`${PREFIX}-shell-`)
+
 /** Data fetched as it is used (puzzles, the engine, tablebases, boards, voices); kept across updates. */
 export const DATA_CACHE = `${PREFIX}-data-v1`
 
@@ -65,6 +67,14 @@ export function strategyFor(request: RequestInfo, origin: string, base = '/'): S
   return 'network'
 }
 
+/**
+ * Whether the host answered with the app's page instead of the file asked for. It does so, with status 200, for any
+ * address it does not know: a file of a build that is still spreading across its servers, or of one that is gone.
+ * None of the app's own files is a web page, so such an answer must never be kept as one.
+ */
+export const isPageInstead = (response: Pick<Response, 'headers'>): boolean =>
+  (response.headers.get('content-type') ?? '').includes('text/html')
+
 /** Caches from earlier builds, to delete once a new build takes over; data caches survive. */
 export const staleShellCaches = (names: readonly string[], current: string): string[] =>
-  names.filter((name) => name.startsWith(`${PREFIX}-shell-`) && name !== current)
+  names.filter((name) => isShellCache(name) && name !== current)

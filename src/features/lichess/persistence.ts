@@ -19,6 +19,7 @@ const authSchema = z
 /** The Lichess connection. The token only grants reading public data (no scopes). */
 export const lichessAuthStore = createPersistentStore({
   key: 'lichess.auth',
+  cloud: false,
   version: 1,
   schema: authSchema,
   fallback: null,
@@ -46,6 +47,7 @@ const sessionStorageOrNone = (): KeyValueStorage | undefined => {
 /** A login in progress, kept for this tab only, as the OAuth spec recommends for the verifier. */
 export const pendingLoginStore = createPersistentStore({
   key: 'lichess.pendingLogin',
+  cloud: false,
   version: 1,
   schema: pendingSchema,
   fallback: null,

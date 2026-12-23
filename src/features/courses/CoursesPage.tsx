@@ -6,7 +6,6 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { SegmentedControl, type SegmentedOption } from '@/components/ui/SegmentedControl'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { useWallClock } from '@/hooks/useWallClock'
-import { COACH } from '@/features/coach/persona'
 import { useProfiles } from '@/features/profiles/actions'
 import { activeProfile } from '@/features/profiles/model'
 import { CourseCard } from '@/features/openings/components/CourseCard'
@@ -74,8 +73,7 @@ export function CoursesPage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.title}>courses</h1>
-        <p className={styles.lead}>Structured lessons, taught step by step by {COACH.name}.</p>
+        <h1 className={styles.title}>Courses</h1>
         {due > 0 && (
           <ButtonLink to={REVIEW_PATH} variant="primary">
             Daily review: {due} due
@@ -163,18 +161,13 @@ function CategorySection({
   rating: number | null
 }) {
   const headingId = useId()
-  const { title, icon: Icon, description } = category
+  const { title, icon: Icon } = category
   return (
     <section aria-labelledby={headingId} className={styles.section}>
-      <div className={styles.sectionHeader}>
-        <div>
-          <h2 id={headingId} className={styles.heading}>
-            <Icon size={18} aria-hidden="true" />
-            {title}
-          </h2>
-          <p className={styles.sectionText}>{description}</p>
-        </div>
-      </div>
+      <h2 id={headingId} className={styles.heading}>
+        <Icon size={18} aria-hidden="true" />
+        {title}
+      </h2>
       <ul className={styles.list}>
         {courses.map((course) => (
           <CourseCard

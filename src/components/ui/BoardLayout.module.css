@@ -1,0 +1,119 @@
+.layout {
+  --stage: min(var(--board-size, 900px), max(300px, 100dvh - var(--shell-block, 0px)));
+  /* The board comes first: the panels share the width it leaves, within reason. */
+  --side: clamp(240px, (100vw - 80px - var(--stage)) / 2, 340px);
+
+  display: grid;
+  grid-template-areas: 'left stage right';
+  grid-template-columns: var(--side) minmax(0, var(--stage)) var(--side);
+  gap: var(--space-4);
+  align-items: start;
+  justify-content: center;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  grid-area: stage;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.foot:empty {
+  display: none;
+}
+
+.left {
+  grid-area: left;
+}
+
+.right {
+  grid-area: right;
+}
+
+/*
+ * Each side panel fits the window; one that grows longer (a long history, a small window) scrolls
+ * on its own, so the page never scrolls the board out of view and the buttons at its foot stay put.
+ */
+@media (min-width: 961px) {
+  .panel {
+    max-height: calc(100dvh - var(--shell-block, 0px));
+  }
+
+  .body {
+    min-height: 0;
+    /* Room for focus outlines, which scrolling would cut off. */
+    margin: -3px;
+    padding: 3px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  /* Size containment: the panel adds nothing to the row's height, then stretches to the board's. */
+  .fill .panel {
+    align-self: stretch;
+    contain: size;
+    /* Beside a very small board, or a summary in its place, the panels keep a useful height. */
+    min-height: min(480px, 100dvh - var(--shell-block, 0px));
+  }
+}
+
+/* Too narrow for three columns: both panels go on the right. */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-areas:
+      'stage right'
+      'stage left';
+    grid-template-columns: minmax(0, var(--stage)) 300px;
+    grid-template-rows: auto 1fr;
+  }
+
+  .layout.leftFirst {
+    grid-template-areas:
+      'stage left'
+      'stage right';
+  }
+
+  /* The board stays in view while the panels beside it scroll past. */
+  .stage {
+    position: sticky;
+    top: var(--sticky-top);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout,
+  .layout.leftFirst {
+    grid-template-areas: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .stage,
+  .left,
+  .right {
+    grid-area: auto;
+  }
+
+  .stage {
+    position: static;
+    width: min(100%, var(--stage));
+    margin-inline: auto;
+  }
+}

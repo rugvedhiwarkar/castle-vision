@@ -1,5 +1,5 @@
 import { use, useState } from 'react'
-import { recordTest, testResultsStore } from '@/features/endgames/drills/tests'
+import { saveTestResult } from '@/features/endgames/drills/tests'
 import { ScoredExerciseScreen } from '@/features/exercises/ScoredExerciseScreen'
 import type { Course } from '@/features/openings/course'
 import { coursePath } from '@/features/openings/paths'
@@ -23,7 +23,7 @@ const WORDS = { right: 'right', playable: 'playable', miss: 'missed' } as const
 /** Keeps the score; each idea the test caught out comes back for review. */
 function record(resultKey: string, answers: readonly IdeaAnswer[]) {
   const right = answers.filter(({ outcome }) => outcome === 'right').length
-  testResultsStore.set((results) => recordTest(results, resultKey, right, answers.length))
+  saveTestResult(resultKey, right, answers.length)
   recordPractice(
     answers.flatMap(({ exercise, outcome }) => (outcome === 'miss' ? [exercise.card] : [])),
     answers.map(({ exercise }) => exercise.id),

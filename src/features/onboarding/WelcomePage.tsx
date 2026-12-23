@@ -1,5 +1,5 @@
 import { Suspense, use, useCallback, useState } from 'react'
-import { Repeat, Volume2, VolumeX } from 'lucide-react'
+import { RefreshCw, Repeat, Volume2, VolumeX } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { KeyGuide } from '@/features/coach/KeyGuide'
@@ -28,6 +28,9 @@ import {
   type WelcomeStep,
 } from './model'
 import { Placement } from './components/Placement'
+import { WelcomeSignIn } from './components/WelcomeSignIn'
+import type { WelcomeReturn } from './signInReturn'
+import { useWelcomeReturn } from './useWelcomeReturn'
 import { PLACEMENT_LINE, WELCOME_SCRIPT } from './script'
 import { GamesStep, GoalsStep, LevelStep, NameStep, StartStep } from './WelcomeSteps'
 import styles from './WelcomePage.module.css'
@@ -37,7 +40,7 @@ const HEADINGS: Readonly<Record<WelcomeStep, string>> = {
   name: 'Your name',
   level: 'Your level',
   goals: 'What to work on',
-  games: 'Your games',
+  games: 'Your Games',
   coach: 'Your coach’s AI',
   start: 'Your first step',
 }
@@ -45,21 +48,74 @@ const HEADINGS: Readonly<Record<WelcomeStep, string>> = {
 /** Steps whose question may be left unanswered. */
 const SKIPPABLE: ReadonlySet<WelcomeStep> = new Set(['name', 'level', 'goals', 'games', 'coach'])
 
+/** Where a new device's welcome starts: a run opened for one question (the level, from Home) offers no sign-in. */
+const SIGN_IN_STEPS: ReadonlySet<WelcomeStep> = new Set(['hello', 'name'])
+
 const entryFrom = (value: string | null): WelcomeEntry =>
   WELCOME_ENTRIES.find((entry) => entry === value) ?? 'hello'
 
 /** The first-run welcome, outside the app's top bar (docs/plans/onboarding.md). */
 export function WelcomePage() {
+  const { back, notice } = useWelcomeReturn()
   return (
     <div className={styles.page}>
-      <Suspense fallback={<p className={styles.loading}>Loading…</p>}>
-        <WelcomeFlow manifestPromise={loadVoiceManifest()} />
-      </Suspense>
+      {back.kind === 'none' || back.kind === 'notice' ? (
+        <Suspense fallback={<p className={styles.loading}>Loading…</p>}>
+          <WelcomeFlow manifestPromise={loadVoiceManifest()} notice={notice} />
+        </Suspense>
+      ) : (
+        <WelcomeBack back={back} onSetUp={() => void navigateToSetUp()} />
+      )}
     </div>
   )
 }
 
-function WelcomeFlow({ manifestPromise }: { manifestPromise: Promise<VoiceManifest> }) {
+/** The way out of a save that could not be fetched: the welcome, without the sign-in result in the address. */
+function navigateToSetUp(): void {
+  const url = new URL(window.location.href)
+  url.searchParams.delete('account')
+  url.searchParams.delete('with')
+  window.location.replace(url)
+}
+
+/** Signed in from the welcome: the account's save on its way, or held up. */
+function WelcomeBack({ back, onSetUp }: { back: WelcomeReturn; onSetUp: () => void }) {
+  return (
+    <main className={styles.card}>
+      <p className={styles.brand} aria-hidden="true">
+        <Logo className={styles.mark} size={28} /> castle vision
+      </p>
+      <h1 className={styles.heading}>Welcome back</h1>
+      {back.kind === 'problem' ? (
+        <>
+          <p className={styles.hint} role="alert">
+            Your saved progress could not be brought here just now. Check your connection and try again, or
+            set up this profile now: your account saves it from then on.
+          </p>
+          <footer className={styles.footer}>
+            <Button variant="primary" onClick={() => window.location.reload()}>
+              <RefreshCw size={16} aria-hidden="true" />
+              Try again
+            </Button>
+            <Button onClick={onSetUp}>Set up instead</Button>
+          </footer>
+        </>
+      ) : (
+        <p className={styles.hint} role="status">
+          Bringing your saved progress to this device…
+        </p>
+      )}
+    </main>
+  )
+}
+
+function WelcomeFlow({
+  manifestPromise,
+  notice,
+}: {
+  manifestPromise: Promise<VoiceManifest>
+  notice: string | null
+}) {
   const manifest = use(manifestPromise)
   const [params] = useSearchParams()
   const navigate = useNavigate()
@@ -69,6 +125,7 @@ function WelcomeFlow({ manifestPromise }: { manifestPromise: Promise<VoiceManife
     return startWelcome(entryFrom(params.get('from')), {
       name: profile.name,
       color: profile.color,
+      avatar: profile.avatar,
       level: profile.level,
       interests: plan.focus.length > 0 ? plan.focus : INTERESTS,
       minutes: plan.minutes,
@@ -114,11 +171,17 @@ function WelcomeFlow({ manifestPromise }: { manifestPromise: Promise<VoiceManife
         {HEADINGS[step]}
       </h1>
 
+      {notice && step === state.first && (
+        <p className={styles.notice} role="status">
+          {notice}
+        </p>
+      )}
+
       <section className={styles.body}>
         {step === 'name' && (
           <NameStep
             name={state.answers.name}
-            color={state.answers.color}
+            look={state.answers}
             onChange={(patch) => act({ type: 'answer', patch })}
           />
         )}
@@ -175,6 +238,10 @@ function WelcomeFlow({ manifestPromise }: { manifestPromise: Promise<VoiceManife
             </>
           )}
         </footer>
+      )}
+
+      {!placing && step === state.first && SIGN_IN_STEPS.has(step) && (
+        <WelcomeSignIn profileId={profile.id} />
       )}
     </main>
   )

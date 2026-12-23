@@ -10,9 +10,10 @@ interface DrillSummaryProps {
   answers: readonly DrillAnswer[]
   /** Offers another session (another ten drills, or the test again). */
   again?: { label: string; onClick: () => void }
+  backTo?: string
 }
 
-export function DrillSummary({ answers, again }: DrillSummaryProps) {
+export function DrillSummary({ answers, again, backTo = ENDGAMES_PATH }: DrillSummaryProps) {
   const right = answers.filter(({ verdict }) => isCorrect(verdict)).length
   return (
     <section className={styles.summary} aria-label="Results">
@@ -41,7 +42,7 @@ export function DrillSummary({ answers, again }: DrillSummaryProps) {
             {again.label}
           </Button>
         )}
-        <ButtonLink to={ENDGAMES_PATH}>Back to endgames</ButtonLink>
+        <ButtonLink to={backTo}>Back to endgames</ButtonLink>
       </div>
     </section>
   )

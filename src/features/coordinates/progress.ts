@@ -119,6 +119,8 @@ export interface Warmup {
   detail: string
   reason: string
   doneToday: boolean
+  /** The weak squares it is aimed at. */
+  squares: readonly Square[]
   settings: Partial<TrainerSettings>
 }
 
@@ -141,6 +143,7 @@ export function coordinateWarmup(history: readonly RoundResult[], book: SquareBo
       detail: doneToday ? 'Done today' : 'One minute of finding squares',
       reason: '',
       doneToday,
+      squares: [],
       settings: { ...base, focus: 'all' },
     }
   }
@@ -149,6 +152,7 @@ export function coordinateWarmup(history: readonly RoundResult[], book: SquareBo
     detail: doneToday ? 'Done today' : `One minute on your weak squares as ${SIDE_NAMES[side]}`,
     reason: `${listOf(named)} ${named.length === 1 ? 'needs' : 'need'} work.`,
     doneToday,
+    squares: named,
     settings: { ...base, focus: 'weak', side },
   }
 }

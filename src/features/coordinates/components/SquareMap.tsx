@@ -1,7 +1,7 @@
-import { useId, useMemo } from 'react'
+import { useMemo } from 'react'
 import { FILES, RANKS, type Color, type Square } from '@/lib/chess/square'
 import { cx } from '@/lib/cx'
-import { DRILL_LABELS, type DrillMode } from '../model'
+import { DRILL_LABELS, ROUND_FOLDS, type DrillMode } from '../model'
 import {
   assessSquares,
   weakestSquares,
@@ -9,6 +9,7 @@ import {
   type SquareLevel,
   type SquareRecords,
 } from '../squareStats'
+import { Fold } from '@/components/ui/Fold'
 import styles from './SquareMap.module.css'
 
 const WEAKEST_SHOWN = 3
@@ -35,7 +36,6 @@ interface SquareMapProps {
 
 /** A map of the board coloured by how well the player knows each square in this drill. */
 export function SquareMap({ records, mode, orientation }: SquareMapProps) {
-  const headingId = useId()
   const assessment = useMemo(() => assessSquares(records), [records])
   const weakest = useMemo(() => weakestSquares(assessment, WEAKEST_SHOWN), [assessment])
   if (Object.keys(records).length === 0) return null
@@ -45,14 +45,7 @@ export function SquareMap({ records, mode, orientation }: SquareMapProps) {
   const judged = [...assessment.values()].some(({ level }) => level !== 'unknown')
 
   return (
-    <section className={styles.map} aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.heading}>
-        Your squares
-        <span className={styles.scope}>
-          {DRILL_LABELS[mode]} · {orientation}
-        </span>
-      </h2>
-
+    <Fold title="Your squares" note={`${DRILL_LABELS[mode]} · ${orientation}`} group={ROUND_FOLDS}>
       <table className={styles.board}>
         <caption className="visually-hidden">
           How well you know each square, seen from {orientation}&apos;s side
@@ -100,6 +93,6 @@ export function SquareMap({ records, mode, orientation }: SquareMapProps) {
           {judged ? 'No weak squares right now.' : 'Each square gets a colour after two answers.'}
         </p>
       )}
-    </section>
+    </Fold>
   )
 }

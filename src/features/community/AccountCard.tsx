@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react'
-import { LogIn, LogOut, Plus, Trash2, X } from 'lucide-react'
+import { HardDrive, LogOut, Settings2, Trash2 } from 'lucide-react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { Dialog } from '@/components/ui/Dialog'
+import { CloudButton, CloudLine, CloudNotice, DownloadSave, KeptVersions } from '@/features/cloud/CloudSave'
+import { cloudController, useCloudStatus } from '@/features/cloud/cloudSync'
+import { savesToAccount } from '@/features/cloud/controller'
+import { removeActiveProfile } from '@/features/profiles/actions'
+import { cx } from '@/lib/cx'
 import {
-  addableProviders,
   deleteAccount,
   PROVIDER_NAMES,
+  PROVIDERS,
   removeSignInMethod,
   signInMessage,
   signInUrl,
@@ -17,6 +23,7 @@ import {
 } from './account'
 import { accountStore, useAccount } from './accountStore'
 import { ACCOUNT_HASH, PRIVACY_PATH } from './paths'
+import { countedSource, countSignInPress } from '@/features/usage/usage'
 import styles from './AccountCard.module.css'
 
 /** The sign-in result's address parameters, read once and then removed so a reload does not repeat them. */
@@ -28,7 +35,6 @@ const RESULT_PARAMS = ['account', 'with'] as const
  */
 export function AccountCard({ profileId }: { profileId: string }) {
   const state = useAccount(profileId)
-  const [choosing, setChoosing] = useState(false)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const [params, setParams] = useSearchParams()
@@ -42,9 +48,8 @@ export function AccountCard({ profileId }: { profileId: string }) {
     setParams(rest, { replace: true })
   }, [params, setParams])
 
-  // The top bar's Sign in leads here: the card shows the ways to sign in and comes into view, each time it is followed.
+  // The top bar's Sign in leads here: the card comes into view each time it is followed.
   const location = useLocation()
-  const sentHere = location.hash === ACCOUNT_HASH
   const ready = state.phase !== 'loading'
   useEffect(() => {
     if (ready && location.hash === ACCOUNT_HASH) {
@@ -84,14 +89,7 @@ export function AccountCard({ profileId }: { profileId: string }) {
         </p>
       )}
 
-      {state.phase === 'signed-out' && (
-        <SignedOut
-          profileId={profileId}
-          providers={state.providers}
-          choosing={choosing || sentHere}
-          onChoose={() => setChoosing(true)}
-        />
-      )}
+      {state.phase === 'signed-out' && <SignedOut profileId={profileId} providers={state.providers} />}
 
       {state.phase === 'signed-in' && (
         <SignedIn
@@ -99,6 +97,8 @@ export function AccountCard({ profileId }: { profileId: string }) {
           account={state.account}
           providers={state.providers}
           busy={busy}
+          problem={problem}
+          onClearProblem={() => setProblem(null)}
           onRemove={(provider) =>
             void act(async () => ({
               ...state,
@@ -111,6 +111,18 @@ export function AccountCard({ profileId }: { profileId: string }) {
               return { phase: 'signed-out', providers: state.providers }
             })
           }
+          onSignOutAndRemove={() =>
+            void act(async () => {
+              // Nothing leaves this device until all of it is in the account, when it is saved there at all.
+              if (savesToAccount(cloudController.status()) && !(await cloudController.saveBeforeLeaving()))
+                throw new Error(
+                  'Your latest progress could not be saved to your account, so nothing was removed. Check your connection and try again.',
+                )
+              await signOutAccount(profileId)
+              await removeActiveProfile()
+              return { phase: 'signed-out', providers: state.providers }
+            })
+          }
           onDelete={() =>
             void act(async () => {
               await deleteAccount(profileId)
@@ -120,48 +132,45 @@ export function AccountCard({ profileId }: { profileId: string }) {
         />
       )}
 
-      {problem && (
-        <p className={styles.problem} role="alert">
-          {problem}
-        </p>
-      )}
+      {state.phase !== 'signed-in' && <Problem text={problem} />}
     </section>
+  )
+}
+
+function Problem({ text }: { text: string | null }) {
+  return (
+    text && (
+      <p className={styles.problem} role="alert">
+        {text}
+      </p>
+    )
   )
 }
 
 interface SignedOutProps {
   profileId: string
   providers: readonly Provider[]
-  choosing: boolean
-  onChoose: () => void
 }
 
-function SignedOut({ profileId, providers, choosing, onChoose }: SignedOutProps) {
+function SignedOut({ profileId, providers }: SignedOutProps) {
   return (
     <>
-      <p className={styles.note}>
-        Sign in to join the community as it grows. Training never needs an account.
-      </p>
-      {choosing ? (
-        <div className={styles.row} role="group" aria-label="Sign in with">
-          {providers.map((provider) => (
-            <ButtonLink key={provider} to={signInUrl(provider, profileId)} reloadDocument>
-              <LogIn size={16} aria-hidden="true" />
-              {PROVIDER_NAMES[provider]}
-            </ButtonLink>
-          ))}
-        </div>
-      ) : (
-        <div className={styles.row}>
-          <Button variant="primary" onClick={onChoose}>
-            <LogIn size={16} aria-hidden="true" />
-            Sign in
-          </Button>
-        </div>
-      )}
+      <p className={styles.note}>Save your progress and train on any device.</p>
+      <div className={styles.ways} role="group" aria-label="Sign in with">
+        {providers.map((provider) => (
+          <ButtonLink
+            key={provider}
+            className={styles.control}
+            to={signInUrl(provider, profileId, { via: countedSource() })}
+            reloadDocument
+            onClick={() => countSignInPress(provider)}
+          >
+            {PROVIDER_NAMES[provider]}
+          </ButtonLink>
+        ))}
+      </div>
       <p className={styles.small}>
-        Castle Vision learns only the name and picture you use there (on Lichess, your username). You need to
-        be 13 or older. What we keep, and how to delete it: <Link to={PRIVACY_PATH}>privacy</Link>.
+        For anyone 13 or older. We never see your email address. <Link to={PRIVACY_PATH}>Privacy</Link>
       </p>
     </>
   )
@@ -172,15 +181,35 @@ interface SignedInProps {
   account: Account
   providers: readonly Provider[]
   busy: boolean
+  /** What went wrong with the last request, shown where it was made. */
+  problem: string | null
+  onClearProblem: () => void
   onRemove: (provider: Provider) => void
   onSignOut: () => void
+  /** Signing out on a shared computer: the profile and its progress leave this device. */
+  onSignOutAndRemove: () => void
   onDelete: () => void
 }
 
-function SignedIn({ profileId, account, providers, busy, onRemove, onSignOut, onDelete }: SignedInProps) {
-  const [confirming, setConfirming] = useState(false)
-  const addable = addableProviders(account, providers)
-  const removable = account.identities.length > 1
+function SignedIn({
+  profileId,
+  account,
+  providers,
+  busy,
+  problem,
+  onClearProblem,
+  onRemove,
+  onSignOut,
+  onSignOutAndRemove,
+  onDelete,
+}: SignedInProps) {
+  const [open, setOpen] = useState<'manage' | 'sign-out' | null>(null)
+  // A window opens without the last one's error.
+  const show = (next: 'manage' | 'sign-out') => {
+    onClearProblem()
+    setOpen(next)
+  }
+  const close = () => setOpen(null)
   return (
     <>
       <div className={styles.account}>
@@ -191,67 +220,176 @@ function SignedIn({ profileId, account, providers, busy, onRemove, onSignOut, on
             {[...account.name][0]?.toUpperCase()}
           </span>
         )}
-        <span>
-          Signed in as <strong>{account.name}</strong>
-        </span>
+        <div className={styles.who}>
+          <span className="visually-hidden">Signed in as </span>
+          <strong>{account.name}</strong>
+          <CloudLine />
+        </div>
+      </div>
+      <CloudNotice />
+      {!open && <Problem text={problem} />}
+
+      <div className={styles.actions}>
+        <CloudButton className={styles.control} />
+        <Button className={styles.control} aria-haspopup="dialog" onClick={() => show('manage')}>
+          <Settings2 size={16} aria-hidden="true" />
+          Manage
+        </Button>
+        <Button className={styles.control} aria-haspopup="dialog" onClick={() => show('sign-out')}>
+          <LogOut size={16} aria-hidden="true" />
+          Sign Out
+        </Button>
       </div>
 
-      <div className={styles.methods}>
-        <h3 className={styles.subtitle}>Ways to sign in</h3>
-        <ul className={styles.list}>
-          {account.identities.map((identity) => (
-            <li key={identity.provider} className={styles.method}>
-              <span>
-                {PROVIDER_NAMES[identity.provider]}
-                <span className={styles.muted}> · {identity.name}</span>
+      {open === 'manage' && (
+        <Dialog title="Manage Account" onClose={close}>
+          <SignInMethods
+            profileId={profileId}
+            account={account}
+            providers={providers}
+            busy={busy}
+            onRemove={onRemove}
+          />
+          <YourData busy={busy} onDelete={onDelete} />
+          <KeptVersions className={styles.side} />
+          <Problem text={problem} />
+        </Dialog>
+      )}
+      {open === 'sign-out' && (
+        <Dialog title="Sign Out" onClose={close}>
+          <SignOutChoice busy={busy} onKeep={onSignOut} onRemove={onSignOutAndRemove} />
+          <Problem text={problem} />
+        </Dialog>
+      )}
+    </>
+  )
+}
+
+/** Every way to sign in, in the server's order: remove one that is set up, or add one that is not. */
+function SignInMethods({
+  profileId,
+  account,
+  providers,
+  busy,
+  onRemove,
+}: Pick<SignedInProps, 'profileId' | 'account' | 'providers' | 'busy' | 'onRemove'>) {
+  // The last way in stays: without it the account could never be opened again.
+  const removable = account.identities.length > 1
+  const identityOf = (provider: Provider) =>
+    account.identities.find((identity) => identity.provider === provider)
+  // One the server no longer offers can still be removed.
+  const shown = PROVIDERS.filter((provider) => providers.includes(provider) || identityOf(provider))
+  return (
+    <section className={styles.group} aria-labelledby="sign-in-methods-title">
+      <h3 id="sign-in-methods-title" className={styles.subtitle}>
+        Ways to Sign In
+      </h3>
+      <ul className={styles.list}>
+        {shown.map((provider) => {
+          const identity = identityOf(provider)
+          return (
+            <li key={provider} className={styles.method}>
+              <span className={styles.who}>
+                {PROVIDER_NAMES[provider]}
+                {identity && <span className={styles.muted}> · {identity.name}</span>}
               </span>
-              {removable && (
-                <Button
-                  className={styles.remove}
-                  onClick={() => onRemove(identity.provider)}
-                  disabled={busy}
-                  aria-label={`Remove ${PROVIDER_NAMES[identity.provider]} as a way to sign in`}
+              {!identity && (
+                <ButtonLink
+                  className={styles.side}
+                  to={signInUrl(provider, profileId, { link: true })}
+                  reloadDocument
+                  aria-label={`Add ${PROVIDER_NAMES[provider]} as a way to sign in`}
                 >
-                  <X size={14} aria-hidden="true" />
+                  Add
+                </ButtonLink>
+              )}
+              {identity && removable && (
+                <Button
+                  className={styles.side}
+                  onClick={() => onRemove(provider)}
+                  disabled={busy}
+                  aria-label={`Remove ${PROVIDER_NAMES[provider]} as a way to sign in`}
+                >
                   Remove
                 </Button>
               )}
+              {identity && !removable && <span className={styles.muted}>In use</span>}
             </li>
-          ))}
-        </ul>
-        {addable.length > 0 && (
-          <div className={styles.row} role="group" aria-label="Add another way to sign in">
-            {addable.map((provider) => (
-              <ButtonLink key={provider} to={signInUrl(provider, profileId, { link: true })} reloadDocument>
-                <Plus size={16} aria-hidden="true" />
-                Add {PROVIDER_NAMES[provider]}
-              </ButtonLink>
-            ))}
-          </div>
-        )}
-      </div>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
 
-      <div className={styles.row}>
-        <Button onClick={onSignOut} disabled={busy}>
-          <LogOut size={16} aria-hidden="true" />
-          Sign out
+/** What the account keeps: a copy of it to download, or all of it deleted, which asks once more first. */
+function YourData({ busy, onDelete }: Pick<SignedInProps, 'busy' | 'onDelete'>) {
+  const [confirming, setConfirming] = useState(false)
+  return (
+    <section className={styles.group} aria-labelledby="your-data-title">
+      <h3 id="your-data-title" className={styles.subtitle}>
+        Your Data
+      </h3>
+      <div className={styles.pair}>
+        <DownloadSave className={styles.control} />
+        <Button
+          className={cx(styles.control, confirming && styles.danger)}
+          onClick={confirming ? onDelete : () => setConfirming(true)}
+          disabled={busy}
+          aria-label={confirming ? 'Delete my account for good' : 'Delete my account'}
+        >
+          <Trash2 size={16} aria-hidden="true" />
+          {confirming ? 'Delete for Good' : 'Delete'}
         </Button>
-        {confirming ? (
-          <Button className={styles.danger} onClick={onDelete} disabled={busy}>
-            <Trash2 size={16} aria-hidden="true" />
-            Delete for good
-          </Button>
-        ) : (
-          <Button onClick={() => setConfirming(true)} disabled={busy}>
-            <Trash2 size={16} aria-hidden="true" />
-            Delete my account
-          </Button>
-        )}
       </div>
-      <p className={styles.small}>
+      <p className={styles.note}>
         Deleting removes everything Castle Vision keeps about your account. Your training stays on this
         device. <Link to={PRIVACY_PATH}>Privacy</Link>
       </p>
+    </section>
+  )
+}
+
+interface SignOutChoiceProps {
+  busy: boolean
+  onKeep: () => void
+  onRemove: () => void
+}
+
+/**
+ * Signing out asks whether this profile's progress stays on the device, or leaves with the player, as on a shared
+ * computer (docs/plans/accounts-and-cloud-save.md, "First sign-in, new devices and shared computers").
+ */
+function SignOutChoice({ busy, onKeep, onRemove }: SignOutChoiceProps) {
+  const saved = savesToAccount(useCloudStatus())
+  return (
+    <>
+      <p className={styles.note}>
+        {saved
+          ? 'Keep your progress on this device? On a shared computer, remove it: it stays in your account, and signing in again brings it back.'
+          : 'This profile’s progress is not saved to your account, so removing it from this device deletes it for good. Download a backup first to keep it.'}
+      </p>
+      <div className={styles.pair}>
+        <Button
+          className={cx(styles.control, !saved && styles.danger)}
+          onClick={onRemove}
+          disabled={busy}
+          aria-label={`Sign out and ${saved ? 'remove' : 'delete'} the progress on this device`}
+        >
+          <Trash2 size={16} aria-hidden="true" />
+          {saved ? 'Remove' : 'Delete'}
+        </Button>
+        <Button
+          className={styles.control}
+          variant="primary"
+          onClick={onKeep}
+          disabled={busy}
+          aria-label="Sign out and keep the progress on this device"
+        >
+          <HardDrive size={16} aria-hidden="true" />
+          Keep
+        </Button>
+      </div>
     </>
   )
 }

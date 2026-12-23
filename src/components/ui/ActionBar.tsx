@@ -1,6 +1,6 @@
 import { useContext, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ActionBarSlot } from './actionBarSlot'
+import { ActionBarPlace, ActionBarSlot } from './actionBarSlot'
 import styles from './ActionBar.module.css'
 
 interface ActionBarProps {
@@ -13,14 +13,23 @@ interface ActionBarProps {
 }
 
 /**
- * A bar of a page's actions, pinned to the bottom of the window under the page's content, so Next
- * and the buttons beside it never move with the text above them (the owner's request, 2026-11-25).
- * The shell reserves its height (`--action-bar-block`), so boards sized to the window still fit.
+ * A page's actions, kept in one place so Next and the buttons beside it never move with the text
+ * above them (the owner's request, 2026-11-25). Beside a board they sit at the foot of the side
+ * panel, level with the board's bottom edge. Elsewhere, and on phones, they are a bar pinned to the
+ * bottom of the window, whose height the shell reserves (`--action-bar-block`).
  */
 export function ActionBar({ label, start, children }: ActionBarProps) {
   const slot = useContext(ActionBarSlot)
+  const inPanel = useContext(ActionBarPlace) === 'panel'
+  // The panel's foot exists from the next render; showing the buttons elsewhere first would make them jump.
+  if (inPanel && !slot) return null
   const bar = (
-    <div className={styles.bar} role="group" aria-label={label} data-action-bar="">
+    <div
+      className={inPanel ? styles.foot : styles.bar}
+      role="group"
+      aria-label={label}
+      data-action-bar={inPanel ? undefined : ''}
+    >
       <div className={styles.start}>{start}</div>
       <div className={styles.end}>{children}</div>
     </div>

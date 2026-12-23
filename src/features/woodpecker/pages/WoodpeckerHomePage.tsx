@@ -13,11 +13,7 @@ export function WoodpeckerHomePage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.title}>woodpecker</h1>
-        <p className={styles.lead}>
-          Solve one fixed set of puzzles, then solve the same set again: each cycle in roughly half the time.
-          Give it a daily schedule and repetition turns tactical patterns into instinct.
-        </p>
+        <h1 className={styles.title}>Woodpecker</h1>
       </header>
 
       <section aria-labelledby={setsHeadingId} className={styles.sets}>
@@ -31,7 +27,9 @@ export function WoodpeckerHomePage() {
           </ButtonLink>
         </div>
         {sets.length === 0 ? (
-          <p className={styles.empty}>No sets yet. Create your first one to begin cycle 1.</p>
+          <p className={styles.empty}>
+            No sets yet. Solve one set of puzzles, then solve it again and again, each time faster.
+          </p>
         ) : (
           <ul className={styles.list}>
             {sets.map((set) => (

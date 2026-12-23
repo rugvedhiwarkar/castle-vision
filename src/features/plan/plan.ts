@@ -132,7 +132,8 @@ export function buildPlan(input: PlanInput): PlanSession[] {
   } else if (insights.weakestPhase === 'middlegame') {
     reasons.tactics = 'Your games lose the most ground in the middlegame, where tactics decide.'
   } else if (insights.weakestPhase === 'endgame') {
-    reasons.tactics = 'Your games lose the most ground in the endgame; endgame training is still to come.'
+    reasons.tactics =
+      'Your games lose the most ground in the endgame: practise the basic endings under Endgames too.'
   }
 
   const trouble = insights.timeTrouble
@@ -199,11 +200,13 @@ export function buildPlan(input: PlanInput): PlanSession[] {
       make: (minutes) => ({
         kind: 'openings',
         minutes,
-        title: openings.due > 0 ? 'Opening review' : 'Learn new opening moves',
+        title: openings.due > 0 ? 'Opening Review' : 'Learn new opening moves',
         detail:
           openings.due > 0
             ? `${plural(openings.due, 'move')} due`
-            : `${plural(openings.newAvailable, 'new move')} available today`,
+            : openings.newAvailable > 0
+              ? `${plural(openings.newAvailable, 'new move')} available today`
+              : 'Done today',
         to: openings.due > 0 ? '/openings/review' : '/courses',
         reason: reasons.openings ?? '',
       }),
@@ -215,7 +218,7 @@ export function buildPlan(input: PlanInput): PlanSession[] {
       make: (minutes) => ({
         kind: 'blunders',
         minutes,
-        title: 'Blunder puzzles',
+        title: 'Blunder Puzzles',
         detail: `${plural(input.blunderPuzzles, 'puzzle')} waiting`,
         to: '/puzzles/mistakes',
         reason: 'Fixing your own mistakes turns them into patterns you know.',

@@ -21,7 +21,8 @@
 }
 
 .axis {
-  font: 0.7rem var(--font-mono);
+  font: 0.7rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   fill: var(--color-text-muted);
 }
 
@@ -62,7 +63,8 @@
 }
 
 .tooltipValue {
-  font: 700 0.95rem var(--font-mono);
+  font: 700 0.95rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text);
 }
 

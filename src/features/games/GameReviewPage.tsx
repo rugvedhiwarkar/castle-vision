@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, useEffect } from 'react'
 import {
   ArrowLeft,
   ChevronLeft,
@@ -89,6 +89,7 @@ import { needsReanalysis, queueAnalysis, reanalyse, sideLinesStore, useGames } f
 import { useRatingEstimate, type RatingEstimateState } from './useRatingEstimate'
 import styles from './GameReviewPage.module.css'
 import { COACH } from '@/features/coach/persona'
+import { countUsage } from '@/features/usage/usage'
 
 /** Moves of Stockfish's line played out by Explain. */
 const EXPLAIN_MOVES = 6
@@ -130,6 +131,7 @@ const JUDGE_DEPTH = 14
 const THREE_COLUMNS = '(min-width: 1100px)'
 
 function Review({ game }: { game: Game }) {
+  useEffect(() => countUsage('review-opened', ''), [])
   useWatchedAnalysis(game.id)
   const threeColumns = useMediaQuery(THREE_COLUMNS)
   const fens = useMemo(() => positionsOf(game), [game])
@@ -382,7 +384,7 @@ function Review({ game }: { game: Game }) {
   )
   const header = (
     <header className={styles.header}>
-      <Link to="/games" className={styles.back} aria-label="Your games" title="Your games">
+      <Link to="/games" className={styles.back} aria-label="Your Games" title="Your Games">
         <ArrowLeft size={16} aria-hidden="true" />
       </Link>
       <h1 className={styles.title}>

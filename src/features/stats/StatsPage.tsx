@@ -104,7 +104,7 @@ export function StatsPage() {
 
       <section className={styles.card} aria-labelledby="games-stats">
         <h2 id="games-stats" className={styles.cardTitle}>
-          Your games <Link to="/games">open</Link>
+          Your Games <Link to="/games">Open</Link>
         </h2>
         {played.played === 0 ? (
           <p className={styles.empty}>Import your games to see your results, accuracy and openings.</p>
@@ -152,7 +152,7 @@ export function StatsPage() {
       <div className={styles.grid}>
         <section className={styles.card} aria-labelledby="puzzle-stats">
           <h2 id="puzzle-stats" className={styles.cardTitle}>
-            Puzzles <Link to="/puzzles/dashboard">dashboard</Link>
+            Puzzles <Link to="/puzzles/dashboard">Dashboard</Link>
           </h2>
           <dl className={styles.tiles}>
             <StatTile
@@ -171,7 +171,7 @@ export function StatsPage() {
 
         <section className={styles.card} aria-labelledby="woodpecker-stats">
           <h2 id="woodpecker-stats" className={styles.cardTitle}>
-            Woodpecker <Link to={WOODPECKER_PATH}>sets</Link>
+            Woodpecker <Link to={WOODPECKER_PATH}>Sets</Link>
           </h2>
           <dl className={styles.tiles}>
             <StatTile label="Sets" value={woodpecker.sets} />
@@ -190,7 +190,7 @@ export function StatsPage() {
         {openings.total > 0 && (
           <section className={styles.card} aria-labelledby="opening-stats">
             <h2 id="opening-stats" className={styles.cardTitle}>
-              Openings <Link to="/openings/review">review</Link>
+              Openings <Link to="/openings/review">Review</Link>
             </h2>
             <dl className={styles.tiles}>
               <StatTile label="Moves learnt" value={`${openings.learnt}/${openings.total}`} />
@@ -201,7 +201,7 @@ export function StatsPage() {
 
         <section className={styles.card} aria-labelledby="coordinate-stats">
           <h2 id="coordinate-stats" className={styles.cardTitle}>
-            Coordinates <Link to="/coordinates">train</Link>
+            Coordinates <Link to="/coordinates">Train</Link>
           </h2>
           {coordinates.rounds === 0 ? (
             <p className={styles.empty}>Play a round to see your accuracy and the squares you know.</p>
@@ -230,7 +230,7 @@ export function StatsPage() {
 
         <section className={styles.card} aria-labelledby="maia-stats">
           <h2 id="maia-stats" className={styles.cardTitle}>
-            Against Maia <Link to="/play">play</Link>
+            Against Maia <Link to="/play">Play</Link>
           </h2>
           <dl className={styles.tiles}>
             <StatTile label="Games" value={maia.played} />

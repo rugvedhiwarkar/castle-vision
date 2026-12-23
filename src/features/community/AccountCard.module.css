@@ -2,15 +2,15 @@
   composes: glass from global;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
+  gap: var(--space-4);
+  padding: 18px 20px;
   border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
 .title {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
@@ -25,6 +25,10 @@
 .result,
 .problem {
   margin: 0;
+}
+
+.note {
+  font-size: 0.86rem;
 }
 
 .note,
@@ -43,12 +47,6 @@
 
 .problem {
   color: var(--color-danger);
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .account {
@@ -73,7 +71,7 @@
   font-weight: 700;
 }
 
-.methods {
+.group {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -90,18 +88,57 @@
 
 .method {
   display: flex;
+  min-block-size: 40px;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-}
-
-.remove {
-  padding-block: var(--space-1);
-  font-size: 0.85rem;
 }
 
 .danger.danger,
 .danger.danger:hover:not(:disabled) {
   background: var(--color-danger);
   color: var(--color-danger-contrast);
+}
+
+/* The Profile page's button size. Doubled, so it outranks the button's own padding whichever loads first. */
+.control.control,
+.side.side {
+  padding: 0 var(--space-2);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.control.control {
+  block-size: 40px;
+}
+
+/* At the end of a row: every one as wide as the next. */
+.side.side {
+  flex: none;
+  inline-size: 104px;
+  block-size: 34px;
+}
+
+.card p a {
+  color: var(--color-accent);
+}
+
+.ways,
+.actions,
+.pair {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+.ways,
+.actions {
+  margin-block-start: auto;
+}
+
+.who {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }

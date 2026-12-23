@@ -17,6 +17,7 @@ import type { Tablebase, TablebaseAnswer, TablebaseMove } from '../tablebase/tab
 import { chooseDefence, grade, judgeMove, type Grade } from './judge'
 import { describeMistake, selfPlayPar } from './playout'
 import { finishRemark, mistakeRemark, openingRemark } from './words'
+import { countUsage } from '@/features/usage/usage'
 
 /** Pause before the computer's reply, so the player sees their own move land first. */
 const DEFENCE_DELAY_MS = 450
@@ -176,6 +177,7 @@ export function usePlayout(
           if (current !== generation.current.value) return
           const result = grade(goal, mistakes, playerMoves, parValue)
           endgameResultsStore.set((results) => recordResult(results, ending.id, result, now()))
+          countUsage('playout-finished', '')
           conceptCardsStore.set((cards) => afterPractice(cards, ending.id, missedPlayout(result), now()))
           setState((previous) => ({
             ...previous,

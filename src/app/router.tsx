@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, redirect } from 'react-router'
+import { SignInGate } from '@/features/entry/SignInGate'
 import { WELCOME_PATH } from '@/features/onboarding/paths'
 import { NEW_SET_PATH, setPath, WOODPECKER_PATH } from '@/features/woodpecker/paths'
 import { AppLayout, type RouteHandle } from './AppLayout'
@@ -20,8 +21,15 @@ export const router = createBrowserRouter(
       errorElement: <RouteError />,
       children: [
         {
+          element: <SignInGate />,
           errorElement: <RouteError />,
           children: [
+            {
+              path: 'signed-in',
+              lazy: async () => ({
+                Component: (await import('@/features/entry/SignedInPage')).SignedInPage,
+              }),
+            },
             {
               index: true,
               // A new player is welcomed first; a page they asked for by address always opens.
@@ -282,6 +290,7 @@ export const router = createBrowserRouter(
             },
             {
               path: 'games',
+              handle: { wide: true } satisfies RouteHandle,
               lazy: async () => ({
                 Component: (await import('@/features/games/GamesPage')).GamesPage,
               }),
@@ -321,6 +330,13 @@ export const router = createBrowserRouter(
               path: 'profile',
               lazy: async () => ({
                 Component: (await import('@/features/profiles/ProfilePage')).ProfilePage,
+              }),
+            },
+            {
+              // The owner's view of anonymous usage; reachable by its address only, and answered to the owner only.
+              path: 'owner',
+              lazy: async () => ({
+                Component: (await import('@/features/owner/OwnerStatsPage')).OwnerStatsPage,
               }),
             },
             {

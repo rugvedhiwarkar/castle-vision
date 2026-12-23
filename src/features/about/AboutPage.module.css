@@ -45,3 +45,7 @@
 .licence {
   color: var(--color-text-muted);
 }
+
+.social {
+  max-width: 360px;
+}

@@ -38,20 +38,25 @@ describe('Opening Principles: Advanced', () => {
     )
   })
 
-  it('gives every practice chapter 8 to 12 exercises, each with a right answer within a third of a pawn', () => {
-    for (const chapter of practised) {
-      const exercises = chapterExercises(POOL, chapter.principles?.exercises ?? '')
-      expect({ chapter: chapter.id, count: exercises.length >= 8 && exercises.length <= 12 }).toEqual({
-        chapter: chapter.id,
-        count: true,
-      })
-      for (const exercise of exercises) {
-        expect(exerciseTolerance(exercise)).toBe(33)
-        expect(Object.keys(exercise.scores)).toHaveLength(legalMoveCount(exercise.fen))
-        expect({ id: exercise.id, fair: hasRightMove(exercise) }).toEqual({ id: exercise.id, fair: true })
+  it(
+    'gives every practice chapter 8 to 12 exercises, each with a right answer within a third of a pawn',
+    // Every legal move of every exercise is checked: slow when the whole suite runs at once.
+    { timeout: 60_000 },
+    () => {
+      for (const chapter of practised) {
+        const exercises = chapterExercises(POOL, chapter.principles?.exercises ?? '')
+        expect({ chapter: chapter.id, count: exercises.length >= 8 && exercises.length <= 12 }).toEqual({
+          chapter: chapter.id,
+          count: true,
+        })
+        for (const exercise of exercises) {
+          expect(exerciseTolerance(exercise)).toBe(33)
+          expect(Object.keys(exercise.scores)).toHaveLength(legalMoveCount(exercise.fen))
+          expect({ id: exercise.id, fair: hasRightMove(exercise) }).toEqual({ id: exercise.id, fair: true })
+        }
       }
-    }
-  })
+    },
+  )
 
   it('teaches rules 15 to 30, each from its own chapter', () => {
     const taught = new Set(practised.flatMap((chapter) => chapter.principles?.rules ?? []))

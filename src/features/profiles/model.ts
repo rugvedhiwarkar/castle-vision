@@ -1,4 +1,5 @@
 import { DEFAULT_PROFILE_ID } from '@/lib/storage/names'
+import type { AvatarId } from './avatars'
 import type { Level } from './level'
 
 /**
@@ -32,12 +33,28 @@ export interface Profile {
   id: string
   name: string
   color: AvatarColorId
+  /** The picture they chose, or null for their initial on their colour. */
+  avatar: AvatarId | null
   /** The rating the player is working towards, if they set one. */
   ratingGoal: number | null
   /** Where the player is now, which tunes puzzles, Maia, plans and suggestions; unknown until they say. */
   level: Level | null
   createdAt: number
 }
+
+/** What a profile looks like beside its name. */
+export type ProfileLook = Pick<Profile, 'color' | 'avatar'>
+
+/** What describes the player, on any device: everything but the profile's id and when it was made on this one. */
+export type ProfileDetails = Omit<Profile, 'id' | 'createdAt'>
+
+export const detailsOf = ({ name, color, avatar, ratingGoal, level }: Profile): ProfileDetails => ({
+  name,
+  color,
+  avatar,
+  ratingGoal,
+  level,
+})
 
 export interface ProfilesState {
   active: string
@@ -48,6 +65,7 @@ export const DEFAULT_PROFILE: Profile = {
   id: DEFAULT_PROFILE_ID,
   name: 'Player',
   color: 'blue',
+  avatar: null,
   ratingGoal: null,
   level: null,
   createdAt: 0,
@@ -85,6 +103,7 @@ export function uniqueName(state: ProfilesState, name: string, exceptId?: string
 export interface NewProfile {
   name: string
   color: AvatarColorId
+  avatar?: AvatarId | null
   ratingGoal?: number | null
   level?: Level | null
 }
@@ -99,6 +118,7 @@ export function addProfile(
     id: deps.id,
     name: uniqueName(state, input.name),
     color: input.color,
+    avatar: input.avatar ?? null,
     ratingGoal: input.ratingGoal ?? null,
     level: input.level ?? null,
     createdAt: deps.now,
@@ -109,7 +129,7 @@ export function addProfile(
 export function updateProfile(
   state: ProfilesState,
   id: string,
-  patch: Partial<Pick<Profile, 'name' | 'color' | 'ratingGoal' | 'level'>>,
+  patch: Partial<ProfileDetails>,
 ): ProfilesState {
   const profiles = profilesOf(state)
   const target = profiles.find((profile) => profile.id === id)
@@ -134,6 +154,21 @@ export function removeProfile(state: ProfilesState, id: string): ProfilesState {
   if (id === activeProfile(state).id) throw new ProfileRemovalError('The profile in use cannot be removed.')
   const profiles = profilesOf(state).filter((profile) => profile.id !== id)
   return { ...state, profiles }
+}
+
+/**
+ * The list without the active profile, for removing it from a shared computer: the next profile takes over, or, if it
+ * was the only one, a fresh profile with a new id (so nothing of the old one's storage is reused).
+ */
+export function withoutActive(state: ProfilesState, fresh: { id: string; now: number }): ProfilesState {
+  const leaving = activeProfile(state).id
+  const rest = profilesOf(state).filter((profile) => profile.id !== leaving)
+  const next = rest[0]
+  if (next) return { active: next.id, profiles: rest }
+  return {
+    active: fresh.id,
+    profiles: [{ ...DEFAULT_PROFILE, id: fresh.id, createdAt: fresh.now }],
+  }
 }
 
 export const withActive = (state: ProfilesState, id: string): ProfilesState =>

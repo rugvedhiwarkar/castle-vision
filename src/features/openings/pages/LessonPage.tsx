@@ -1,15 +1,16 @@
-import { ArrowLeft, Compass, Cpu } from 'lucide-react'
+import { Compass, Cpu } from 'lucide-react'
 import { use, useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { useBesideBoard } from '@/components/ui/useBesideBoard'
 import { AnalysisDialog } from '@/features/analysis/components/AnalysisDialog'
 import { INITIAL_FEN, isInCheck, sideToMove } from '@/lib/chess/position'
 import { toUci } from '@/lib/chess/uci'
-import { cx } from '@/lib/cx'
 import { drillsPath, endingPath } from '@/features/endgames/paths'
 import { FirstGameButton } from '@/features/basics/components/FirstGameButton'
 import { basicsPracticePath } from '@/features/basics/paths'
@@ -18,19 +19,23 @@ import { DevelopmentCounter } from '@/features/principles/components/Development
 import { afterPractice } from '@/features/cards/conceptCards'
 import { chapterExercisesPath, rulePlayoutPath } from '@/features/principles/paths'
 import { principleCardsStore } from '@/features/principles/persistence'
+import { countUsage } from '@/features/usage/usage'
 import { ChapterSummary } from '../components/ChapterSummary'
 import { CoachPanel } from '../components/CoachPanel'
+import { CourseOutline } from '../components/CourseOutline'
 import { explorerPath } from '../explorer/explorerLine'
 import { chapterSide, type BoardAid, type Course } from '../course'
 import { findCourse } from '../courses'
 import { isLowGuessScore, movesSoFar } from '../lesson'
 import { movesLabel } from '../notation'
-import { coursePath, lessonPath, type LessonMode } from '../paths'
-import { openingSettingsStore } from '../persistence'
+import { courseChapterPath, lessonPath, type LessonMode } from '../paths'
+import { chapterPath } from '../outline'
+import { chapterKey, openingSettingsStore, watchedStore } from '../persistence'
 import { repertoireFor, type CompiledChapter } from '../repertoire'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { usePreferences } from '@/preferences/usePreferences'
 import { loadVoiceManifest, type VoiceManifest } from '../coachVoice'
+import { useCourseOutline } from '../useCourseOutline'
 import { useLesson } from '../useLesson'
 import styles from './LessonPage.module.css'
 
@@ -77,11 +82,13 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
     autoContinue: flowing,
   })
   const { state, waiting, board, segment } = lesson
-  const courseHref = coursePath(course.id)
+  const courseHref = courseChapterPath(course.id, compiled.chapter.id)
   const chapters = repertoireFor(course).chapters
   const nextChapter = chapters[chapters.indexOf(compiled) + 1]
   const played = movesSoFar(lesson.lesson, state)
   const [analysing, setAnalysing] = useState(false)
+  const outline = useCourseOutline(course)
+  const beside = useBesideBoard()
   const { practice, principles, basics } = compiled.chapter
   const exercised = Boolean(practice || principles || basics?.exercises || basics?.firstGame)
   const aids = course.boardAids ?? NO_AIDS
@@ -101,7 +108,21 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
   const explorer = course.category !== 'endgames' && course.category !== 'basics'
   const { guessPoints, guessMax } = state
   const finished = waiting === 'done'
+  const counter = aids.includes('development') && <DevelopmentCounter fen={shownFen} player={side} />
   const card = principles?.rules[0]
+  const questions = compiled.cards.length
+  // The session is remade for each chapter (its key), so these count once per chapter played.
+  useEffect(() => countUsage('chapter-started', course.id), [course.id])
+  useEffect(() => {
+    if (finished) countUsage('chapter-finished', course.id)
+  }, [finished, course.id])
+  useEffect(() => {
+    if (finished && questions === 0)
+      watchedStore.set((watched) => ({
+        ...watched,
+        [chapterKey(course.id, compiled.chapter.id)]: { at: Date.now() },
+      }))
+  }, [finished, questions, course.id, compiled.chapter.id])
   // A master game guessed badly brings the chapter's idea back for review (docs/plans/
   // opening-principles-advanced-course.md, "Guess the master's move").
   useEffect(() => {
@@ -134,10 +155,188 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
       : null
 
   return (
-    <div className={styles.layout}>
-      <section
-        className={cx(styles.stage, aids.includes('development') && styles.withCounter)}
-        aria-label="Lesson board"
+    <>
+      <BoardLayout
+        label="Lesson board"
+        order={['board', 'right', 'left']}
+        fill
+        left={{
+          label: 'Course',
+          content: (
+            <>
+              {!beside && counter}
+              <CourseOutline
+                course={course}
+                outline={outline}
+                currentId={compiled.chapter.id}
+                linkTo={(entry) => chapterPath(course.id, entry)}
+              />
+              {beside && counter}
+            </>
+          ),
+        }}
+        right={{
+          label: 'Coach',
+          content: (
+            <>
+              <header className={styles.header}>
+                <div className={styles.heading}>
+                  <h1 className={styles.title}>{compiled.chapter.title}</h1>
+                  {explorer && (
+                    <Link
+                      to={explorerPath(played)}
+                      className={styles.tool}
+                      aria-label="Explore this position"
+                      title="Explore this position"
+                    >
+                      <Compass size={18} aria-hidden="true" />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    className={styles.tool}
+                    aria-label="Analyse with Stockfish"
+                    title="Analyse with Stockfish"
+                    onClick={() => setAnalysing(true)}
+                  >
+                    <Cpu size={18} aria-hidden="true" />
+                  </button>
+                </div>
+                <p className={styles.meta}>
+                  {waiting === 'done'
+                    ? 'Lesson complete'
+                    : `Line ${segment?.lineNumber ?? 1} of ${lesson.lesson.lineCount}`}
+                  {!demo && (
+                    <>
+                      {' · '}
+                      <span className={styles.points}>{state.points} points</span>
+                    </>
+                  )}
+                  {mode === 'replay' && !demo && waiting !== 'done' && (
+                    <span title="Your review schedule is not affected"> · replay</span>
+                  )}
+                </p>
+                <p className={styles.moves}>
+                  {movesLabel(
+                    played,
+                    played[0]?.fenBefore ?? compiled.lines[0]?.moves[0]?.fenBefore ?? INITIAL_FEN,
+                  )}
+                </p>
+              </header>
+              {waiting === 'done' ? (
+                <div className={styles.card} role="status">
+                  <h2 className={styles.cardTitle}>Chapter complete</h2>
+                  <p>{completion}</p>
+                  {guessing && <p>{guessing}</p>}
+                  {compiled.chapter.recap && (
+                    <ChapterSummary recap={compiled.chapter.recap} headings={course.recapHeadings} />
+                  )}
+                  <ActionBar
+                    label="Chapter complete"
+                    start={
+                      <ButtonLink
+                        to={courseHref}
+                        variant={nextChapter || exercised ? 'secondary' : 'primary'}
+                      >
+                        Back to the course
+                      </ButtonLink>
+                    }
+                  >
+                    {practice && (
+                      <>
+                        <ButtonLink to={drillsPath(practice)} variant="primary">
+                          Drills
+                        </ButtonLink>
+                        <ButtonLink to={endingPath(practice)}>Play out</ButtonLink>
+                      </>
+                    )}
+                    {principles && (
+                      <>
+                        <ButtonLink
+                          to={chapterExercisesPath(course.id, compiled.chapter.id)}
+                          variant="primary"
+                        >
+                          Exercises
+                        </ButtonLink>
+                        <ButtonLink
+                          to={rulePlayoutPath(principles.rules[0], {
+                            side,
+                            ruleBreaker: principles.ruleBreaker,
+                            chapter: { courseId: course.id, chapterId: compiled.chapter.id },
+                          })}
+                        >
+                          Play out
+                        </ButtonLink>
+                      </>
+                    )}
+                    {basics?.exercises && (
+                      <ButtonLink to={basicsPracticePath(course.id, compiled.chapter.id)} variant="primary">
+                        Practice
+                      </ButtonLink>
+                    )}
+                    {basics?.firstGame && (
+                      <FirstGameButton variant={basics.exercises ? 'secondary' : 'primary'} />
+                    )}
+                    {nextChapter && (
+                      <ButtonLink
+                        to={lessonPath(course.id, nextChapter.chapter.id)}
+                        variant={exercised ? 'secondary' : 'primary'}
+                      >
+                        Next chapter
+                      </ButtonLink>
+                    )}
+                  </ActionBar>
+                </div>
+              ) : waiting === 'paused' ? (
+                <div className={styles.card} role="status">
+                  <h2 className={styles.cardTitle}>That’s today’s new moves</h2>
+                  <p>
+                    You have learnt your {settings.newPerDay} new moves for today. Spacing them out helps them
+                    stick; you can change the daily number on the Openings page.
+                  </p>
+                  <ActionBar
+                    label="Today’s new moves"
+                    start={<Button onClick={lesson.resume}>Keep going</Button>}
+                  >
+                    <ButtonLink to={courseHref} variant="primary">
+                      Stop for today
+                    </ButtonLink>
+                  </ActionBar>
+                </div>
+              ) : (
+                <CoachPanel
+                  bubbles={lesson.bubbles}
+                  waiting={waiting}
+                  canGoBack={state.beat > 0}
+                  onNext={lesson.next}
+                  onHint={lesson.hint}
+                  canHint={lesson.canHint}
+                  autoContinue={{
+                    on: flowing,
+                    onToggle: demo
+                      ? () => setDemoPlaying((playing) => !playing)
+                      : () => setSettings({ ...settings, autoContinue: !settings.autoContinue }),
+                  }}
+                  onBack={lesson.back}
+                  onRestart={lesson.restartLine}
+                  choices={lesson.choices}
+                  onChoose={lesson.choose}
+                  voice={
+                    lesson.voice.available
+                      ? {
+                          on: settings.coachVoice,
+                          speaking: lesson.voice.speaking,
+                          canReplay: lesson.voice.canReplay,
+                          onToggle: () => setSettings({ ...settings, coachVoice: !settings.coachVoice }),
+                          onReplay: lesson.voice.replay,
+                        }
+                      : undefined
+                  }
+                />
+              )}
+            </>
+          ),
+        }}
       >
         <Chessboard
           resizable
@@ -158,150 +357,7 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
             )
           }
         />
-        {aids.includes('development') && <DevelopmentCounter fen={shownFen} player={side} />}
-        <p className={styles.moves}>
-          {movesLabel(played, played[0]?.fenBefore ?? compiled.lines[0]?.moves[0]?.fenBefore ?? INITIAL_FEN)}
-        </p>
-      </section>
-
-      <aside className={styles.panel} aria-label="Lesson">
-        <header className={styles.header}>
-          <Link to={courseHref} className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {course.title}
-          </Link>
-          <h1 className={styles.title}>{compiled.chapter.title}</h1>
-          <div className={styles.tools}>
-            {explorer && (
-              <Link to={explorerPath(played)} className={styles.explore}>
-                <Compass size={14} aria-hidden="true" />
-                Explore this position
-              </Link>
-            )}
-            <button type="button" className={styles.explore} onClick={() => setAnalysing(true)}>
-              <Cpu size={14} aria-hidden="true" />
-              Analyse with Stockfish
-            </button>
-          </div>
-          <p className={styles.meta}>
-            {waiting === 'done'
-              ? 'Lesson complete'
-              : `Line ${segment?.lineNumber ?? 1} of ${lesson.lesson.lineCount}`}
-            {!demo && (
-              <>
-                {' · '}
-                <span className={styles.points}>{state.points} points</span>
-              </>
-            )}
-          </p>
-        </header>
-
-        {waiting === 'done' ? (
-          <div className={styles.card} role="status">
-            <h2 className={styles.cardTitle}>Chapter complete</h2>
-            <p>{completion}</p>
-            {guessing && <p>{guessing}</p>}
-            {compiled.chapter.recap && (
-              <ChapterSummary recap={compiled.chapter.recap} headings={course.recapHeadings} />
-            )}
-            <ActionBar
-              label="Chapter complete"
-              start={
-                <ButtonLink to={courseHref} variant={nextChapter || exercised ? 'secondary' : 'primary'}>
-                  Back to the course
-                </ButtonLink>
-              }
-            >
-              {practice && (
-                <>
-                  <ButtonLink to={drillsPath(practice)} variant="primary">
-                    Drills
-                  </ButtonLink>
-                  <ButtonLink to={endingPath(practice)}>Play out</ButtonLink>
-                </>
-              )}
-              {principles && (
-                <>
-                  <ButtonLink to={chapterExercisesPath(course.id, compiled.chapter.id)} variant="primary">
-                    Exercises
-                  </ButtonLink>
-                  <ButtonLink
-                    to={rulePlayoutPath(principles.rules[0], {
-                      side,
-                      ruleBreaker: principles.ruleBreaker,
-                      chapter: { courseId: course.id, chapterId: compiled.chapter.id },
-                    })}
-                  >
-                    Play out
-                  </ButtonLink>
-                </>
-              )}
-              {basics?.exercises && (
-                <ButtonLink to={basicsPracticePath(course.id, compiled.chapter.id)} variant="primary">
-                  Practice
-                </ButtonLink>
-              )}
-              {basics?.firstGame && <FirstGameButton variant={basics.exercises ? 'secondary' : 'primary'} />}
-              {nextChapter && (
-                <ButtonLink
-                  to={lessonPath(course.id, nextChapter.chapter.id)}
-                  variant={exercised ? 'secondary' : 'primary'}
-                >
-                  Next chapter
-                </ButtonLink>
-              )}
-            </ActionBar>
-          </div>
-        ) : waiting === 'paused' ? (
-          <div className={styles.card} role="status">
-            <h2 className={styles.cardTitle}>That’s today’s new moves</h2>
-            <p>
-              You have learnt your {settings.newPerDay} new moves for today. Spacing them out helps them
-              stick; you can change the daily number on the Openings page.
-            </p>
-            <ActionBar label="Today’s new moves" start={<Button onClick={lesson.resume}>Keep going</Button>}>
-              <ButtonLink to={courseHref} variant="primary">
-                Stop for today
-              </ButtonLink>
-            </ActionBar>
-          </div>
-        ) : (
-          <CoachPanel
-            bubbles={lesson.bubbles}
-            waiting={waiting}
-            canGoBack={state.beat > 0}
-            onNext={lesson.next}
-            onHint={lesson.hint}
-            canHint={lesson.canHint}
-            autoContinue={{
-              on: flowing,
-              onToggle: demo
-                ? () => setDemoPlaying((playing) => !playing)
-                : () => setSettings({ ...settings, autoContinue: !settings.autoContinue }),
-            }}
-            onBack={lesson.back}
-            onRestart={lesson.restartLine}
-            choices={lesson.choices}
-            onChoose={lesson.choose}
-            voice={
-              lesson.voice.available
-                ? {
-                    on: settings.coachVoice,
-                    speaking: lesson.voice.speaking,
-                    canReplay: lesson.voice.canReplay,
-                    onToggle: () => setSettings({ ...settings, coachVoice: !settings.coachVoice }),
-                    onReplay: lesson.voice.replay,
-                  }
-                : undefined
-            }
-          />
-        )}
-
-        {mode === 'replay' && waiting !== 'done' && (
-          <p className={styles.meta}>Replaying the whole chapter: your review schedule is not affected.</p>
-        )}
-      </aside>
-
+      </BoardLayout>
       {analysing && (
         <AnalysisDialog
           title={compiled.chapter.title}
@@ -314,6 +370,6 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
           onClose={() => setAnalysing(false)}
         />
       )}
-    </div>
+    </>
   )
 }

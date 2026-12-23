@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { COLORS, SQUARES } from '@/lib/chess/square'
+import { mergeLists, mergeRecords, type StoreMerge } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import {
   DEFAULT_SETTINGS,
@@ -10,7 +11,8 @@ import {
   TARGET_FOCUSES,
 } from './model'
 import { PATH_STEP_IDS } from './path'
-import { ATTEMPT_WINDOW, EMPTY_BOOK } from './squareStats'
+import { ATTEMPT_WINDOW, EMPTY_BOOK, type SquareBook } from './squareStats'
+import { HISTORY_LIMIT } from './stats'
 
 const roundLengthSchema = z.literal([...ROUND_LENGTHS])
 
@@ -76,8 +78,30 @@ export function migrateSquareBook(data: unknown, fromVersion: number): unknown {
   return { ...EMPTY_BOOK, ...data }
 }
 
+/**
+ * Squares drilled on two devices merge square by square, per drill and side; a square drilled on both keeps this
+ * device's recent attempts, as the two windows cannot be told apart in time.
+ */
+export const mergeSquareBook: StoreMerge<SquareBook> = ({ base, local, remote }) => {
+  const merged = { ...local }
+  for (const drill of Object.keys(local) as (keyof SquareBook)[]) {
+    merged[drill] = {
+      white: mergeRecords(
+        { base: base?.[drill].white, local: local[drill].white, remote: remote[drill].white },
+        (ours) => ours,
+      ),
+      black: mergeRecords(
+        { base: base?.[drill].black, local: local[drill].black, remote: remote[drill].black },
+        (ours) => ours,
+      ),
+    }
+  }
+  return merged
+}
+
 export const settingsStore = createPersistentStore({
   key: 'coordinates.settings',
+  cloud: true,
   version: SETTINGS_VERSION,
   schema: settingsSchema,
   fallback: DEFAULT_SETTINGS,
@@ -86,22 +110,32 @@ export const settingsStore = createPersistentStore({
 
 export const historyStore = createPersistentStore({
   key: 'coordinates.history',
+  cloud: true,
   version: HISTORY_VERSION,
   schema: z.array(roundResultSchema),
   fallback: [],
   migrate: migrateHistory,
+  // Rounds on two devices all count, newest first.
+  merge: (versions) =>
+    mergeLists(versions, (round) => round.id)
+      .toSorted((a, b) => b.finishedAt - a.finishedAt)
+      .slice(0, HISTORY_LIMIT),
 })
 
 /** The beginner-path steps the player has passed. */
 export const pathStore = createPersistentStore({
   key: 'coordinates.path',
+  cloud: true,
   version: 1,
   schema: z.array(z.enum(PATH_STEP_IDS)),
   fallback: [],
+  // A step passed on either device stays passed.
+  merge: (versions) => mergeLists(versions, (step) => step),
 })
 
 export const squareBookStore = createPersistentStore({
   key: 'coordinates.squares',
+  cloud: true,
   version: SQUARE_BOOK_VERSION,
   schema: z.object({
     find: sidesSchema,
@@ -114,4 +148,5 @@ export const squareBookStore = createPersistentStore({
   }),
   fallback: EMPTY_BOOK,
   migrate: migrateSquareBook,
+  merge: mergeSquareBook,
 })

@@ -71,7 +71,7 @@ export function LookPicker<T extends string>({
         aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
       >
-        {expanded ? 'show fewer' : `all ${options.length} ${noun}`}
+        {expanded ? 'Show fewer' : `All ${options.length} ${noun}`}
         <ChevronDown size={14} aria-hidden="true" className={cx(expanded && styles.flipped)} />
       </button>
     </div>

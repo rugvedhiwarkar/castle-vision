@@ -24,7 +24,7 @@ export function ThemePicker({ value, onChange }: ThemePickerProps) {
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    return needle ? ALL_THEMES.filter((theme) => theme.label.includes(needle)) : ALL_THEMES
+    return needle ? ALL_THEMES.filter((theme) => theme.label.toLowerCase().includes(needle)) : ALL_THEMES
   }, [query])
 
   // The tab stop sits on the selected theme, or on the first one when it is filtered out.

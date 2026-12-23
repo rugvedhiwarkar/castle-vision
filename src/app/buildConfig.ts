@@ -6,6 +6,12 @@
 /** A build others will use: assets licensed for personal use only are left out. */
 export const SHARED_BUILD = import.meta.env.VITE_SHARED_BUILD === 'true'
 
+/**
+ * Whether courses, your games, the Training Plan and the rest of `GATED_FEATURES` need an account
+ * (docs/plans/sign-in-wall.md). Only for a build with an account server behind it: ours, once the owner turns it on.
+ */
+export const SIGN_IN_REQUIRED = import.meta.env.VITE_SIGN_IN_REQUIRED === 'true'
+
 /** Where testers send feedback; no link is shown without one. */
 export const FEEDBACK_URL = import.meta.env.VITE_FEEDBACK_URL?.trim() || null
 

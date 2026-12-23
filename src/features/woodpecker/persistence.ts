@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { mergeLists } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { SET_SOURCES, type WoodpeckerSet } from './model'
 
@@ -60,10 +61,21 @@ function migrate(data: unknown, fromVersion: number): unknown {
   }))
 }
 
+const attemptsIn = (set: WoodpeckerSet) =>
+  set.cycles.reduce((total, cycle) => total + cycle.attempts.length, 0)
+
 export const setsStore = createPersistentStore({
   key: 'tactics.woodpecker.sets',
+  cloud: true,
   version: 2,
   schema: z.array(setSchema),
   fallback: [],
   migrate,
+  // Sets made on two devices are all kept, newest first; a set worked on both keeps the further progress.
+  merge: (versions) =>
+    mergeLists(
+      versions,
+      (set) => set.id,
+      (local, remote) => (attemptsIn(remote) > attemptsIn(local) ? remote : local),
+    ).toSorted((a, b) => b.createdAt - a.createdAt),
 })

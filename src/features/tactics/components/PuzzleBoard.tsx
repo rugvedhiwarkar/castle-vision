@@ -14,10 +14,18 @@ interface PuzzleBoardProps extends PuzzleRunnerOptions {
   assists?: boolean
   /** Where the page wants Hint and Show solution, such as its side panel; under the board if not given. */
   assistsTarget?: HTMLElement | null
+  /** Where the page wants the side to move and the verdict; above the board if not given. */
+  statusTarget?: HTMLElement | null
 }
 
 /** Interactive board for a single puzzle; remount (via `key`) to load the next one. */
-export function PuzzleBoard({ line, assists = true, assistsTarget, ...options }: PuzzleBoardProps) {
+export function PuzzleBoard({
+  line,
+  assists = true,
+  assistsTarget,
+  statusTarget,
+  ...options
+}: PuzzleBoardProps) {
   const runner = usePuzzleRunner(line, options)
   const { state, board, playback } = runner
   const side = line.player === 'white' ? 'White' : 'Black'
@@ -58,6 +66,13 @@ export function PuzzleBoard({ line, assists = true, assistsTarget, ...options }:
       break
   }
 
+  const statusLine = (
+    <p className={cx(styles.status, styles[tone])} aria-live="polite">
+      <span className={cx(styles.turn, line.player === 'white' ? styles.white : styles.black)} aria-hidden />
+      {status}
+    </p>
+  )
+
   const assistButtons = (
     <div className={styles.assists}>
       <Button disabled={state.phase !== 'awaiting-player' || state.hint === 2} onClick={runner.hint}>
@@ -73,13 +88,7 @@ export function PuzzleBoard({ line, assists = true, assistsTarget, ...options }:
 
   return (
     <div className={styles.root}>
-      <p className={cx(styles.status, styles[tone])} aria-live="polite">
-        <span
-          className={cx(styles.turn, line.player === 'white' ? styles.white : styles.black)}
-          aria-hidden
-        />
-        {status}
-      </p>
+      {statusTarget ? createPortal(statusLine, statusTarget) : statusLine}
       <Chessboard
         resizable
         fen={board.fen}

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { backupFileName, downloadJson } from '@/lib/download'
 import { blobStoreFor } from '@/lib/storage/blobStore'
 import { profileNamespace, readActiveProfileId, STORAGE_NAMESPACE, PROFILES_KEY } from '@/lib/storage/names'
 import {
@@ -13,14 +14,16 @@ import {
   activeProfile,
   addProfile,
   AVATAR_COLORS,
+  detailsOf,
   removeProfile,
   withActive,
+  withoutActive,
   type AvatarColorId,
   type NewProfile,
   type ProfilesState,
 } from './model'
 import { welcomePath } from '@/features/onboarding/paths'
-import { levelSchema, profilesStore } from './persistence'
+import { avatarSchema, levelSchema, profilesStore } from './persistence'
 
 /**
  * Profile operations that touch the browser: switching reloads the page so every store
@@ -40,7 +43,7 @@ function deleteDatabase(name: string): Promise<void> {
 }
 
 /** The browser storage of the profile with storage namespace `namespace`. */
-function storageOf(namespace: string): ProfileStorage {
+export function storageOf(namespace: string): ProfileStorage {
   return {
     storage: localStorage,
     records: (collection) => indexedDbBackend(collection, namespace),
@@ -72,25 +75,26 @@ export async function deleteProfile(id: string): Promise<void> {
   await deleteProfileData(profileNamespace(id), storageOf(profileNamespace(id)))
 }
 
+/**
+ * Removes the profile in use from this device, with everything it saved, and opens Home on the profile that takes over
+ * (a fresh one goes to the welcome): signing out on a shared computer. Its storage is deleted once this page lets go.
+ */
+export async function removeActiveProfile(): Promise<void> {
+  profilesStore.set((state) => withoutActive(state, { id: crypto.randomUUID(), now: Date.now() }))
+  await deleteProfileData(STORAGE_NAMESPACE, storageOf(STORAGE_NAMESPACE))
+  window.location.assign('/')
+}
+
 /** Downloads the active profile's data as one JSON file. */
 export async function downloadBackup(): Promise<void> {
   const profile = activeProfile(profilesStore.get())
   const backup = await collectBackup(
     STORAGE_NAMESPACE,
     storageOf(STORAGE_NAMESPACE),
-    { name: profile.name, color: profile.color, ratingGoal: profile.ratingGoal, level: profile.level },
+    detailsOf(profile),
     Date.now(),
   )
-  const date = new Date().toISOString().slice(0, 10)
-  const safeName = profile.name.replace(/[^\w-]+/g, '-').replace(/^-|-$/g, '') || 'profile'
-  const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }))
-  const link = Object.assign(document.createElement('a'), {
-    href: url,
-    download: `castle-vision-${safeName}-${date}.json`,
-  })
-  link.click()
-  // Give the browser a moment to start the download before the link is revoked.
-  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+  downloadJson(backupFileName(profile.name, new Date()), backup)
 }
 
 const isAvatarColor = (value: string): value is AvatarColorId =>
@@ -104,7 +108,8 @@ export async function restoreProfile(text: string): Promise<void> {
   const backup = parseBackup(text)
   const id = crypto.randomUUID()
   await restoreBackup(backup, profileNamespace(id), storageOf(profileNamespace(id)))
-  const { name, color, ratingGoal, level } = backup.profile
+  const { name, color, avatar, ratingGoal, level } = backup.profile
+  const knownAvatar = avatarSchema.safeParse(avatar)
   const knownLevel = levelSchema.safeParse(level)
   profilesStore.set((state) =>
     addProfile(
@@ -112,6 +117,7 @@ export async function restoreProfile(text: string): Promise<void> {
       {
         name,
         color: isAvatarColor(color) ? color : 'blue',
+        avatar: knownAvatar.success ? knownAvatar.data : null,
         ratingGoal,
         level: knownLevel.success ? knownLevel.data : null,
       },

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { memorySchema } from '@/features/openings/persistence'
+import { memorySchema, mergeMemories } from '@/features/openings/persistence'
 import { isDue, review, type Grade, type Memory } from '@/features/openings/srs'
 import { createPersistentStore, type PersistentStore } from '@/lib/storage/persistentStore'
 
@@ -17,9 +17,11 @@ export type ConceptCards = Readonly<Record<string, Memory>>
 export const conceptCardStore = (key: string): PersistentStore<ConceptCards> =>
   createPersistentStore({
     key,
+    cloud: true,
     version: 1,
     schema: z.record(z.string().min(1), memorySchema),
     fallback: {},
+    merge: mergeMemories,
   })
 
 /** `cards` after a review of `id`'s card. */

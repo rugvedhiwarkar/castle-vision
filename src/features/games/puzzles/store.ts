@@ -16,6 +16,7 @@ const puzzlesBackend = (): RecordBackend =>
 /** Puzzles made from the owner's games, newest first. */
 export const ownPuzzlesStore = createRecordStore({
   name: 'own-puzzles',
+  cloud: true,
   version: 1,
   schema: ownPuzzleSchema,
   id: (puzzle) => puzzle.id,

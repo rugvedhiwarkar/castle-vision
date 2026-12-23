@@ -21,21 +21,21 @@ import { SettingRow } from './SettingsSection'
 import styles from './BackgroundSettings.module.css'
 
 const KIND_OPTIONS: readonly { value: BackgroundKind; label: string }[] = [
-  { value: 'none', label: 'none' },
-  { value: 'default', label: 'default' },
-  { value: 'gradient', label: 'gradient' },
-  { value: 'upload', label: 'my image' },
-  { value: 'url', label: 'image link' },
+  { value: 'none', label: 'None' },
+  { value: 'default', label: 'Default' },
+  { value: 'gradient', label: 'Gradient' },
+  { value: 'upload', label: 'My image' },
+  { value: 'url', label: 'Image link' },
 ]
 
 const FIT_OPTIONS: readonly { value: BackgroundFit; label: string }[] = [
-  { value: 'fit', label: 'whole picture' },
-  { value: 'fill', label: 'fill screen' },
+  { value: 'fit', label: 'Whole picture' },
+  { value: 'fill', label: 'Fill screen' },
 ]
 
 const PANEL_SIZE_OPTIONS: readonly { value: PanelSize; label: string }[] = [
-  { value: 'framed', label: 'framed' },
-  { value: 'full', label: 'full screen' },
+  { value: 'framed', label: 'Framed' },
+  { value: 'full', label: 'Full screen' },
 ]
 
 /** Very high-resolution photos are welcome: anything beyond screen size is scaled down once on upload. */
@@ -136,11 +136,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
 
   return (
     <>
-      <SettingRow
-        icon={Wallpaper}
-        title="background"
-        description="Put a picture or gradient behind the app. Panels turn see-through to show it."
-      >
+      <SettingRow icon={Wallpaper} title="Background">
         <SegmentedControl
           label="Background"
           hideLabel
@@ -151,7 +147,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
       </SettingRow>
 
       {kind === 'gradient' && (
-        <SettingRow icon={Wallpaper} title="gradient" stacked>
+        <SettingRow icon={Wallpaper} title="Gradient" stacked>
           <ChoiceGrid
             label="Background gradient"
             hideLabel
@@ -171,12 +167,12 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
       {kind === 'upload' && (
         <SettingRow
           icon={ImageUp}
-          title="your image"
+          title="Your image"
           description={`Up to ${MAX_UPLOAD_MB} MB. Stays on this device; it is never uploaded anywhere.`}
         >
           <div className={styles.upload}>
             <label className={styles.fileButton} htmlFor={fileId} aria-disabled={preparing}>
-              {preparing ? 'preparing…' : 'choose image…'}
+              {preparing ? 'Preparing…' : 'Choose image…'}
             </label>
             <input
               id={fileId}
@@ -187,7 +183,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
               onChange={(event) => void onUpload(event)}
             />
             <button type="button" className={styles.linkButton} onClick={() => void removeUpload()}>
-              remove
+              Remove
             </button>
           </div>
           {uploadError && (
@@ -204,11 +200,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
       )}
 
       {kind === 'url' && (
-        <SettingRow
-          icon={Link2}
-          title="image link"
-          description="Address of an image on the web, e.g. https://…/photo.jpg"
-        >
+        <SettingRow icon={Link2} title="Image link">
           <form
             className={styles.urlForm}
             onSubmit={(event) => {
@@ -229,7 +221,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
               onBlur={() => update({ backgroundUrl: draftUrl.trim() })}
             />
             <button type="submit" className={styles.fileButton}>
-              apply
+              Apply
             </button>
           </form>
         </SettingRow>
@@ -238,7 +230,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
       {(kind === 'default' || kind === 'upload' || kind === 'url') && (
         <SettingRow
           icon={Maximize}
-          title="fit"
+          title="Fit"
           description={
             preferences.backgroundFit === 'fit'
               ? 'Shows the whole picture, never enlarged past its own resolution, so it stays sharp.'
@@ -257,11 +249,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
 
       {kind !== 'none' && (
         <>
-          <SettingRow
-            icon={Droplets}
-            title="blur"
-            description="Soften the background so it does not distract."
-          >
+          <SettingRow icon={Droplets} title="Blur">
             <Slider
               label="Background blur"
               value={preferences.backgroundBlur}
@@ -270,11 +258,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
               onChange={(backgroundBlur) => update({ backgroundBlur })}
             />
           </SettingRow>
-          <SettingRow
-            icon={Blend}
-            title="dim"
-            description="Lay the theme colour over the background for contrast."
-          >
+          <SettingRow icon={Blend} title="Dim">
             <Slider
               label="Background dim"
               value={preferences.backgroundDim}
@@ -285,7 +269,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
           </SettingRow>
           <SettingRow
             icon={Expand}
-            title="page panel"
+            title="Page panel"
             description={
               preferences.panelSize === 'full'
                 ? 'The panel under the pages reaches every edge of the window.'
@@ -300,11 +284,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
               onChange={(panelSize) => update({ panelSize })}
             />
           </SettingRow>
-          <SettingRow
-            icon={Layers}
-            title="panel opacity"
-            description="How much of the picture shows through the panel. More opacity, easier reading."
-          >
+          <SettingRow icon={Layers} title="Panel opacity">
             <Slider
               label="Panel opacity"
               value={preferences.panelOpacity}
@@ -313,11 +293,7 @@ export function BackgroundSettings({ preferences, update }: BackgroundSettingsPr
               onChange={(panelOpacity) => update({ panelOpacity: Math.round(panelOpacity * 100) / 100 })}
             />
           </SettingRow>
-          <SettingRow
-            icon={Snowflake}
-            title="panel frost"
-            description="How much the panel blurs what shows through it."
-          >
+          <SettingRow icon={Snowflake} title="Panel frost">
             <Slider
               label="Panel frost"
               value={preferences.panelBlur}

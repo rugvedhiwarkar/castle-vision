@@ -1,11 +1,13 @@
 .prompt {
   composes: glass from global;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  min-height: 68px;
-  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2) var(--space-3);
+  min-height: 92px;
+  padding: var(--space-3);
+  text-align: center;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -17,7 +19,8 @@
 
 .square {
   min-width: 2ch;
-  font: 700 2.5rem/1 var(--font-mono);
+  font: 700 2.5rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   color: var(--color-accent);
 }
@@ -26,7 +29,8 @@
   padding: 1px 6px;
   border-radius: var(--radius-sm);
   background: rgb(0 0 0 / 0.15);
-  font: 600 0.72rem var(--font-mono);
+  font: 600 0.72rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   opacity: 0.8;
 }
 

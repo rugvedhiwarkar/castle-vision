@@ -18,6 +18,20 @@ export interface Statement {
   run: () => Promise<unknown>
 }
 
+/** The slice of a Cloudflare R2 bucket the server uses. */
+export interface Bucket {
+  get: (key: string) => Promise<{ arrayBuffer: () => Promise<ArrayBuffer> } | null>
+  put: (
+    key: string,
+    value: ArrayBuffer,
+    options?: { httpMetadata?: { contentType?: string } },
+  ) => Promise<unknown>
+  /** Deletes up to 1,000 keys at once; missing keys are ignored. */
+  delete: (keys: string | string[]) => Promise<void>
+  /** The first page (up to 1,000) of the keys under `prefix`. */
+  list: (options: { prefix: string }) => Promise<{ objects: { key: string }[] }>
+}
+
 /**
  * What Cloudflare passes in: the database binding and the secrets set with Wrangler. Each way to sign in works once its
  * own secrets are set; Lichess needs none.
@@ -30,6 +44,12 @@ export interface Env {
   DISCORD_CLIENT_SECRET?: string | undefined
   GOOGLE_CLIENT_ID?: string | undefined
   GOOGLE_CLIENT_SECRET?: string | undefined
+  /** Cloud saves (`castle-vision-saves`); without it, signing in works and saving is unavailable. */
+  SAVES?: Bucket | undefined
+  /** The Cloudflare Access team guarding the owner's Stats page, such as `castle-vision.cloudflareaccess.com`. */
+  ACCESS_TEAM_DOMAIN?: string | undefined
+  /** That Access application's audience tag. */
+  ACCESS_AUD?: string | undefined
 }
 
 /** What a handler needs besides the request, injectable for tests. */

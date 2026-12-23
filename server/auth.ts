@@ -18,9 +18,13 @@ import {
   setCookie,
 } from './cookies'
 import type { Deps, Env } from './env'
+import { json } from './http'
 import { codeChallenge, isProvider, type ProviderId } from './oauth'
 import { availableProviders, providerFor } from './providers'
-import { SESSION_DAYS, signSession, verifySession } from './session'
+import { forgetSave } from './saveStore'
+import { RENEW_AFTER_MS, SESSION_DAYS, signSession, verifySession, type Session } from './session'
+import { forgetUnusedAccounts } from './retention'
+import { addUsage, dayOf, linkSource } from './usage'
 
 /**
  * Signing in, adding and removing ways to sign in, signing out and deleting the account: the handlers behind
@@ -28,8 +32,17 @@ import { SESSION_DAYS, signSession, verifySession } from './session'
  * `X-Castle-Profile` header (everything else).
  */
 
-/** Where the app's profile page shows how a sign-in went (`?account=<result>&with=<provider>`). */
-const PROFILE_PAGE = '/profile'
+/**
+ * The app's pages a sign-in may come back to, where each shows how it went (`?account=<result>&with=<provider>`): the
+ * Profile page's Account card, the welcome's "Already have an account?", or the step that goes on to a page that asked
+ * for an account. A fixed list, so the address can never send
+ * the player anywhere else.
+ */
+const RETURN_PAGES = { profile: '/profile', welcome: '/welcome', gate: '/signed-in' } as const
+type ReturnPage = keyof typeof RETURN_PAGES
+
+const returnPageOf = (value: string | null | undefined): ReturnPage | null =>
+  value === 'profile' || value === 'welcome' || value === 'gate' ? value : null
 const OAUTH_MINUTES = 10
 const OAUTH_PATH = '/api/auth'
 const SESSION_PATH = '/api'
@@ -40,27 +53,33 @@ type Mode = 'sign-in' | 'link'
 export type SignInResult =
   'signed-in' | 'linked' | 'taken' | 'cancelled' | 'expired' | 'failed' | 'unavailable'
 
-const json = (body: unknown, init: ResponseInit = {}): Response =>
-  new Response(JSON.stringify(body), {
-    ...init,
-    headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...init.headers },
-  })
-
 const redirect = (location: string, cookies: readonly string[] = []): Response => {
   const headers = new Headers({ location, 'cache-control': 'no-store' })
   for (const cookie of cookies) headers.append('set-cookie', cookie)
   return new Response(null, { status: 302, headers })
 }
 
-const backToProfile = (result: SignInResult, provider: ProviderId, cookies: readonly string[] = []) =>
-  redirect(`${PROFILE_PAGE}?${new URLSearchParams({ account: result, with: provider })}`, cookies)
+const backTo = (
+  page: ReturnPage,
+  result: SignInResult,
+  provider: ProviderId,
+  cookies: readonly string[] = [],
+) => redirect(`${RETURN_PAGES[page]}?${new URLSearchParams({ account: result, with: provider })}`, cookies)
 
 const notFound = () => json({ error: 'Not found' }, { status: 404 })
+
+const sourceOf = (value: string | null | undefined): string | null => {
+  const parsed = linkSource.safeParse(value)
+  return parsed.success ? parsed.data : null
+}
 
 const profileOf = (value: string | null | undefined): string | null =>
   value && PROFILE_ID.test(value) ? value : null
 
-/** GET /api/auth/<provider>/start?profile=…[&link=1]: off to the provider, with a state to check on the way back. */
+/**
+ * GET /api/auth/<provider>/start?profile=…[&link=1][&return=welcome|gate][&via=…]: off to the provider, with a state to
+ * check on the way back, and the link the player first came by.
+ */
 export async function startSignIn(
   request: Request,
   env: Env,
@@ -68,16 +87,19 @@ export async function startSignIn(
   providerId: string,
 ): Promise<Response> {
   if (!isProvider(providerId)) return notFound()
-  const provider = providerFor(providerId, env)
-  if (!provider) return backToProfile('unavailable', providerId)
   const url = new URL(request.url)
+  const page = returnPageOf(url.searchParams.get('return')) ?? 'profile'
+  const provider = providerFor(providerId, env)
+  if (!provider) return backTo(page, 'unavailable', providerId)
   const profile = profileOf(url.searchParams.get('profile'))
   if (!profile) return json({ error: 'Which profile is signing in?' }, { status: 400 })
   const mode: Mode = url.searchParams.get('link') === '1' ? 'link' : 'sign-in'
   const state = deps.randomToken()
   // RFC 7636 asks for 43 to 128 characters; two tokens make 64.
   const verifier = deps.randomToken() + deps.randomToken()
-  const cookie = setCookie(OAUTH_COOKIE, [state, profile, providerId, mode, verifier].join('.'), {
+  const via = sourceOf(url.searchParams.get('via'))
+  const pending = [state, profile, providerId, mode, verifier, page, ...(via ? [via] : [])]
+  const cookie = setCookie(OAUTH_COOKIE, pending.join('.'), {
     maxAgeSeconds: OAUTH_MINUTES * 60,
     path: OAUTH_PATH,
     secure: isSecure(request),
@@ -96,22 +118,31 @@ interface PendingSignIn {
   provider: ProviderId
   mode: Mode
   verifier: string
+  page: ReturnPage
+  /** The link the player first came by, if one of ours. */
+  via: string | null
 }
 
 function pendingSignIn(request: Request): PendingSignIn | null {
-  const [state, profile, provider, mode, verifier, ...rest] = (readCookie(request, OAUTH_COOKIE) ?? '').split(
-    '.',
-  )
+  const [state, profile, provider, mode, verifier, page, via, ...rest] = (
+    readCookie(request, OAUTH_COOKIE) ?? ''
+  ).split('.')
+  // A sign-in started before return pages were remembered has none, and came from the profile page.
+  const returnPage = page === undefined ? 'profile' : returnPageOf(page)
   if (
     !state ||
     !verifier ||
+    !returnPage ||
     rest.length > 0 ||
+    (via !== undefined && sourceOf(via) === null) ||
     !isProvider(provider) ||
     (mode !== 'sign-in' && mode !== 'link')
   )
     return null
   const validProfile = profileOf(profile)
-  return validProfile ? { state, profile: validProfile, provider, mode, verifier } : null
+  return validProfile
+    ? { state, profile: validProfile, provider, mode, verifier, page: returnPage, via: sourceOf(via) }
+    : null
 }
 
 /** GET /api/auth/<provider>/callback: back from the provider; signs the profile in, or links, and returns to the app. */
@@ -125,15 +156,20 @@ export async function finishSignIn(
   const url = new URL(request.url)
   const secure = isSecure(request)
   const forgetState = clearCookie(OAUTH_COOKIE, OAUTH_PATH, secure)
+  const pending = pendingSignIn(request)
   const finish = (result: SignInResult, cookies: readonly string[] = []) =>
-    backToProfile(result, providerId, [forgetState, ...cookies])
+    backTo(pending?.page ?? 'profile', result, providerId, [forgetState, ...cookies])
   const provider = providerFor(providerId, env)
   if (!provider) return finish('unavailable')
-  if (url.searchParams.has('error')) return finish('cancelled')
-  const pending = pendingSignIn(request)
   const code = url.searchParams.get('code')
-  if (!pending || pending.provider !== providerId || url.searchParams.get('state') !== pending.state || !code)
-    return finish('expired')
+  const genuine =
+    pending !== null && pending.provider === providerId && url.searchParams.get('state') === pending.state
+  if (url.searchParams.has('error')) {
+    if (genuine && pending.mode === 'sign-in')
+      await countSignIn(env, deps.now(), 'sign-in-failed', 'cancelled')
+    return finish('cancelled')
+  }
+  if (!genuine || !code) return finish('expired')
 
   try {
     const user = await provider.signedInUser(deps.fetch, {
@@ -155,16 +191,51 @@ export async function finishSignIn(
     const accountId = linkedTo ?? deps.newAccountId()
     if (linkedTo) await recordSignIn(env.DB, { accountId, provider: providerId, user, now })
     else await createAccount(env.DB, { id: accountId, provider: providerId, user, now })
-    const session = setCookie(
-      sessionCookie(pending.profile),
-      await signSession(env.SESSION_SECRET, accountId, now),
-      { maxAgeSeconds: SESSION_DAYS * 24 * 60 * 60, path: SESSION_PATH, secure },
-    )
+    const session = await signedInCookie(request, env, { profile: pending.profile, accountId, now })
+    if (!linkedTo) {
+      await countSignIn(env, now, 'account-created', providerId)
+      if (pending.via) await countSignIn(env, now, 'account-from', pending.via)
+    }
+    await afterSignIn(env, providerId, now)
     return finish('signed-in', [session])
   } catch {
+    if (pending.mode === 'sign-in') await countSignIn(env, deps.now(), 'sign-in-failed', 'failed')
     return finish('failed')
   }
 }
+
+/** Adds one to the day's anonymous count of how sign-ins went; a failure to count never stops the sign-in. */
+async function countSignIn(
+  env: Env,
+  now: number,
+  event: 'signed-in' | 'account-created' | 'account-from' | 'sign-in-failed',
+  detail: string,
+): Promise<void> {
+  await addUsage(env.DB, [{ day: dayOf(now), counts: [{ event, detail, count: 1 }] }]).catch(() => undefined)
+}
+
+/**
+ * The server's own chores, done when someone signs in: the day's anonymous count of sign-ins by way in (Part 3 of the
+ * plan) and the two-year rule. A failure in either never stops the sign-in.
+ */
+async function afterSignIn(env: Env, provider: ProviderId, now: number): Promise<void> {
+  await Promise.allSettled([countSignIn(env, now, 'signed-in', provider), forgetUnusedAccounts(env, now)])
+}
+
+const sessionOf = (request: Request, env: Env, deps: Deps, profile: string): Promise<Session | null> =>
+  verifySession(env.SESSION_SECRET, readCookie(request, sessionCookie(profile)), deps.now())
+
+/** The cookie that keeps `profile` signed in to the account for {@link SESSION_DAYS} from now. */
+const signedInCookie = async (
+  request: Request,
+  env: Env,
+  { profile, accountId, now }: { profile: string; accountId: string; now: number },
+): Promise<string> =>
+  setCookie(sessionCookie(profile), await signSession(env.SESSION_SECRET, accountId, now), {
+    maxAgeSeconds: SESSION_DAYS * 24 * 60 * 60,
+    path: SESSION_PATH,
+    secure: isSecure(request),
+  })
 
 /** The account signed in on `profile`, if any. */
 async function sessionAccount(
@@ -173,16 +244,12 @@ async function sessionAccount(
   deps: Deps,
   profile: string,
 ): Promise<Account | null> {
-  const session = await verifySession(
-    env.SESSION_SECRET,
-    readCookie(request, sessionCookie(profile)),
-    deps.now(),
-  )
+  const session = await sessionOf(request, env, deps, profile)
   return session ? findAccount(env.DB, session.accountId) : null
 }
 
-/** The asking profile and the account signed in on it, if any. */
-async function askingAccount(
+/** The asking profile (the `X-Castle-Profile` header) and the account signed in on it, if any. */
+export async function askingAccount(
   request: Request,
   env: Env,
   deps: Deps,
@@ -193,10 +260,25 @@ async function askingAccount(
   return account ? { profile, account } : null
 }
 
-/** GET /api/me: who is signed in on this profile, or null, and the ways to sign in this server offers. */
+/**
+ * GET /api/me: who is signed in on this profile, or null, and the ways to sign in this server offers. The app asks at
+ * every opening, so this is where a sign-in is renewed: only {@link SESSION_DAYS} away ends it.
+ */
 export async function currentAccount(request: Request, env: Env, deps: Deps): Promise<Response> {
   const signedIn = await askingAccount(request, env, deps)
-  return json({ account: signedIn?.account ?? null, providers: availableProviders(env) })
+  const body = {
+    account: signedIn?.account ?? null,
+    providers: availableProviders(env),
+    cloudSave: env.SAVES !== undefined,
+  }
+  if (!signedIn) return json(body)
+  const { profile, account } = signedIn
+  const now = deps.now()
+  const session = await sessionOf(request, env, deps, profile)
+  if (!session || now - session.issuedAt < RENEW_AFTER_MS) return json(body)
+  return json(body, {
+    headers: { 'set-cookie': await signedInCookie(request, env, { profile, accountId: account.id, now }) },
+  })
 }
 
 /** POST /api/auth/unlink with `{ "provider": … }`: removes a way to sign in, while another remains. */
@@ -223,10 +305,11 @@ export function signOut(request: Request): Response {
   )
 }
 
-/** DELETE /api/me: deletes everything the community keeps about the player, and signs out. */
+/** DELETE /api/me: deletes everything the community keeps about the player, cloud save included, and signs out. */
 export async function deleteAccount(request: Request, env: Env, deps: Deps): Promise<Response> {
   const signedIn = await askingAccount(request, env, deps)
   if (!signedIn) return json({ error: 'Not signed in.' }, { status: 401 })
+  await forgetSave(env.DB, env.SAVES, signedIn.account.id)
   await forgetAccount(env.DB, signedIn.account.id)
   return json(
     { account: null },

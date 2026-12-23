@@ -4,8 +4,10 @@ A chess training platform covering coordinates, puzzles (as on Lichess: rated pu
 Storm, a dashboard and blunder review), the Woodpecker method with daily schedules, practice games against
 the human-like Maia engine, openings and endgames. It's made for everyone who loves chess, from beginners to
 advanced players.
-It's a local-first web app, installable as a PWA: training needs no account and keeps everything in the browser. An
-optional community, signed in with Discord, is being built; sign-in is live on the beta ([plan](docs/plans/community-and-coach.md)).
+It's a local-first web app, installable as a PWA: training needs no account and keeps everything in the browser.
+Signing in (Discord, Google or Lichess) is optional and saves a profile's progress to the cloud, so it carries on on
+another device ([plan](docs/plans/accounts-and-cloud-save.md)); the community grows from there
+([plan](docs/plans/community-and-coach.md)).
 
 ## Getting started
 
@@ -42,6 +44,7 @@ The app runs at http://localhost:4173 and rebuilds itself whenever the code chan
 | `npm run data:tablebase`            | Fetch and verify the endgame tablebases (below)    |
 | `npm run data:lichess`              | Fetch Lichess boards and piece sets (see below)    |
 | `npm run data:themes`               | Rebuild the colour themes from Monkeytype          |
+| `npm run previews:art`              | Pictures shown when a page is shared               |
 | `npm run data:puzzle-themes`        | Rebuild the puzzle theme catalogue from Lichess    |
 | `npm run data:openings`             | Rebuild the opening-name lookup (see below)        |
 | `npm run check:course -- id`        | Audit a course against Lichess (see below)         |
@@ -288,18 +291,26 @@ repository stays publishable; see [public/pieces/LICENSES.md](public/pieces/LICE
 
 A "Wood 3D" board and piece set comes from Screaming Brain Studios' CC0
 [2D Chess Pack](https://opengameart.org/content/2d-chess-pack), prepared by `scripts/build-wood-set.py`
-(Python with Pillow and NumPy). Move, capture, check and game-end sounds are Kenney's CC0
+(Python with Pillow and NumPy). The "Castle" pieces and wooden boards are the project's own, made by
+`scripts/build-castle-set.py`. Move, capture, check and game-end sounds are Kenney's CC0
 [Impact Sounds](https://kenney.nl/assets/impact-sounds) (`assets/sounds`), packed into one file by
 `npm run data:sounds` so download managers don't intercept them.
 
-The default background, a Milky Way picture supplied by the project owner as free to share, is
+The logo, a flat ivory rook on dark green, was designed with an AI image model (Gemini) for the project owner and
+traced into vector shapes. `python -P scripts/build-app-icons.py` (Pillow) holds the drawing and makes the logo
+(`public/favicon.svg`) and the installed app's icons from it.
+
+The built-in background, a Milky Way picture supplied by the project owner as free to share, is
 `public/backgrounds/default.jpg`: a 3840 × 2160 copy of a 19200 × 10800 original, made with
 `scripts/build-default-background.ps1` (Windows' built-in imaging, nothing to install). New visitors
-start with it, the VS Code colour theme, the Wood 4 board and Maestro pieces; all can be changed in
+start with the Mist gradient instead, in the logo's green theme with the Castle wood board and Castle pieces; all can be changed in
 Preferences.
 
 The coach's portrait, `src/features/coach/viktor-vale.webp`, is an AI-generated image of an invented person,
 supplied by the project owner for the app; it is a 320 × 320 crop of a 1254 × 1254 original.
+
+The 24 profile pictures in `src/features/profiles/avatars` are AI-generated images of invented characters, made for the
+app with Google's Gemini image model on the project owner's account (December 2026) and cropped to 192 × 192.
 
 The colour themes are [Monkeytype](https://github.com/monkeytypegame/monkeytype)'s (GPL-3.0), built
 into `src/preferences/appThemes.json` by `npm run data:themes`.
@@ -469,14 +480,24 @@ rating goal and the Chess.com username its games come from. **Download a backup*
 accuracy and its trend, blunders and mistakes per game, results by speed and by opening, the puzzle rating and its
 30-day change, Woodpecker progress, opening moves learnt and due, and the record against Maia.
 
-## Community
+## Accounts, cloud save and usage counts
 
-The optional community starts with **Discord sign-in** (live on the beta since 2026-12-04; setup steps in the
-[plan](docs/plans/community-and-coach.md), Part 5). Its server is Cloudflare Pages Functions under `functions/api`, on
-the app's own address, with the logic in `server/` (tested with fakes) and one D1 table, `players`
-(`migrations/0001_players.sql`). Discord shares only the player's id, name and avatar; each profile has its own signed,
-HTTP-only session cookie; players can delete their community account at any time; `/privacy` says what is kept. Until
-the database and secrets are set, every route answers 503 and the app shows the community as unavailable. Locally,
+Everything here is optional and follows [docs/plans/accounts-and-cloud-save.md](docs/plans/accounts-and-cloud-save.md).
+The server is Cloudflare Pages Functions under `functions/api`, on the app's own address, with the logic in `server/`
+(tested against SQLite and an in-memory bucket) and D1 tables made by `migrations/`.
+
+- **Accounts** (`server/auth.ts`, `server/accounts.ts`): sign in with Discord, Google or Lichess, and link several to
+  one account. Each shares only an id, a name and a picture; each profile has its own signed, HTTP-only session cookie.
+- **Cloud save** (`server/saves.ts`, `server/saveStore.ts`, `src/features/cloud`): a signed-in profile's progress is
+  kept in R2 in parts and synced, with each store's own merge for work done on two devices. AI keys, the Lichess
+  connection and device settings never travel (`src/lib/storage/cloud.ts` and its test). Players can download what the
+  save holds, as a backup file, and delete the account with it; an account unused for two years is deleted with its save
+  (`server/retention.ts`).
+- **Usage counts** (`server/usage.ts`, `src/features/usage`): anonymous daily totals of what players do, with a switch
+  in Preferences. The owner's Stats page (`/owner`) reads them behind Cloudflare Access (`server/access.ts`).
+
+`/privacy` says what is kept. Until the database and secrets are set, every route answers 503 and the app shows
+accounts as unavailable. Locally,
 `npm run api` brings the local database up to date (`npm run api:db`, through `wrangler.local.jsonc`) and runs it with
 Wrangler on port 8788 (secrets in a git-ignored `.dev.vars`) and `npm run serve` passes `/api`
 to it. Playing friends, correspondence games, an open lobby, sharing, leaderboards and clubs come next.
@@ -497,7 +518,7 @@ to it. Playing friends, correspondence games, an open lobby, sharing, leaderboar
    commentary, PWA install ([plan](docs/plans/analysis-and-coach.md))
 9. Community and coach ([plan](docs/plans/community-and-coach.md)): ~~free moves on the game review~~, ~~Gemini or
    Claude for the coach, with a key guide~~, ~~Ask Viktor~~, a Capablanca _Chess Fundamentals_ course in Classic books,
-   ~~Discord sign-in~~ (live on the beta), then playing friends, correspondence, an open lobby, sharing, leaderboards and clubs
+   ~~sign-in with Discord, Google or Lichess, cloud save and usage counts~~, then playing friends, correspondence, an open lobby, sharing, leaderboards and clubs
 
 ## Licence
 

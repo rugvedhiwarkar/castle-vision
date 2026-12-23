@@ -10,7 +10,7 @@ import { afterPractice, conceptCardsStore } from '../drills/cards'
 import { isCorrect } from '../drills/drills'
 import { DrillScreen } from '../drills/DrillScreen'
 import { DrillSummary } from '../drills/DrillSummary'
-import { recordTest, testKey, testQueue, testResultsStore } from '../drills/tests'
+import { saveTestResult, testKey, testQueue } from '../drills/tests'
 import { useDrillRun, type DrillAnswer } from '../drills/useDrillRun'
 
 /** `/courses/:courseId/test/:chapterId`: a course's test chapter, positions mixed from its endings or rules. */
@@ -104,7 +104,7 @@ function TestRun({ title, resultKey, endings, positions, again }: TestRunProps) 
 /** Keeps the score and lapses the card of every ending the test caught out. */
 function record(resultKey: string, answers: readonly DrillAnswer[]) {
   const right = answers.filter(({ verdict }) => isCorrect(verdict)).length
-  testResultsStore.set((results) => recordTest(results, resultKey, right, answers.length))
+  saveTestResult(resultKey, right, answers.length)
   const missed = new Set(answers.filter(({ verdict }) => !isCorrect(verdict)).map(({ ending }) => ending.id))
   const now = Date.now()
   conceptCardsStore.set((cards) => [...missed].reduce((all, id) => afterPractice(all, id, true, now), cards))

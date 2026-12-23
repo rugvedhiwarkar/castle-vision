@@ -23,7 +23,10 @@ interface CompiledCourse {
 /** The lines outside any course, recorded as one more "course" (`npm run data:voice -- app`). */
 export const APP_LINES = 'app'
 
-export async function loadApp(): Promise<AppModules> {
+type LoadModule = (path: string) => Promise<Record<string, never>>
+
+/** Runs `run` with a loader for the app's own modules, so scripts never disagree with the app. */
+export async function withAppModules<T>(run: (load: LoadModule) => Promise<T>): Promise<T> {
   const server = await createServer({
     // No file watcher: it would crawl .cache and other sessions' worktrees (tens of thousands
     // of files), which stalls module loads past Vite's 60-second timeout.
@@ -32,14 +35,22 @@ export async function loadApp(): Promise<AppModules> {
     logLevel: 'error',
   })
   try {
-    const load = (path: string) => server.ssrLoadModule(path) as Promise<Record<string, never>>
-    const [courses, repertoire, lesson, speech, coach, welcome] = await Promise.all([
+    return await run((path) => server.ssrLoadModule(path) as Promise<Record<string, never>>)
+  } finally {
+    await server.close()
+  }
+}
+
+export const loadApp = (): Promise<AppModules> =>
+  withAppModules(async (load) => {
+    const [courses, repertoire, lesson, speech, coach, welcome, squares] = await Promise.all([
       load('/src/features/openings/courses/index.ts'),
       load('/src/features/openings/repertoire.ts'),
       load('/src/features/openings/lesson.ts'),
       load('/src/features/openings/speech.ts'),
       load('/src/features/coach/persona.ts'),
       load('/src/features/onboarding/script.ts'),
+      load('/src/features/coordinates/squareLines.ts'),
     ])
     const compile = repertoire['compileCourse'] as (course: unknown) => CompiledCourse
     const buildLesson = lesson['buildLesson'] as (chapter: unknown) => unknown
@@ -54,6 +65,7 @@ export async function loadApp(): Promise<AppModules> {
     // The welcome's few lines go first: every new player hears them before any lesson.
     const chapters = [
       { course: APP_LINES, chapter: 'welcome', lines: welcome['WELCOME_LINES'] as readonly string[] },
+      { course: APP_LINES, chapter: 'squares', lines: squares['SQUARE_LINES'] as readonly string[] },
       ...lessons,
     ]
     return {
@@ -61,10 +73,7 @@ export async function loadApp(): Promise<AppModules> {
       speakable: speech['speakable'],
       voice: (coach['COACH'] as { voice: GeminiVoice }).voice,
     }
-  } finally {
-    await server.close()
-  }
-}
+  })
 
 /** A Gemini key from the environment or .env.local: `GEMINI_API_KEY` unless another is named. */
 export async function readApiKey(name = 'GEMINI_API_KEY'): Promise<string | undefined> {

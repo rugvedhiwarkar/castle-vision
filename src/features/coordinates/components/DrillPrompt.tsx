@@ -83,17 +83,14 @@ export function DrillPrompt({ round, pendingFile, feedback, onRepeat }: DrillPro
   const tone = feedback ? (feedback.correct ? styles.correct : styles.wrong) : undefined
 
   return (
-    <div aria-live="polite" aria-atomic="true">
-      {/* Keyed by answer so each answer re-mounts the box and replays its feedback animation. */}
-      <div key={feedback?.seq ?? 'steady'} className={cx(styles.prompt, tone)}>
-        {round.status === 'running' ? (
+    // The live region stays mounted between rounds, so the first question of a round is announced too.
+    <div className={styles.live} aria-live="polite" aria-atomic="true">
+      {round.status === 'running' && (
+        // Keyed by answer so each answer re-mounts the box and replays its feedback animation.
+        <div key={feedback?.seq ?? 'steady'} className={cx(styles.prompt, tone)}>
           <RunningPrompt round={round} pendingFile={pendingFile} onRepeat={onRepeat} />
-        ) : (
-          <span className={styles.caption}>
-            {round.status === 'finished' ? 'Round complete' : 'Press Start or Space to begin'}
-          </span>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }

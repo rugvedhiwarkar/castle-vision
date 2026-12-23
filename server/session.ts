@@ -8,9 +8,12 @@ import { base64url } from './env'
  * once more.
  */
 
-/** How long a sign-in lasts. */
+/** How long a sign-in lasts without a visit. */
 export const SESSION_DAYS = 30
 const SESSION_MS = SESSION_DAYS * 24 * 60 * 60 * 1000
+
+/** A visit renews a sign-in older than this; renewing at every one would only send more cookies. */
+export const RENEW_AFTER_MS = 7 * 24 * 60 * 60 * 1000
 
 const encoder = new TextEncoder()
 

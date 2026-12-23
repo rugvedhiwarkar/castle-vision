@@ -26,7 +26,7 @@ import { hasPassedStep, stepAfter, stepById, type PathStepId } from './path'
 import { historyStore, pathStore, settingsStore, squareBookStore } from './persistence'
 import { loadRealPositions, type RealPositions } from './moveDrill'
 import { nextPrompt } from './prompts'
-import { browserVoice, type SquareVoice } from './speech'
+import { coachSquareVoice, type SquareVoice } from './speech'
 import { recordAttempts } from './squareStats'
 import { appendResult, personalBest } from './stats'
 
@@ -61,7 +61,7 @@ export function useCoordinateTrainer({
   rng = defaultRng,
   now = systemClock,
   createId = uuid,
-  voice = browserVoice,
+  voice = coachSquareVoice,
   loadPositions = loadRealPositions,
 }: CoordinateTrainerDeps = {}) {
   const [settings, setSettings] = usePersistentState(settingsStore)
@@ -92,6 +92,13 @@ export function useCoordinateTrainer({
   // A device without speech can't run the listening drill, even if it was saved on another browser.
   const selectedMode: DrillMode = settings.mode === 'hear' && !voiceReady ? 'find' : settings.mode
   const mode = isRunning ? round.mode : selectedMode
+
+  const speaks =
+    selectedMode === 'hear' ||
+    (settings.speakAnswers && (selectedMode === 'name' || selectedMode === 'choice'))
+  useEffect(() => {
+    if (speaks) voice.prepare()
+  }, [speaks, voice])
 
   // Until the collection arrives (or if it can't), the drills use positions built on the spot.
   const showsMoves = selectedMode === 'move' || selectedMode === 'write'

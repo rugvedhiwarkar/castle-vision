@@ -7,6 +7,7 @@ import { preferencesSchema } from './persistence'
 import { contrast, ensureContrast, minContrast, mix } from '@/lib/color'
 import {
   BUILT_IN_THEMES,
+  appThemeById,
   COLOR_THEMES,
   GLASS_MIN_TEXT_CONTRAST,
   glassBackdrops,
@@ -46,10 +47,10 @@ describe('preferencesSchema', () => {
   })
 
   it('keeps the page pane readable: framed or full, at least half solid', () => {
-    const saved = { panelSize: 'full', panelOpacity: 0.55, panelBlur: 10 }
+    const saved = { panelSize: 'framed', panelOpacity: 0.55, panelBlur: 10 }
     expect(preferencesSchema.parse(saved)).toMatchObject(saved)
     const broken = preferencesSchema.parse({ panelSize: 'huge', panelOpacity: 0.2, panelBlur: 99 })
-    expect(broken).toMatchObject({ panelSize: 'framed', panelOpacity: 0.7, panelBlur: 32 })
+    expect(broken).toMatchObject({ panelSize: 'full', panelOpacity: 0.6, panelBlur: 8 })
   })
 })
 
@@ -216,13 +217,30 @@ describe('offeredPieceSets', () => {
 })
 
 describe('defaults for a new visitor', () => {
-  it('start with the Dev theme, Wood 4 board, Maestro pieces and the bundled background', () => {
-    expect(DEFAULT_PREFERENCES.appTheme).toBe('dev')
-    expect(DEFAULT_PREFERENCES.boardTheme).toBe('wood4')
-    expect(DEFAULT_PREFERENCES.pieceSet).toBe('maestro')
-    expect(BOARD_THEMES.some((theme) => theme.id === 'wood4')).toBe(true)
-    expect(PIECE_SETS.find((set) => set.id === 'maestro')?.redistribution).not.toBe('restricted')
-    expect(DEFAULT_PREFERENCES.backgroundKind).toBe('default')
+  it('start with the logo’s green over Mist, and our own Castle board and pieces', () => {
+    expect(DEFAULT_PREFERENCES.appTheme).toBe('castle_vision_green')
+    expect(DEFAULT_PREFERENCES.boardTheme).toBe('castle-wood')
+    expect(DEFAULT_PREFERENCES.pieceSet).toBe('castle')
+    expect(BOARD_THEMES.some((theme) => theme.id === 'castle-wood')).toBe(true)
+    expect(PIECE_SETS.find((set) => set.id === 'castle')?.redistribution).toBe('free')
+    expect(DEFAULT_PREFERENCES).toMatchObject({ backgroundKind: 'gradient', backgroundGradient: 'mist' })
+    expect(DEFAULT_PREFERENCES.glass).toBe(false)
+  })
+
+  it('keep text on the page pane readable over the lightest part of Mist', () => {
+    const colors = appThemeById(DEFAULT_PREFERENCES.appTheme)?.colors
+    if (!colors) throw new Error('The default theme is missing')
+    const { bg, text, muted } = resolveTheme(colors)
+    // Mist's lightest corner (BACKGROUND_GRADIENTS), then the dim and the pane laid over it.
+    const dimmed = mix(mix(bg, muted, 0.35), bg, DEFAULT_PREFERENCES.backgroundDim)
+    const pane = mix(dimmed, bg, DEFAULT_PREFERENCES.panelOpacity)
+    expect(contrast(text, pane)).toBeGreaterThanOrEqual(MIN_CONTRAST.text)
+    expect(contrast(muted, pane)).toBeGreaterThanOrEqual(MIN_CONTRAST.muted)
+  })
+
+  it('leave a player’s saved look alone', () => {
+    const saved = { appTheme: 'dev', backgroundKind: 'default', glass: true }
+    expect(preferencesSchema.parse(saved)).toMatchObject(saved)
     expect(existsSync(`public${defaultBackgroundUrl()}`)).toBe(true)
   })
 })

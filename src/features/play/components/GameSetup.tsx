@@ -1,4 +1,3 @@
-import type { FormEvent } from 'react'
 import { Bot } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
@@ -9,7 +8,7 @@ import { coachSettingsStore, PROVIDER_NAMES, writerChoice } from '@/features/coa
 import { CoachPortrait } from '@/features/coach/CoachPortrait'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import type { EngineStatus as Status } from '../engine'
-import { maiaName, type Opponent } from '../game'
+import { maiaName, opponentName, type Game, type Opponent } from '../game'
 import { MAIA_RATING, MAIA_STYLES, PLAYER_RATING } from '../maiaPlay'
 import type { ColorChoice, PlaySettings } from '../persistence'
 import { EngineStatus } from './EngineStatus'
@@ -46,15 +45,13 @@ function OpponentPreview({ opponent }: { opponent: Opponent }) {
   )
 }
 
-interface GameSetupProps {
+interface SettingsProps {
   settings: PlaySettings
   onChange: (settings: PlaySettings) => void
-  onStart: () => void
-  engine: Status
-  onRetry: () => void
 }
 
-export function GameSetup({ settings, onChange, onStart, engine, onRetry }: GameSetupProps) {
+/** Left of the board: who to play, with which pieces and in what style. */
+export function OpponentPanel({ settings, onChange }: SettingsProps) {
   const update = <K extends keyof PlaySettings>(key: K, value: PlaySettings[K]) =>
     onChange({ ...settings, [key]: value })
   const style = MAIA_STYLES.find((option) => option.value === settings.style)
@@ -63,13 +60,8 @@ export function GameSetup({ settings, onChange, onStart, engine, onRetry }: Game
   const withCoach = settings.opponent === 'coach'
   const opponent = withCoach ? COACH.name : 'Maia'
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    onStart()
-  }
-
   return (
-    <form className={styles.form} onSubmit={submit} aria-label="New game">
+    <div className={styles.card}>
       <div className={styles.field}>
         <ChoiceGrid
           label="Opponent"
@@ -112,7 +104,44 @@ export function GameSetup({ settings, onChange, onStart, engine, onRetry }: Game
         </div>
       )}
 
-      <div className={styles.pair}>
+      <SegmentedControl
+        label="Your colour"
+        value={settings.color}
+        options={COLOR_OPTIONS}
+        onChange={(value) => update('color', value)}
+      />
+      <div title={style?.description}>
+        <SegmentedControl
+          label={`${opponent}’s style`}
+          value={settings.style}
+          options={MAIA_STYLES.map(({ value, label, description }) => ({
+            value,
+            label,
+            hint: description,
+          }))}
+          onChange={(value) => update('style', value)}
+        />
+      </div>
+    </div>
+  )
+}
+
+interface StartPanelProps extends SettingsProps {
+  onStart: () => void
+  engine: Status
+  onRetry: () => void
+}
+
+/** Right of the board: how strong each side is, and the button that starts the game. */
+export function StartPanel({ settings, onChange, onStart, engine, onRetry }: StartPanelProps) {
+  const update = <K extends keyof PlaySettings>(key: K, value: PlaySettings[K]) =>
+    onChange({ ...settings, [key]: value })
+  const withCoach = settings.opponent === 'coach'
+  const opponent = withCoach ? COACH.name : 'Maia'
+
+  return (
+    <div className={styles.card}>
+      <div className={styles.ratings}>
         <div className={styles.field} title="A human with this Lichess rating, mistakes included.">
           <span className={styles.label}>{withCoach ? 'Plays like' : 'Maia’s rating'}</span>
           <Slider
@@ -136,32 +165,27 @@ export function GameSetup({ settings, onChange, onStart, engine, onRetry }: Game
         </div>
       </div>
 
-      <div className={styles.choices}>
-        <SegmentedControl
-          label="Your colour"
-          value={settings.color}
-          options={COLOR_OPTIONS}
-          onChange={(value) => update('color', value)}
-        />
-        <div title={style?.description}>
-          <SegmentedControl
-            label={`${opponent}’s style`}
-            value={settings.style}
-            options={MAIA_STYLES.map(({ value, label, description }) => ({
-              value,
-              label,
-              hint: description,
-            }))}
-            onChange={(value) => update('style', value)}
-          />
-        </div>
-      </div>
-
-      <Button type="submit" variant="primary" block disabled={engine.phase === 'error'}>
+      <Button variant="primary" block onClick={onStart} disabled={engine.phase === 'error'}>
         Play {withCoach ? COACH.name : maiaName(settings.maiaRating)}
       </Button>
 
       <EngineStatus status={engine} onRetry={onRetry} />
-    </form>
+    </div>
+  )
+}
+
+/** An unfinished game, offered above the new one that would replace it. */
+export function WaitingGame({ game, onContinue }: { game: Game; onContinue: () => void }) {
+  return (
+    <section className={styles.card} aria-label="Unfinished game">
+      <p className={styles.waiting}>
+        {opponentName(game)}
+        <span className={styles.hint}>move {Math.floor(game.moves.length / 2) + 1}</span>
+      </p>
+      <Button variant="primary" block onClick={onContinue}>
+        Continue
+      </Button>
+      <p className={styles.hint}>Starting a new game drops this one.</p>
+    </section>
   )
 }

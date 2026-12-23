@@ -18,6 +18,7 @@ export const DEFAULT_ANALYSIS_SETTINGS: AnalysisSettings = { engine: true, lines
 
 export const analysisSettingsStore = createPersistentStore({
   key: 'analysis.settings',
+  cloud: true,
   version: 1,
   schema: settingsSchema,
   fallback: DEFAULT_ANALYSIS_SETTINGS,

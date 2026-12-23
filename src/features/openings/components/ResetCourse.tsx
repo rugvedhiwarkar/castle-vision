@@ -1,19 +1,20 @@
 import { useId, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { memoryStore } from '../persistence'
+import { chapterKey, memoryStore, watchedStore } from '../persistence'
 import { forgetCards } from '../progress'
 import type { Card } from '../repertoire'
 import styles from './ResetCourse.module.css'
 
 interface ResetCourseProps {
+  courseId: string
   courseTitle: string
   cards: readonly Card[]
   learnt: number
 }
 
 /** Forgets a course's learnt moves and review schedule, after an explicit confirmation. */
-export function ResetCourse({ courseTitle, cards, learnt }: ResetCourseProps) {
+export function ResetCourse({ courseId, courseTitle, cards, learnt }: ResetCourseProps) {
   const [confirming, setConfirming] = useState(false)
   const questionId = useId()
 
@@ -37,6 +38,10 @@ export function ResetCourse({ courseTitle, cards, learnt }: ResetCourseProps) {
           className={styles.danger}
           onClick={() => {
             memoryStore.set((memory) => forgetCards(memory, cards))
+            const own = chapterKey(courseId, '')
+            watchedStore.set((watched) =>
+              Object.fromEntries(Object.entries(watched).filter(([key]) => !key.startsWith(own))),
+            )
             setConfirming(false)
           }}
         >

@@ -48,7 +48,7 @@
 }
 
 .progressText {
-  font: 600 0.8rem var(--font-mono);
+  font: 600 0.8rem var(--font-sans);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }

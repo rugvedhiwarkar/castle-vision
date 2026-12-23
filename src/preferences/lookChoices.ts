@@ -11,33 +11,49 @@ export interface LookFamily<T extends string> {
 export const PICK_COUNT = 6
 
 /** A varied, widely liked first row: enough for most players to stop looking. */
-export const BOARD_PICKS: readonly BoardThemeId[] = ['wood4', 'brown', 'blue', 'green', 'maple', 'grey']
+export const BOARD_PICKS: readonly BoardThemeId[] = ['castle-wood', 'wood4', 'brown', 'blue', 'green', 'grey']
 
 export const PIECE_PICKS: readonly PieceSetId[] = [
+  'castle',
   'maestro',
   'cburnett',
   'merida',
   'california',
   'staunty',
-  'sbs-wood',
 ]
 
 export const BOARD_FAMILIES: readonly LookFamily<BoardThemeId>[] = [
   {
     id: 'wood',
-    label: 'wood',
-    members: ['wood', 'wood2', 'wood3', 'wood4', 'maple', 'maple2', 'brown', 'leather', 'horsey', 'sbs-wood'],
+    label: 'Wood',
+    members: [
+      'wood',
+      'wood2',
+      'wood3',
+      'wood4',
+      'maple',
+      'maple2',
+      'brown',
+      'leather',
+      'horsey',
+      'sbs-wood',
+      'castle-wood',
+      'castle-oak',
+      'castle-cherry',
+      'castle-ash',
+      'castle-walnut',
+    ],
   },
-  { id: 'blue', label: 'blue', members: ['blue', 'blue2', 'blue3', 'blue-marble', 'canvas'] },
-  { id: 'green', label: 'green', members: ['green', 'green-plastic', 'marble', 'olive'] },
-  { id: 'neutral', label: 'neutral', members: ['grey', 'metal', 'newspaper', 'ic'] },
-  { id: 'colour', label: 'colourful', members: ['pink', 'purple', 'purple-diag'] },
+  { id: 'blue', label: 'Blue', members: ['blue', 'blue2', 'blue3', 'blue-marble', 'canvas'] },
+  { id: 'green', label: 'Green', members: ['green', 'green-plastic', 'marble', 'olive'] },
+  { id: 'neutral', label: 'Neutral', members: ['grey', 'metal', 'newspaper', 'ic'] },
+  { id: 'colour', label: 'Colourful', members: ['pink', 'purple', 'purple-diag'] },
 ]
 
 export const PIECE_FAMILIES: readonly LookFamily<PieceSetId>[] = [
   {
     id: 'classic',
-    label: 'classic',
+    label: 'Classic',
     members: [
       'cburnett',
       'merida',
@@ -55,9 +71,10 @@ export const PIECE_FAMILIES: readonly LookFamily<PieceSetId>[] = [
   },
   {
     id: 'refined',
-    label: 'refined',
+    label: 'Refined',
     members: [
       'maestro',
+      'castle',
       'california',
       'staunty',
       'cardinal',
@@ -74,7 +91,7 @@ export const PIECE_FAMILIES: readonly LookFamily<PieceSetId>[] = [
   },
   {
     id: 'modern',
-    label: 'modern',
+    label: 'Modern',
     members: [
       'chessnut',
       'spatial',
@@ -89,7 +106,7 @@ export const PIECE_FAMILIES: readonly LookFamily<PieceSetId>[] = [
   },
   {
     id: 'playful',
-    label: 'playful',
+    label: 'Playful',
     members: [
       'pixel',
       'horsey',

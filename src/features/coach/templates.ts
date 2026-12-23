@@ -129,12 +129,12 @@ export function gameWalkthrough(facts: GameFacts): Walkthrough {
 const PHASE_ADVICE = {
   opening: 'Know your first moves well and the rest of the game gets easier.',
   middlegame: 'Most points there go to tactics, so daily puzzle work pays off quickly.',
-  endgame: 'Endgame training is coming to the app; until then, slow down when few pieces are left.',
+  endgame: 'Practise the basic endings under Endgames, and slow down when few pieces are left.',
 } as const
 
 export function weekTemplate(facts: WeekFacts): string {
   if (facts.gamesAnalysed === 0) {
-    return `Welcome, ${facts.name}. Import your games and I will tell you where your points go and what to train. Until then, the plan below keeps your tactics sharp.`
+    return `Welcome, ${facts.name}. Import your games and I will tell you where your points go and what to train. Until then, today’s plan keeps your tactics sharp.`
   }
   const parts: string[] = [`${facts.name}, I have looked at ${plural(facts.gamesAnalysed, 'game')} of yours.`]
   if (facts.weakestPhase) {

@@ -27,7 +27,7 @@
   grid-template-columns: 3rem 1fr 1fr;
   align-items: center;
   padding: 0 var(--space-2);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.92rem;
 }
 

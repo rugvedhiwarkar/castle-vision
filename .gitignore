@@ -64,3 +64,6 @@ public/engines
 
 # Syzygy tablebases served to the app (~105 MiB, freely redistributable); copied by `npm run data:tablebase`
 public/tablebase
+
+# Tutorial videos and their pieces (scenes, title cards); rebuilt by `npm run video:voice`, `video:scenes` and `video:build`
+media

@@ -6,7 +6,7 @@ import { isCorrect } from '../drills/drills'
 import { DrillScreen } from '../drills/DrillScreen'
 import { DrillSummary } from '../drills/DrillSummary'
 import { useDrillRun, type DrillAnswer } from '../drills/useDrillRun'
-import { ENDGAMES_PATH } from '../paths'
+import { ENDGAMES_PATH, endingPracticePath } from '../paths'
 
 /** Positions per drill session (the plan asks for 8–15). */
 export const DRILLS_PER_SESSION = 10
@@ -31,11 +31,19 @@ function recordSession(ending: Ending, answers: readonly DrillAnswer[]) {
 function DrillSession({ ending, again }: { ending: Ending; again: () => void }) {
   const [queue] = useState(() => Array.from({ length: DRILLS_PER_SESSION }, () => ending))
   const run = useDrillRun(queue, { onFinish: (answers) => recordSession(ending, answers) })
+  const backTo = endingPracticePath(ending.id)
   return (
     <DrillScreen
       run={run}
+      backTo={backTo}
       title={`${ending.title} drills`}
-      summary={<DrillSummary answers={run.answers} again={{ label: 'Another ten', onClick: again }} />}
+      summary={
+        <DrillSummary
+          answers={run.answers}
+          backTo={backTo}
+          again={{ label: 'Another ten', onClick: again }}
+        />
+      }
     />
   )
 }

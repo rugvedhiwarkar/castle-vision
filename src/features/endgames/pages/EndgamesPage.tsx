@@ -1,59 +1,85 @@
+import { useSearchParams } from 'react-router'
+import { Chessboard } from '@/components/chessboard/Chessboard'
+import { ActionBar } from '@/components/ui/ActionBar'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { COACH } from '@/features/coach/persona'
+import { PracticeDetails } from '@/features/exercises/PracticeDetails'
+import { PracticePicker } from '@/features/exercises/PracticePicker'
+import { findCourse } from '@/features/openings/courses'
+import { repertoireFor } from '@/features/openings/repertoire'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { useWallClock } from '@/hooks/useWallClock'
-import { ENDINGS, goalText } from '../catalogue'
+import { endingById, goalText } from '../catalogue'
 import { conceptCardsStore, dueEndings } from '../drills/cards'
-import { endgameResultsStore } from '../persistence'
-import { drillsPath, ENDGAME_REVIEW_PATH, endingPath } from '../paths'
-import styles from './EndgamesPage.module.css'
+import { drillsPath, ENDGAME_REVIEW_PATH, endingPath, endingPracticePath } from '../paths'
+import { endgameResultsStore, practiceStatus } from '../persistence'
+import { ENDING_GROUPS, endingExample, endingSide, endingToContinue } from '../practice'
 
-/** The practice page: every ending as drills or a play-out against perfect defence. */
+const COURSE = findCourse('endgame-fundamentals')
+
+/** `/endgames?ending=`: every ending, the chosen one on the board, and its drills and play-out beside it. */
 export function EndgamesPage() {
+  const [params] = useSearchParams()
   const [results] = usePersistentState(endgameResultsStore)
   const [cards] = usePersistentState(conceptCardsStore)
-  const now = useWallClock()
-  const due = dueEndings(cards, now).length
+  const due = dueEndings(cards, useWallClock()).length
+
+  const solved = (id: string) => practiceStatus(results[id]) === 'done'
+  const ending = endingById(params.get('ending') ?? '') ?? endingToContinue(solved)
+  if (!ending) return null
 
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <h1 className={styles.title}>endgames</h1>
-        <p className={styles.lead}>
-          Drill the key moves, or play the basic endings out to the end. {COACH.name} defends perfectly, with
-          the tablebase behind him, and stops you as soon as a move throws the result away. Endings you miss
-          come back for review.
-        </p>
-        {due > 0 && (
-          <ButtonLink to={ENDGAME_REVIEW_PATH} variant="primary">
-            Review: {due} due
-          </ButtonLink>
-        )}
-      </header>
-
-      <ul className={styles.list}>
-        {ENDINGS.map((ending) => {
-          const played = results[ending.id]
-          return (
-            <li key={ending.id} className={styles.card}>
-              <h2 className={styles.cardTitle}>{ending.title}</h2>
-              <p className={styles.summary}>{ending.summary}</p>
-              <p className={styles.goal}>{goalText(ending.goal)}</p>
-              <p className={styles.meta}>
-                {played
-                  ? `${played.played} played · ${played.solved} solved · ${played.clean} clean`
-                  : 'Not played yet'}
-              </p>
-              <div className={styles.actions}>
-                <ButtonLink to={endingPath(ending.id)} variant="primary">
-                  Play out
-                </ButtonLink>
-                <ButtonLink to={drillsPath(ending.id)}>Drills</ButtonLink>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-    </div>
+    <BoardLayout
+      label="Ending board"
+      order={['left', 'board', 'right']}
+      fill
+      left={{
+        label: 'Endings',
+        content: (
+          <PracticePicker
+            title="Endgames"
+            itemsLabel="Endings"
+            review={{ due, to: ENDGAME_REVIEW_PATH }}
+            items={ENDING_GROUPS.map((group) => ({
+              title: group.title,
+              done: group.endings.filter(({ id }) => solved(id)).length,
+              rows: group.endings.map(({ id, title }) => ({
+                id,
+                title,
+                status: practiceStatus(results[id]),
+                to: endingPracticePath(id),
+              })),
+            }))}
+            currentId={ending.id}
+          />
+        ),
+      }}
+      right={{
+        label: 'Ending',
+        content: (
+          <>
+            <PracticeDetails
+              part={ENDING_GROUPS.find((group) => group.endings.includes(ending))?.title ?? ''}
+              title={ending.title}
+              summary={ending.summary}
+              note={goalText(ending.goal)}
+              results={results[ending.id]}
+            />
+            <ActionBar label="Practice" start={<ButtonLink to={endingPath(ending.id)}>Play</ButtonLink>}>
+              <ButtonLink to={drillsPath(ending.id)} variant="primary">
+                Drills
+              </ButtonLink>
+            </ActionBar>
+          </>
+        ),
+      }}
+    >
+      <Chessboard
+        resizable
+        fen={COURSE && endingExample(ending, COURSE, repertoireFor(COURSE).chapters)}
+        orientation={endingSide(ending)}
+        label={`${ending.title}: an example`}
+      />
+    </BoardLayout>
   )
 }

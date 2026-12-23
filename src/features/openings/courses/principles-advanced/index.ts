@@ -124,6 +124,21 @@ export const openingPrinciplesAdvanced: Course = {
       'cited by link; statistics from the Lichess opening explorer at 1200–1800, rapid and classical (CC0). Every ' +
       'position was checked with Stockfish.',
   ],
+  parts: [
+    {
+      title: 'Time and material',
+      chapters: ['tempi', 'lead', 'gambits', 'pawn-grabs', 'test-time-material'],
+    },
+    {
+      title: 'The centre and the pawns',
+      chapters: ['pawn-centres', 'centre-types', 'fianchetto', 'bishops-outposts', 'test-centre-pawns'],
+    },
+    { title: 'Decisions', chapters: ['trades', 'conflicts', 'castling', 'move-orders', 'test-decisions'] },
+    {
+      title: 'From opening to plan',
+      chapters: ['structure', 'open-games', 'semi-open', 'closed-games', 'repertoire', 'test-plan'],
+    },
+  ],
   chapters: [
     {
       id: 'introduction',

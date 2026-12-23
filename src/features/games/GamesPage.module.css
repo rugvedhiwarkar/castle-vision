@@ -1,42 +1,103 @@
+/* The list in the middle, with a panel of the same width on either side. */
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
+  --side: clamp(236px, 21vw, 300px);
 
-.intro {
-  max-width: 760px;
+  display: grid;
+  grid-template-areas: 'import list tools';
+  grid-template-columns: var(--side) minmax(0, 780px) var(--side);
+  gap: var(--space-4);
+  align-items: start;
+  justify-content: center;
 }
 
 .title {
-  margin: 0 0 var(--space-2);
-  font-size: 2rem;
-  font-weight: 500;
-}
-
-.lead {
   margin: 0;
-  color: var(--color-text-muted);
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: var(--space-6);
-  align-items: start;
-}
-
-@media (max-width: 960px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .list {
   display: flex;
   flex-direction: column;
+  grid-area: list;
   gap: var(--space-3);
   min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.import {
+  grid-area: import;
+}
+
+.tools {
+  grid-area: tools;
+}
+
+/* Only the games scroll: the panels, the title and the filters stay where they are. */
+@media (min-width: 961px) {
+  .page {
+    align-items: stretch;
+    block-size: calc(100dvh - var(--shell-block, 0px));
+  }
+
+  .panel {
+    min-block-size: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  /* The panels' contents keep their height; one too tall for the window scrolls on its own. */
+  .panel > * {
+    flex: none;
+  }
+
+  .list {
+    min-block-size: 0;
+  }
+
+  .list > * {
+    flex: none;
+  }
+
+  .list > .games {
+    flex: 1 1 0;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--color-surface-raised) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-areas: 'list' 'import' 'tools';
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.analysis {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .analyser {
@@ -66,7 +127,7 @@
 .game {
   composes: glass from global;
   display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr) 11rem;
+  grid-template-columns: 4.2rem minmax(0, 1fr) 9rem;
   gap: var(--space-3);
   align-items: center;
   padding: var(--space-3);
@@ -82,7 +143,7 @@
 
 /* While choosing games, a checkbox column comes first. */
 .selectable {
-  grid-template-columns: 1.25rem 4.2rem minmax(0, 1fr) 11rem;
+  grid-template-columns: 1.25rem 4.2rem minmax(0, 1fr) 9rem;
   cursor: pointer;
 }
 
@@ -129,6 +190,13 @@
   gap: var(--space-2);
 }
 
+/* As small as the filters above them: choosing games is for now and then. */
+.selectionBar button {
+  padding: 7px var(--space-3);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
 .selectionCount {
   margin-inline-end: auto;
   font-size: 0.88rem;
@@ -173,7 +241,7 @@
 .unknown {
   background: var(--color-surface-raised);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .details,
@@ -221,19 +289,15 @@
 }
 
 .accuracy {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 1.05rem;
   font-weight: 700;
 }
 
 .later {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }

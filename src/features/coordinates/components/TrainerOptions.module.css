@@ -1,6 +1,11 @@
-/* Five drills share one row of the narrow side panel. */
-.drills button {
+/* Slim enough for the four round lengths to share a row of the narrow side panel. */
+.panel button {
   padding-inline: var(--space-1);
+}
+
+/* Seven drills, as even as they go: four above three. */
+.drills button {
+  flex-basis: 22%;
 }
 
 .panel {

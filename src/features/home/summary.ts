@@ -1,7 +1,6 @@
 import { addDays, startOfDay } from '@/lib/time'
-import { setPath } from '@/features/woodpecker/paths'
 
-/** Pure summaries for the welcome page: greeting, streak, today's tasks and the week's movers. */
+/** Pure summaries for the welcome page: greeting, streak, the week's days and its movers. */
 
 const WEEK_DAYS = 7
 
@@ -28,62 +27,23 @@ export function trainingStreak(activity: Iterable<number>, now: number): Streak 
   return { days: count, trainedToday }
 }
 
-export interface Task {
-  id: string
-  label: string
-  detail: string
-  done: boolean
-  to: string
+export interface WeekDay {
+  /** Its start, local time. */
+  at: number
+  trained: boolean
+  today: boolean
 }
 
-export interface TodayInput {
-  /** Woodpecker sets with a goal today. */
-  woodpecker: readonly { id: string; name: string; done: number; goal: number }[]
-  /** Opening moves learnt so far, and how many are due now. */
-  openings: { learnt: number; due: number }
-  blunderPuzzles: number
-  games: { imported: number; waiting: number }
-}
-
-const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`
-
-/** What today asks for, from each area's own schedule; each task ticks itself once done. */
-export function todayTasks({ woodpecker, openings, blunderPuzzles, games }: TodayInput): Task[] {
-  const tasks: Task[] = woodpecker.map((set) => ({
-    id: `woodpecker:${set.id}`,
-    label: `Woodpecker: ${set.name}`,
-    detail: `${Math.min(set.done, set.goal)}/${set.goal} puzzles today`,
-    done: set.done >= set.goal,
-    to: setPath(set.id),
-  }))
-  if (openings.learnt > 0) {
-    tasks.push({
-      id: 'openings',
-      label: 'Opening review',
-      detail: openings.due === 0 ? 'Nothing due' : `${plural(openings.due, 'move')} due`,
-      done: openings.due === 0,
-      to: '/openings/review',
-    })
-  }
-  if (blunderPuzzles > 0) {
-    tasks.push({
-      id: 'blunders',
-      label: 'Blunder puzzles',
-      detail: `${plural(blunderPuzzles, 'puzzle')} to fix`,
-      done: false,
-      to: '/puzzles/mistakes',
-    })
-  }
-  if (games.imported === 0) {
-    tasks.push({
-      id: 'games',
-      label: 'Import your games',
-      detail: 'Stockfish reviews them and turns your mistakes into puzzles',
-      done: false,
-      to: '/games',
-    })
-  }
-  return tasks
+/** This week from Monday to Sunday, with the days trained. */
+export function weekDays(activity: Iterable<number>, now: number): WeekDay[] {
+  const today = startOfDay(now)
+  const monday = addDays(today, -((new Date(today).getDay() + 6) % 7))
+  const trained = new Set<number>()
+  for (const at of activity) if (at <= now) trained.add(startOfDay(at))
+  return Array.from({ length: WEEK_DAYS }, (_, index) => {
+    const at = addDays(monday, index)
+    return { at, trained: trained.has(at), today: at === today }
+  })
 }
 
 export type MoverId = 'puzzle-rating' | 'accuracy' | 'solved' | 'learnt'

@@ -122,7 +122,7 @@ export function AnalysisBoard({ game, children }: AnalysisBoardProps) {
 
   return (
     <div className={styles.layout}>
-      <section className={styles.stage} aria-label="Analysis board">
+      <section className={styles.stage} aria-label="Analysis Board">
         <EvalBar
           score={settings.engine ? (analysis?.lines[0]?.score ?? null) : null}
           orientation={orientation}

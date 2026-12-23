@@ -68,6 +68,26 @@ export const firstMoves: Course = {
     'Every position was made for these lessons. Scholar’s mate, Fool’s mate, the back-rank mate and the ' +
       'smothered mate are old patterns that belong to no one.',
   ],
+  parts: [
+    {
+      title: 'The pieces',
+      chapters: ['board', 'rook', 'bishop', 'queen', 'king', 'knight', 'pawn', 'values', 'test-pieces'],
+    },
+    {
+      title: 'The rules',
+      chapters: [
+        'check',
+        'checkmate',
+        'stalemate',
+        'draws',
+        'castling',
+        'promotion',
+        'en-passant',
+        'test-rules',
+      ],
+    },
+    { title: 'Your first game', chapters: ['look', 'mate-in-one', 'reading', 'first-game'] },
+  ],
   chapters: [
     {
       id: 'welcome',

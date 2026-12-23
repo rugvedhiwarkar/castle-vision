@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { z } from 'zod'
 import { coachAnswersStore } from '@/features/coach/persistence'
+import { mergeLists, mergeRecords } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import {
   createRecordStore,
@@ -24,6 +25,7 @@ const gamesBackend = (): RecordBackend =>
 /** Every imported game, newest first. */
 export const gamesStore = createRecordStore({
   name: 'games',
+  cloud: true,
   version: 1,
   schema: gameSchema,
   id: (game) => game.id,
@@ -113,14 +115,18 @@ const DELETED_LIMIT = 5000
 
 export const deletedGamesStore = createPersistentStore({
   key: 'games.deleted',
+  cloud: true,
   version: 1,
   schema: z.array(z.string()).max(DELETED_LIMIT),
   fallback: [],
+  // A game deleted on either device stays deleted.
+  merge: (versions) => mergeLists(versions, (id) => id).slice(0, DELETED_LIMIT),
 })
 
 /** The player's own side lines in game reviews (see ./sideLines), kept per game. */
 export const sideLinesStore = createPersistentStore({
   key: 'games.sideLines',
+  cloud: true,
   version: 1,
   schema: z
     .array(
@@ -134,6 +140,18 @@ export const sideLinesStore = createPersistentStore({
     )
     .max(MAX_GAMES_WITH_LINES),
   fallback: [],
+  // Lines merge game by game, then line by line; a line changed on both devices keeps this device's moves.
+  merge: (versions) =>
+    mergeLists(
+      versions,
+      (game) => game.gameId,
+      (local, remote, base) => ({
+        gameId: local.gameId,
+        lines: mergeRecords({ base: base?.lines, local: local.lines, remote: remote.lines }, (ours) => ours),
+      }),
+    )
+      .filter((game) => Object.keys(game.lines).length > 0)
+      .slice(0, MAX_GAMES_WITH_LINES),
 })
 
 /**
@@ -179,6 +197,7 @@ export type GamesSettings = z.output<typeof settingsSchema>
 /** Every field falls back on its own, so settings saved before a field existed keep the rest. */
 export const gamesSettingsStore = createPersistentStore({
   key: 'games.settings',
+  cloud: true,
   version: 1,
   schema: settingsSchema,
   fallback: {

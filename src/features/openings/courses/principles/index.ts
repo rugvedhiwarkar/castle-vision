@@ -85,6 +85,15 @@ export const openingPrinciples: Course = {
     'Real games, trap counts and exercises from the Lichess database of January 2015 and the Lichess puzzle ' +
       'database (both CC0), cited by link. Every position was checked with Stockfish.',
   ],
+  parts: [
+    { title: 'The three jobs', chapters: ['centre', 'develop', 'castle', 'test-jobs'] },
+    { title: 'Saving time', chapters: ['tempo', 'queen', 'pawns', 'rooks', 'test-time'] },
+    {
+      title: 'Danger and traps',
+      chapters: ['f7', 'hanging', 'traps', 'punish', 'bend', 'real-games', 'test-danger'],
+    },
+    { title: 'The principles in play', chapters: ['miniatures', 'tour'] },
+  ],
   chapters: [
     {
       id: 'introduction',

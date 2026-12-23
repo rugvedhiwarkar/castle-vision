@@ -33,6 +33,10 @@
   color: var(--color-text-muted);
 }
 
+.meta a {
+  color: var(--color-accent);
+}
+
 .text {
   display: flex;
   flex-direction: column;

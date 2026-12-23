@@ -56,6 +56,7 @@ class FakeEngine implements AnalysingEngine {
 function setup(games: Game[], { paused = false, restRatio = 0, watched = [] as readonly string[] } = {}) {
   const store = createRecordStore({
     name: 'games-test',
+    cloud: true,
     version: 1,
     schema: gameSchema,
     id: (g) => g.id,
@@ -68,6 +69,7 @@ function setup(games: Game[], { paused = false, restRatio = 0, watched = [] as r
   const rests: number[] = []
   const puzzles = createRecordStore({
     name: 'puzzles-test',
+    cloud: true,
     version: 1,
     schema: ownPuzzleSchema,
     id: (p) => p.id,

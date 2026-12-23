@@ -1,20 +1,18 @@
-import { ArrowLeft, RotateCcw, SkipForward, Undo2 } from 'lucide-react'
-import { Link, Navigate, useParams } from 'react-router'
+import { ExerciseLayout } from '@/features/exercises/ExerciseLayout'
+import { RotateCcw, SkipForward, Undo2 } from 'lucide-react'
+import { Navigate, useParams } from 'react-router'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
 import { KeyHint } from '@/components/ui/KeyHint'
-import { CoachPortrait } from '@/features/coach/CoachPortrait'
 import { COACH } from '@/features/coach/persona'
 import { NEXT_KEYSHORTCUTS } from '@/hooks/nextKey'
 import { useNextKey } from '@/hooks/useNextKey'
-import { cx } from '@/lib/cx'
 import { endingById, goalText, type Ending } from '../catalogue'
-import { ENDGAMES_PATH } from '../paths'
+import { ENDGAMES_PATH, endingPracticePath } from '../paths'
 import { cleanSlack, type Grade } from '../playout/judge'
 import { usePlayout } from '../playout/usePlayout'
-import styles from './PlayoutPage.module.css'
 
 const GRADE_LABELS: Record<Grade, string> = { clean: 'Clean', solved: 'Solved', missed: 'Missed' }
 
@@ -66,64 +64,15 @@ function Playout({ ending }: { ending: Ending }) {
       : `Your moves: ${playout.playerMoves}${par === null ? '' : ` · par ${par}, Clean within ${par + cleanSlack(par)}`}`
 
   return (
-    <div className={styles.layout}>
-      <div className={styles.stage}>
-        <p className={cx(styles.status, styles[tone])} aria-live="polite">
-          <span
-            className={cx(styles.turn, playerColor === 'white' ? styles.white : styles.black)}
-            aria-hidden
-          />
-          {status}
-        </p>
-        <Chessboard
-          resizable
-          fen={board.fen ?? undefined}
-          orientation={playerColor}
-          turnColor={board.turnColor}
-          check={board.check}
-          lastMove={board.lastMove}
-          movable={board.movable}
-          highlights={board.highlights}
-          shapes={board.shapes}
-          revision={board.revision}
-          onMove={playout.move}
-          label={`${ending.title}, ${side} to play`}
-          overlay={
-            playout.pendingPromotion && (
-              <PromotionPicker
-                color={playerColor}
-                onSelect={playout.promote}
-                onCancel={playout.cancelPromotion}
-              />
-            )
-          }
-        />
-      </div>
-
-      <aside className={styles.panel}>
-        <header className={styles.header}>
-          <Link to={ENDGAMES_PATH} className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            Endgames
-          </Link>
-          <h1 className={styles.title}>{ending.title}</h1>
-          <p className={styles.goal}>{goalText(ending.goal)}</p>
-        </header>
-
-        <section className={styles.coach} aria-labelledby="playout-coach">
-          <div className={styles.coachHeader}>
-            <CoachPortrait speaking={phase.kind === 'thinking'} className={styles.portrait} />
-            <h2 id="playout-coach" className={styles.coachName}>
-              {COACH.name}
-            </h2>
-          </div>
-          <p className={styles.remark} aria-live="polite">
-            {playout.remark || 'One moment…'}
-          </p>
-        </section>
-
-        <p className={styles.progress}>{progress}</p>
-
+    <ExerciseLayout
+      title={ending.title}
+      back={{ to: endingPracticePath(ending.id), label: 'Endgames' }}
+      goal={goalText(ending.goal)}
+      status={{ text: status, tone, turn: playerColor }}
+      remark={playout.remark || 'One moment…'}
+      speaking={phase.kind === 'thinking'}
+      progress={progress}
+      actions={
         <ActionBar
           label="Play-out controls"
           start={
@@ -156,7 +105,31 @@ function Playout({ ending }: { ending: Ending }) {
             </Button>
           )}
         </ActionBar>
-      </aside>
-    </div>
+      }
+    >
+      <Chessboard
+        resizable
+        fen={board.fen ?? undefined}
+        orientation={playerColor}
+        turnColor={board.turnColor}
+        check={board.check}
+        lastMove={board.lastMove}
+        movable={board.movable}
+        highlights={board.highlights}
+        shapes={board.shapes}
+        revision={board.revision}
+        onMove={playout.move}
+        label={`${ending.title}, ${side} to play`}
+        overlay={
+          playout.pendingPromotion && (
+            <PromotionPicker
+              color={playerColor}
+              onSelect={playout.promote}
+              onCancel={playout.cancelPromotion}
+            />
+          )
+        }
+      />
+    </ExerciseLayout>
   )
 }

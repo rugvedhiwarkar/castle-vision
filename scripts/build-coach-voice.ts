@@ -5,6 +5,7 @@
  *   npm run data:voice -- vienna                one course
  *   npm run data:voice -- vienna/gambit-ng8     one chapter (several may be named)
  *   npm run data:voice -- app/welcome           the welcome's lines (src/features/onboarding/script.ts)
+ *   npm run data:voice -- app/squares           the 64 squares, for the coordinate trainer
  *
  * Each line is turned into speakable text (chess notation as words) and spoken by Gemini's
  * text-to-speech in the voice and style set in src/features/coach/persona.ts, then

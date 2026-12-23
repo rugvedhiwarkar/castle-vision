@@ -17,8 +17,8 @@
 
 .avatar {
   flex: none;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   overflow: hidden;
   border-radius: 50%;
   background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface-raised));
@@ -96,10 +96,11 @@
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
 }
 
 .choice:hover:not(:disabled) {
-  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
 }
 
 .choice:disabled {
@@ -120,15 +121,34 @@
   margin-top: 2px;
 }
 
-/* Wide enough that its label changing ("Your move…", "Next") never shifts it under the pointer. */
 .next {
-  min-inline-size: 11rem;
   justify-content: center;
+}
+
+/* In the bar, wide enough that its label changing ("Your move…", "Next") never shifts it under the pointer. */
+@media (max-width: 960px) {
+  .next {
+    min-inline-size: 11rem;
+  }
 }
 
 @media (max-width: 560px) {
   .next {
     min-inline-size: 8rem;
+  }
+}
+
+/* Beside the board, the coach fills the panel and the talk scrolls inside it. */
+@media (min-width: 961px) {
+  .panel {
+    flex: 1 1 0;
+    min-height: 260px;
+  }
+
+  .bubbles {
+    flex: 1 1 0;
+    min-height: 90px;
+    max-height: none;
   }
 }
 
@@ -142,4 +162,8 @@
   display: flex;
   gap: var(--space-1);
   margin-left: auto;
+}
+
+.voice button {
+  padding: 10px;
 }

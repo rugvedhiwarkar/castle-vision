@@ -12,7 +12,7 @@ interface DevelopmentCounterProps {
 const SIDES: Readonly<Record<Color, string>> = { white: 'White', black: 'Black' }
 
 /**
- * The strip under the board in opening lessons and play-outs
+ * The strip beside the board in opening lessons and play-outs
  * (docs/plans/opening-principles-course.md, "Board drawings"): for each side, how many knights
  * and bishops are out, whether the king has castled, and how much of the centre it covers. A small
  * table, three short lines at any width, so the board above it keeps its room in a short window.

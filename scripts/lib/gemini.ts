@@ -299,17 +299,18 @@ export function createSpeaker({
 /** The text model that transcribes recordings for the word check (listed for the project's key, 2026-11). */
 export const GEMINI_TRANSCRIBE_MODEL = 'gemini-3.8-flash'
 
-export function transcribeRequest(wav: Uint8Array) {
+/** How speech is transcribed for the word check, unless a transcriber is told otherwise. */
+export const ENGLISH_TRANSCRIPTION =
+  'Transcribe this English speech exactly, word for word, as plain text. Write only what is ' +
+  'said: no notes, no timestamps, nothing added or tidied.'
+
+export function transcribeRequest(wav: Uint8Array, instruction = ENGLISH_TRANSCRIPTION) {
   return {
     contents: [
       {
         role: 'user',
         parts: [
-          {
-            text:
-              'Transcribe this English speech exactly, word for word, as plain text. Write only what is ' +
-              'said: no notes, no timestamps, nothing added or tidied.',
-          },
+          { text: instruction },
           { inline_data: { mime_type: 'audio/wav', data: Buffer.from(wav).toString('base64') } },
         ],
       },
@@ -343,9 +344,10 @@ export function createTranscriber({
   sleep = wait,
   onRetry,
   maxAttempts = 6,
-}: SpeakerOptions): (speech: Speech) => Promise<string> {
+  instruction,
+}: SpeakerOptions & { instruction?: string }): (speech: Speech) => Promise<string> {
   return async (speech) => {
-    const body = JSON.stringify(transcribeRequest(encodeWav(speech)))
+    const body = JSON.stringify(transcribeRequest(encodeWav(speech), instruction))
     for (let attempt = 1; ; attempt += 1) {
       let failure: Failure
       try {

@@ -2,7 +2,7 @@ import type { Course } from '@/features/openings/course'
 import { suitsLevel } from '@/features/openings/course'
 import { FOCUS_AREAS, type DailyMinutes, type FocusArea as Interest } from '@/features/plan/plan'
 import type { Level, LevelBandId } from '@/features/profiles/level'
-import type { AvatarColorId } from '@/features/profiles/model'
+import type { ProfileLook } from '@/features/profiles/model'
 
 /**
  * The first-run welcome (docs/plans/onboarding.md): one question per screen, every one
@@ -25,9 +25,8 @@ export const INTEREST_LABELS: Readonly<Record<Interest, string>> = {
   endgames: 'Endgames',
 }
 
-export interface WelcomeAnswers {
+export interface WelcomeAnswers extends ProfileLook {
   name: string
-  color: AvatarColorId
   level: Level | null
   interests: readonly Interest[]
   minutes: DailyMinutes
@@ -92,14 +91,16 @@ export function welcomeReducer(state: WelcomeState, action: WelcomeAction): Welc
 
 /** What finishing the welcome saves: only the answers given with Next. */
 export interface WelcomeChanges {
-  profile?: { name: string; color: AvatarColorId }
+  profile?: ProfileLook & { name: string }
   level?: Level
   plan?: { minutes: DailyMinutes; interests: readonly Interest[] }
 }
 
 export function welcomeChanges({ answers, answered }: WelcomeState): WelcomeChanges {
   return {
-    ...(answered.includes('name') && { profile: { name: answers.name, color: answers.color } }),
+    ...(answered.includes('name') && {
+      profile: { name: answers.name, color: answers.color, avatar: answers.avatar },
+    }),
     ...(answered.includes('level') && answers.level && { level: answers.level }),
     ...(answered.includes('goals') && {
       plan: { minutes: answers.minutes, interests: answers.interests },

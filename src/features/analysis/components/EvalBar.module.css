@@ -38,7 +38,7 @@
 .labelBlack {
   position: absolute;
   inset-inline: 0;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.62rem;
   font-weight: 700;
   text-align: center;

@@ -22,7 +22,7 @@ export function ExerciseScreen({ run, title, back, summary }: ExerciseScreenProp
       goal={run.principle?.rule}
       coachIdle="Many moves are fine here. I want the one that follows the rule."
       coachHinted="I’ve lit up what this rule is about. Now find the move."
-      belowBoard={run.board && <DevelopmentCounter fen={run.board.fen} player={run.playerColor} />}
+      facts={run.board && <DevelopmentCounter fen={run.board.fen} player={run.playerColor} />}
       summary={summary}
     />
   )

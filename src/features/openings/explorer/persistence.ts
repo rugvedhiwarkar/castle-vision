@@ -23,6 +23,7 @@ const settingsSchema = z.object({
 /** Defaults to players around the owner's level (1000–1799) at the slower time controls. */
 export const explorerSettingsStore = createPersistentStore({
   key: 'openings.explorer',
+  cloud: true,
   version: 1,
   schema: settingsSchema,
   fallback: {

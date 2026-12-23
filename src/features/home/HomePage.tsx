@@ -1,60 +1,52 @@
-import { useEffect, useMemo } from 'react'
-import {
-  BookOpen,
-  Bird,
-  CircleCheck,
-  Circle,
-  Download,
-  Flame,
-  Puzzle,
-  Swords,
-  TrendingUp,
-} from 'lucide-react'
+import { useEffect } from 'react'
+import { Check, Download } from 'lucide-react'
 import { Link } from 'react-router'
 import { install, usePwa } from '@/app/pwa'
+import { Chessboard } from '@/components/chessboard/Chessboard'
 import { Button } from '@/components/ui/Button'
-import { historyStore as coordinatesHistoryStore } from '@/features/coordinates/persistence'
+import { ButtonLink } from '@/components/ui/ButtonLink'
+import {
+  historyStore as coordinatesHistoryStore,
+  settingsStore as coordinatesSettingsStore,
+} from '@/features/coordinates/persistence'
 import { isAnalysed } from '@/features/games/model'
 import { gamePath } from '@/features/games/paths'
-import { useOwnPuzzles } from '@/features/games/puzzles/store'
 import { summaryOf } from '@/features/games/review'
 import { useGames } from '@/features/games/store'
-import { openingCards } from '@/features/openings/courses'
+import { chapterBoard } from '@/features/openings/chapterBoard'
+import { chapterSide } from '@/features/openings/course'
+import { chapterPath } from '@/features/openings/outline'
 import { memoryStore } from '@/features/openings/persistence'
+import { repertoireFor } from '@/features/openings/repertoire'
+import { planSettingsStore } from '@/features/plan/persistence'
+import { usePlan } from '@/features/plan/usePlan'
+import { useTodayRows } from '@/features/plan/useTodayRows'
 import { gameHistoryStore } from '@/features/play/persistence'
 import { useProfiles } from '@/features/profiles/actions'
 import { LevelCard } from '@/features/onboarding/components/LevelCard'
+import { useLevelAsked } from '@/features/onboarding/useLevelAsked'
+import { useNotice } from '@/features/entry/entry'
+import { NoticeCard } from '@/features/entry/NoticeCard'
+import { SignInCard } from '@/features/community/SignInCard'
 import { Avatar } from '@/features/profiles/components/Avatar'
 import { activeProfile } from '@/features/profiles/model'
-import { openingStats } from '@/features/stats/summary'
-import { collectMisses, pendingMistakes } from '@/features/tactics/mistakes/model'
 import { mistakeReviewsStore } from '@/features/tactics/mistakes/persistence'
 import { stormRunsStore } from '@/features/tactics/storm/persistence'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
-import { isSetComplete } from '@/features/woodpecker/model'
 import { setsStore } from '@/features/woodpecker/persistence'
-import { isTrainingDay, todayProgress } from '@/features/woodpecker/schedule'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { useWallClock } from '@/hooks/useWallClock'
 import { cx } from '@/lib/cx'
 import { keepData } from '@/lib/storage/keepData'
-import { formatDate } from '@/lib/format'
-import { greeting, todayTasks, trainingStreak, weeklyMovers, type Mover } from './summary'
+import type { CarryOn } from './carryOn'
+import { greeting, trainingStreak, weekDays, weeklyMovers, type Mover, type WeekDay } from './summary'
+import { useCarryOn } from './useCarryOn'
 import styles from './HomePage.module.css'
-import { WOODPECKER_PATH } from '@/features/woodpecker/paths'
 
 const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`
 
 const signed = (value: number, unit: string) =>
   `${value > 0 ? '+' : value < 0 ? '−' : '±'}${Math.abs(value)}${unit}`
-
-const LINKS = [
-  { to: '/puzzles', label: 'Puzzles', icon: Puzzle },
-  { to: WOODPECKER_PATH, label: 'Woodpecker', icon: Bird },
-  { to: '/courses', label: 'Courses', icon: BookOpen },
-  { to: '/games', label: 'Your games', icon: Swords },
-  { to: '/stats', label: 'Your stats', icon: TrendingUp },
-] as const
 
 /** The start page: what today asks for, how the week went, and the way back into training. */
 export function HomePage() {
@@ -69,22 +61,8 @@ export function HomePage() {
   const [coordinates] = usePersistentState(coordinatesHistoryStore)
   const [maiaGames] = usePersistentState(gameHistoryStore)
   const { records: games } = useGames()
-  const { records: gamePuzzles } = useOwnPuzzles()
-  const cards = useMemo(() => openingCards(), [])
-
-  const openings = openingStats(cards, memory, now)
-  const blunders = pendingMistakes(collectMisses(progress.history, runs, gamePuzzles), reviews).length
-  const tasks = todayTasks({
-    woodpecker: sets
-      .filter((set) => set.schedule && !isSetComplete(set) && isTrainingDay(set.schedule, now))
-      .map((set) => {
-        const today = todayProgress(set, set.schedule ?? { perDay: 0, days: [] }, now)
-        return { id: set.id, name: set.name, done: today.done, goal: today.goal }
-      }),
-    openings,
-    blunderPuzzles: blunders,
-    games: { imported: games.length, waiting: games.filter((game) => !isAnalysed(game)).length },
-  })
+  const carryOn = useCarryOn(profile.level?.rating ?? null)
+  const levelAsked = useLevelAsked()
 
   const woodpeckerAttempts = sets.flatMap((set) => set.cycles.flatMap((cycle) => cycle.attempts))
   const memories = Object.values(memory)
@@ -98,6 +76,7 @@ export function HomePage() {
     ...maiaGames.flatMap((game) => (game.endedAt === null ? [] : [game.endedAt])),
   ]
   const streak = trainingStreak(activity, now)
+  const notice = useNotice(now)
 
   // Asked only once there is progress to lose: Firefox shows the player a prompt for it.
   const hasProgress = activity.length > 0 || games.length > 0
@@ -133,126 +112,206 @@ export function HomePage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <Avatar profile={profile} size={52} />
-        <div>
-          <h1 className={styles.title}>{greeting(profile.name, now)}</h1>
-          <p className={styles.lead}>
-            {streak.days === 0
-              ? 'Every day you train counts. Start a streak today.'
-              : streak.trainedToday
-                ? `You have trained ${streak.days} ${streak.days === 1 ? 'day' : 'days'} in a row. Well done today.`
-                : `A ${streak.days}-day streak: train today to keep it going.`}
-          </p>
-        </div>
-      </header>
-
-      <LevelCard />
-
-      <div className={styles.layout}>
-        <section className={styles.card} aria-labelledby="today-title">
-          <h2 id="today-title" className={styles.cardTitle}>
-            Today
-          </h2>
-          {tasks.length === 0 ? (
-            <p className={styles.muted}>
-              Nothing scheduled. Set a daily goal on a <Link to={WOODPECKER_PATH}>Woodpecker set</Link>, and
-              it will appear here.
-            </p>
-          ) : (
-            <ul className={styles.tasks}>
-              {tasks.map((task) => (
-                <li key={task.id}>
-                  <Link to={task.to} className={cx(styles.task, task.done && styles.done)}>
-                    {task.done ? (
-                      <CircleCheck size={20} className={styles.check} aria-hidden="true" />
-                    ) : (
-                      <Circle size={20} className={styles.open} aria-hidden="true" />
-                    )}
-                    <span className={styles.taskText}>
-                      <span className={styles.taskLabel}>{task.label}</span>
-                      <span className={styles.muted}>{task.detail}</span>
-                    </span>
-                    <span className="visually-hidden">{task.done ? ' (done)' : ' (to do)'}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <div className={styles.side}>
-          <section className={cx(styles.card, styles.streak)} aria-label="Training streak">
-            <Flame
-              size={28}
-              className={streak.days > 0 ? styles.flame : styles.flameOff}
-              aria-hidden="true"
-            />
-            <p className={styles.streakCount}>{streak.days}</p>
-            <p className={styles.muted}>{streak.days === 1 ? 'day in a row' : 'days in a row'}</p>
-          </section>
-
-          <section className={styles.card} aria-labelledby="week-title">
-            <h2 id="week-title" className={styles.cardTitle}>
-              This week
-            </h2>
-            {movers.length === 0 ? (
-              <p className={styles.muted}>Train this week and your progress shows here.</p>
-            ) : (
-              <dl className={styles.movers}>
-                {movers.map((mover) => (
-                  <MoverRow key={mover.id} mover={mover} />
-                ))}
-              </dl>
-            )}
-          </section>
-        </div>
-      </div>
-
-      {latest && latestReview && (
-        <section className={styles.card} aria-labelledby="latest-title">
-          <h2 id="latest-title" className={styles.cardTitle}>
-            Your latest game
-          </h2>
-          <Link to={gamePath(latest.id)} className={styles.game}>
-            <span className={styles.gameTitle}>
-              {latest.white.name} vs {latest.black.name} · {latest.result}
-            </span>
-            <span className={styles.muted}>
-              {latest.playedAt > 0 && `${formatDate(latest.playedAt)} · `}
-              {latestReview.accuracy[side] === null
-                ? ''
-                : `${Math.round(latestReview.accuracy[side])}% accuracy · `}
-              {plural(latestReview.counts[side].blunder, 'blunder')},{' '}
-              {plural(latestReview.counts[side].mistake, 'mistake')}
-            </span>
-          </Link>
-        </section>
-      )}
-
-      {installable && (
-        <section className={cx(styles.card, styles.install)} aria-labelledby="install-title">
-          <div>
-            <h2 id="install-title" className={styles.cardTitle}>
-              Install Castle Vision
-            </h2>
-            <p className={styles.muted}>Open it like an app, in its own window, and train offline.</p>
-          </div>
-          <Button variant="primary" onClick={() => void install()}>
+        <Avatar profile={profile} size={40} />
+        <h1 className={styles.title}>{greeting(profile.name, now)}</h1>
+        {installable && (
+          <Button
+            className={styles.install}
+            title="Open it in its own window, and train offline"
+            onClick={() => void install()}
+          >
             <Download size={16} aria-hidden="true" />
             Install
           </Button>
-        </section>
-      )}
+        )}
+      </header>
 
-      <nav className={styles.links} aria-label="Training">
-        {LINKS.map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to} className={styles.link}>
-            <Icon size={20} aria-hidden="true" />
-            {label}
-          </Link>
-        ))}
-      </nav>
+      {/* One at a time, so the page keeps to one window. */}
+      <div className={styles.nudge}>
+        {notice !== null ? (
+          <NoticeCard until={notice} />
+        ) : levelAsked ? (
+          <LevelCard />
+        ) : (
+          <SignInCard hasProgress={hasProgress} now={now} />
+        )}
+      </div>
+
+      <div className={styles.top}>
+        <CarryOnCard lesson={carryOn} />
+        <TodayCard now={now} />
+      </div>
+
+      <div className={styles.bottom}>
+        <StreakCard days={streak.days} week={weekDays(activity, now)} />
+
+        <section className={styles.card} aria-labelledby="week-title">
+          <h2 id="week-title" className={styles.cardTitle}>
+            This Week
+          </h2>
+          {movers.length === 0 ? (
+            <p className={styles.muted}>Train this week and your progress shows here.</p>
+          ) : (
+            <dl className={styles.movers}>
+              {movers.map((mover) => (
+                <MoverRow key={mover.id} mover={mover} />
+              ))}
+            </dl>
+          )}
+        </section>
+
+        <section className={styles.card} aria-labelledby="latest-title">
+          <div className={styles.header}>
+            <h2 id="latest-title" className={styles.cardTitle}>
+              Latest Game
+            </h2>
+            {latest && latestReview ? (
+              <Link to={gamePath(latest.id)} className={styles.more}>
+                Review
+              </Link>
+            ) : (
+              <Link to="/games" className={styles.more}>
+                {games.length > 0 ? 'Your Games' : 'Import'}
+              </Link>
+            )}
+          </div>
+          {latest && latestReview ? (
+            <>
+              <p className={styles.game}>
+                {latest.white.name} vs {latest.black.name} · {latest.result}
+              </p>
+              <p className={styles.muted}>
+                {latestReview.accuracy[side] === null
+                  ? ''
+                  : `${Math.round(latestReview.accuracy[side])}% accuracy · `}
+                {plural(latestReview.counts[side].blunder, 'blunder')},{' '}
+                {plural(latestReview.counts[side].mistake, 'mistake')}
+              </p>
+            </>
+          ) : (
+            <p className={styles.muted}>
+              {games.length > 0
+                ? 'Analyse a game and its review shows here.'
+                : 'Bring in your games, and your mistakes become puzzles.'}
+            </p>
+          )}
+        </section>
+      </div>
     </div>
+  )
+}
+
+/** The next lesson on a small board; rated puzzles once every course is finished. */
+function CarryOnCard({ lesson }: { lesson: CarryOn | null }) {
+  const compiled =
+    lesson &&
+    repertoireFor(lesson.course).chapters.find(({ chapter }) => chapter.id === lesson.entry.chapter.id)
+  const { fen, lastMove } = chapterBoard(compiled ?? undefined)
+  const title = lesson ? lesson.entry.chapter.title : 'Puzzles'
+  return (
+    <section className={cx(styles.card, styles.carryOn)} aria-labelledby="carry-on-title">
+      <div className={styles.board}>
+        <Chessboard
+          fen={fen}
+          lastMove={lastMove ? [...lastMove] : null}
+          orientation={lesson ? chapterSide(lesson.course, lesson.entry.chapter) : 'white'}
+          label={title}
+        />
+      </div>
+      <div className={styles.lesson}>
+        <p className={styles.muted}>{lesson && !lesson.started ? 'Start here' : 'Carry on'}</p>
+        <h2 id="carry-on-title" className={styles.lessonTitle}>
+          {title}
+        </h2>
+        <p className={styles.muted}>
+          {lesson
+            ? `${lesson.course.title} · Lesson ${lesson.number} of ${lesson.total}`
+            : 'You have finished every course'}
+        </p>
+        <ButtonLink
+          to={lesson ? chapterPath(lesson.course.id, lesson.entry) : '/puzzles'}
+          variant="primary"
+          className={styles.continue}
+        >
+          {lesson && !lesson.started ? 'Start' : 'Continue'}
+        </ButtonLink>
+      </div>
+    </section>
+  )
+}
+
+/** The Training Plan's sessions, each opening its own trainer. */
+function TodayCard({ now }: { now: number }) {
+  const [settings] = usePersistentState(planSettingsStore)
+  const { plan, today } = usePlan(settings, now)
+  const { rows, warmup } = useTodayRows(plan, today, now)
+  const next = rows.find(({ status }) => status !== 'done')
+  return (
+    <section className={cx(styles.card, styles.today)} aria-labelledby="today-title">
+      <div className={styles.header}>
+        <h2 id="today-title" className={styles.cardTitle}>
+          Today
+        </h2>
+        <Link to="/plan" className={styles.more}>
+          Training Plan
+        </Link>
+      </div>
+      <ul className={styles.tasks}>
+        {rows.map((row) => {
+          const session = plan.find(({ kind }) => kind === row.id)
+          return (
+            <li key={row.id}>
+              <Link
+                to={session?.to ?? '/coordinates'}
+                className={cx(styles.task, row === next && styles.next)}
+                // The warm-up opens the coordinates trainer already set up for it.
+                onClick={
+                  session
+                    ? undefined
+                    : () => coordinatesSettingsStore.set((current) => ({ ...current, ...warmup.settings }))
+                }
+              >
+                <span className={cx(styles.mark, row.status === 'done' && styles.done)} aria-hidden="true">
+                  {row.status === 'done' && <Check size={12} strokeWidth={3} />}
+                </span>
+                {row.title}
+                <span className={styles.minutes}>
+                  {row.status === 'done' ? 'Done' : `${row.minutes} min`}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+const weekday = (at: number, style: 'narrow' | 'long') =>
+  new Date(at).toLocaleDateString('en-GB', { weekday: style })
+
+function StreakCard({ days, week }: { days: number; week: readonly WeekDay[] }) {
+  return (
+    <section className={styles.card} aria-labelledby="streak-title">
+      <h2 id="streak-title" className={styles.cardTitle}>
+        {days === 0 ? 'Start a Streak' : `${days} ${days === 1 ? 'Day' : 'Days'} in a Row`}
+      </h2>
+      <ol className={styles.week}>
+        {week.map(({ at, trained, today }) => (
+          <li
+            key={at}
+            className={cx(styles.day, trained && styles.trained, today && !trained && styles.dayNow)}
+            aria-current={today ? 'date' : undefined}
+          >
+            <span aria-hidden="true">{weekday(at, 'narrow')}</span>
+            <span className="visually-hidden">
+              {weekday(at, 'long')}
+              {trained ? ', trained' : ''}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
 

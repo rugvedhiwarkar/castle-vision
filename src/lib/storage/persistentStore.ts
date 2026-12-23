@@ -1,5 +1,8 @@
 import type { z } from 'zod'
+import { declareStore } from './cloud'
+import type { StoreMerge, Versions } from './merges'
 import { APP_ID, STORAGE_NAMESPACE } from './names'
+import { ENTRIES_PART, reportStorageChange } from './storageEvents'
 
 /** The subset of the Web Storage API the store depends on; injectable for tests. */
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -12,11 +15,20 @@ export type Updater<T> = T | ((previous: T) => T)
  */
 export interface PersistentStore<T> {
   readonly key: string
+  /** The logical key, as the cloud save names the entry. */
+  readonly name: string
   /** Current value. Referentially stable until the value changes. */
   get(): T
   set(update: Updater<T>): void
+  /** The value as storage holds it now, for a reader that must not trust what another tab may have changed. */
+  refresh(): T
   reset(): void
   subscribe(listener: () => void): () => void
+  /**
+   * The store's own merge of two stored texts both sides changed, for the cloud sync; undefined when either cannot be
+   * read, so the later version wins. Present only on stores given a `merge`.
+   */
+  readonly merge?: (versions: Versions<string>) => string | undefined
 }
 
 export interface PersistentStoreOptions<S extends z.ZodType> {
@@ -26,6 +38,11 @@ export interface PersistentStoreOptions<S extends z.ZodType> {
   version: number
   schema: S
   fallback: z.output<S>
+  /**
+   * Whether the value travels in the player's cloud save. `false` for secrets (keys, tokens) and for what describes
+   * this device rather than the player; listed in DEVICE_ONLY_KEYS (cloud.ts).
+   */
+  cloud: boolean
   /** Upgrades data written by an older schema version. Return `undefined` to discard it. */
   migrate?: (data: unknown, fromVersion: number) => unknown
   storage?: () => KeyValueStorage | undefined
@@ -34,6 +51,11 @@ export interface PersistentStoreOptions<S extends z.ZodType> {
    * for the few values that describe the device rather than the player.
    */
   scope?: 'profile' | 'device'
+  /**
+   * How two devices' versions combine when both changed the value since they last synced (see ./merges). Without one,
+   * the later version wins and the other is kept as a backup.
+   */
+  merge?: StoreMerge<z.output<S>>
 }
 
 interface Envelope {
@@ -70,30 +92,54 @@ export function createPersistentStore<S extends z.ZodType>({
   migrate,
   storage = browserStorage,
   scope = 'profile',
+  cloud,
+  merge,
 }: PersistentStoreOptions<S>): PersistentStore<z.output<S>> {
   type T = z.output<S>
+  declareStore({ kind: 'value', key, scope, cloud, schema })
   const storageKey = scope === 'device' ? `${APP_ID}.${key}` : `${STORAGE_NAMESPACE}:${key}`
   const listeners = new Set<() => void>()
   let cache: { value: T } | undefined
 
+  /** The value stored as `raw`, or undefined when it cannot be read. */
+  const decode = (raw: string): T | undefined => {
+    try {
+      const parsed: unknown = JSON.parse(raw)
+      if (!isEnvelope(parsed)) return undefined
+      const data = parsed.v === version ? parsed.data : migrate?.(parsed.data, parsed.v)
+      if (data === undefined) return undefined
+      const result = schema.safeParse(data)
+      return result.success ? result.data : undefined
+    } catch {
+      return undefined
+    }
+  }
+
+  const encode = (value: T): string => JSON.stringify({ v: version, data: value } satisfies Envelope)
+
   const load = (): T => {
     try {
       const raw = storage()?.getItem(storageKey)
-      if (raw == null) return fallback
-      const parsed: unknown = JSON.parse(raw)
-      if (!isEnvelope(parsed)) return fallback
-      const data = parsed.v === version ? parsed.data : migrate?.(parsed.data, parsed.v)
-      if (data === undefined) return fallback
-      const result = schema.safeParse(data)
-      return result.success ? result.data : fallback
+      return raw == null ? fallback : (decode(raw) ?? fallback)
     } catch {
       return fallback
     }
   }
 
+  const mergeText =
+    merge &&
+    (({ base, local, remote }: Versions<string>): string | undefined => {
+      const ours = decode(local)
+      const theirs = decode(remote)
+      if (ours === undefined || theirs === undefined) return undefined
+      return encode(
+        merge({ base: base === undefined ? undefined : decode(base), local: ours, remote: theirs }),
+      )
+    })
+
   const persist = (value: T) => {
     try {
-      storage()?.setItem(storageKey, JSON.stringify({ v: version, data: value } satisfies Envelope))
+      storage()?.setItem(storageKey, encode(value))
     } catch (error) {
       // Quota exceeded or storage disabled: the value lives in memory for this session.
       console.error(`Failed to persist "${storageKey}"`, error)
@@ -101,6 +147,10 @@ export function createPersistentStore<S extends z.ZodType>({
   }
 
   const emit = () => listeners.forEach((listener) => listener())
+  const travels = cloud && scope === 'profile'
+  const report = () => {
+    if (travels) reportStorageChange({ part: ENTRIES_PART, key })
+  }
 
   const get = (): T => (cache ??= { value: load() }).value
 
@@ -112,6 +162,8 @@ export function createPersistentStore<S extends z.ZodType>({
 
   return {
     key: storageKey,
+    name: key,
+    ...(mergeText ? { merge: mergeText } : {}),
     get,
     set(update) {
       const previous = get()
@@ -119,7 +171,12 @@ export function createPersistentStore<S extends z.ZodType>({
       if (Object.is(next, previous)) return
       cache = { value: next }
       persist(next)
+      report()
       emit()
+    },
+    refresh() {
+      cache = undefined
+      return get()
     },
     reset() {
       try {
@@ -128,6 +185,7 @@ export function createPersistentStore<S extends z.ZodType>({
         // Nothing to remove when storage is unavailable.
       }
       cache = { value: fallback }
+      report()
       emit()
     },
     subscribe(listener) {

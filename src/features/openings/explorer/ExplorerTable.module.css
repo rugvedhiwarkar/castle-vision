@@ -41,7 +41,8 @@
   border-radius: var(--radius-sm);
   background: none;
   color: inherit;
-  font: 600 0.92rem var(--font-mono);
+  font: 600 0.92rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
@@ -75,7 +76,8 @@
   height: 18px;
   overflow: hidden;
   border-radius: 4px;
-  font: 600 0.68rem/18px var(--font-mono);
+  font: 600 0.68rem/18px var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .bar > span {
@@ -106,7 +108,6 @@
 
 .badges {
   display: inline-flex;
-  flex-wrap: wrap;
   gap: 4px;
   margin-left: var(--space-1);
   vertical-align: middle;
@@ -114,13 +115,11 @@
 
 .yours,
 .prepared {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-  font-size: 0.7rem;
-  font-weight: 600;
+  display: grid;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
 }
 
 .yours {
@@ -129,6 +128,18 @@
 }
 
 .prepared {
-  border: 1px solid var(--color-success);
-  color: var(--color-text);
+  background: var(--color-surface-raised);
+  color: var(--color-success);
+}
+
+/* In a narrow side panel the shares and results matter more than the number of games. */
+@container (max-width: 320px) {
+  .table th,
+  .table td {
+    padding-inline: var(--space-1);
+  }
+
+  .share + .games {
+    display: none;
+  }
 }

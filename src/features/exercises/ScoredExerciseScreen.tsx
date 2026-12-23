@@ -1,33 +1,28 @@
 import type { ReactNode } from 'react'
-import { ArrowLeft, Lightbulb, SkipForward } from 'lucide-react'
-import { Link } from 'react-router'
+import { ExerciseLayout } from '@/features/exercises/ExerciseLayout'
+import { Lightbulb, SkipForward } from 'lucide-react'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
 import { KeyHint } from '@/components/ui/KeyHint'
-import { CoachPortrait } from '@/features/coach/CoachPortrait'
-import { COACH } from '@/features/coach/persona'
-import styles from '@/features/endgames/pages/PlayoutPage.module.css'
-import screen from '@/features/principles/components/PracticeScreen.module.css'
 import { NEXT_KEYSHORTCUTS } from '@/hooks/nextKey'
 import { useNextKey } from '@/hooks/useNextKey'
-import { cx } from '@/lib/cx'
 import type { ScoredExercise, ScoredRun, ScoredVerdict } from './useScoredRun'
 
 interface ScoredExerciseScreenProps<E extends ScoredExercise, V extends ScoredVerdict> {
   run: ScoredRun<E, V>
   title: string
   back: { to: string; label: string }
-  /** The question above the board. */
+  /** The question about the position. */
   prompt: string
   /** The rule or idea, under the title; absent to keep a review from naming it. */
   goal?: string | null
   /** What the coach says before the answer, without and with a hint. */
   coachIdle: string
   coachHinted: string
-  /** Shown under the board. */
-  belowBoard?: ReactNode
+  /** Facts about the position, such as the development counter. */
+  facts?: ReactNode
   /** Shown in place of the board once every exercise is answered. */
   summary: ReactNode
   /** Replace the counter and the last button, when this run is one step of a longer session. */
@@ -46,7 +41,7 @@ export function ScoredExerciseScreen<E extends ScoredExercise, V extends ScoredV
   goal,
   coachIdle,
   coachHinted,
-  belowBoard,
+  facts,
   summary,
   progress,
   nextLabel,
@@ -78,80 +73,23 @@ export function ScoredExerciseScreen<E extends ScoredExercise, V extends ScoredV
   const last = run.index + 1 >= run.total
 
   return (
-    <div className={styles.layout}>
-      <div className={screen.stage}>
-        <p className={cx(styles.status, styles[tone])} aria-live="polite">
-          <span
-            className={cx(styles.turn, playerColor === 'white' ? styles.white : styles.black)}
-            aria-hidden
-          />
-          {status}
-        </p>
-        {phase.kind === 'finished' || !board ? (
-          summary
-        ) : (
-          <>
-            <Chessboard
-              resizable
-              fen={board.fen}
-              orientation={playerColor}
-              turnColor={board.turnColor}
-              check={board.check}
-              lastMove={board.lastMove}
-              movable={board.movable}
-              highlights={board.highlights}
-              shapes={board.shapes}
-              revision={board.revision}
-              onMove={run.move}
-              label={`${title}, ${side} to play`}
-              overlay={
-                run.pendingPromotion && (
-                  <PromotionPicker
-                    color={playerColor}
-                    onSelect={run.promote}
-                    onCancel={run.cancelPromotion}
-                  />
-                )
-              }
-            />
-            {belowBoard}
-          </>
-        )}
-      </div>
-
-      <aside className={styles.panel}>
-        <header className={styles.header}>
-          <Link to={back.to} className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {back.label}
-          </Link>
-          <h1 className={styles.title}>{title}</h1>
-          {goal && phase.kind !== 'finished' && <p className={styles.goal}>{goal}</p>}
-        </header>
-
-        <section className={styles.coach} aria-labelledby="exercise-coach">
-          <div className={styles.coachHeader}>
-            <CoachPortrait speaking={false} className={styles.portrait} />
-            <h2 id="exercise-coach" className={styles.coachName}>
-              {COACH.name}
-            </h2>
-          </div>
-          <p className={styles.remark} aria-live="polite">
-            {phase.kind === 'player' ? (run.hinted ? coachHinted : coachIdle) : run.remark || '…'}
-          </p>
-        </section>
-
-        {phase.kind !== 'finished' && (
-          <p className={styles.progress}>
-            {progress ?? `Position ${Math.min(run.index + 1, run.total)} of ${run.total}`}
-          </p>
-        )}
-
+    <ExerciseLayout
+      title={title}
+      back={back}
+      goal={phase.kind !== 'finished' && goal}
+      status={{ text: status, tone, turn: playerColor }}
+      remark={phase.kind === 'player' ? (run.hinted ? coachHinted : coachIdle) : run.remark || '…'}
+      progress={
+        phase.kind !== 'finished' &&
+        (progress ?? `Position ${Math.min(run.index + 1, run.total)} of ${run.total}`)
+      }
+      facts={phase.kind !== 'finished' && facts}
+      actions={
         <ActionBar
           label="Exercise controls"
           start={
             phase.kind === 'player' && (
-              <Button onClick={run.hint} disabled={run.hinted}>
+              <Button onClick={run.hint} disabled={run.hinted} title="A hint counts the position as a miss">
                 <Lightbulb size={16} aria-hidden="true" />
                 Hint
               </Button>
@@ -166,8 +104,31 @@ export function ScoredExerciseScreen<E extends ScoredExercise, V extends ScoredV
             </Button>
           )}
         </ActionBar>
-        {phase.kind === 'player' && <p className={screen.rule}>A hint counts the position as a miss.</p>}
-      </aside>
-    </div>
+      }
+    >
+      {phase.kind === 'finished' || !board ? (
+        summary
+      ) : (
+        <Chessboard
+          resizable
+          fen={board.fen}
+          orientation={playerColor}
+          turnColor={board.turnColor}
+          check={board.check}
+          lastMove={board.lastMove}
+          movable={board.movable}
+          highlights={board.highlights}
+          shapes={board.shapes}
+          revision={board.revision}
+          onMove={run.move}
+          label={`${title}, ${side} to play`}
+          overlay={
+            run.pendingPromotion && (
+              <PromotionPicker color={playerColor} onSelect={run.promote} onCancel={run.cancelPromotion} />
+            )
+          }
+        />
+      )}
+    </ExerciseLayout>
   )
 }

@@ -28,6 +28,7 @@ import {
   type QuickQuestion,
 } from '../askViktor'
 import styles from './AskViktor.module.css'
+import { countUsage } from '@/features/usage/usage'
 
 /** Earlier turns about the same position sent with a question, for follow-ups. */
 const CONTEXT_TURNS = 3
@@ -100,6 +101,7 @@ export function AskViktor({ gameId, position }: AskViktorProps) {
         })
         answer = written.onTopic ? written.answer : OFF_TOPIC
         model = writer.model
+        countUsage('coach-asked', '')
       } else {
         answer =
           (quick && templateAnswer(quick, asked, gathered)) ??

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { menuFocusTarget } from './menuKeys'
-import { HOME, NAV, PUZZLE_PAGES, entryContains, sectionContains } from './sections'
+import { HOME, NAV, entryContains, sectionContains } from './sections'
 
 const menu = (label: string) => {
   const entry = NAV.find((candidate) => candidate.kind === 'menu' && candidate.label === label)
@@ -27,15 +27,6 @@ describe('the top bar entries', () => {
   it('keep Home to its own address', () => {
     expect(sectionContains(HOME, '/')).toBe(true)
     expect(sectionContains(HOME, '/play')).toBe(false)
-  })
-
-  it('give every page a one-line description', () => {
-    const pages = [
-      HOME,
-      ...PUZZLE_PAGES,
-      ...NAV.flatMap((entry) => (entry.kind === 'menu' ? entry.sections : [entry.section])),
-    ]
-    expect(pages.filter((page) => page.description.length > 28).map((page) => page.label)).toEqual([])
   })
 })
 

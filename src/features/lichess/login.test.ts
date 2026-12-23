@@ -19,6 +19,7 @@ function deps(pending: PendingLogin | null, fetchImpl: typeof fetch): LoginDeps 
   const storage = memoryStorage()
   const pendingStore = createPersistentStore({
     key: 'pending',
+    cloud: true,
     version: 1,
     schema: z.custom<PendingLogin | null>(),
     fallback: null,
@@ -27,6 +28,7 @@ function deps(pending: PendingLogin | null, fetchImpl: typeof fetch): LoginDeps 
   pendingStore.set(pending)
   const authStore = createPersistentStore({
     key: 'auth',
+    cloud: true,
     version: 1,
     schema: z.custom<LichessAuth | null>(),
     fallback: null,

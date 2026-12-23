@@ -1,31 +1,3 @@
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
-  gap: var(--space-6);
-  align-items: start;
-}
-
-@media (max-width: 960px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-}
-
-.stage {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  width: min(100%, var(--board-size, 600px), max(300px, 100dvh - var(--shell-block, 0px) - 126px));
-  min-width: 0;
-  margin-inline: auto;
-}
-
-.controls {
-  display: flex;
-  gap: var(--space-2);
-}
-
 .trail {
   display: flex;
   flex-wrap: wrap;
@@ -33,7 +5,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 0.88rem var(--font-mono);
+  font: 0.88rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 
@@ -51,13 +24,12 @@
   background: var(--color-surface-raised);
 }
 
-.panel {
+.card {
   composes: glass from global;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid transparent;
   border-radius: var(--radius-md);
   background: var(--color-surface);
 }
@@ -86,6 +58,7 @@
 }
 
 .results {
+  container-type: inline-size;
   min-height: 120px;
   transition: opacity 150ms var(--ease-out);
 }

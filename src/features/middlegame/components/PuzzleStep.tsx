@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, SkipForward } from 'lucide-react'
-import { Link } from 'react-router'
+import { SkipForward } from 'lucide-react'
+import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
-import { CoachPortrait } from '@/features/coach/CoachPortrait'
-import { COACH } from '@/features/coach/persona'
-import styles from '@/features/endgames/pages/PlayoutPage.module.css'
+import { KeyHint } from '@/components/ui/KeyHint'
+import { useBesideBoard } from '@/components/ui/useBesideBoard'
+import { ExerciseLayout } from '@/features/exercises/ExerciseLayout'
+import { NEXT_KEYSHORTCUTS } from '@/hooks/nextKey'
+import { useNextKey } from '@/hooks/useNextKey'
 import { PuzzleBoard } from '@/features/tactics/components/PuzzleBoard'
 import { preparePuzzle, type Puzzle } from '@/features/tactics/puzzle'
 import type { PuzzleOutcome } from '@/features/tactics/usePuzzleRunner'
@@ -23,44 +25,38 @@ interface PuzzleStepProps {
 export function PuzzleStep({ puzzle, title, back, progress, nextLabel, onDone }: PuzzleStepProps) {
   const line = useMemo(() => preparePuzzle(puzzle), [puzzle])
   const [assists, setAssists] = useState<HTMLDivElement | null>(null)
+  const [status, setStatus] = useState<HTMLDivElement | null>(null)
   const [outcome, setOutcome] = useState<PuzzleOutcome | null>(null)
+  const beside = useBesideBoard()
+  useNextKey(() => outcome && onDone(outcome.solved), outcome !== null)
   return (
-    <div className={styles.layout}>
-      <div className={styles.stage}>
-        <PuzzleBoard line={line} assistsTarget={assists} onFinish={setOutcome} />
-      </div>
-      <aside className={styles.panel}>
-        <header className={styles.header}>
-          <Link to={back.to} className={styles.back}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            {back.label}
-          </Link>
-          <h1 className={styles.title}>{title}</h1>
-        </header>
-        <section className={styles.coach} aria-labelledby="puzzle-coach">
-          <div className={styles.coachHeader}>
-            <CoachPortrait speaking={false} className={styles.portrait} />
-            <h2 id="puzzle-coach" className={styles.coachName}>
-              {COACH.name}
-            </h2>
-          </div>
-          <p className={styles.remark} aria-live="polite">
-            {outcome
-              ? puzzleRemark(outcome.solved, outcome.assisted)
-              : 'Scan first: checks, captures, threats. Then play.'}
-          </p>
-        </section>
-        <p className={styles.progress}>{progress}</p>
-        <div ref={setAssists} />
-        {outcome && (
-          <div className={styles.actions}>
-            <Button variant="primary" onClick={() => onDone(outcome.solved)}>
+    <ExerciseLayout
+      title={title}
+      back={back}
+      remark={
+        outcome
+          ? puzzleRemark(outcome.solved, outcome.assisted)
+          : 'Scan first: checks, captures, threats. Then play.'
+      }
+      progress={progress}
+      facts={beside && <div ref={setStatus} />}
+      actions={
+        <ActionBar label="Puzzle controls" start={<div ref={setAssists} style={{ display: 'contents' }} />}>
+          {outcome && (
+            <Button
+              variant="primary"
+              onClick={() => onDone(outcome.solved)}
+              aria-keyshortcuts={NEXT_KEYSHORTCUTS}
+            >
               <SkipForward size={16} aria-hidden="true" />
               {nextLabel}
+              <KeyHint>Enter</KeyHint>
             </Button>
-          </div>
-        )}
-      </aside>
-    </div>
+          )}
+        </ActionBar>
+      }
+    >
+      <PuzzleBoard line={line} statusTarget={status} assistsTarget={assists} onFinish={setOutcome} />
+    </ExerciseLayout>
   )
 }

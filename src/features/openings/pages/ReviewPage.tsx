@@ -15,12 +15,12 @@ export function ReviewPage() {
 
   if (items.length === 0) {
     return (
-      <NothingDue title="Daily review" memory={memoryStore.get()} back={BACK}>
+      <NothingDue title="Daily Review" memory={memoryStore.get()} back={BACK}>
         <ButtonLink to="/courses" variant="primary">
           Choose a course
         </ButtonLink>
       </NothingDue>
     )
   }
-  return <DrillSession items={items} record title="Daily review" back={BACK} />
+  return <DrillSession items={items} record title="Daily Review" back={BACK} />
 }

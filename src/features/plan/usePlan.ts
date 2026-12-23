@@ -8,37 +8,53 @@ import { useGames } from '@/features/games/store'
 import { openingCards } from '@/features/openings/courses'
 import { memoryStore, openingSettingsStore } from '@/features/openings/persistence'
 import { newAllowance, nextNewCards, progressOf } from '@/features/openings/progress'
+import { isDue, type Memory } from '@/features/openings/srs'
 import { useProfiles } from '@/features/profiles/actions'
 import { activeProfile } from '@/features/profiles/model'
 import { collectMisses, pendingMistakes } from '@/features/tactics/mistakes/model'
 import { mistakeReviewsStore } from '@/features/tactics/mistakes/persistence'
 import { stormRunsStore } from '@/features/tactics/storm/persistence'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
-import { isSetComplete } from '@/features/woodpecker/model'
+import { isSetComplete, nextPuzzleId } from '@/features/woodpecker/model'
 import { setsStore } from '@/features/woodpecker/persistence'
 import { todayProgress } from '@/features/woodpecker/schedule'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { gameInsights, type Insights } from './insights'
 import { buildPlan, type FocusArea, type PlanSession } from './plan'
+import { countToday, type TodayActivity } from './today'
 
-/** The latest analysed game in which the owner made a mistake worth going through. */
-function gameToReview(games: readonly Game[]): { id: string; label: string; path: string } | null {
-  const game = games.find((candidate) => {
+/** The latest analysed game in which the player made a mistake worth going through. */
+const gameToReview = (games: readonly Game[]): Game | undefined =>
+  games.find((candidate) => {
     const color = candidate.playerColor
     const review = color && isAnalysed(candidate) ? summaryOf(candidate) : null
     return (
       review !== null && color !== null && review.counts[color].mistake + review.counts[color].blunder > 0
     )
   })
-  if (!game?.playerColor) return null
+
+const reviewLink = (game: Game) => {
   const opponent = game.playerColor === 'white' ? game.black : game.white
   return { id: game.id, label: `Your game against ${opponent.name}`, path: gamePath(game.id) }
+}
+
+/** What each session starts with, for the board. */
+export interface SessionStarts {
+  /** The Woodpecker set's next puzzle. */
+  woodpecker: string | null
+  /** Missed puzzles, the longest-waiting first; one may no longer be among the app's puzzles. */
+  blunders: readonly string[]
+  /** The position of the opening move due longest, or of the next new one. */
+  openings: string | null
+  game: Game | null
 }
 
 export interface PlanData {
   insights: Insights
   plan: PlanSession[]
   facts: WeekFacts
+  today: TodayActivity
+  starts: SessionStarts
 }
 
 /** Today's plan and the facts behind it, from everything the owner has stored. */
@@ -64,29 +80,29 @@ export function usePlan(
     .toSorted((a, b) => b.createdAt - a.createdAt)[0]
   const today = set?.schedule ? todayProgress(set, set.schedule, now) : null
   const opening = progressOf(cards, memory, now)
-  const blunders = pendingMistakes(collectMisses(progress.history, runs, gamePuzzles), reviews).length
+  const blunders = pendingMistakes(collectMisses(progress.history, runs, gamePuzzles), reviews)
+  const newCards = nextNewCards(cards, memory, newAllowance(openingSettings.newPerDay, memory, now, cardIds))
+  const dueCard = cards
+    .filter((card) => memory[card.id] && isDue(memory[card.id] as Memory, now))
+    .toSorted((a, b) => (memory[a.id]?.dueAt ?? 0) - (memory[b.id]?.dueAt ?? 0))[0]
+  const game = gameToReview(games)
+  const openings = { learnt: opening.learnt, due: opening.due, newAvailable: newCards.length }
+  const woodpecker = set && {
+    id: set.id,
+    name: set.name,
+    goal: today?.trainingDay ? today.goal : null,
+    doneToday: today?.done ?? 0,
+  }
 
   const plan = buildPlan({
     minutes,
     insights,
     level: profile.level?.rating ?? null,
     focus,
-    woodpecker: set
-      ? {
-          id: set.id,
-          name: set.name,
-          goal: today?.trainingDay ? today.goal : null,
-          doneToday: today?.done ?? 0,
-        }
-      : null,
-    openings: {
-      learnt: opening.learnt,
-      due: opening.due,
-      newAvailable: nextNewCards(cards, memory, newAllowance(openingSettings.newPerDay, memory, now, cardIds))
-        .length,
-    },
-    blunderPuzzles: blunders,
-    gameToReview: gameToReview(games),
+    woodpecker: woodpecker ?? null,
+    openings,
+    blunderPuzzles: blunders.length,
+    gameToReview: game ? reviewLink(game) : null,
   })
 
   const facts = weekFacts({
@@ -96,5 +112,35 @@ export function usePlan(
     puzzleRating: progress.history.length > 0 ? progress.glicko.rating : null,
     plan,
   })
-  return { insights, plan, facts }
+  return {
+    insights,
+    plan,
+    facts,
+    today: {
+      puzzles: countToday(
+        progress.history.map((round) => round.at),
+        now,
+      ),
+      stormRuns: countToday(
+        runs.map((run) => run.at),
+        now,
+      ),
+      openingMoves: countToday(
+        cards.flatMap((card) => memory[card.id]?.lastReviewAt ?? []),
+        now,
+      ),
+      blunderPuzzles: countToday(
+        reviews.map((review) => review.at),
+        now,
+      ),
+      openings,
+      woodpecker: woodpecker ?? null,
+    },
+    starts: {
+      woodpecker: set ? nextPuzzleId(set) : null,
+      blunders: blunders.map(({ puzzleId }) => puzzleId),
+      openings: (dueCard ?? newCards[0])?.fen ?? null,
+      game: game ?? null,
+    },
+  }
 }

@@ -109,9 +109,10 @@ export interface ChapterBasics {
   firstGame?: boolean
 }
 
-/** A part of a course, for what is offered once its chapters are written. */
+/** A run of neighbouring chapters, folded under its title in the course list. */
 export interface CoursePart {
   title: string
+  /** Chapter ids, in the course's order. A chapter in no part stands on its own in the list. */
   chapters: readonly string[]
   /** The motifs of a Woodpecker set started from the part. */
   woodpecker?: readonly MotifId[]
@@ -123,7 +124,7 @@ export type BoardAid =
   | 'centre'
   /** Loose pieces circled in red while the coach talks about them. */
   | 'danger'
-  /** The development counter under the board. */
+  /** The development counter beside the board. */
   | 'development'
 
 /**
@@ -214,9 +215,11 @@ export interface GlossaryEntry {
   meaning: string
 }
 
-/** A part is ready for what it offers once every one of its chapters is written. */
+/** A part is ready for what it offers once every one of its lessons is written. */
 export const isPartWritten = (course: Pick<Course, 'chapters'>, part: CoursePart): boolean =>
-  part.chapters.every((id) => course.chapters.some((chapter) => chapter.id === id && chapter.pgn))
+  part.chapters.every((id) =>
+    course.chapters.some((chapter) => chapter.id === id && (chapter.pgn || chapter.test)),
+  )
 
 /** The side the player takes in `chapter`. */
 export const chapterSide = (course: Pick<Course, 'side'>, chapter: Pick<CourseChapter, 'side'>): Color =>

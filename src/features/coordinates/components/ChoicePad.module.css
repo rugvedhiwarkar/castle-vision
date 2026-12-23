@@ -10,7 +10,8 @@
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  font: 700 1.25rem var(--font-mono);
+  font: 700 1.25rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   transition: background-color 120ms var(--ease-out);
 }
 
@@ -26,7 +27,8 @@
   position: absolute;
   top: 3px;
   left: 6px;
-  font: 600 0.65rem var(--font-mono);
+  font: 600 0.65rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 

@@ -24,7 +24,7 @@
   --square-wrong: rgb(202 71 84 / 0.78);
   --square-target: rgb(226 183 20 / 0.85);
 
-  --font-sans: 'Lexend Deca Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Roboto Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --radius-sm: 6px;
@@ -53,6 +53,9 @@
     var(--surface-raised-solid) var(--surface-raised-opacity, var(--surface-opacity)),
     transparent
   );
+
+  /* A raised row or card under the pointer: a touch more light, never a hard accent outline. */
+  --color-surface-hover: color-mix(in srgb, var(--color-text) 7%, var(--color-surface-raised));
 
   color-scheme: dark;
 }
@@ -102,10 +105,10 @@
 :root {
   --glass-blur: 28px;
   --glass-saturate: 170%;
-  /* A hairline rim, and a brighter top edge where light catches the glass. */
-  --glass-edge: color-mix(in srgb, var(--color-text) 13%, transparent);
-  --glass-highlight: color-mix(in srgb, white 18%, transparent);
-  --glass-shadow: 0 16px 44px rgb(0 0 0 / 0.22);
+  /* A rim and a lit top edge, both felt rather than seen: any stronger reads as a drawn outline. */
+  --glass-edge: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --glass-highlight: color-mix(in srgb, white 6%, transparent);
+  --glass-shadow: 0 12px 36px rgb(0 0 0 / 0.16);
 }
 
 /*

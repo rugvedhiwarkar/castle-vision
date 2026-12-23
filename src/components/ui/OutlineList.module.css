@@ -1,0 +1,122 @@
+.list,
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  /* Offsets of the rows are measured from the list, to scroll the current one into view. */
+  position: relative;
+}
+
+.list,
+.fold {
+  composes: glass from global;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.fold .list {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Beside the board the title stays and only the chapters scroll. */
+@media (min-width: 961px) {
+  .list {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--color-surface-raised) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.93rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.part::-webkit-details-marker {
+  display: none;
+}
+
+.part:hover,
+a.row:hover {
+  background: var(--color-surface-hover);
+}
+
+.chevron {
+  flex: none;
+  transition: transform 150ms var(--ease-out);
+}
+
+details[open] > .part > .chevron {
+  transform: rotate(90deg);
+}
+
+.count {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+a.row:hover {
+  color: var(--color-text);
+}
+
+.row.current {
+  background: var(--color-surface-raised);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+}
+
+.current .mark {
+  background: var(--color-accent);
+}
+
+/* Half full once some of its moves are learnt. */
+.mark.started {
+  background: linear-gradient(90deg, var(--color-accent) 50%, var(--color-surface-raised) 50%);
+}
+
+.mark.done {
+  background: var(--color-success);
+  color: var(--color-bg);
+}

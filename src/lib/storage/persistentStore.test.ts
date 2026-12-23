@@ -23,6 +23,7 @@ const makeStore = (
 ) =>
   createPersistentStore({
     key: 'test',
+    cloud: true,
     version: 2,
     schema,
     fallback: FALLBACK,
@@ -115,6 +116,7 @@ describe('createPersistentStore', () => {
   it('treats unavailable storage as empty', () => {
     const store = createPersistentStore({
       key: 'x',
+      cloud: true,
       version: 1,
       schema,
       fallback: FALLBACK,

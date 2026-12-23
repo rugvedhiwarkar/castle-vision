@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { later, mergeRecords, type Versions } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import type { Memory } from './srs'
 
@@ -17,15 +18,38 @@ export const memorySchema = z.object({
   lapses: z.number().int().nonnegative(),
 }) satisfies z.ZodType<Memory>
 
+/** Cards merged one by one: a card reviewed on only one device keeps that review, one reviewed on both the later. */
+export const mergeMemories = <M extends { lastReviewAt: number }>(
+  versions: Versions<Readonly<Record<string, M>>>,
+): Record<string, M> =>
+  mergeRecords(versions, (local, remote) => (remote.lastReviewAt > local.lastReviewAt ? remote : local))
+
 /**
  * Memory per card, keyed by card id (position and move). Shared by every course, so a
  * move learnt in one course counts as learnt in any other that reaches the position.
  */
 export const memoryStore = createPersistentStore({
   key: 'openings.memory',
+  cloud: true,
   version: 1,
   schema: z.record(z.string().min(1), memorySchema),
   fallback: {},
+  merge: mergeMemories,
+})
+
+export const chapterKey = (courseId: string, chapterId: string): string => `${courseId}/${chapterId}`
+
+/**
+ * Chapters without questions (demos) played to their end, by `chapterKey`: they leave no card in the
+ * memory, so this is what ticks them off in the course list.
+ */
+export const watchedStore = createPersistentStore({
+  key: 'openings.watched',
+  cloud: true,
+  version: 1,
+  schema: z.record(z.string().min(1), z.object({ at: z.number().int().nonnegative() })),
+  fallback: {},
+  merge: (versions) => mergeRecords(versions, later),
 })
 
 /** Choices for how many positions the trainer introduces per day, on top of due reviews. */
@@ -55,6 +79,7 @@ export function migrateSettings(data: unknown, fromVersion: number): unknown {
 
 export const openingSettingsStore = createPersistentStore({
   key: 'openings.settings',
+  cloud: true,
   version: 3,
   schema: settingsSchema,
   fallback: { newPerDay: 10, coachVoice: true, autoContinue: true },

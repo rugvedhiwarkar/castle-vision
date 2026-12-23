@@ -54,23 +54,26 @@ function ResultBar({ white, draws, black, total }: Results) {
   )
 }
 
+const BADGES = [
+  { kind: 'yours', Icon: Star, className: styles.yours, text: 'Your move in' },
+  { kind: 'prepared', Icon: Check, className: styles.prepared, text: 'Prepared in' },
+] as const
+
+/** One badge per kind, however many courses share the move; their names are in its title. */
 function MarkBadges({ marks }: { marks: readonly RepertoireMark[] | undefined }) {
   if (!marks?.length) return null
   return (
     <span className={styles.badges}>
-      {marks.map((mark) =>
-        mark.kind === 'yours' ? (
-          <span key={mark.courseId} className={styles.yours} title={`Your move in ${mark.courseTitle}`}>
-            <Star size={12} aria-hidden="true" />
-            {mark.courseTitle}
+      {BADGES.map(({ kind, Icon, className, text }) => {
+        const courses = marks.filter((mark) => mark.kind === kind).map((mark) => mark.courseTitle)
+        if (courses.length === 0) return null
+        const label = `${text} ${courses.join(', ')}`
+        return (
+          <span key={kind} className={className} role="img" aria-label={label} title={label}>
+            <Icon size={12} aria-hidden="true" />
           </span>
-        ) : (
-          <span key={mark.courseId} className={styles.prepared} title={`Prepared in ${mark.courseTitle}`}>
-            <Check size={12} aria-hidden="true" />
-            prepared
-          </span>
-        ),
-      )}
+        )
+      })}
     </span>
   )
 }

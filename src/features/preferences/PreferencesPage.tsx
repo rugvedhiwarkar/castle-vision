@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  ChartNoAxesColumn,
   Blend,
   Brush,
   ChevronDown,
@@ -19,7 +20,6 @@ import {
   SunMoon,
   Swords,
 } from 'lucide-react'
-import { useLocation } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Slider } from '@/components/ui/Slider'
@@ -40,13 +40,18 @@ import { offeredPieceSets } from '@/preferences/catalog'
 import { pictureSource } from '@/preferences/pictureTheme'
 import { PICTURE_THEME_ID, appThemeById } from '@/preferences/themes'
 import { usePreferences } from '@/preferences/usePreferences'
+import { withSharing } from '@/features/usage/model'
+import { usageStore } from '@/features/usage/persistence'
+import { PRIVACY_PATH } from '@/features/community/paths'
+import { usePersistentState } from '@/hooks/usePersistentState'
+import { Link, useLocation } from 'react-router'
 import { sounds } from '@/sound/soundPlayer'
 import { BackgroundSettings } from './BackgroundSettings'
 import { CoachSettings } from './CoachSettings'
 import { LookPicker, LookSwatch } from './LookPicker'
 import { PreviewBoard } from './PreviewBoard'
 import { sectionContentId } from './sectionIds'
-import { SettingRow, SettingsSection } from './SettingsSection'
+import { CollapsibleSettingRow, SettingRow, SettingsSection } from './SettingsSection'
 import { ThemePicker } from './ThemePicker'
 import styles from './PreferencesPage.module.css'
 
@@ -56,6 +61,7 @@ const SECTIONS = [
   { id: 'arrows', title: 'Arrows' },
   { id: 'training', title: 'Training' },
   { id: 'coach', title: 'AI coach' },
+  { id: 'privacy', title: 'Privacy' },
   { id: 'reset', title: 'Reset' },
 ] as const
 type SectionId = (typeof SECTIONS)[number]['id']
@@ -63,9 +69,9 @@ type SectionId = (typeof SECTIONS)[number]['id']
 type ThemeMode = 'system' | 'picture' | 'theme'
 
 const THEME_MODE_OPTIONS: readonly { value: ThemeMode; label: string }[] = [
-  { value: 'system', label: 'follow system' },
-  { value: 'picture', label: 'match background' },
-  { value: 'theme', label: 'choose a theme' },
+  { value: 'system', label: 'Follow system' },
+  { value: 'picture', label: 'Match background' },
+  { value: 'theme', label: 'Choose a theme' },
 ]
 
 const THEME_OF_MODE: Readonly<Record<ThemeMode, string>> = {
@@ -75,20 +81,20 @@ const THEME_OF_MODE: Readonly<Record<ThemeMode, string>> = {
 }
 
 const ENGINE_OPTIONS: readonly { value: EngineStrength; label: string }[] = [
-  { value: 'lite', label: 'lite · 1.9 MB' },
-  { value: 'full', label: 'full · 99 MB' },
+  { value: 'lite', label: 'Lite · 1.9 MB' },
+  { value: 'full', label: 'Full · 99 MB' },
 ]
 
 const ANIMATION_OPTIONS: readonly { value: AnimationSpeed; label: string }[] = [
-  { value: 'off', label: 'off' },
-  { value: 'fast', label: 'fast' },
-  { value: 'normal', label: 'normal' },
-  { value: 'slow', label: 'slow' },
+  { value: 'off', label: 'Off' },
+  { value: 'fast', label: 'Fast' },
+  { value: 'normal', label: 'Normal' },
+  { value: 'slow', label: 'Slow' },
 ]
 
 const ON_OFF = [
-  { value: 'off', label: 'off' },
-  { value: 'on', label: 'on' },
+  { value: 'off', label: 'Off' },
+  { value: 'on', label: 'On' },
 ] as const
 
 function OnOff({
@@ -115,10 +121,12 @@ const percent = (value: number) => `${Math.round(value * 100)}%`
 
 export function PreferencesPage() {
   const { preferences, update, reset } = usePreferences()
+  const [usage, setUsage] = usePersistentState(usageStore)
   // Every visit starts with the sections closed, except one a link points at (#coach).
   const { hash } = useLocation()
   const linkedSection = SECTIONS.find(({ id }) => `#${id}` === hash)?.id
   const [openSections, setOpenSections] = useState<readonly SectionId[]>(linkedSection ? [linkedSection] : [])
+  const [themesOpen, setThemesOpen] = useState(false)
   const pieceSet = PIECE_SETS.find((set) => set.id === preferences.pieceSet)
   const board = BOARD_THEMES.find((theme) => theme.id === preferences.boardTheme)
   const themeMode: ThemeMode =
@@ -156,7 +164,7 @@ export function PreferencesPage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.title}>preferences</h1>
+        <h1 className={styles.title}>Preferences</h1>
       </header>
 
       <nav aria-label="Preference sections" className={styles.sectionBar}>
@@ -169,7 +177,7 @@ export function PreferencesPage() {
             aria-controls={sectionContentId(id)}
             onClick={() => toggleFromBar(id)}
           >
-            {title.toLowerCase()}
+            {title}
             <ChevronDown size={14} aria-hidden="true" className={styles.sectionChevron} />
           </button>
         ))}
@@ -183,7 +191,7 @@ export function PreferencesPage() {
             collapsed={isCollapsed('theme')}
             onToggle={() => toggle('theme')}
           >
-            <SettingRow icon={SunMoon} title="app theme" description={themeDescription}>
+            <SettingRow icon={SunMoon} title="App theme" description={themeDescription}>
               <SegmentedControl
                 label="Theme mode"
                 hideLabel
@@ -191,27 +199,32 @@ export function PreferencesPage() {
                 options={THEME_MODE_OPTIONS}
                 onChange={(mode) => {
                   // Pressing the current mode again must not replace the chosen theme.
-                  if (mode !== themeMode) update({ appTheme: THEME_OF_MODE[mode] })
+                  if (mode === themeMode) return
+                  update({ appTheme: THEME_OF_MODE[mode] })
+                  // Choosing to pick a theme shows the themes to pick from.
+                  setThemesOpen(mode === 'theme')
                 }}
               />
             </SettingRow>
             {themeMode === 'theme' && (
-              <SettingRow icon={Paintbrush} title="colour theme" stacked>
+              <CollapsibleSettingRow
+                icon={Paintbrush}
+                title="Colour theme"
+                current={themeLabel ?? 'Custom'}
+                open={themesOpen}
+                onToggle={() => setThemesOpen(!themesOpen)}
+              >
                 <ThemePicker value={preferences.appTheme} onChange={(appTheme) => update({ appTheme })} />
-              </SettingRow>
+              </CollapsibleSettingRow>
             )}
-            <SettingRow
-              icon={Sparkles}
-              title="glass panels"
-              description="Frosted, see-through panels over a soft glow in the theme's colours, as on Lichess."
-            >
+            <SettingRow icon={Sparkles} title="Glass panels">
               <OnOff label="Glass panels" value={preferences.glass} onChange={(glass) => update({ glass })} />
             </SettingRow>
             <BackgroundSettings preferences={preferences} update={update} />
             <SettingRow
               icon={Grid2x2}
-              title="board"
-              description={board ? `${board.label} · Lichess board artwork` : 'Board artwork from Lichess.'}
+              title="Board"
+              description={board && `${board.label} by ${board.author}`}
               stacked
             >
               <LookPicker
@@ -227,7 +240,7 @@ export function PreferencesPage() {
             </SettingRow>
             <SettingRow
               icon={Swords}
-              title="pieces"
+              title="Pieces"
               description={
                 pieceSet &&
                 `${pieceSet.label} by ${pieceSet.author} · ${pieceSet.licence}` +
@@ -256,7 +269,7 @@ export function PreferencesPage() {
           >
             <SettingRow
               icon={Maximize2}
-              title="board size"
+              title="Board size"
               description="Drag the handle at the bottom-right corner of any board. Double-click it to reset."
             >
               <div className={styles.sizeRow}>
@@ -266,19 +279,15 @@ export function PreferencesPage() {
                   min={BOARD_SIZE.min}
                   max={BOARD_SIZE.max}
                   step={10}
-                  format={(value) => (preferences.boardSize === null ? 'auto' : `${value}px`)}
+                  format={(value) => (preferences.boardSize === null ? 'Auto' : `${value}px`)}
                   onChange={(boardSize) => update({ boardSize })}
                 />
                 <Button onClick={() => update({ boardSize: null })} disabled={preferences.boardSize === null}>
-                  auto
+                  Auto
                 </Button>
               </div>
             </SettingRow>
-            <SettingRow
-              icon={Volume2}
-              title="move sounds"
-              description="Wooden knocks for moves, captures and checks, and a bell when a game ends."
-            >
+            <SettingRow icon={Volume2} title="Move sounds">
               <OnOff
                 label="Move sounds"
                 value={preferences.sound}
@@ -289,7 +298,7 @@ export function PreferencesPage() {
               />
             </SettingRow>
             {preferences.sound && (
-              <SettingRow icon={Volume2} title="volume">
+              <SettingRow icon={Volume2} title="Volume">
                 <Slider
                   label="Sound volume"
                   value={preferences.soundVolume}
@@ -304,44 +313,28 @@ export function PreferencesPage() {
                 />
               </SettingRow>
             )}
-            <SettingRow
-              icon={Hash}
-              title="coordinates"
-              description="Show a–h and 1–8 inside the edge squares."
-            >
+            <SettingRow icon={Hash} title="Coordinates">
               <OnOff
                 label="Coordinates"
                 value={preferences.showCoordinates}
                 onChange={(showCoordinates) => update({ showCoordinates })}
               />
             </SettingRow>
-            <SettingRow
-              icon={MousePointerClick}
-              title="legal move hints"
-              description="Dots on the squares a selected piece can move to."
-            >
+            <SettingRow icon={MousePointerClick} title="Legal move hints">
               <OnOff
                 label="Legal move hints"
                 value={preferences.showLegalMoves}
                 onChange={(showLegalMoves) => update({ showLegalMoves })}
               />
             </SettingRow>
-            <SettingRow
-              icon={Highlighter}
-              title="last move"
-              description="Highlight the squares of the last move."
-            >
+            <SettingRow icon={Highlighter} title="Last move">
               <OnOff
                 label="Highlight last move"
                 value={preferences.highlightLastMove}
                 onChange={(highlightLastMove) => update({ highlightLastMove })}
               />
             </SettingRow>
-            <SettingRow
-              icon={Gauge}
-              title="piece animation"
-              description="How fast pieces glide between squares."
-            >
+            <SettingRow icon={Gauge} title="Piece animation">
               <SegmentedControl
                 label="Piece animation"
                 hideLabel
@@ -364,7 +357,7 @@ export function PreferencesPage() {
               <kbd>Ctrl</kbd> for pink. A right-click on a square highlights it in the same way. Knight moves
               are drawn as an L.
             </p>
-            <SettingRow icon={Palette} title="colour" description="Colour of a plain right-click arrow.">
+            <SettingRow icon={Palette} title="Colour">
               <SwatchPicker
                 label="Arrow colour"
                 value={preferences.arrowColor}
@@ -372,7 +365,7 @@ export function PreferencesPage() {
                 onChange={(arrowColor) => update({ arrowColor })}
               />
             </SettingRow>
-            <SettingRow icon={Blend} title="opacity" description="Lower values let the pieces show through.">
+            <SettingRow icon={Blend} title="Opacity">
               <Slider
                 label="Arrow opacity"
                 value={preferences.arrowOpacity}
@@ -383,7 +376,7 @@ export function PreferencesPage() {
                 onChange={(arrowOpacity) => update({ arrowOpacity: Math.round(arrowOpacity * 100) / 100 })}
               />
             </SettingRow>
-            <SettingRow icon={Brush} title="thickness" description="Line width of every arrow.">
+            <SettingRow icon={Brush} title="Thickness">
               <Slider
                 label="Arrow thickness"
                 value={preferences.arrowThickness}
@@ -403,7 +396,7 @@ export function PreferencesPage() {
           >
             <SettingRow
               icon={SkipForward}
-              title="auto-advance"
+              title="Auto-advance"
               description="Load the next Woodpecker puzzle automatically after a solve."
             >
               <OnOff
@@ -416,7 +409,7 @@ export function PreferencesPage() {
             {!SHARED_BUILD && (
               <SettingRow
                 icon={Cpu}
-                title="engine strength"
+                title="Engine strength"
                 description="Lite is far stronger than any human and loads at once. Full strength is a 99 MB download, made the first time you analyse."
               >
                 <SegmentedControl
@@ -440,6 +433,31 @@ export function PreferencesPage() {
           </SettingsSection>
 
           <SettingsSection
+            id="privacy"
+            title="Privacy"
+            collapsed={isCollapsed('privacy')}
+            onToggle={() => toggle('privacy')}
+          >
+            <SettingRow
+              icon={ChartNoAxesColumn}
+              title="Share anonymous usage counts"
+              description={
+                <>
+                  Totals such as how many lessons were finished today, with nothing that tells who you are or
+                  which device this is. It applies to everyone on this device.{' '}
+                  <Link to={PRIVACY_PATH}>What is counted</Link>
+                </>
+              }
+            >
+              <OnOff
+                label="Share anonymous usage counts"
+                value={usage.share}
+                onChange={(share) => setUsage((current) => withSharing(current, share))}
+              />
+            </SettingRow>
+          </SettingsSection>
+
+          <SettingsSection
             id="reset"
             title="Reset"
             collapsed={isCollapsed('reset')}
@@ -447,10 +465,10 @@ export function PreferencesPage() {
           >
             <SettingRow
               icon={RotateCcw}
-              title="reset preferences"
+              title="Reset preferences"
               description="Restore every setting on this page to its default. Training progress is kept."
             >
-              <Button onClick={reset}>reset to defaults</Button>
+              <Button onClick={reset}>Reset to defaults</Button>
             </SettingRow>
           </SettingsSection>
         </div>

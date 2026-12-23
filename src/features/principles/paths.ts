@@ -4,6 +4,9 @@ import type { PrincipleId } from './catalogue'
 /** The Opening practice page, in the Train menu. */
 export const OPENING_PRACTICE_PATH = '/opening-practice'
 
+/** The Opening Practice page with `rule` on its board. */
+export const rulePracticePath = (rule: PrincipleId): string => `${OPENING_PRACTICE_PATH}?rule=${rule}`
+
 /** Due principle cards, each reviewed with a fresh exercise. */
 export const PRINCIPLE_REVIEW_PATH = `${OPENING_PRACTICE_PATH}/review`
 

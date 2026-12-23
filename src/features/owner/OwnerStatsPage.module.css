@@ -1,0 +1,236 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.lead,
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.empty {
+  font-size: 0.85rem;
+}
+
+.card {
+  composes: glass from global;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.tables {
+  composes: glass from global;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table caption {
+  padding-bottom: var(--space-2);
+  font-weight: 600;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 5px var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th[scope='row'],
+.table thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+
+.table thead th {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.table td,
+.table thead th:not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.table .none {
+  width: auto;
+  text-align: left;
+  color: var(--color-text-muted);
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  block-size: 140px;
+  padding-block-start: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bar {
+  flex: 1;
+  min-block-size: 1px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-accent);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.change {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.small {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+.up {
+  color: var(--color-success);
+}
+
+.down {
+  color: var(--color-danger);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* The share returning, as the accent's strength behind the figure. */
+.table .heat {
+  background: color-mix(in srgb, var(--color-accent) calc(var(--share) * 45%), transparent);
+}
+
+.shareName {
+  position: relative;
+  z-index: 1;
+}
+
+.table th[scope='row']:has(.shareBar) {
+  position: relative;
+}
+
+.shareBar {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.weekdays span {
+  flex: 1;
+  text-align: center;
+}
+
+.stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: 1px;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.newcomers {
+  background: var(--color-accent);
+}
+
+.key {
+  display: inline-block;
+  inline-size: 0.7em;
+  block-size: 0.7em;
+  margin-inline-start: var(--space-1);
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+.key[data-key='back'] {
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.scroll {
+  overflow-x: auto;
+}

@@ -57,12 +57,19 @@
   display: flex;
   gap: var(--space-2);
   padding: var(--space-2);
-  border-radius: var(--radius-md);
-  /* Nearly opaque: it floats over busy content such as the board. */
-  background: color-mix(in srgb, var(--surface-solid) 96%, transparent);
+  border-radius: 16px;
+  /*
+   * Opaque: at any less, text on the page behind ghosts through. It lifts off the page by a
+   * soft fall of light and a wide shadow; the hairline is only there for bright pages.
+   */
+  background: linear-gradient(
+    color-mix(in srgb, var(--surface-raised-solid) 40%, var(--surface-solid)),
+    var(--surface-solid) 70%
+  );
   box-shadow:
-    inset 0 0 0 1px var(--color-border),
-    var(--shadow-lg);
+    inset 0 0 0 1px color-mix(in srgb, var(--color-text) 6%, transparent),
+    0 4px 12px rgb(0 0 0 / 0.14),
+    0 20px 48px rgb(0 0 0 / 0.3);
   animation: menu-in 140ms var(--ease-out);
 }
 
@@ -127,14 +134,13 @@
   flex-direction: column;
   inline-size: 270px;
   padding-inline-start: var(--space-2);
-  border-inline-start: 1px solid var(--color-border);
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
 }
 
 .sideTitle {
   margin: var(--space-1) var(--space-2) var(--space-2);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
-  text-transform: lowercase;
   color: var(--color-text-muted);
 }
 

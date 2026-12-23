@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { recordTest, testResultsStore } from '@/features/endgames/drills/tests'
+import { saveTestResult } from '@/features/endgames/drills/tests'
 import { ScoredExerciseScreen } from '@/features/exercises/ScoredExerciseScreen'
 import { useScoredRun, type ExerciseRules, type ScoredAnswer } from '@/features/exercises/useScoredRun'
 import { PracticeSummary } from '@/features/middlegame/components/PracticeSummary'
@@ -31,7 +31,7 @@ const RULES: ExerciseRules<RepertoireExercise, RepertoireVerdict> = {
 /** Keeps the score, and sends every learnt move the test caught out back to the daily review. */
 function record(resultKey: string, answers: readonly RepertoireAnswer[]) {
   const right = answers.filter(({ outcome }) => outcome === 'right').length
-  testResultsStore.set((results) => recordTest(results, resultKey, right, answers.length))
+  saveTestResult(resultKey, right, answers.length)
   const now = Date.now()
   memoryStore.set((memory) => {
     const next = { ...memory }

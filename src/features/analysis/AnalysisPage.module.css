@@ -19,12 +19,6 @@
   font-weight: 500;
 }
 
-.lead {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
 .load {
   display: flex;
   flex-direction: column;

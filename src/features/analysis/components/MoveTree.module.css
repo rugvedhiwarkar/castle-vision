@@ -11,7 +11,7 @@
 
 .text {
   margin: 0;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.9rem;
   line-height: 1.9;
 }

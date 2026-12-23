@@ -2,7 +2,7 @@ import { use, useEffect, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { dueCards, reviewCard } from '@/features/cards/conceptCards'
-import styles from '@/features/endgames/pages/EndgamesPage.module.css'
+import styles from '@/features/endgames/pages/ReviewPage.module.css'
 import { ScoredExerciseScreen } from '@/features/exercises/ScoredExerciseScreen'
 import { findCourse } from '@/features/openings/courses'
 import { coursePath } from '@/features/openings/paths'
@@ -17,7 +17,7 @@ import { loadPuzzleSets } from '../puzzleSets'
 import { reviewItemId, reviewQueue, type ReviewItem } from '../review'
 import { useIdeaRun } from '../useIdeaRun'
 
-const TITLE = 'Middlegame review'
+const TITLE = 'Middlegame Review'
 
 /** Grades the card and remembers the position, so the next review shows another. */
 function record(item: ReviewItem, grade: Grade) {
@@ -52,7 +52,7 @@ export function MotifReviewPage() {
     return (
       <div className={styles.page}>
         <header className={styles.intro}>
-          <h1 className={styles.title}>middlegame review</h1>
+          <h1 className={styles.title}>Middlegame Review</h1>
           <p className={styles.lead}>Nothing is due. Ideas you miss in practice come back here.</p>
           <ButtonLink to={back.to}>Back to the course</ButtonLink>
         </header>

@@ -101,6 +101,29 @@ and `own-puzzles` record collections) except what is listed under "Secrets never
 - **Format:** the backup's JSON, gzip-compressed in the browser (`CompressionStream`, built in; no package). If step 2
   finds typical saves over about 2 MB compressed, a save is split by collection so each sync sends only what changed.
 
+**As built (step 2, 2026-12-20).** Every store now declares `cloud` (`createPersistentStore`, `createRecordStore`);
+the declarations are collected in `src/lib/storage/cloud.ts`, whose `DEVICE_ONLY_KEYS` is the list the sync will read:
+`coach.settings`, `lichess.auth`, `lichess.pendingLogin` and `ui.pictureTheme` (the colours read from this device's
+background picture, which stays here too). The device's profile list is device-scoped and the blob database is outside
+the stores, so neither travels. `cloud.test.ts` finds every module that makes a store by scanning the source, checks the
+list against the declarations, and fails if a travelling store's schema has a property named like a key or token; it
+also checks that the same rule catches the secrets kept back.
+
+Measured on a real profile (617 imported games, 59 of them analysed, 12 own puzzles, 26 key/value entries), gzip as the
+browser's `CompressionStream` makes it:
+
+| Part                                                        | Raw           | Gzip    |
+| ----------------------------------------------------------- | ------------- | ------- |
+| Key/value entries (everything except games and own puzzles) | about 0.08 MB | 21 KB   |
+| A game without analysis                                     |               | 0.42 KB |
+| A game with Stockfish analysis                              |               | 2.5 KB  |
+| The whole save                                              | 1.86 MB       | 0.42 MB |
+
+So decision 4 holds: 50 MB is about 20,000 analysed games. But the 2 MB threshold above is crossed at about 800 analysed
+games, which a player who imports their history reaches, while the entries that change every day are tiny. **The save is
+therefore split by collection** (step 3): one object for the key/value entries, which most syncs send alone, and one
+for each record collection, sent only when games or own puzzles changed.
+
 ### Where it lives
 
 - **Cloudflare R2**, one object per account (`saves/<account id>`): R2 holds large files, and D1 rows stop at 2 MB.
@@ -109,6 +132,29 @@ and `own-puzzles` record collections) except what is listed under "Secrets never
   revision it was based on (refused with 409 if the cloud moved on, so two devices can never overwrite each other
   blindly), `DELETE /api/save`. Only the account's own session reaches them; the size limit is checked before
   anything is stored.
+
+**As built (step 3, 2026-12-20).** The server keeps the save in parts, as step 2 decided: `server/saveStore.ts` (D1 and
+R2), `server/saves.ts` (the routes), `functions/api/save/`, migration `0003_saves.sql`, tested in `server/saves.test.ts`
+against SQLite and an in-memory bucket. Where it differs from the list above:
+
+- **Parts, not one object.** A part is `entries` (the key/value entries) or a record collection's name, at most eight
+  per account. `GET /api/save/meta` gives the save's revision and each part's revision, size, time and kind of device;
+  `GET /api/save/<part>` gives one part's gzip bytes with its revision as the ETag; `PUT /api/save/<part>` writes one.
+  The 50 MB limit counts every part together, and an upload that says it is larger is turned away before it is read.
+- **One revision for the whole save.** Every write moves it on, so one cheap question tells a device whether anything
+  changed, and which parts to fetch.
+- **`If-Match` and 412** instead of a body field and 409: the HTTP standard for "only if it is still this version".
+  A missing `If-Match` is 428.
+- **Writes never overwrite.** Each write goes to a new object (`saves/<account>/<part>/<revision>-<random>`); one D1
+  transaction then moves the revision on only if no other write got there first, and the losing write's object is
+  deleted. A write that dies half-way leaves the last good save in place.
+- **Emptying the save** (`DELETE /api/save`) keeps the revision counting up rather than starting again, so a device can
+  never mistake a new save for the one it last saw. Deleting the account deletes the objects first, then the rows.
+- `/api/me` says whether this server has cloud save (`cloudSave`); without the `SAVES` bucket the routes answer 503 and
+  signing in still works. `npm run api` emulates the bucket locally.
+
+Going live needs: the R2 bucket `castle-vision-saves`, bound as `SAVES` to the Pages project, and migration 0003 applied
+to the remote database, then a deploy. Nothing in the app calls these routes until step 4.
 
 ### Syncing
 
@@ -130,6 +176,57 @@ and `own-puzzles` record collections) except what is listed under "Secrets never
   per-day record, so they add up). Step 5 takes the list from step 2's store inventory.
 - **Offline:** nothing changes for the player; the next sync catches up.
 
+**As built (step 4, 2026-12-20).** Syncing lives in `src/features/cloud`: the merge (`merge.ts`, a pure function
+tested on 200 generated two-device histories), the part format (`format.ts`), the routes' client (`api.ts`), this
+profile's storage as the sync sees it (`local.ts`), one sync (`sync.ts`, tested with two pretend devices), when it runs
+(`controller.ts`), the browser wiring (`cloudSync.ts`), the kept backups (`backups.ts`) and the Account card's Cloud save
+section with the Load bar (`CloudSave.tsx`). Stores report their own writes (`src/lib/storage/storageEvents.ts`), so the
+sync knows what changed here and when. Checked on the local server with the owner's real profile (617 games): the first
+sign-in uploaded all of it, a change from a pretend second device came through the Load bar, a deletion arrived at
+startup before the app showed, the first-sign-in choice appeared, and a preference changed in the app was uploaded
+when the tab was hidden. Where it differs from the plan:
+
+- **Changes found at startup reload the page once** rather than being applied before the stores load: the stores read
+  storage at many moments, and a reload makes certain none keeps an old value. It happens before anything is shown.
+- **No deletion markers.** An item missing on one side is deleted there; when both sides changed it, a deletion counts
+  as made when that side last synced the item.
+- **Two tabs never sync at once** (the browser's Web Locks), and the sync reads its bookkeeping afresh inside the lock.
+- **Combine both** at a first sign-in has no common past, so where both sides hold one item differently, this device's
+  version wins and the other is kept as a backup.
+- **One account per profile** is checked on the device, from the other profiles' sync records; the card names the
+  profile already linked.
+- **Kept backups** are ordinary backup files in the profile's blob store, listed in the Account card with Download;
+  restored, each becomes a profile of its own. They are deleted after 30 days.
+- The merge takes a store's own merge (`resolve`) where one exists; step 5 adds them for the daily stores.
+- Signing out's keep-or-remove choice came in step 6. Going live needs step 3's setup, then a deploy.
+
+**As built (step 5, 2026-12-20).** A store gives `createPersistentStore` a `merge`, written next to the store with
+the building blocks in `src/lib/storage/merges.ts` (`mergeRecords` key by key, `mergeLists` item by item, both
+three-way). The list of merging stores is `src/features/cloud/storeMerges.ts`, loaded only when a sync has to merge.
+Checked on the local server: an ending played once more on a pretend phone and twice more here, from a synced count of
+one, came to four on both sides, with no backup. The merges:
+
+- **Memory cards** (opening cards and the four concept-card stores): card by card, the later review.
+- **Play-out results** (endgames, opening principles): each count gains what each side added since the last sync.
+- **Puzzle history, blunder-puzzle reviews, Storm runs, Play's finished games, coordinate rounds, Woodpecker sets**:
+  everything either device added, in their usual order and limits; a Woodpecker set worked on both keeps the further
+  progress.
+- **The puzzle rating**: the device that solved the latest puzzle keeps its rating, and the other device's puzzles since
+  the last sync are rated on top of it.
+- **Seen middlegame positions, deleted games, passed coordinate steps**: the union. **Square records**: square by square.
+- **The coach's notes, walkthroughs and answers, game ratings, side lines**: entry by entry.
+- **The welcome**: finished on either device is finished.
+
+Where it differs from the plan:
+
+- **No per-day records for counters.** Counts add up exactly from the common past instead, so no store changed shape:
+  the sync keeps the text of every merged entry as of the last sync, in the profile's blob store (`cloud-bases`), and
+  uses it only while it matches the fingerprint it remembers.
+- With no common past (a first sign-in's Combine both), the larger count stands and the later rating, so nothing is
+  counted twice.
+- A downloaded backup no longer carries the sync's bookkeeping or its blobs, and restoring an older file skips them, so a
+  restored profile is never linked to the account (a step 4 slip).
+
 ### First sign-in, new devices and shared computers
 
 - **Signing in on a profile with progress, account without a save:** this profile's progress is uploaded.
@@ -148,6 +245,32 @@ and `own-puzzles` record collections) except what is listed under "Secrets never
 - On Home, once a profile has progress worth keeping (the same trigger as `navigator.storage.persist()` in the launch
   plan), a card: "Save your progress and train on any device: Sign in". Dismissed, it stays away for a month.
 - The launch plan's Safari note ("install the app or download a backup") adds "or sign in".
+
+**As built (step 6, 2026-12-20).** Checked on the local server: the welcome's sign-in line and its three ways in, a
+cancelled sign-in's notice, the Home card with Sign in and "not now", the sign-out choice, and the owner's profile
+details reaching the cloud save. The whole new-device path (sign in from the welcome, the save downloaded, Home) needs a
+real sign-in, so it is left for the two-browser check in step 8.
+
+- **The welcome's sign-in** (`src/features/onboarding/components/WelcomeSignIn.tsx`) sits on the welcome's first
+  screen, the greeting or, for a profile just added, its name. The server now takes `return=welcome` and comes back
+  there (a fixed list of two pages, remembered in the sign-in cookie). Back on the welcome, `signInReturn.ts` follows the
+  account and the sync: "Bringing your saved progress…" while it links, Home once the save is here, the Account card for
+  a choice or refusal, and otherwise the welcome goes on with a notice ("your account has no saved progress yet"). If the
+  save cannot be fetched, the player can try again or set up instead. No new profile is made: the welcome's profile is
+  the new one, empty, so the first sync downloads the save into it.
+- **The profile's details travel.** Name, colour, rating goal and level live in the device's profile list, which never
+  travels, so a new device would have greeted the player as "Player" and asked their level again. They are now one entry
+  of the save, `profile.details` (`src/features/profiles/details.ts`), kept outside the profile's storage
+  (`OutsideEntry` in `local.ts`); the sync checks it even when nothing else changed. A name already used by another
+  profile on the device gets a number, as when renaming.
+- **Signing out** asks: **Keep it here**, or **Remove it from this device**. Removing first saves everything to the
+  account and stops if that fails; where the profile is not saved to an account, the button says it deletes for good.
+  The profile then leaves the device with its storage, and the next profile takes over, or a fresh one that goes to the
+  welcome.
+- **The Home card** "Save your progress" (`SignInCard.tsx`) shows to a signed-out profile with progress (the same trigger
+  as asking the browser to keep storage), where accounts are offered; "not now" keeps it away for 30 days. It and the
+  level card share `Nudge` (`src/components/ui/Nudge.tsx`). The Safari and iPhone note on the Backup card now offers
+  signing in, or says the account keeps a copy.
 
 Done when: progress made on one browser appears on another within a minute of opening it; two browsers used offline and
 then reconnected keep both sets of work; secrets are absent from the stored object; deleting the account removes it.
@@ -176,6 +299,29 @@ Two layers, both anonymous:
 Done when: a day of use on the beta shows up correctly on the Stats page, turning the switch off stops all usage
 requests, and the database holds nothing that identifies a device.
 
+**As built (step 7, 2026-12-20).** `migrations/0004_usage.sql` makes `usage_daily`; `server/usage.ts` holds the event
+list, `POST /api/usage` (`functions/api/usage.ts`) adds a batch to it and drops days older than a week. On the device,
+`src/features/usage` counts into a device store (`usage`, never in the cloud save) by UTC day and sends finished days
+ten seconds after startup and when the tab is hidden, one tab at a time (a Web Lock), forgetting them only once the
+server says ok. Checked on the local server: counts made, sent once, forgotten, and shown on the page. Deviations:
+
+- **The page is at `/owner`**, its data at `/api/owner/stats`: `/stats` is already the player's own stats page. It is
+  reachable by its address only. The server checks the Cloudflare Access token itself (`server/access.ts`, against
+  `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`), so a mistake in the Access policy cannot open it; on `npm run api` the local
+  address is let in.
+- **Signing in is counted by the server**, where it happens (`finishSignIn`), so a reload never counts it twice. This
+  count does not depend on the device's switch; it holds only the day and the way in. **"Cloud save on" is not an
+  event:** the account numbers already count saves and saves updated this week.
+- **"Test passed" became "test finished"** (by course): the tests have no pass mark, and a score is not worth sending.
+- **The switch is per device**, under a new Privacy section in Preferences, because the counts are the device's, whoever
+  trains on it. Turning it off also forgets what was waiting to be sent.
+- **The endpoint is open**, like any analytics endpoint: anyone could post made-up counts within the fixed list. A rate
+  limit can come later if the numbers ever look wrong.
+
+Going live needs, with the owner: the remote migration 0004, an Access application for `/owner` and `/api/owner/*`
+that admits only the owner, its team domain and audience as the Pages secrets `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`,
+then a deploy.
+
 ## Part 4. Privacy and terms
 
 - **The privacy page** adds: what an account holds (sign-in method, the provider's id, a name and a picture), what a
@@ -184,6 +330,29 @@ requests, and the database holds nothing that identifies a device.
   the player's session can read it, the two-year rule, and the usage counts with the switch.
 - **Getting and deleting your data:** "Download my cloud save" and "Delete my account" on the Profile page.
 - **Terms:** 13 or older to sign in, as now.
+
+**As built (step 8, 2026-12-21).** The privacy page has new sections on the cloud save (what it holds and never holds,
+where it is kept, the two-year rule) and the usage counts (each event, what is kept, the switch), and says how to get
+and delete it all. Checked on the local server: the page, its link to the switch, and the download. Two things the
+earlier steps had left out:
+
+- **The two-year rule** (`server/retention.ts`): an account with no sign-in and no save for two years is deleted with
+  its save. Pages Functions have no schedule, so it runs ten accounts at a time after each sign-in, beside the sign-in
+  count; a failure never stops the sign-in.
+- **Download my cloud save** (the Cloud save section of the Account card): every part of the save, read from the server,
+  as an ordinary backup file (`cloudSaveBackup` in `src/features/cloud/backups.ts`), so it restores as a profile; the
+  profile's details come from the save.
+
+**Live (2026-12-21).** The R2 bucket `castle-vision-saves` is bound to the Pages project as `SAVES` (Settings →
+Bindings, beside `DB`); migrations 0003 and 0004 are on the remote database. A second Access application, "Castle Vision
+owner stats", covers `castlevision.app/owner` and `castlevision.app/api/owner` with one policy, "Owner only", admitting
+the project's own Google account by its address (the owner's choice) with a code by email; the rest of the site stays
+open. Its team domain and audience tag are the Pages secrets `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`. Deployed and checked
+from outside: `/api/me` reports cloud save, `/api/usage` refuses events off the list, the save asks for a sign-in, and
+`/owner` sends visitors to Access.
+
+Still to do: the owner opens the Stats page through Access once (which proves the audience tag), then the check on two
+browsers and the owner's phone, with the owner's own sign-ins.
 
 ## What the owner sets up
 

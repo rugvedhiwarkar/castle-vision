@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { APP_VERSION, FEEDBACK_URL, SOURCE_URL } from '@/app/buildConfig'
 import { PRIVACY_PATH } from '@/features/community/paths'
+import { SocialLinks } from '@/app/SocialLinks'
 import styles from './AboutPage.module.css'
 
 interface Credit {
@@ -80,7 +81,7 @@ const CREDITS: readonly Credit[] = [
   },
   {
     what: 'Fonts',
-    who: 'Lexend Deca and Roboto Mono, through Fontsource',
+    who: 'Figtree and Roboto Mono, through Fontsource',
     licence: 'SIL Open Font License',
     href: 'https://fontsource.org',
   },
@@ -102,7 +103,7 @@ const CREDITS: readonly Credit[] = [
 export function AboutPage() {
   return (
     <article className={styles.page}>
-      <h1 className={styles.title}>about</h1>
+      <h1 className={styles.title}>About</h1>
 
       <section>
         <p>
@@ -129,6 +130,14 @@ export function AboutPage() {
           )}
         </p>
         <p className={styles.version}>Version {APP_VERSION}</p>
+      </section>
+
+      <section aria-labelledby="about-follow">
+        <h2 id="about-follow">Follow Castle Vision</h2>
+        <p>A Discord community is coming soon.</p>
+        <div className={styles.social}>
+          <SocialLinks />
+        </div>
       </section>
 
       <section aria-labelledby="about-source">

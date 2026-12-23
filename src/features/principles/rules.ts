@@ -180,7 +180,7 @@ function hasCastlingRight(fen: string, color: Color): boolean {
   return color === 'white' ? /[KQ]/.test(rights) : /[kq]/.test(rights)
 }
 
-/** How far a side has come in the opening, for the development counter under the board. */
+/** How far a side has come in the opening, for the development counter beside the board. */
 export interface Development {
   /** Knights and bishops off their starting squares, out of four. */
   minorsOut: number

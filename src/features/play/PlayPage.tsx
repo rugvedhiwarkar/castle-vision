@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Chessboard } from '@/components/chessboard/Chessboard'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { GameHistory } from './components/GameHistory'
 import { GameScreen } from './components/GameScreen'
-import { GameSetup } from './components/GameSetup'
+import { OpponentPanel, StartPanel, WaitingGame } from './components/GameSetup'
 import { maiaEngine } from './engine'
-import { START_FEN } from './game'
+import { START_FEN, type Game } from './game'
 import { currentGameStore, gameHistoryStore, playSettingsStore } from './persistence'
 import { closeGame, startGame, useCurrentGame, useEngineStatus } from './useMaiaGame'
-import styles from './PlayPage.module.css'
 
 const retryLoad = () => {
   maiaEngine.load().catch(() => {
@@ -28,11 +28,27 @@ export function PlayPage() {
   useEffect(() => {
     if (stale !== null && currentGameStore.get()?.id === stale) closeGame()
   }, [stale])
-  if (game && game.id !== stale) return <GameScreen key={game.id} game={game} />
-  return <SetupScreen />
+  // The player looks at the setup while a game waits for them; it is kept until they start another.
+  const [away, setAway] = useState(false)
+  const current = game && game.id !== stale ? game : null
+
+  if (current && !away) {
+    const underWay = current.outcome === null && current.moves.length > 0
+    return (
+      <GameScreen key={current.id} game={current} onBack={() => (underWay ? setAway(true) : closeGame())} />
+    )
+  }
+  return <SetupScreen waiting={current} onPlay={() => setAway(false)} />
 }
 
-function SetupScreen() {
+interface SetupScreenProps {
+  /** An unfinished game the player stepped away from. */
+  waiting: Game | null
+  /** Shows the current game, the waiting one or one just started. */
+  onPlay: () => void
+}
+
+function SetupScreen({ waiting, onPlay }: SetupScreenProps) {
   const [settings, setSettings] = usePersistentState(playSettingsStore)
   const [history] = usePersistentState(gameHistoryStore)
   const engine = useEngineStatus()
@@ -46,39 +62,42 @@ function SetupScreen() {
   }, [engine])
 
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <h1 className={styles.title}>Play</h1>
-        <p className={styles.lead}>
-          Practise against an opponent that plays like a real person, at your level.
-        </p>
-      </header>
-
-      <div className={styles.layout}>
-        <div className={styles.stage}>
-          <Chessboard
-            fen={START_FEN}
-            orientation={settings.color === 'black' ? 'black' : 'white'}
-            label="Starting position"
-          />
-        </div>
-        <GameSetup
-          settings={settings}
-          onChange={setSettings}
-          onStart={() => startGame(settings)}
-          engine={engine}
-          onRetry={retryLoad}
+    <>
+      <h1 className="visually-hidden">Play</h1>
+      <BoardLayout
+        label="Board"
+        order={['left', 'right', 'board']}
+        left={{
+          label: 'Opponent',
+          content: <OpponentPanel settings={settings} onChange={setSettings} />,
+        }}
+        right={{
+          label: 'New game',
+          content: (
+            <>
+              {waiting && <WaitingGame game={waiting} onContinue={onPlay} />}
+              <StartPanel
+                settings={settings}
+                onChange={setSettings}
+                onStart={() => {
+                  startGame(settings)
+                  onPlay()
+                }}
+                engine={engine}
+                onRetry={retryLoad}
+              />
+              <GameHistory games={history} />
+            </>
+          ),
+        }}
+      >
+        <Chessboard
+          resizable
+          fen={START_FEN}
+          orientation={settings.color === 'black' ? 'black' : 'white'}
+          label="Starting position"
         />
-      </div>
-
-      <GameHistory games={history} />
-
-      <p className={styles.credit}>
-        <a href="https://www.maiachess.com" target="_blank" rel="noreferrer">
-          Maia-3
-        </a>{' '}
-        by the CSSLab at the University of Toronto (GPL-3.0). It runs entirely in your browser.
-      </p>
-    </div>
+      </BoardLayout>
+    </>
   )
 }

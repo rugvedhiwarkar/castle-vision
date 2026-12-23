@@ -16,8 +16,10 @@ import {
   recordAttempt,
   startNextCycle,
   type WoodpeckerSet,
+  isSetComplete,
 } from './model'
 import { todayProgress } from './schedule'
+import { countUsage } from '@/features/usage/usage'
 
 const AUTO_ADVANCE_MS = 700
 
@@ -64,7 +66,12 @@ export function useWoodpeckerSession(set: WoodpeckerSet, lookup: PuzzleLookup, u
     (result: PuzzleOutcome) => {
       setActiveSince(null)
       setOutcome(result)
-      updateSet((current) => recordAttempt(current, result, Date.now()))
+      updateSet((current) => {
+        const next = recordAttempt(current, result, Date.now())
+        if (!isSetComplete(current) && isSetComplete(next)) countUsage('woodpecker-set-finished', '')
+        return next
+      })
+      if (result.solved) countUsage('puzzle-solved', '')
     },
     [updateSet],
   )

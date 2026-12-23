@@ -11,6 +11,7 @@ import { trainerProgressStore } from '../trainer/persistence'
 import type { PuzzleOutcome } from '../usePuzzleRunner'
 import { collectMisses, pendingMistakes, type MissSource, type PendingMistake } from './model'
 import { mistakeReviewsStore, REVIEW_LIMIT } from './persistence'
+import { countUsage } from '@/features/usage/usage'
 
 const AUTO_ADVANCE_MS = 900
 
@@ -61,6 +62,7 @@ export function useMistakeReview(lookup: PuzzleLookup, scope: ReviewScope) {
       mistakeReviewsStore.set((list) =>
         [{ puzzleId: currentId, at: Date.now(), solved }, ...list].slice(0, REVIEW_LIMIT),
       )
+      if (solved) countUsage('puzzle-solved', '')
       setFinished({ solved, ms })
       setTally((current) =>
         solved ? { ...current, fixed: current.fixed + 1 } : { ...current, missed: current.missed + 1 },

@@ -1,41 +1,45 @@
+import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { FindLevelButton } from './components/FindLevelButton'
 import { RatingLookup } from './components/RatingLookup'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { SwatchPicker } from '@/components/ui/SwatchPicker'
 import { ToggleChips } from '@/components/ui/ToggleChips'
-import { ImportPanel } from '@/features/games/components/ImportPanel'
+import { AnalysisChoice, ImportPanel, ImportResult, PgnPanel } from '@/features/games/components/ImportPanel'
+import { useGameImport } from '@/features/games/useGameImport'
 import { COURSES } from '@/features/openings/courses'
 import { coursePath } from '@/features/openings/paths'
 import { playSettingsStore } from '@/features/play/persistence'
 import { DAILY_MINUTES, type DailyMinutes } from '@/features/plan/plan'
 import { Avatar } from '@/features/profiles/components/Avatar'
+import { AvatarPicker } from '@/features/profiles/components/AvatarPicker'
 import { LevelPicker } from '@/features/profiles/components/LevelPicker'
 import { levelBand, type Level } from '@/features/profiles/level'
-import { AVATAR_COLORS, NAME_MAX_LENGTH, type AvatarColorId } from '@/features/profiles/model'
+import { NAME_MAX_LENGTH, type ProfileLook } from '@/features/profiles/model'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
 import { usePersistentState } from '@/hooks/usePersistentState'
 import { firstStep, INTEREST_LABELS, INTERESTS, type Interest, type WelcomeAnswers } from './model'
 import styles from './WelcomePage.module.css'
 
-const COLOR_OPTIONS = AVATAR_COLORS.map(({ id, color }) => ({ value: id, label: id, color }))
 const INTEREST_OPTIONS = INTERESTS.map((value) => ({ value, label: INTEREST_LABELS[value] }))
 const MINUTE_OPTIONS = DAILY_MINUTES.map((value) => ({ value, label: `${value} min` }))
 
 export function NameStep({
   name,
-  color,
+  look,
   onChange,
 }: {
   name: string
-  color: AvatarColorId
-  onChange: (patch: { name?: string; color?: AvatarColorId }) => void
+  look: ProfileLook
+  onChange: (patch: Partial<ProfileLook & { name: string }>) => void
 }) {
+  const [choosing, setChoosing] = useState(false)
+  const { color, avatar } = look
   return (
     <div className={styles.fields}>
       <div className={styles.nameRow}>
-        <Avatar profile={{ name: name || '?', color }} size={48} />
+        <Avatar profile={{ name: name || '?', color, avatar }} size={72} />
         <label className={styles.field}>
           <span className={styles.label}>Name</span>
           <input
@@ -47,15 +51,12 @@ export function NameStep({
           />
         </label>
       </div>
-      <div className={styles.field}>
-        <span className={styles.label}>Colour</span>
-        <SwatchPicker<AvatarColorId>
-          label="Avatar colour"
-          value={color}
-          options={COLOR_OPTIONS}
-          onChange={(value) => onChange({ color: value })}
-        />
-      </div>
+      <Button className={styles.pictureButton} onClick={() => setChoosing(true)}>
+        Choose Picture
+      </Button>
+      {choosing && (
+        <AvatarPicker name={name} look={look} onChoose={onChange} onClose={() => setChoosing(false)} />
+      )}
     </div>
   )
 }
@@ -109,13 +110,17 @@ export function GoalsStep({
 }
 
 export function GamesStep() {
+  const gameImport = useGameImport()
   return (
     <div className={styles.fields}>
       <p className={styles.hint}>
         Your username is all it takes. Imported games stay on this device; analysing them takes a while, so it
         runs in the background once you are in the app.
       </p>
-      <ImportPanel />
+      <AnalysisChoice />
+      <ImportPanel {...gameImport} />
+      <PgnPanel {...gameImport} />
+      {gameImport.feedback && <ImportResult feedback={gameImport.feedback} />}
     </div>
   )
 }

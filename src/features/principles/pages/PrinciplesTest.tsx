@@ -1,5 +1,5 @@
 import { use, useState } from 'react'
-import { recordTest, testResultsStore } from '@/features/endgames/drills/tests'
+import { saveTestResult } from '@/features/endgames/drills/tests'
 import type { Course } from '@/features/openings/course'
 import { coursePath } from '@/features/openings/paths'
 import { defaultRng } from '@/lib/random'
@@ -22,7 +22,7 @@ interface PrinciplesTestProps {
 /** Keeps the score; each rule the test caught out comes back for review. */
 function record(resultKey: string, answers: readonly ExerciseAnswer[]) {
   const right = answers.filter(({ outcome }) => outcome === 'right').length
-  testResultsStore.set((results) => recordTest(results, resultKey, right, answers.length))
+  saveTestResult(resultKey, right, answers.length)
   recordSession(answers, Date.now())
 }
 

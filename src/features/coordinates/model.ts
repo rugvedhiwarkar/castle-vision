@@ -13,6 +13,9 @@ import { matchesAnswer, type SquareQuiz } from './quiz'
 export const DRILL_MODES = ['find', 'hear', 'name', 'choice', 'move', 'write', 'blind'] as const
 export type DrillMode = (typeof DRILL_MODES)[number]
 
+/** The folding panels beside a round; only one is open at a time. */
+export const ROUND_FOLDS = 'coordinate-round'
+
 export const DRILL_LABELS: Readonly<Record<DrillMode, string>> = {
   find: 'Find',
   hear: 'Hear',

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { afterPractice, conceptCardStore, type ConceptCards } from '@/features/cards/conceptCards'
+import { mergeLists } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 
 /**
@@ -14,9 +15,12 @@ const MAX_SEEN = 3000
 
 export const seenPositionsStore = createPersistentStore({
   key: 'middlegame.seen',
+  cloud: true,
   version: 1,
   schema: z.array(z.string().min(1)),
   fallback: [],
+  // Positions met on either device count as seen.
+  merge: (versions) => mergeLists(versions, (id) => id).slice(-MAX_SEEN),
 })
 
 /** `seen` with `ids` added at the end, without repeats and within the limit. */

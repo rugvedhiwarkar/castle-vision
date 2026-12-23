@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { mergeLists } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { isLegalLine, OPPONENTS, TERMINATIONS, type Game } from './game'
 import { MAIA_RATING, MAIA_STYLE_IDS, PLAYER_RATING } from './maiaPlay'
@@ -36,6 +37,7 @@ export const DEFAULT_PLAY_SETTINGS: PlaySettings = {
 
 export const playSettingsStore = createPersistentStore({
   key: 'play.settings',
+  cloud: true,
   version: 1,
   schema: settingsSchema,
   fallback: DEFAULT_PLAY_SETTINGS,
@@ -64,21 +66,30 @@ const gameSchema = z
 /** The game in progress (or just finished, until a new one starts); survives reloads. */
 export const currentGameStore = createPersistentStore({
   key: 'play.current',
+  cloud: true,
   version: 1,
   schema: gameSchema.nullable(),
   fallback: null,
 })
 
+/** Oldest games beyond this are dropped; ~200 bytes of moves per game keeps this far under quota. */
+export const HISTORY_LIMIT = 500
+
+const finishedAt = (game: Game) => game.endedAt ?? game.startedAt
+
 /** Finished games, newest first. */
 export const gameHistoryStore = createPersistentStore({
   key: 'play.history',
+  cloud: true,
   version: 1,
   schema: z.array(gameSchema),
   fallback: [],
+  // Games finished on two devices are all kept.
+  merge: (versions) =>
+    mergeLists(versions, (game) => game.id)
+      .toSorted((a, b) => finishedAt(b) - finishedAt(a))
+      .slice(0, HISTORY_LIMIT),
 })
-
-/** Oldest games beyond this are dropped; ~200 bytes of moves per game keeps this far under quota. */
-export const HISTORY_LIMIT = 500
 
 /**
  * The coach's remarks on the current game; replaced when the next game starts. The key keeps
@@ -86,6 +97,7 @@ export const HISTORY_LIMIT = 500
  */
 export const coachRemarksStore = createPersistentStore({
   key: 'play.murdochRemarks',
+  cloud: true,
   version: 1,
   schema: remarksStateSchema,
   fallback: null,

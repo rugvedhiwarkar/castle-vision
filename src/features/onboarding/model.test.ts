@@ -17,6 +17,7 @@ import {
 const ANSWERS: WelcomeAnswers = {
   name: 'Player',
   color: 'blue',
+  avatar: null,
   level: null,
   interests: ['openings', 'tactics', 'middlegame', 'endgames'],
   minutes: 30,
@@ -55,7 +56,7 @@ describe('the welcome', () => {
     const state = run(
       startWelcome('hello', ANSWERS),
       { type: 'next' },
-      { type: 'answer', patch: { name: 'Asha', color: 'green' } },
+      { type: 'answer', patch: { name: 'Asha', color: 'green', avatar: 'fox' } },
       { type: 'next' },
       { type: 'answer', patch: { level: { band: 'club', rating: 1550 } } },
       { type: 'skip' },
@@ -67,7 +68,7 @@ describe('the welcome', () => {
     )
     expect(state.step).toBe('start')
     expect(welcomeChanges(state)).toEqual({
-      profile: { name: 'Asha', color: 'green' },
+      profile: { name: 'Asha', color: 'green', avatar: 'fox' },
       plan: { minutes: 20, interests: ['endgames'] },
     })
   })

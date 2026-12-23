@@ -15,6 +15,7 @@ export const migratePlanSettings = (data: unknown, fromVersion: number): unknown
 
 export const planSettingsStore = createPersistentStore({
   key: 'plan.settings',
+  cloud: true,
   version: 2,
   schema: settingsSchema,
   fallback: { minutes: DEFAULT_DAILY_MINUTES, focus: [] },

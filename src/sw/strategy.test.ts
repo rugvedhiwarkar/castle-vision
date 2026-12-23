@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DATA_CACHE, shellCache, staleShellCaches, strategyFor } from './strategy'
+import { DATA_CACHE, isPageInstead, shellCache, staleShellCaches, strategyFor } from './strategy'
 
 const ORIGIN = 'https://castle.example'
 const get = (path: string, mode = 'cors') => ({ url: `${ORIGIN}${path}`, method: 'GET', mode })
@@ -40,6 +40,16 @@ describe('strategyFor', () => {
 
   it('respects a base path', () => {
     expect(strategyFor(get('/castle/assets/app-1234abcd.js'), ORIGIN, '/castle/')).toBe('cache-first')
+  })
+})
+
+const answer = (type?: string) => ({ headers: new Headers(type ? { 'content-type': type } : {}) })
+
+describe('isPageInstead', () => {
+  it('tells the app page a host sends for a missing file from the file', () => {
+    expect(isPageInstead(answer('text/html; charset=utf-8'))).toBe(true)
+    expect(isPageInstead(answer('application/javascript'))).toBe(false)
+    expect(isPageInstead(answer())).toBe(false)
   })
 })
 

@@ -55,42 +55,12 @@
   padding: 1px 6px;
   border-radius: var(--radius-sm);
   background: rgb(0 0 0 / 0.15);
-  font: 600 0.72rem var(--font-mono);
+  font: 600 0.72rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   opacity: 0.8;
 }
 
 /* ---------- Run ---------- */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: var(--space-6);
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  /* On phones the clock and score sit above the board, where the eye already is. */
-  .panel {
-    order: -1;
-  }
-}
-
-.stage {
-  width: min(100%, var(--board-size, 640px), max(300px, 100dvh - var(--shell-block, 0px) - 106px));
-  min-width: 0;
-  margin-inline: auto;
-}
-
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
 .clock {
   composes: glass from global;
   position: relative;
@@ -103,7 +73,7 @@
 }
 
 .clockValue {
-  font: 700 3rem/1 var(--font-mono);
+  font: 700 3rem/1 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
@@ -114,7 +84,8 @@
 .clockChange {
   position: absolute;
   right: var(--space-4);
-  font: 700 1.1rem var(--font-mono);
+  font: 700 1.1rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   animation: clock-change 1.2s var(--ease-out) forwards;
 }
 
@@ -151,8 +122,23 @@
 }
 
 .scoreValue {
-  font: 700 3.4rem/1 var(--font-mono);
+  font: 700 3.4rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent);
+}
+
+/* On phones the clock and score share a row, so the board keeps its place near the top. */
+@media (max-width: 760px) {
+  .score {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .scoreValue {
+    font-size: 1.6rem;
+  }
 }
 
 .scoreLabel {
@@ -163,9 +149,13 @@
 }
 
 .combo {
+  composes: glass from global;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .comboHead {
@@ -175,7 +165,7 @@
 }
 
 .comboValue {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent);
 }
 
@@ -218,7 +208,8 @@ button.result {
   height: auto;
   padding: 2px 6px;
   border: none;
-  font: 600 0.75rem var(--font-mono);
+  font: 600 0.75rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-bg);
 }
 
@@ -275,7 +266,8 @@ button.result:hover {
 }
 
 .summaryScore {
-  font: 700 5rem/1 var(--font-mono);
+  font: 700 5rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent);
 }
 

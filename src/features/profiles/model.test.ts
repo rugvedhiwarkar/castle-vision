@@ -10,6 +10,7 @@ import {
   uniqueName,
   updateProfile,
   withActive,
+  withoutActive,
   type ProfilesState,
 } from './model'
 
@@ -25,7 +26,7 @@ describe('profiles', () => {
     const state = addProfile(EMPTY, { name: '  Asha   K ', color: 'green' }, { id: 'p1', now: 5 })
     expect(state.profiles).toEqual([
       DEFAULT_PROFILE,
-      { id: 'p1', name: 'Asha K', color: 'green', ratingGoal: null, level: null, createdAt: 5 },
+      { id: 'p1', name: 'Asha K', color: 'green', avatar: null, ratingGoal: null, level: null, createdAt: 5 },
     ])
     expect(activeProfile(state).id).toBe('default')
     expect(activeProfile(withActive(state, 'p1')).name).toBe('Asha K')
@@ -55,6 +56,20 @@ describe('profiles', () => {
     expect(() => removeProfile(state, 'default')).toThrow(ProfileRemovalError)
     const switched = withActive(state, 'p1')
     expect(profilesOf(removeProfile(switched, 'default')).map((profile) => profile.id)).toEqual(['p1'])
+  })
+
+  it('leaves a shared computer with the next profile, or a fresh one in place of the only one', () => {
+    const two = withActive(addProfile(EMPTY, { name: 'Asha', color: 'green' }, { id: 'p1', now: 5 }), 'p1')
+    expect(withoutActive(two, { id: 'fresh', now: 9 })).toEqual({
+      active: 'default',
+      profiles: [DEFAULT_PROFILE],
+    })
+    const alone: ProfilesState = { active: 'p1', profiles: two.profiles.slice(1) }
+    expect(withoutActive(alone, { id: 'fresh', now: 9 })).toEqual({
+      active: 'fresh',
+      profiles: [{ ...DEFAULT_PROFILE, id: 'fresh', createdAt: 9 }],
+    })
+    expect(withoutActive(EMPTY, { id: 'fresh', now: 9 }).active).toBe('fresh')
   })
 
   it('takes the initial from the name', () => {

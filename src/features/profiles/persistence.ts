@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { DEFAULT_PROFILE_ID } from '@/lib/storage/names'
+import { AVATAR_IDS } from './avatars'
 import { LEVEL_BAND_IDS, LEVEL_RATING, LEVEL_SOURCES } from './level'
 import { AVATAR_COLORS, NAME_MAX_LENGTH, RATING_GOAL, type ProfilesState } from './model'
 
@@ -16,15 +17,27 @@ export const levelSchema = z.object({
   source: z.enum(LEVEL_SOURCES).optional().catch(undefined),
 })
 
+export const avatarSchema = z.enum(AVATAR_IDS).nullable()
+
 const profileSchema = z.object({
   // Ids name storage namespaces, so they are kept to safe characters.
   id: z.string().regex(/^[\w-]{1,64}$/),
   name: z.string().min(1).max(NAME_MAX_LENGTH),
   color: z.enum(colorIds).catch('blue'),
+  // Profiles saved before pictures have none. No new version for it: an older app would drop a list it can't read.
+  avatar: avatarSchema.catch(null),
   ratingGoal: z.number().int().min(RATING_GOAL.min).max(RATING_GOAL.max).nullable().catch(null),
   level: levelSchema.nullable().catch(null),
   createdAt: z.number().int().nonnegative(),
 })
+
+/**
+ * What the cloud save carries of a profile: everything but its id and when it was made on this device. A picture that
+ * is missing or unknown (saved by an older or newer app) is left out, so the device keeps its own.
+ */
+export const profileDetailsSchema = profileSchema
+  .pick({ name: true, color: true, ratingGoal: true, level: true })
+  .extend({ avatar: avatarSchema.optional().catch(undefined) })
 
 const stateSchema = z.object({
   active: z.string().regex(/^[\w-]{1,64}$/),
@@ -53,6 +66,7 @@ function withUnknownLevels(data: unknown): unknown {
  */
 export const profilesStore = createPersistentStore({
   key: 'profiles',
+  cloud: false,
   scope: 'device',
   version: 2,
   schema: stateSchema,

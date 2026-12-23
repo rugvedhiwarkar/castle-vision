@@ -1,54 +1,24 @@
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: var(--space-6);
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-}
-
-.stage {
+/* Between rounds there is nothing to answer, and an empty box would leave a gap. */
+.answer {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  /* Fit the board within the viewport height, leaving room for the prompt above it. */
-  /* The player's size (resize handle) never makes the board taller than the screen. */
-  width: min(100%, var(--board-size, 600px), max(300px, 100dvh - var(--shell-block, 0px) - 126px));
-  min-width: 0;
-  margin-inline: auto;
 }
 
-.board {
-  width: 100%;
+.answer:not(:has(button, input, span)) {
+  position: absolute;
 }
 
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-/*
- * Beside the board, the panel (round controls, the beginner path, settings) fits the window and
- * scrolls on its own, so the page itself never scrolls the board out of view mid-round.
- */
-@media (min-width: 861px) {
-  .panel {
-    max-height: calc(100dvh - var(--shell-block, 0px));
-    padding-inline-end: var(--space-1);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+/* Under the board on a phone, the question and its answers come before the score. */
+@media (max-width: 760px) {
+  .answer {
+    order: -1;
   }
 }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-2);
   margin: 0;
 }
@@ -57,6 +27,7 @@
   padding: 1px 6px;
   border-radius: var(--radius-sm);
   background: rgb(0 0 0 / 0.15);
-  font: 600 0.72rem var(--font-mono);
+  font: 600 0.72rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
   opacity: 0.8;
 }

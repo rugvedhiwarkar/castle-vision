@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { startOfDay } from '@/lib/time'
+import { mergeLists } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 
 const runSchema = z.object({
@@ -22,9 +23,15 @@ export const STORM_HISTORY_LIMIT = 500
 
 export const stormRunsStore = createPersistentStore({
   key: 'tactics.storm.runs',
+  cloud: true,
   version: 1,
   schema: z.array(runSchema).max(STORM_HISTORY_LIMIT),
   fallback: [],
+  // Runs on two devices all count, newest first; a run is known by when it ended.
+  merge: (versions) =>
+    mergeLists(versions, (run) => `${run.at}`)
+      .toSorted((a, b) => b.at - a.at)
+      .slice(0, STORM_HISTORY_LIMIT),
 })
 
 export interface StormRecords {

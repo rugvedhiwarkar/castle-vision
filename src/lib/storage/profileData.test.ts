@@ -112,6 +112,29 @@ describe('backups', () => {
     expect([...new Uint8Array((await blob?.arrayBuffer()) ?? new ArrayBuffer(0))]).toEqual([1, 2, 250])
   })
 
+  it('leaves out the cloud sync’s link to an account, in new backups and when restoring old ones', async () => {
+    const source = profileStorage({
+      'castle-vision:preferences': '{"v":1,"data":{}}',
+      'castle-vision:cloud.sync': '{"v":1,"data":{}}',
+      'castle-vision:cloud.changes': '{"v":1,"data":{}}',
+    })
+    await source.blobs.put('cloud-bases', new Blob(['{}']))
+    await source.blobs.put('cloud-backup:1', new Blob(['{}']))
+    const backup = await collectBackup('castle-vision', source.deps, PROFILE, 42)
+    expect(backup.keyValues).toEqual({ preferences: '{"v":1,"data":{}}' })
+    expect(backup.blobs).toEqual([])
+
+    const old = {
+      ...backup,
+      keyValues: { ...backup.keyValues, 'cloud.sync': '{"v":1,"data":{}}' },
+      blobs: [{ key: 'cloud-bases', type: '', base64: '' }],
+    }
+    const target = profileStorage()
+    await restoreBackup(old, 'castle-vision@p2', target.deps)
+    expect([...target.storage.data.keys()]).toEqual(['castle-vision@p2:preferences'])
+    expect(target.blobs.data.size).toBe(0)
+  })
+
   it('explains files that are not backups', () => {
     expect(() => parseBackup('not json')).toThrow(new BackupError('This file is not a Castle Vision backup.'))
     expect(() => parseBackup('{"format":"something-else"}')).toThrow('not a Castle Vision backup')

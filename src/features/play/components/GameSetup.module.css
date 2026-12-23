@@ -1,4 +1,4 @@
-.form {
+.card {
   composes: glass from global;
   display: flex;
   flex-direction: column;
@@ -25,22 +25,15 @@
   color: var(--color-text-muted);
 }
 
-/* Two choices side by side, each as wide as its buttons need; they wrap when there is no room. */
-.choices {
+.ratings {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-3);
 }
 
-.choices > * {
-  flex: 1 1 auto;
-}
-
-/* Two settings side by side; stacked when the panel is narrow. */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: var(--space-3);
+/* Slim enough for three choices to share a row of the narrow side panel. */
+.card [role='radiogroup'] button {
+  padding-inline: var(--space-1);
 }
 
 .portrait {
@@ -50,4 +43,13 @@
 
 .bot {
   color: var(--color-accent);
+}
+
+.waiting {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
 }

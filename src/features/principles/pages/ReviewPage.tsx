@@ -1,7 +1,7 @@
 import { use, useState } from 'react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { dueCards, reviewCard } from '@/features/cards/conceptCards'
-import styles from '@/features/endgames/pages/EndgamesPage.module.css'
+import styles from '@/features/endgames/pages/ReviewPage.module.css'
 import { defaultRng } from '@/lib/random'
 import { isPrincipleId } from '../catalogue'
 import { ExerciseScreen } from '../components/ExerciseScreen'
@@ -11,7 +11,7 @@ import { OPENING_PRACTICE_PATH } from '../paths'
 import { principleCardsStore, reviewGrade } from '../persistence'
 import { useExerciseRun, type ExerciseAnswer } from '../useExerciseRun'
 
-const BACK = { to: OPENING_PRACTICE_PATH, label: 'Opening practice' }
+const BACK = { to: OPENING_PRACTICE_PATH, label: 'Opening Practice' }
 
 function recordAnswer({ exercise, outcome }: ExerciseAnswer) {
   const [rule] = exercise.principles
@@ -33,7 +33,7 @@ export function ReviewPage() {
     return (
       <div className={styles.page}>
         <header className={styles.intro}>
-          <h1 className={styles.title}>opening review</h1>
+          <h1 className={styles.title}>Opening Review</h1>
           <p className={styles.lead}>
             Nothing is due. Rules you miss in exercises or play-outs come back here.
           </p>
@@ -50,7 +50,7 @@ function Review({ queue }: { queue: readonly Exercise[] }) {
   return (
     <ExerciseScreen
       run={run}
-      title="Opening review"
+      title="Opening Review"
       back={BACK}
       summary={<ExerciseSummary answers={run.answers} back={BACK} />}
     />

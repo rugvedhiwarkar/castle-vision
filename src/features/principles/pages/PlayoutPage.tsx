@@ -5,9 +5,8 @@ import type { Color } from '@/lib/chess/square'
 import { isPrincipleId, principleById, type PrincipleId } from '../catalogue'
 import { DevelopmentCounter } from '../components/DevelopmentCounter'
 import { PlayoutScreen } from '../components/PlayoutScreen'
-import screen from '../components/PracticeScreen.module.css'
 import { findOpeningStart, openingStartPosition, type OpeningStartPosition } from '../openingStart'
-import { OPENING_PRACTICE_PATH } from '../paths'
+import { OPENING_PRACTICE_PATH, rulePracticePath } from '../paths'
 import { OPENING_START_STOP_CP, PLAYOUT_MOVES } from '../playout'
 import { useOpeningPlayout, type PlayoutWords } from '../useOpeningPlayout'
 
@@ -76,21 +75,17 @@ function Playout({ rule, side, ruleBreaker, start }: PlayoutProps) {
       goal={start?.goal ?? principle.rule}
       note={
         start ? (
-          <p className={screen.rule}>
+          <>
             From the {start.name}, to move {start.untilMove}, against Maia at your level.
-          </p>
+          </>
         ) : (
-          ruleBreaker && (
-            <p className={screen.rule}>
-              Rule-breaker mode: now and then Maia breaks a rule for you to punish.
-            </p>
-          )
+          ruleBreaker && <>Rule-breaker mode: now and then Maia breaks a rule for you to punish.</>
         )
       }
-      back={{ to: OPENING_PRACTICE_PATH, label: 'Opening practice' }}
+      back={{ to: rulePracticePath(rule), label: 'Opening Practice' }}
       moveLimit={start?.playerMoves ?? PLAYOUT_MOVES}
       boardLabel={`Opening play-out, you play ${side}`}
-      belowBoard={<DevelopmentCounter fen={playout.board.fen} player={side} />}
+      facts={<DevelopmentCounter fen={playout.board.fen} player={side} />}
     />
   )
 }

@@ -192,7 +192,7 @@ export function MenuItem({ page }: { page: PageLink }) {
       end={page.end ?? false}
       className={({ isActive }) => cx(styles.item, isActive && styles.itemActive)}
     >
-      <MenuItemContent icon={<page.icon size={18} />} label={page.label} description={page.description} />
+      <MenuItemContent icon={<page.icon size={18} />} label={page.label} />
     </NavLink>
   )
 }
@@ -207,7 +207,7 @@ export function LinkMenuItem({
   to: string
   icon: ReactNode
   label: string
-  description: string
+  description?: string | undefined
 }) {
   return (
     <Link to={to} className={styles.item}>
@@ -226,7 +226,7 @@ export function ExternalMenuItem({
   href: string
   icon: ReactNode
   label: string
-  description: string
+  description?: string | undefined
 }) {
   return (
     <a href={href} target="_blank" rel="noreferrer" className={styles.item}>
@@ -242,7 +242,7 @@ function MenuItemContent({
 }: {
   icon: ReactNode
   label: string
-  description: string
+  description?: string | undefined
 }) {
   return (
     <>
@@ -251,7 +251,7 @@ function MenuItemContent({
       </span>
       <span className={styles.text}>
         <span className={styles.label}>{label}</span>
-        <span className={styles.description}>{description}</span>
+        {description && <span className={styles.description}>{description}</span>}
       </span>
     </>
   )
@@ -277,7 +277,7 @@ export function MenuExpander({ page, open, active, controls, onToggle }: MenuExp
       aria-controls={controls}
       onClick={onToggle}
     >
-      <MenuItemContent icon={<page.icon size={18} />} label={page.label} description={page.description} />
+      <MenuItemContent icon={<page.icon size={18} />} label={page.label} />
       <ChevronRight size={16} aria-hidden="true" className={styles.expanderChevron} />
     </button>
   )

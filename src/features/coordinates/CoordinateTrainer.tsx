@@ -6,6 +6,7 @@ import {
   type MovableConfig,
   type SquareHighlight,
 } from '@/components/chessboard/Chessboard'
+import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { StatTile } from '@/components/ui/StatTile'
 import type { Square } from '@/lib/chess/square'
@@ -99,139 +100,154 @@ export function CoordinateTrainer() {
   const score = round.status === 'running' ? round : round.status === 'finished' ? round.result : null
 
   return (
-    <div className={styles.layout}>
-      <section className={styles.stage} aria-label="Drill">
-        <DrillPrompt
-          round={round}
-          pendingFile={trainer.pendingFile}
-          feedback={feedback}
-          onRepeat={trainer.repeatSquare}
-        />
-        {mode === 'blind' ? (
-          <QuizCard round={round} />
-        ) : (
-          <div className={styles.board}>
-            <Chessboard
-              resizable
-              animated={false}
-              fen={drillMove?.fen ?? EMPTY_BOARD_FEN}
-              orientation={trainer.orientation}
-              turnColor={trainer.orientation}
-              showCoordinates={isRunning ? round.showCoordinates : settings.showCoordinates}
-              highlights={highlights}
-              movable={movable}
-              onMove={trainer.playMove}
-              revision={trainer.boardRevision}
-              shapes={shapes}
-              onSquareSelect={answersByClick(mode) ? trainer.answerSquare : undefined}
-              label="Coordinate training board"
-              overlay={<BoardPrompt round={round} />}
-            />
-          </div>
-        )}
-        {mode === 'name' && (
+    <BoardLayout
+      label="Drill"
+      order={['board', 'right', 'left']}
+      left={{
+        label: 'Settings',
+        content: (
           <>
-            <NameInput
-              running={isRunning}
-              paused={isRunning && round.missed !== null}
-              pendingFile={trainer.pendingFile}
-              onType={trainer.typeSquare}
-              onEscape={trainer.finish}
+            <TrainerOptions
+              settings={settings}
+              mode={trainer.selectedMode}
+              voiceReady={trainer.voiceReady}
+              disabled={isRunning}
+              onChange={trainer.updateSettings}
             />
-            <NamePad
-              enabled={isRunning && round.missed === null}
-              pendingFile={trainer.pendingFile}
-              onFile={trainer.chooseFile}
-              onRank={trainer.chooseRank}
-            />
+            <RecentRounds history={trainer.history} />
           </>
-        )}
-        {mode === 'choice' && (
-          <ChoicePad
-            options={isRunning ? round.choices : []}
-            answer={isRunning ? round.target : null}
-            revealing={showingMiss}
-            chosen={isRunning ? round.missed : null}
-            onChoose={(option) => trainer.answerSquare(option as Square)}
-          />
-        )}
-        {mode === 'write' && (
-          <NotationInput
-            key={isRunning ? round.promptedAt : 'idle'}
-            running={isRunning}
-            paused={showingMiss}
-            onSubmit={trainer.answerOption}
-            onEscape={trainer.finish}
-          />
-        )}
-        {mode === 'blind' && (
-          <ChoicePad
-            options={isRunning ? (round.quiz?.options ?? []) : []}
-            answer={isRunning ? (round.quiz?.answer ?? null) : null}
-            revealing={showingMiss}
-            chosen={isRunning ? round.chosen : null}
-            onChoose={trainer.answerOption}
-          />
-        )}
-      </section>
+        ),
+      }}
+      right={{
+        label: 'Round controls',
+        content: (
+          <>
+            <dl className={styles.stats}>
+              {inStep ? (
+                <StatTile
+                  label="Question"
+                  value={`${Math.min(round.attempts.length + 1, PATH_QUESTIONS)}/${PATH_QUESTIONS}`}
+                />
+              ) : (
+                <StatTile label="Time" value={clockLabel(round, trainer.remainingMs, timed)} />
+              )}
+              <StatTile label="Correct" value={score?.correct ?? 0} tone="success" />
+              {isRunning && round.lives !== null ? (
+                <StatTile label="Lives" value={hearts(round.lives)} tone="danger" />
+              ) : (
+                <StatTile label="Mistakes" value={score?.mistakes ?? 0} tone="danger" />
+              )}
+              <StatTile label="Best" value={inStep || finishedStep ? '—' : (trainer.best ?? '—')} />
+            </dl>
 
-      <aside className={styles.panel} aria-label="Round controls">
-        <dl className={styles.stats}>
-          {inStep ? (
-            <StatTile
-              label="Question"
-              value={`${Math.min(round.attempts.length + 1, PATH_QUESTIONS)}/${PATH_QUESTIONS}`}
-            />
-          ) : (
-            <StatTile label="Time" value={clockLabel(round, trainer.remainingMs, timed)} />
-          )}
-          <StatTile label="Correct" value={score?.correct ?? 0} tone="success" />
-          {isRunning && round.lives !== null ? (
-            <StatTile label="Lives" value={hearts(round.lives)} tone="danger" />
-          ) : (
-            <StatTile label="Mistakes" value={score?.mistakes ?? 0} tone="danger" />
-          )}
-          <StatTile label="Best" value={inStep || finishedStep ? '—' : (trainer.best ?? '—')} />
-        </dl>
+            {isRunning ? (
+              <Button block onClick={trainer.finish}>
+                End round <kbd className={styles.kbd}>Esc</kbd>
+              </Button>
+            ) : (
+              <Button variant="primary" block onClick={trainer.start}>
+                {startLabel} <kbd className={styles.kbd}>Space</kbd>
+              </Button>
+            )}
 
-        {isRunning ? (
-          <Button block onClick={trainer.finish}>
-            End round <kbd className={styles.kbd}>Esc</kbd>
-          </Button>
-        ) : (
-          <Button variant="primary" block onClick={trainer.start}>
-            {startLabel} <kbd className={styles.kbd}>Space</kbd>
-          </Button>
-        )}
+            <div className={styles.answer}>
+              <DrillPrompt
+                round={round}
+                pendingFile={trainer.pendingFile}
+                feedback={feedback}
+                onRepeat={trainer.repeatSquare}
+              />
+              {isRunning && (
+                <>
+                  {mode === 'name' && (
+                    <>
+                      <NameInput
+                        running={isRunning}
+                        paused={isRunning && round.missed !== null}
+                        pendingFile={trainer.pendingFile}
+                        onType={trainer.typeSquare}
+                        onEscape={trainer.finish}
+                      />
+                      <NamePad
+                        enabled={isRunning && round.missed === null}
+                        pendingFile={trainer.pendingFile}
+                        onFile={trainer.chooseFile}
+                        onRank={trainer.chooseRank}
+                      />
+                    </>
+                  )}
+                  {mode === 'choice' && (
+                    <ChoicePad
+                      options={isRunning ? round.choices : []}
+                      answer={isRunning ? round.target : null}
+                      revealing={showingMiss}
+                      chosen={isRunning ? round.missed : null}
+                      onChoose={(option) => trainer.answerSquare(option as Square)}
+                    />
+                  )}
+                  {mode === 'write' && (
+                    <NotationInput
+                      key={isRunning ? round.promptedAt : 'idle'}
+                      running={isRunning}
+                      paused={showingMiss}
+                      onSubmit={trainer.answerOption}
+                      onEscape={trainer.finish}
+                    />
+                  )}
+                  {mode === 'blind' && (
+                    <ChoicePad
+                      options={isRunning ? (round.quiz?.options ?? []) : []}
+                      answer={isRunning ? (round.quiz?.answer ?? null) : null}
+                      revealing={showingMiss}
+                      chosen={isRunning ? round.chosen : null}
+                      onChoose={trainer.answerOption}
+                    />
+                  )}
+                </>
+              )}
+            </div>
 
-        {round.status === 'finished' && (
-          <RoundSummary result={round.result} previousBest={round.previousBest} />
-        )}
+            {round.status === 'finished' && (
+              <RoundSummary result={round.result} previousBest={round.previousBest} />
+            )}
 
-        {remark && <CoachRemark text={remark} />}
+            {remark && <CoachRemark text={remark} />}
 
-        {!isRunning && (
-          <PathPanel
-            passed={trainer.passedSteps}
-            startOpen={trainer.history.length === 0}
-            onStart={trainer.startStep}
-          />
-        )}
+            {!isRunning && (
+              <PathPanel
+                passed={trainer.passedSteps}
+                startOpen={trainer.history.length === 0}
+                onStart={trainer.startStep}
+              />
+            )}
 
-        <TrainerOptions
-          settings={settings}
-          mode={trainer.selectedMode}
-          voiceReady={trainer.voiceReady}
-          disabled={isRunning}
-          onChange={trainer.updateSettings}
+            {!isRunning && (
+              <SquareMap records={trainer.squareRecords} mode={mode} orientation={trainer.orientation} />
+            )}
+          </>
+        ),
+      }}
+    >
+      {mode === 'blind' ? (
+        <QuizCard round={round} />
+      ) : (
+        <Chessboard
+          resizable
+          animated={false}
+          fen={drillMove?.fen ?? EMPTY_BOARD_FEN}
+          orientation={trainer.orientation}
+          turnColor={trainer.orientation}
+          showCoordinates={isRunning ? round.showCoordinates : settings.showCoordinates}
+          highlights={highlights}
+          movable={movable}
+          onMove={trainer.playMove}
+          revision={trainer.boardRevision}
+          shapes={shapes}
+          onSquareSelect={answersByClick(mode) ? trainer.answerSquare : undefined}
+          label="Coordinate training board"
+          overlay={<BoardPrompt round={round} />}
         />
-
-        {!isRunning && (
-          <SquareMap records={trainer.squareRecords} mode={mode} orientation={trainer.orientation} />
-        )}
-
-        <RecentRounds history={trainer.history} />
-      </aside>
-    </div>
+      )}
+    </BoardLayout>
   )
 }

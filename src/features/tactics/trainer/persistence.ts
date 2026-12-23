@@ -1,7 +1,8 @@
 import { z } from 'zod'
+import { mergeLists, type StoreMerge } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { THEME_KEYS } from '../themeFilter'
-import { DEFAULT_GLICKO } from './glicko'
+import { DEFAULT_GLICKO, ratePuzzleAttempt, type Glicko } from './glicko'
 import { DIFFICULTIES, PLAY_AS } from './selection'
 
 const difficultyIds = DIFFICULTIES.map((option) => option.id) as [
@@ -29,6 +30,7 @@ export type TrainerSettings = z.output<typeof settingsSchema>
 
 export const trainerSettingsStore = createPersistentStore({
   key: 'tactics.trainer.settings',
+  cloud: true,
   version: 1,
   schema: settingsSchema,
   fallback: { themes: [], match: 'any', difficulty: 'normal', playAs: 'random', multiSelect: false },
@@ -63,9 +65,46 @@ const progressSchema = z.object({
 
 export type TrainerProgress = z.output<typeof progressSchema>
 
+const roundId = (round: Round) => `${round.puzzleId}@${round.at}`
+const newestRound = (progress: TrainerProgress) => progress.history[0]?.at ?? 0
+const sameGlicko = (a: Glicko, b: Glicko) =>
+  a.rating === b.rating && a.deviation === b.deviation && a.volatility === b.volatility
+
+/**
+ * The rating after puzzles solved on two devices: the device that solved the latest puzzle keeps its rating, and the
+ * other device's puzzles since the last sync are rated on top of it in the order they were played. With no common past
+ * the later rating stands alone, as replaying a whole second history would count it twice.
+ */
+function mergedGlicko(
+  base: TrainerProgress | undefined,
+  local: TrainerProgress,
+  remote: TrainerProgress,
+): Glicko {
+  if (sameGlicko(local.glicko, remote.glicko)) return local.glicko
+  if (base && sameGlicko(local.glicko, base.glicko)) return remote.glicko
+  if (base && sameGlicko(remote.glicko, base.glicko)) return local.glicko
+  const [winner, other] = newestRound(remote) > newestRound(local) ? [remote, local] : [local, remote]
+  if (!base) return winner.glicko
+  const known = new Set([...winner.history, ...base.history].map(roundId))
+  return other.history
+    .filter((round) => !known.has(roundId(round)))
+    .toSorted((a, b) => a.at - b.at)
+    .reduce((glicko, round) => ratePuzzleAttempt(glicko, round.puzzleRating, round.solved), winner.glicko)
+}
+
+/** Puzzles solved on two devices all stay in the history, newest first. */
+export const mergeProgress: StoreMerge<TrainerProgress> = ({ base, local, remote }) => ({
+  glicko: mergedGlicko(base, local, remote),
+  history: mergeLists({ base: base?.history, local: local.history, remote: remote.history }, roundId)
+    .toSorted((a, b) => b.at - a.at)
+    .slice(0, HISTORY_LIMIT),
+})
+
 export const trainerProgressStore = createPersistentStore({
   key: 'tactics.trainer.progress',
+  cloud: true,
   version: 1,
   schema: progressSchema,
   fallback: { glicko: DEFAULT_GLICKO, history: [] },
+  merge: mergeProgress,
 })

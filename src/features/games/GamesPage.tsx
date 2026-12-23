@@ -12,7 +12,7 @@ import { cx } from '@/lib/cx'
 import { formatDate } from '@/lib/format'
 import type { AnalyserStatus } from './analyser'
 import { useAnalyserStatus } from './backgroundAnalysis'
-import { ImportPanel } from './components/ImportPanel'
+import { AnalysisChoice, ImportPanel, ImportResult, PgnPanel } from './components/ImportPanel'
 import { gameFromMaia } from './maiaImport'
 import { SPEEDS, type Speed } from './importOptions'
 import { GAME_LABELS, GAME_SOURCES, playerScore, type Game, type GameSource } from './model'
@@ -30,6 +30,7 @@ import {
   reanalyse,
   useGames,
 } from './store'
+import { useGameImport } from './useGameImport'
 import styles from './GamesPage.module.css'
 
 const RESULT = { 1: 'Win', 0.5: 'Draw', 0: 'Loss' } as const
@@ -80,6 +81,7 @@ function analyserText(status: AnalyserStatus, waiting: number, held: number): st
 export function GamesPage() {
   const { status, records } = useGames()
   const analyser = useAnalyserStatus()
+  const gameImport = useGameImport()
   const [maiaGames] = usePersistentState(gameHistoryStore)
   const [deleted] = usePersistentState(deletedGamesStore)
 
@@ -120,6 +122,10 @@ export function GamesPage() {
   const chosen = records.filter((game) => selected.has(game.id)).map((game) => game.id)
   const allShownSelected = shownIds.length > 0 && shownIds.every((id) => selected.has(id))
 
+  // The list shows an import that went well; only news it can't show is worth a message.
+  const { feedback } = gameImport
+  const news = feedback && (feedback.tone !== 'success' || feedback.details?.length) ? feedback : null
+
   const stopSelecting = () => {
     setSelecting(false)
     setSelected(new Set())
@@ -137,17 +143,110 @@ export function GamesPage() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.intro}>
-        <h1 className={styles.title}>your games</h1>
-        <p className={styles.lead}>
-          Import your games, then have Stockfish review the ones you choose: your accuracy, your mistakes and
-          the moves you missed. Analysis starts only when you ask for it. Your games against Maia are added
-          automatically.
-        </p>
-      </header>
+      <section className={styles.list} aria-label="Games">
+        <h1 className={styles.title}>Your Games</h1>
+        {news && <ImportResult feedback={news} />}
+        {records.length > 0 && (
+          <div className={styles.filters}>
+            {speeds.length > 2 && (
+              <SegmentedControl
+                label="Speed"
+                value={filter.speed}
+                options={speeds}
+                onChange={(speed) => setFilter((current) => ({ ...current, speed }))}
+              />
+            )}
+            <SegmentedControl
+              label="Result"
+              value={filter.result}
+              options={RESULT_FILTERS}
+              onChange={(result) => setFilter((current) => ({ ...current, result }))}
+            />
+            {sources.length > 2 && (
+              <SegmentedControl
+                label="From"
+                value={filter.source}
+                options={sources}
+                onChange={(source) => setFilter((current) => ({ ...current, source }))}
+              />
+            )}
+          </div>
+        )}
+        {records.length > 0 &&
+          (selecting ? (
+            <div className={styles.selectionBar} role="toolbar" aria-label="Selected games">
+              <span className={styles.selectionCount}>{plural(chosen.length, 'game')} selected</span>
+              <Button onClick={() => setSelected((current) => toggleAll(current, shownIds))}>
+                {allShownSelected ? 'Clear shown' : `Select all ${shown.length} shown`}
+              </Button>
+              <Button
+                className={confirming ? styles.danger : undefined}
+                disabled={chosen.length === 0}
+                onClick={remove}
+              >
+                <Trash2 size={16} aria-hidden="true" />
+                {confirming ? `Confirm: delete ${plural(chosen.length, 'game')}` : 'Delete'}
+              </Button>
+              <Button onClick={stopSelecting}>Done</Button>
+              {confirming && (
+                <p className={styles.selectionNote} role="status">
+                  Deletes the games, their analysis and the puzzles made from them (puzzles in a Woodpecker
+                  set stay). Your stats and training plan stop counting them. This cannot be undone.
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className={styles.selectionBar}>
+              <span className={styles.selectionCount}>
+                {shown.length === records.length
+                  ? plural(records.length, 'game')
+                  : `${shown.length} of ${plural(records.length, 'game')}`}
+              </span>
+              <Button onClick={() => setSelecting(true)}>
+                <CheckSquare size={15} aria-hidden="true" />
+                Select
+              </Button>
+            </div>
+          ))}
+        {status === 'loading' ? (
+          <p className={styles.empty}>Loading your games…</p>
+        ) : status === 'error' ? (
+          <p className={styles.empty}>Your saved games could not be read in this browser.</p>
+        ) : records.length === 0 ? (
+          <p className={styles.empty}>No games yet. Fetch them from Chess.com or paste a PGN.</p>
+        ) : shown.length === 0 ? (
+          <p className={styles.empty}>No game matches these filters.</p>
+        ) : (
+          <ul className={styles.games}>
+            {shown.map((game) => (
+              <GameRow
+                key={game.id}
+                game={game}
+                running={analyser.phase === 'running' && analyser.gameId === game.id}
+                selection={
+                  selecting
+                    ? {
+                        checked: selected.has(game.id),
+                        onToggle: () => setSelected((current) => toggleSelected(current, game.id)),
+                      }
+                    : null
+                }
+              />
+            ))}
+          </ul>
+        )}
+      </section>
 
-      <div className={styles.layout}>
-        <section className={styles.list} aria-label="Games">
+      <aside className={cx(styles.panel, styles.import)} aria-label="Import">
+        <ImportPanel {...gameImport} />
+      </aside>
+
+      <aside className={cx(styles.panel, styles.tools)} aria-label="Analysis and other sites">
+        <section className={styles.analysis} aria-labelledby="analysis-title">
+          <h2 id="analysis-title" className={styles.panelTitle}>
+            Analysis
+          </h2>
+          <AnalysisChoice />
           <p className={cx(styles.analyser, analyser.phase === 'error' && styles.error)} aria-live="polite">
             {analyserText(analyser, queued, notQueued.length)}
           </p>
@@ -156,7 +255,7 @@ export function GamesPage() {
               <span>Analysis runs while the app is open and keeps the processor busy.</span>
               <Button onClick={() => void holdAnalysis(waiting.map((game) => game.id))}>
                 <Pause size={16} aria-hidden="true" />
-                Analyse later
+                Pause
               </Button>
             </div>
           )}
@@ -181,99 +280,9 @@ export function GamesPage() {
               </Button>
             </div>
           )}
-          {records.length > 0 && (
-            <div className={styles.filters}>
-              {speeds.length > 2 && (
-                <SegmentedControl
-                  label="Speed"
-                  value={filter.speed}
-                  options={speeds}
-                  onChange={(speed) => setFilter((current) => ({ ...current, speed }))}
-                />
-              )}
-              <SegmentedControl
-                label="Result"
-                value={filter.result}
-                options={RESULT_FILTERS}
-                onChange={(result) => setFilter((current) => ({ ...current, result }))}
-              />
-              {sources.length > 2 && (
-                <SegmentedControl
-                  label="From"
-                  value={filter.source}
-                  options={sources}
-                  onChange={(source) => setFilter((current) => ({ ...current, source }))}
-                />
-              )}
-            </div>
-          )}
-          {records.length > 0 &&
-            (selecting ? (
-              <div className={styles.selectionBar} role="toolbar" aria-label="Selected games">
-                <span className={styles.selectionCount}>{plural(chosen.length, 'game')} selected</span>
-                <Button onClick={() => setSelected((current) => toggleAll(current, shownIds))}>
-                  {allShownSelected ? 'Clear shown' : `Select all ${shown.length} shown`}
-                </Button>
-                <Button
-                  className={confirming ? styles.danger : undefined}
-                  disabled={chosen.length === 0}
-                  onClick={remove}
-                >
-                  <Trash2 size={16} aria-hidden="true" />
-                  {confirming ? `Confirm: delete ${plural(chosen.length, 'game')}` : 'Delete'}
-                </Button>
-                <Button onClick={stopSelecting}>Done</Button>
-                {confirming && (
-                  <p className={styles.selectionNote} role="status">
-                    Deletes the games, their analysis and the puzzles made from them (puzzles in a Woodpecker
-                    set stay). Your stats and training plan stop counting them. This cannot be undone.
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className={styles.selectionBar}>
-                <span className={styles.selectionCount}>
-                  {shown.length === records.length
-                    ? plural(records.length, 'game')
-                    : `${shown.length} of ${plural(records.length, 'game')}`}
-                </span>
-                <Button onClick={() => setSelecting(true)}>
-                  <CheckSquare size={16} aria-hidden="true" />
-                  Select games
-                </Button>
-              </div>
-            ))}
-          {status === 'loading' ? (
-            <p className={styles.empty}>Loading your games…</p>
-          ) : status === 'error' ? (
-            <p className={styles.empty}>Your saved games could not be read in this browser.</p>
-          ) : records.length === 0 ? (
-            <p className={styles.empty}>No games yet. Fetch them from Chess.com or paste a PGN.</p>
-          ) : shown.length === 0 ? (
-            <p className={styles.empty}>No game matches these filters.</p>
-          ) : (
-            <ul className={styles.games}>
-              {shown.map((game) => (
-                <GameRow
-                  key={game.id}
-                  game={game}
-                  running={analyser.phase === 'running' && analyser.gameId === game.id}
-                  selection={
-                    selecting
-                      ? {
-                          checked: selected.has(game.id),
-                          onToggle: () => setSelected((current) => toggleSelected(current, game.id)),
-                        }
-                      : null
-                  }
-                />
-              ))}
-            </ul>
-          )}
         </section>
-
-        <ImportPanel />
-      </div>
+        <PgnPanel {...gameImport} />
+      </aside>
     </div>
   )
 }

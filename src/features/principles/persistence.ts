@@ -1,5 +1,5 @@
 import { afterPractice, conceptCardStore } from '@/features/cards/conceptCards'
-import { playoutResultsSchema } from '@/features/endgames/persistence'
+import { mergeResults, playoutResultsSchema } from '@/features/endgames/persistence'
 import type { Grade } from '@/features/openings/srs'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import type { ExerciseOutcome } from './judge'
@@ -14,9 +14,11 @@ export const principleCardsStore = conceptCardStore('principles.cards')
 
 export const principleResultsStore = createPersistentStore({
   key: 'principles.results',
+  cloud: true,
   version: 1,
   schema: playoutResultsSchema,
   fallback: {},
+  merge: mergeResults,
 })
 
 export { recordResult } from '@/features/endgames/persistence'
