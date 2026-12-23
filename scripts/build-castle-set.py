@@ -206,11 +206,19 @@ BOARD = 1536
 SQUARE = BOARD // 8
 # Light and dark square colours. Black's pieces need the dark squares no darker than walnut's.
 WOODS = {
-    "castle-wood": ((205, 172, 121), (134, 91, 56)),
+    "castle-wood": ((198, 166, 114), (129, 87, 52)),
     "castle-oak": ((228, 204, 162), (170, 125, 78)),
     "castle-cherry": ((226, 190, 150), (152, 88, 60)),
     "castle-ash": ((214, 201, 180), (132, 112, 92)),
     "castle-walnut": ((206, 180, 144), (112, 79, 57)),
+}
+
+
+# Castle wood is richer than the rest: broad streaks of deeper colour run along its planks. For the
+# light and the dark squares: how much of the plain grain shows, how strong the streaks are, and how
+# fast each of red, green and blue fades in them (blue fastest on the light wood, which turns it golden).
+STREAKS = {
+    "castle-wood": ((0.55, 0.06, (0.3, 0.75, 1.5)), (0.9, 0.12, (0.95, 1.05, 1.25))),
 }
 
 
@@ -245,17 +253,26 @@ def plank(rng: np.random.Generator) -> np.ndarray:
     return grain
 
 
-def wood_board(light: tuple[int, int, int], dark: tuple[int, int, int], seed: int) -> Image.Image:
+def streaks(rng: np.random.Generator) -> np.ndarray:
+    """Broad bands along the grain of one square, about -1 to 1, as uneven as real heartwood."""
+    return noise(rng, 5, 1) * 0.9 + noise(rng, 13, 2) * 0.7 + noise(rng, 34, 3) * 0.35
+
+
+def wood_board(name: str, light: tuple[int, int, int], dark: tuple[int, int, int], seed: int) -> Image.Image:
     rng = np.random.default_rng(seed)
+    # Their own randomness, so that streaks never change the grain.
+    streak_rng = np.random.default_rng(seed + 100)
     board = np.zeros((BOARD, BOARD, 3))
     for row in range(8):
         for column in range(8):
-            colour = np.array(light if (row + column) % 2 == 0 else dark, dtype=float)
-            grain = plank(rng)[..., None]
+            shade = (row + column) % 2
+            colour = np.array((light, dark)[shade], dtype=float)
             # Darker grain is also warmer: blue fades faster than red.
-            board[row * SQUARE : (row + 1) * SQUARE, column * SQUARE : (column + 1) * SQUARE] = colour * (
-                1 + grain * np.array([0.9, 1.05, 1.25])
-            )
+            grain = plank(rng)[..., None] * np.array([0.9, 1.05, 1.25])
+            if name in STREAKS:
+                plain, strength, fade = STREAKS[name][shade]
+                grain = plain * grain + strength * streaks(streak_rng)[..., None] * np.array(fade)
+            board[row * SQUARE : (row + 1) * SQUARE, column * SQUARE : (column + 1) * SQUARE] = colour * (1 + grain)
     return Image.fromarray(np.clip(board, 0, 255).astype(np.uint8), "RGB")
 
 
@@ -268,7 +285,7 @@ def main() -> None:
         for name in PIECES:
             (pieces / f"{colour}{name}.svg").write_text(piece_svg(colour, name), encoding="utf-8", newline="\n")
     for seed, (name, (light, dark)) in enumerate(WOODS.items(), start=1):
-        board = wood_board(light, dark, seed)
+        board = wood_board(name, light, dark, seed)
         board.save(boards / f"{name}.webp", "WEBP", quality=80, method=6)
         # Like Lichess's thumbnails: the top-left light and dark squares.
         board.crop((0, 0, 2 * SQUARE, SQUARE)).resize((64, 32), Image.Resampling.LANCZOS).save(
