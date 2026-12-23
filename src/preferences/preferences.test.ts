@@ -33,6 +33,12 @@ describe('preferencesSchema', () => {
   it('carries old board choices over to the closest Lichess board', () => {
     expect(preferencesSchema.parse({ boardTheme: 'graphite' }).boardTheme).toBe('grey')
     expect(preferencesSchema.parse({ boardTheme: 'ocean' }).boardTheme).toBe('blue3')
+    expect(preferencesSchema.parse({ boardTheme: 'wood4' }).boardTheme).toBe('castle-wood')
+  })
+
+  it('gives players of a removed piece set the default pieces', () => {
+    const parsed = preferencesSchema.parse({ pieceSet: 'maestro', boardTheme: 'blue' })
+    expect(parsed).toMatchObject({ pieceSet: 'castle', boardTheme: 'blue' })
   })
 
   it('accepts any known colour theme and rejects unknown ones', () => {
@@ -78,8 +84,8 @@ describe('appearanceVariables', () => {
     const pieces = Object.entries(variables).filter(([name]) => name.startsWith('--piece-'))
     expect(pieces).toHaveLength(12)
     expect(variables['--piece-wN']).toBe('url("/app/pieces/merida/wN.svg")')
-    expect(appearanceVariables({ boardTheme: 'brown', pieceSet: 'monarchy' })['--piece-bP']).toBe(
-      'url("/pieces/monarchy/bP.webp")',
+    expect(appearanceVariables({ boardTheme: 'brown', pieceSet: 'sbs-wood' })['--piece-bP']).toBe(
+      'url("/pieces/sbs-wood/bP.webp")',
     )
   })
 })
@@ -211,6 +217,8 @@ describe('offeredPieceSets', () => {
   it('leaves sets licensed for personal use only out of a shared build', () => {
     const shared = offeredPieceSets(true)
     expect(shared.some((set) => set.redistribution === 'restricted')).toBe(false)
+    // The app may charge money, so no set it ships may forbid commercial use.
+    expect(shared.filter((set) => /\bNC\b|non-?commercial|personal/i.test(set.licence))).toEqual([])
     expect(shared.map((set) => set.id)).toContain(DEFAULT_PREFERENCES.pieceSet)
     expect(offeredPieceSets(false)).toHaveLength(PIECE_SETS.length)
   })

@@ -11,15 +11,22 @@ export interface LookFamily<T extends string> {
 export const PICK_COUNT = 6
 
 /** A varied, widely liked first row: enough for most players to stop looking. */
-export const BOARD_PICKS: readonly BoardThemeId[] = ['castle-wood', 'wood4', 'brown', 'blue', 'green', 'grey']
+export const BOARD_PICKS: readonly BoardThemeId[] = [
+  'castle-wood',
+  'castle-walnut',
+  'brown',
+  'blue',
+  'green',
+  'grey',
+]
 
 export const PIECE_PICKS: readonly PieceSetId[] = [
   'castle',
-  'maestro',
   'cburnett',
   'merida',
-  'california',
-  'staunty',
+  'chessnut',
+  'fantasy',
+  'sbs-wood',
 ]
 
 export const BOARD_FAMILIES: readonly LookFamily<BoardThemeId>[] = [
@@ -30,7 +37,6 @@ export const BOARD_FAMILIES: readonly LookFamily<BoardThemeId>[] = [
       'wood',
       'wood2',
       'wood3',
-      'wood4',
       'maple',
       'maple2',
       'brown',
@@ -64,7 +70,6 @@ export const PIECE_FAMILIES: readonly LookFamily<PieceSetId>[] = [
       'reillycraig',
       'chess7',
       'riohacha',
-      'mpchess',
       'pirouetti',
       'governor',
     ],
@@ -72,53 +77,17 @@ export const PIECE_FAMILIES: readonly LookFamily<PieceSetId>[] = [
   {
     id: 'refined',
     label: 'Refined',
-    members: [
-      'maestro',
-      'castle',
-      'california',
-      'staunty',
-      'cardinal',
-      'tatiana',
-      'gioco',
-      'fresca',
-      'dubrovny',
-      'cooke',
-      'monarchy',
-      'sbs-wood',
-      'icpieces',
-      'shahi-ivory-brown',
-    ],
+    members: ['castle', 'mpchess', 'sbs-wood', 'shahi-ivory-brown'],
   },
   {
     id: 'modern',
     label: 'Modern',
-    members: [
-      'chessnut',
-      'spatial',
-      'fantasy',
-      'celtic',
-      'firi',
-      'rhosgfx',
-      'caliente',
-      'minimal-warmth',
-      'mono',
-    ],
+    members: ['chessnut', 'spatial', 'fantasy', 'celtic', 'firi', 'rhosgfx', 'mono'],
   },
   {
     id: 'playful',
     label: 'Playful',
-    members: [
-      'pixel',
-      'horsey',
-      'anarcandy',
-      'xkcd',
-      'papercut',
-      'totoy',
-      'disguised',
-      'letter',
-      'shapes',
-      'kiwen-suwi',
-    ],
+    members: ['pixel', 'papercut', 'totoy', 'letter', 'shapes', 'kiwen-suwi'],
   },
 ]
 

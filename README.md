@@ -284,7 +284,8 @@ cloud evaluation, `check:course` checks moves with the app's own Stockfish run i
 
 ## Boards, pieces and themes
 
-Every 2D board and piece set offered on Lichess is available. `npm run data:lichess` downloads them
+The 2D boards and piece sets offered on Lichess are available, except the Wood 4 board, which the project's
+own Castle wood replaced, and the 17 piece sets for non-commercial use only (CC BY-NC-SA). `npm run data:lichess` downloads them
 from a pinned commit of [lila](https://github.com/lichess-org/lila). Sets whose licence does not allow
 redistribution (personal-use or unlicensed) are downloaded for local use but git-ignored, so the
 repository stays publishable; see [public/pieces/LICENSES.md](public/pieces/LICENSES.md).

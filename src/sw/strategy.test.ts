@@ -23,7 +23,7 @@ describe('strategyFor', () => {
     expect(strategyFor(get('/engines/stockfish-19-lite-single.wasm?v=ee4f115bdb2d'), ORIGIN)).toBe(
       'cache-first',
     )
-    expect(strategyFor(get('/pieces/maestro/wK.svg'), ORIGIN)).toBe('stale-while-revalidate')
+    expect(strategyFor(get('/pieces/castle/wK.svg'), ORIGIN)).toBe('stale-while-revalidate')
     expect(strategyFor(get('/manifest.webmanifest'), ORIGIN)).toBe('stale-while-revalidate')
   })
 

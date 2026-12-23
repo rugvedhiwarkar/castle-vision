@@ -35,7 +35,10 @@ const board = (
   coordOnDark: onDark,
 })
 
-/** Lichess's 2D boards, in Lichess's order (coordinate colours are Lichess's own), then our additions. */
+/**
+ * Lichess's 2D boards, in Lichess's order (coordinate colours are Lichess's own), then our additions.
+ * Wood 4 is left out: our own Castle wood replaced it.
+ */
 export const BOARD_THEMES = [
   board('blue', 'Blue', 'png', '#788a94', '#dee3e6'),
   board('blue2', 'Blue 2', 'jpg', '#546f82', '#97b2c7'),
@@ -45,7 +48,6 @@ export const BOARD_THEMES = [
   board('wood', 'Wood', 'jpg', '#9b4d0f', '#d8a45b'),
   board('wood2', 'Wood 2', 'jpg', '#6c5017', '#a38b5d'),
   board('wood3', 'Wood 3', 'jpg', '#755839', '#d0ceca'),
-  board('wood4', 'Wood 4', 'jpg', '#7b5330', '#caaf7d'),
   board('maple', 'Maple', 'jpg', '#bc7944', '#e8ceab'),
   board('maple2', 'Maple 2', 'jpg', '#996633', '#e2c89f'),
   board('leather', 'Leather', 'jpg', '#c28e16', '#d1d1c9'),
@@ -74,22 +76,22 @@ export const BOARD_THEMES = [
 
 export type BoardThemeId = (typeof BOARD_THEMES)[number]['id']
 
-/** Board ids used before the Lichess boards were adopted, mapped to their closest match. */
+/** Boards no longer offered, mapped to their closest match, so saved preferences keep working. */
 export const LEGACY_BOARD_THEMES: Readonly<Record<string, BoardThemeId>> = {
   ocean: 'blue3',
   coral: 'pink',
   graphite: 'grey',
   ice: 'blue',
+  wood4: 'castle-wood',
 }
 
 /**
  * How a set may be shared:
- * - `free`: a licence that allows redistribution, compatible with this project.
- * - `non-commercial`: may be shared, but not used commercially (CC BY-NC-SA).
+ * - `free`: a licence that allows redistribution and commercial use, compatible with this project.
  * - `restricted`: personal use only or no licence given. Used locally but kept out of
  *   git (see .gitignore), so the repository can be published.
  */
-export type Redistribution = 'free' | 'non-commercial' | 'restricted'
+export type Redistribution = 'free' | 'restricted'
 
 export interface PieceSet {
   id: string
@@ -109,9 +111,10 @@ const set = (
   format: 'svg' | 'webp' = 'svg',
 ): PieceSet => ({ id, label, author, licence, redistribution, format })
 
-const NC = 'CC BY-NC-SA 4.0'
-
-/** Every Lichess piece set, in Lichess's order (licences from lila's COPYING.md), then our additions. */
+/**
+ * Lichess's piece sets, in Lichess's order (licences from lila's COPYING.md), then our additions. The sets
+ * licensed for non-commercial use only (CC BY-NC-SA) are left out, so that the app may charge money.
+ */
 export const PIECE_SETS = [
   set('cburnett', 'Cburnett', 'Colin M.L. Burnett', 'GPLv2+', 'free'),
   set('merida', 'Merida', 'Armando Hernandez Marroquin', 'GPLv2+', 'free'),
@@ -127,21 +130,10 @@ export const PIECE_SETS = [
   set('fantasy', 'Fantasy', 'Maurizio Monge', 'MIT', 'free'),
   set('spatial', 'Spatial', 'Maurizio Monge', 'MIT', 'free'),
   set('celtic', 'Celtic', 'Maurizio Monge', 'MIT', 'free'),
-  set('california', 'California', 'Jerry S.', NC, 'non-commercial'),
-  set('caliente', 'Caliente', 'avi', NC, 'non-commercial'),
   set('pixel', 'Pixel', 'therealqtpi', 'AGPLv3+', 'free'),
   set('firi', 'Firi', 'James Faure', 'CC BY 4.0', 'free'),
   set('rhosgfx', 'RhosGFX', 'RhosGFX', 'CC0 1.0', 'free'),
-  set('maestro', 'Maestro', 'sadsnake1', NC, 'non-commercial'),
-  set('fresca', 'Fresca', 'sadsnake1', NC, 'non-commercial'),
-  set('cardinal', 'Cardinal', 'sadsnake1', NC, 'non-commercial'),
-  set('gioco', 'Gioco', 'sadsnake1', NC, 'non-commercial'),
-  set('tatiana', 'Tatiana', 'sadsnake1', NC, 'non-commercial'),
-  set('staunty', 'Staunty', 'sadsnake1', NC, 'non-commercial'),
-  set('cooke', 'Cooke', 'fejfar', NC, 'non-commercial'),
-  set('monarchy', 'Monarchy', 'slither77', NC, 'non-commercial', 'webp'),
   set('governor', 'Governor', 'Unknown', 'No licence given', 'restricted'),
-  set('dubrovny', 'Dubrovny', 'sadsnake1', NC, 'non-commercial'),
   set(
     'shahi-ivory-brown',
     'Shahi ivory brown',
@@ -149,17 +141,11 @@ export const PIECE_SETS = [
     'Şahî font licence (no derivatives)',
     'restricted',
   ),
-  set('icpieces', 'IC Pieces', 'sadsnake1', NC, 'non-commercial'),
   set('mpchess', 'MPChess', 'Maxime Chupin', 'GPLv3+', 'free'),
   set('kiwen-suwi', 'Kiwen suwi', 'neverRare', 'CC BY 4.0', 'free'),
-  set('horsey', 'Horsey', 'cham, michael1241', NC, 'non-commercial'),
-  set('anarcandy', 'Anarcandy', 'caderek', NC, 'non-commercial'),
-  set('xkcd', 'xkcd', 'Randall Munroe', 'CC BY-NC-SA 2.5', 'non-commercial'),
   set('papercut', 'Papercut', 'Nikolay Anzarov', 'CC BY 4.0', 'free'),
   set('totoy', 'Totoy', 'Kosal Sen', 'CC BY 4.0', 'free'),
-  set('minimal-warmth', 'Minimal warmth', 'blunder_reign', NC, 'non-commercial'),
   set('letter', 'Letter', 'usolando', 'AGPLv3+', 'free'),
-  set('disguised', 'Disguised', 'danegraphics', NC, 'non-commercial'),
   set('shapes', 'Shapes', 'flugsio', 'CC BY-SA 4.0', 'free'),
   set('mono', 'Mono', 'Thibault Duplessis, Colin M.L. Burnett', 'GPLv2+', 'free'),
   // Not from Lichess: rendered wooden pieces from Screaming Brain Studios' 2D Chess Pack.

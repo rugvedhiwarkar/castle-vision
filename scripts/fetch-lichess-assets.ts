@@ -7,7 +7,7 @@
  * gets identical artwork. Licences are recorded per set in src/preferences/catalog.ts
  * (see also public/pieces/LICENSES.md). Sets whose licence does not allow
  * redistribution are downloaded for local use but git-ignored, keeping the repository
- * publishable.
+ * publishable. Sets for non-commercial use only (CC BY-NC-SA) are left out altogether.
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
@@ -25,7 +25,6 @@ const BOARDS: Readonly<Record<string, string>> = {
   wood: 'wood.jpg',
   wood2: 'wood2.jpg',
   wood3: 'wood3.jpg',
-  wood4: 'wood4.jpg',
   maple: 'maple.jpg',
   maple2: 'maple2.jpg',
   leather: 'leather.jpg',
@@ -46,33 +45,19 @@ const BOARDS: Readonly<Record<string, string>> = {
 
 const PIECE_SETS = [
   'alpha',
-  'anarcandy',
-  'caliente',
-  'california',
-  'cardinal',
   'cburnett',
   'celtic',
   'chess7',
   'chessnut',
   'companion',
-  'cooke',
-  'disguised',
-  'dubrovny',
   'fantasy',
   'firi',
-  'fresca',
-  'gioco',
   'governor',
-  'horsey',
-  'icpieces',
   'kiwen-suwi',
   'kosal',
   'leipzig',
   'letter',
-  'maestro',
   'merida',
-  'minimal-warmth',
-  'monarchy',
   'mono',
   'mpchess',
   'papercut',
@@ -84,14 +69,9 @@ const PIECE_SETS = [
   'shahi-ivory-brown',
   'shapes',
   'spatial',
-  'staunty',
-  'tatiana',
   'totoy',
-  'xkcd',
 ] as const
 
-/** Sets drawn as raster images rather than SVG. */
-const WEBP_SETS = new Set(['monarchy'])
 /** Sets with one drawing per piece type, used for both colours. */
 const COLOURLESS_SETS = new Set(['mono'])
 
@@ -163,13 +143,12 @@ for (const [id, file] of Object.entries(BOARDS)) {
 }
 
 for (const set of PIECE_SETS) {
-  const extension = WEBP_SETS.has(set) ? 'webp' : 'svg'
   for (const colour of COLOURS) {
     for (const piece of PIECES) {
       const source = COLOURLESS_SETS.has(set) ? piece : `${colour}${piece}`
       jobs.push({
-        url: `${RAW}/piece/${set}/${source}.${extension}`,
-        path: `public/pieces/${set}/${colour}${piece}.${extension}`,
+        url: `${RAW}/piece/${set}/${source}.svg`,
+        path: `public/pieces/${set}/${colour}${piece}.svg`,
       })
     }
   }

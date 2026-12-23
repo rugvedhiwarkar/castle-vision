@@ -23,13 +23,12 @@ Step = tuple[Point, ...]
 
 VIEW = 50
 CENTRE = VIEW / 2
-# The part of the drawing that fills a square: a little inside it, so the pieces stand large.
-CROP = "2 1.5 46 46"
+# The part of the drawing that fills a square, with some of the square left free all round.
+CROP = "-.75 -.75 51.5 51.5"
 
 # --- Pieces -----------------------------------------------------------------------------
 
-# A piece is a stack of turned parts, each shaded on its own, so rings, collars and heads
-# look round. Symmetrical parts are written as their right half, top centre to bottom centre.
+# A piece is a stack of parts, each shaded on its own, so collars and heads look round. Symmetrical parts are written as their right half, top centre to bottom centre.
 
 
 def fmt(point: Point) -> str:
@@ -56,116 +55,122 @@ def turned(top: float, *half: Step) -> str:
     return f"M{fmt(start)}" + "".join(command(step) for step in [*half, *left]) + "Z"
 
 
-def ring(top: float, bottom: float, reach: float) -> str:
-    """A rounded ring reaching this far from the centre."""
-    side = CENTRE + reach - 1
-    bulge = side + 4 / 3  # A cubic's belly is three quarters of the way to its controls.
-    return turned(top, ((side, top),), ((bulge, top), (bulge, bottom), (side, bottom)), ((CENTRE, bottom),))
-
-
 def ball(x: float, y: float, r: float) -> str:
     return f"M{x - r:g} {y:g}a{r:g} {r:g} 0 1 1 {2 * r:g} 0a{r:g} {r:g} 0 1 1 {-2 * r:g} 0Z"
 
 
-def base(reach: float) -> list[str]:
-    return [ring(37.8, 41.2, reach - 1.6), ring(41.2, 45.4, reach)]
+# The round foot the king and queen stand on, seen a little from above, and its bands.
+ROYAL_FOOT = turned(
+    32.4,
+    ((29.8, 32.4), (34.8, 32.8), (39, 33.8)),
+    ((38.6, 36), (37.7, 37.2), (38, 39)),
+    ((38.4, 40.8), (39.8, 41.6), (39.8, 43.4)),
+    ((35.6, 46), (29.8, 46.4), (25, 46.4)),
+)
+ROYAL_BANDS = "M12.2 37.8C19.8 36 30.2 36 37.8 37.8M10.4 43.2C18 40.8 32 40.8 39.6 43.2"
 
+KING_LOBE = "M25 34C24.6 25.4 27.6 14.6 35.6 14.6C41.4 14.6 45.4 18.6 45.4 23.6C45.4 28.6 41 30 39 33.8C34.4 34.2 29.4 34 25 34Z"
+KING_LOBE_LEFT = "M25 34C25.4 25.4 22.4 14.6 14.4 14.6C8.6 14.6 4.6 18.6 4.6 23.6C4.6 28.6 9 30 11 33.8C15.6 34.2 20.6 34 25 34Z"
 
-def crown_bands() -> list[str]:
-    """The waist the king and queen share, under the crown."""
-    waist = turned(
-        32.6, ((35.4, 32.6),), ((35.2, 34.6), (35.8, 36.4), (37, 37.8)), ((CENTRE, 37.8),)
-    )
-    return [waist, ring(29.8, 33, 12.2), *base(13.6)]
-
-
-KING_LOBE = "M25 30.4C24.6 23.4 26.2 17 32 15.4C37.8 13.9 43 17.2 43 22.2C43 26 39.2 27.6 36.8 30.4Z"
-KING_LOBE_LEFT = "M25 30.4C25.4 23.4 23.8 17 18 15.4C12.2 13.9 7 17.2 7 22.2C7 26 10.8 27.6 13.2 30.4Z"
-
-# Per piece: the parts, back to front, then the lines drawn on them.
-PIECES: dict[str, tuple[list[str], str]] = {
+# Per piece, in the manner of printed chess diagrams: the parts, back to front, the thin lines
+# drawn on them, and the marks filled in the colour of the lines.
+PIECES: dict[str, tuple[list[str], str, str]] = {
     "P": (
         [
-            turned(23.6, ((28.4, 23.6),), ((28.9, 29.6), (30.6, 34), (33.8, 37.8)), ((25, 37.8),)),
-            *base(12.2),
-            ball(25, 15.9, 6.5),
-            ring(21.4, 24.6, 7.4),
+            turned(24.6, ((28.8, 24.6),), ((29.4, 32), (38.4, 33), (39, 45.8)), ((25, 45.8),)),
+            turned(18.6, ((28.2, 18.6),), ((29.2, 21.4), (34, 21), (34.6, 25.6)), ((25, 25.6),)),
+            ball(25, 13, 7.3),
         ],
+        "",
         "",
     ),
     "R": (
         [
-            turned(18, ((32, 18),), ((32.2, 26), (33, 32.6), (35.2, 37.8)), ((25, 37.8),)),
-            *base(13.4),
-            turned(15, ((36.4, 15),), ((35.8, 17.4), (34.6, 18.8), (32.4, 19.4)), ((25, 19.4),)),
+            turned(18, ((32.6, 18),), ((32.6, 34),), ((25, 34),)),
+            turned(33, ((32.8, 33),), ((36.8, 37.2),), ((36.8, 41.6),), ((25, 41.6),)),
+            turned(41, ((40, 41),), ((40, 45.8),), ((25, 45.8),)),
             turned(
-                7.6,
-                ((28, 7.6),),
-                ((28, 11),),
-                ((31.9, 11),),
-                ((31.9, 7.6),),
-                ((37.4, 7.6),),
-                ((37.4, 15.2),),
-                ((25, 15.2),),
+                8.4,
+                ((27.8, 8.4),),
+                ((27.8, 11.2),),
+                ((33, 11.2),),
+                ((33, 8.4),),
+                ((37.8, 8.4),),
+                ((37.8, 15.4),),
+                ((33, 19.6),),
+                ((25, 19.6),),
             ),
         ],
+        "M12.2 15.4H37.8M13.2 37.2H36.8",
         "",
     ),
     "B": (
         [
-            turned(31.4, ((28.4, 31.4),), ((29, 34.6), (31, 36.6), (34.6, 37.8)), ((25, 37.8),)),
-            *base(12.8),
-            ball(25, 7.4, 2.5),
-            turned(9.6, ((29.8, 11.8), (34, 17), (34, 22.4)), ((34, 25.4), (32.4, 27.6), (30.2, 29)), ((25, 29),)),
-            ring(28.6, 31.8, 7.8),
+            turned(
+                37,
+                ((26, 41.6), (29.6, 41.8), (33.6, 40.6)),
+                ((37.8, 39.4), (41.8, 39.8), (45.4, 41.2)),
+                ((44, 45.6),),
+                ((40.6, 44), (37.4, 44), (34, 45)),
+                ((29.4, 46.4), (25.8, 45.4), (25, 42)),
+            ),
+            turned(29, ((30.8, 29),), ((31.4, 32.4), (32.6, 34.6), (33.4, 37)), ((31, 38.6), (28, 38.8), (25, 38.8))),
+            ball(25, 6.6, 3),
+            turned(
+                9.2,
+                ((28.6, 14), (35.8, 15.6), (35.8, 22)),
+                ((35.8, 26), (32.6, 28), (31.2, 31)),
+                ((29.2, 30.4), (27, 30.2), (25, 30.2)),
+            ),
         ],
-        "M30.8 14.2L25.4 21.6",
+        "M25 38.8V42M17.4 35.6C22 34.2 28 34.2 32.6 35.6",
+        "M24.1 17.4H25.9V20.8H29.2V22.5H25.9V25.9H24.1V22.5H20.8V20.8H24.1Z",
     ),
     "Q": (
         [
             turned(
-                10.4, ((28.8, 23.2),), ((33.8, 11.2),), ((34.8, 24.4),), ((42.6, 15.2),), ((36.8, 30.6),), ((25, 30.6),)
+                9,
+                ((28.6, 26.6),),
+                ((34.4, 9.8),),
+                ((34.8, 27.4),),
+                ((43.4, 14),),
+                ((40.2, 28.6), (39.8, 31), (39, 33.8)),
+                ((25, 33.8),),
             ),
-            *(ball(x, y, 2.35) for x, y in ((25, 7.6), (15.9, 8.9), (34.1, 8.9), (6.8, 13.2), (43.2, 13.2))),
-            *crown_bands(),
+            ROYAL_FOOT,
+            *(ball(x, y, 2.8) for x, y in ((25, 6.4), (15.4, 7.3), (34.6, 7.3), (6.4, 11.4), (43.6, 11.4))),
         ],
+        ROYAL_BANDS + "M9.8 28.2Q12.4 31.4 15.2 28.6Q18 30.6 20.2 27.8Q23 29.8 25 27.4Q27 29.8 29.8 27.8Q32 30.6 34.8 28.6Q37.6 31.4 40.2 28.2",
         "",
     ),
     "K": (
         [
-            "M23.5 2.8H26.5L25.9 6.3L29.4 5.7V8.7L25.9 8.1L26.4 14H23.6L24.1 8.1L20.6 8.7V5.7L24.1 6.3Z",
+            turned(12.2, ((28.6, 12.2), (30.2, 15.8), (28.8, 19.6)), ((27.6, 23), (25.6, 26.4), (25, 30))),
             KING_LOBE_LEFT,
             KING_LOBE,
-            turned(12.6, ((28, 12.6), (29.4, 15.2), (28.7, 18)), ((27.9, 21), (25.7, 23.4), (25, 27))),
-            *crown_bands(),
+            ROYAL_FOOT,
         ],
-        "",
+        ROYAL_BANDS,
+        "M24.1 3.2H25.9V6H28.8V7.7H25.9V12.4H24.1V7.7H21.2V6H24.1Z",
     ),
     "N": (
         [
-            # Head and neck, facing left.
-            "M15.2 37.8C15.4 32.6 18.8 29.8 21.8 27.2C23.8 25.4 25 23.6 25.1 21.4C23.2 23.4 21 24.2 18.9 24.6"
-            "C17.9 25 17.2 26.4 16.1 27.6C15.3 28.5 14.2 28.9 13 28.5L12.5 27.6L11.3 27.7C9.6 26.8 8.9 25.2 9.4 23.4"
-            "C10.2 21.2 12.4 19.2 13.6 16.4C14.6 13.8 15.9 11.9 17.9 10.9C17.3 8.8 17.5 6.6 18.4 4.6"
-            "C20.6 5.8 22 7.4 22.8 9.2C31.4 9 37.6 18 36.2 37.8Z",
-            # The mane, in locks down the back of the neck.
-            "M21.4 7.8C33 7 40.2 17.4 37 34.8C35.8 34.6 34.8 34 34.2 32.8C34.4 31.8 34.6 30.8 34.6 29.8"
-            "C33.4 29.6 32.4 28.6 31.9 27.2C32.1 26 32.2 25.2 32 24.2C30.8 23.8 29.8 22.8 29.3 21.4"
-            "C29.4 20.4 29.3 19.6 29 18.8C27.8 18.4 26.8 17.4 26.4 16.2C26.4 15.4 26.2 14.8 25.8 14.2"
-            "C24 13.4 22.4 11 21.4 7.8Z",
-            *base(13.2),
+            # Facing left: up the chest and under the jaw, round the muzzle, over the ears and down the back.
+            "M17.4 45.8C17.6 37.6 27.4 35.4 27.6 24.8C25.4 28 21.8 27.6 18.8 29.2C16.4 30.6 15.8 33.2 13.7 34.4L12.3 33.7"
+            "C11.4 35.5 9 35.2 7.6 33.2C6 30.8 6.6 28.4 8.2 26C10 23.2 10.4 20.4 11.2 17.6C12 15 13.4 13.2 15.2 11.8"
+            "C14.2 9.4 13.7 7 13.9 4.6C16.4 5.4 18.4 6.8 19.8 8.9C20.2 7.2 21.2 5.9 22.8 5C24.2 6.4 25 7.9 25.3 9.6"
+            "C38 8.8 45.4 21.6 44.8 45.8Z",
         ],
-        "M25.1 21.4C26 20.2 26.2 18.8 25.7 17.6M12.5 27.6C13.4 27.2 14.1 26.6 14.6 25.7M15.8 15.4C16.8 13.8 18.6 13.4 20.2 14.2"
-        "M33 16.6C35 20.4 35.8 24.4 35.9 28.6",
+        "M27.6 24.8C28.4 23.2 28.6 21.4 28.2 19.6M12.3 33.7C13.3 33.1 14.2 32.3 14.8 31.2M19.8 8.9C19.4 10 19.2 10.9 19.3 11.9",
+        "M14.6 18.6C15.4 16.2 17.4 15.2 19.6 15.2C19.8 17.4 17.4 19.4 14.6 18.6Z"
+        "M9.2 28.3C9.7 27 11 26.6 11.8 27.3C11.5 28.6 10.1 29.1 9.2 28.3Z",
     ),
 }
-# Drawn solid, in the colour of the lines.
-KNIGHT_MARKS = "M16.4 17C17 15.4 18.9 15 20 16C19.4 17.6 17.6 18 16.4 17ZM10.9 23.6C11.2 22.6 12.4 22.2 12.9 22.9C12.8 23.8 11.7 24.2 10.9 23.6Z"
 
 # Per colour: gradient from the lit side, lines, the shade's colour and strength, the gleam's strength.
 PALETTE = {
-    "w": ("#fdf8ef", "#ead6ba", "#17110d", "0.4 0.25 0.12", 0.62, 0.9),
-    "b": ("#75706d", "#37332f", "#0b0a09", "0 0 0", 0.68, 0.34),
+    "w": ("#fff5ea", "#ecd3bb", "#17110d", "0.4 0.24 0.14", 0.5, 0.8),
+    "b": ("#6f6966", "#332e2c", "#0b0a09", "0 0 0", 0.6, 0.36),
 }
 
 
@@ -179,10 +184,18 @@ def inner_edge(dx: float, dy: float, blur: float, colour: str, strength: float, 
     )
 
 
+# Faint fibres running through the pieces, as if they were turned from wood.
+WOOD_GRAIN = (
+    '<feTurbulence baseFrequency=".035 .75" numOctaves="3" seed="7"/>'
+    '<feColorMatrix values="0 0 0 0 .22 0 0 0 0 .12 0 0 0 0 .06 .5 0 0 0 -.18"/>'
+    '<feComposite in2="SourceAlpha" operator="in" result="w"/>'
+)
+
+
 def piece_svg(colour: str, name: str) -> str:
     lit, shaded, line, shade, shade_strength, gleam = PALETTE[colour]
-    parts, details = PIECES[name]
-    marks = f'<path fill="{line}" d="{KNIGHT_MARKS}"/>' if name == "N" else ""
+    parts, details, solid = PIECES[name]
+    marks = f'<path fill="{line}" stroke="none" d="{solid}"/>' if solid else ""
     lines = f'<path fill="none" stroke-width=".9" d="{details}"/>' if details else ""
     # The fill is shaded without its outline, so the outline keeps one clean colour.
     drawn = "".join(f'<path stroke="none" filter="url(#b)" d="{part}"/><path fill="none" d="{part}"/>' for part in parts)
@@ -194,8 +207,9 @@ def piece_svg(colour: str, name: str) -> str:
         f'filterUnits="userSpaceOnUse">'
         + inner_edge(-2.2, -0.9, 1.3, shade, shade_strength, "s")
         + inner_edge(1.3, 1, 0.6, "1 1 1", gleam, "g")
-        + '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/><feMergeNode in="g"/></feMerge></filter></defs>'
-        f'<g fill="url(#a)" stroke="{line}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.05">'
+        + WOOD_GRAIN
+        + '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/><feMergeNode in="g"/><feMergeNode in="w"/></feMerge></filter></defs>'
+        f'<g fill="url(#a)" stroke="{line}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1">'
         f"{drawn}{lines}{marks}</g></svg>\n"
     )
 
@@ -206,7 +220,7 @@ BOARD = 1536
 SQUARE = BOARD // 8
 # Light and dark square colours. Black's pieces need the dark squares no darker than walnut's.
 WOODS = {
-    "castle-wood": ((198, 166, 114), (129, 87, 52)),
+    "castle-wood": ((197, 165, 113), (128, 86, 52)),
     "castle-oak": ((228, 204, 162), (170, 125, 78)),
     "castle-cherry": ((226, 190, 150), (152, 88, 60)),
     "castle-ash": ((214, 201, 180), (132, 112, 92)),
@@ -214,21 +228,22 @@ WOODS = {
 }
 
 
-# Castle wood is richer than the rest: broad streaks of deeper colour run along its planks. For the
-# light and the dark squares: how much of the plain grain shows, how strong the streaks are, and how
-# fast each of red, green and blue fades in them (blue fastest on the light wood, which turns it golden).
-STREAKS = {
-    "castle-wood": ((0.55, 0.06, (0.3, 0.75, 1.5)), (0.9, 0.12, (0.95, 1.05, 1.25))),
+# Castle wood has a figure of its own: soft streaks that wander along the plank and bend round a knot
+# here and there. For the light and the dark squares: how strong the streaks are, how strong the fine
+# fibres, and how fast each of red, green and blue fades (blue fastest on the light wood, which
+# turns it golden).
+FIGURED = {
+    "castle-wood": ((0.066, 0.040, (0.65, 1.0, 1.7)), (0.112, 0.072, (0.98, 1.0, 1.02))),
 }
 
 
-def noise(rng: np.random.Generator, across: int, along: int) -> np.ndarray:
-    """Smooth noise over one square, about -1 to 1, with this many patches each way."""
-    grid = Image.fromarray(rng.uniform(-1, 1, (along + 3, across + 3)).astype(np.float32), "F")
-    size = (SQUARE * (across + 3) // across, SQUARE * (along + 3) // along)
+def noise(rng: np.random.Generator, across: int, along: int, squares: int = 1) -> np.ndarray:
+    """Smooth noise over one square, or several side by side, about -1 to 1, with this many patches each way."""
+    grid = Image.fromarray(rng.uniform(-1, 1, (along + 3, across * squares + 3)).astype(np.float32), "F")
+    size = (SQUARE * (across * squares + 3) // across, SQUARE * (along + 3) // along)
     smooth = np.asarray(grid.resize(size, Image.Resampling.BICUBIC))
-    y, x = (size[1] - SQUARE) // 2, (size[0] - SQUARE) // 2
-    return smooth[y : y + SQUARE, x : x + SQUARE]
+    y, x = (size[1] - SQUARE) // 2, (size[0] - SQUARE * squares) // 2
+    return smooth[y : y + SQUARE, x : x + SQUARE * squares]
 
 
 def plank(rng: np.random.Generator) -> np.ndarray:
@@ -253,25 +268,49 @@ def plank(rng: np.random.Generator) -> np.ndarray:
     return grain
 
 
-def streaks(rng: np.random.Generator) -> np.ndarray:
-    """Broad bands along the grain of one square, about -1 to 1, as uneven as real heartwood."""
-    return noise(rng, 5, 1) * 0.9 + noise(rng, 13, 2) * 0.7 + noise(rng, 34, 3) * 0.35
+def figure(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    """The streaks and the fine fibres of one figured square, each about -1 to 1."""
+    x = np.linspace(0, 1, SQUARE)[None, :]
+    y = np.linspace(0, 1, SQUARE)[:, None]
+    # Where each point's grain comes from: the plank leans a little and its grain wanders.
+    bend = rng.uniform(-0.07, 0.07) * y + rng.uniform(0.02, 0.08) * noise(rng, 1, 1) + 0.012 * noise(rng, 4, 3)
+    if rng.random() < 0.3:
+        # Grain parts round a knot.
+        side, height = x - rng.uniform(0.15, 0.85), y - rng.uniform(0.1, 0.9)
+        bend = bend - 0.9 * side * np.exp(-((side / 0.16) ** 2) - (height / 0.24) ** 2)
+    source = np.clip((x + bend) * (SQUARE - 1), -SQUARE // 2, SQUARE * 3 // 2 - 2) + SQUARE // 2
+    left = source.astype(int)
+    part = source - left
+    rows = np.arange(SQUARE)[:, None]
+
+    def flowing(across: int, along: int) -> np.ndarray:
+        """Noise twice as wide as the square, drawn out along the bent grain."""
+        wide = noise(rng, across, along, squares=2)
+        return wide[rows, left] * (1 - part) + wide[rows, left + 1] * part
+
+    streaks = 0.65 * flowing(3, 1) + 0.75 * flowing(8, 1) + 0.9 * flowing(17, 1) + 0.8 * flowing(34, 2)
+    # Heartwood darkens further than sapwood pales.
+    streaks -= 0.35 * np.clip(streaks, 0, None)
+    # Some squares are cut from plainer wood than others.
+    streaks *= rng.uniform(0.7, 1.25)
+    fibres = flowing(64, 5) + 0.9 * flowing(96, 14) + 0.45 * noise(rng, 96, 48) + 0.6 * noise(rng, 96, 96)
+    return streaks, fibres
 
 
 def wood_board(name: str, light: tuple[int, int, int], dark: tuple[int, int, int], seed: int) -> Image.Image:
     rng = np.random.default_rng(seed)
-    # Their own randomness, so that streaks never change the grain.
-    streak_rng = np.random.default_rng(seed + 100)
     board = np.zeros((BOARD, BOARD, 3))
     for row in range(8):
         for column in range(8):
             shade = (row + column) % 2
             colour = np.array((light, dark)[shade], dtype=float)
-            # Darker grain is also warmer: blue fades faster than red.
-            grain = plank(rng)[..., None] * np.array([0.9, 1.05, 1.25])
-            if name in STREAKS:
-                plain, strength, fade = STREAKS[name][shade]
-                grain = plain * grain + strength * streaks(streak_rng)[..., None] * np.array(fade)
+            if name in FIGURED:
+                strength, fineness, fade = FIGURED[name][shade]
+                streaks, fibres = figure(rng)
+                grain = (strength * streaks + fineness * fibres)[..., None] * np.array(fade)
+            else:
+                # Darker grain is also warmer: blue fades faster than red.
+                grain = plank(rng)[..., None] * np.array([0.9, 1.05, 1.25])
             board[row * SQUARE : (row + 1) * SQUARE, column * SQUARE : (column + 1) * SQUARE] = colour * (1 + grain)
     return Image.fromarray(np.clip(board, 0, 255).astype(np.uint8), "RGB")
 
@@ -286,7 +325,7 @@ def main() -> None:
             (pieces / f"{colour}{name}.svg").write_text(piece_svg(colour, name), encoding="utf-8", newline="\n")
     for seed, (name, (light, dark)) in enumerate(WOODS.items(), start=1):
         board = wood_board(name, light, dark, seed)
-        board.save(boards / f"{name}.webp", "WEBP", quality=80, method=6)
+        board.save(boards / f"{name}.webp", "WEBP", quality=86 if name in FIGURED else 80, method=6)
         # Like Lichess's thumbnails: the top-left light and dark squares.
         board.crop((0, 0, 2 * SQUARE, SQUARE)).resize((64, 32), Image.Resampling.LANCZOS).save(
             boards / "thumbnails" / f"{name}.webp", "WEBP", quality=90
