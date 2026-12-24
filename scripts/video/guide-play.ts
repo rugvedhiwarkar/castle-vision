@@ -7,6 +7,36 @@ import type { Director } from '../lib/videoDirector.ts'
 
 const controls = (d: Director) => d.page.getByRole('group', { name: 'Game controls' })
 
+/**
+ * Six more finished games, copied from the one just played with other strengths and results: the
+ * performance rating only shows from five games on (src/features/play/stats.ts).
+ */
+const earlierGames = (d: Director) =>
+  d.page.evaluate(`(() => {
+    const key = 'castle-vision:play.history'
+    const stored = JSON.parse(localStorage.getItem(key))
+    const [last] = stored.data
+    const other = last.playerColor === 'white' ? 'black' : 'white'
+    const earlier = [[1200, 1], [1200, 0.5], [1100, 1], [1100, 1], [1000, 0], [1000, 1]].map(
+      ([maiaRating, score], index) => ({
+        ...last,
+        id: last.id + '-' + index,
+        opponent: 'maia',
+        maiaRating,
+        startedAt: last.startedAt - (index + 1) * 86400000,
+        endedAt: last.endedAt - (index + 1) * 86400000,
+        outcome: {
+          winner: score === 0.5 ? null : score === 1 ? last.playerColor : other,
+          termination: score === 0.5 ? 'draw-agreement' : 'resignation',
+        },
+      }),
+    )
+    localStorage.setItem(key, JSON.stringify({ ...stored, data: [...stored.data, ...earlier] }))
+  })()`)
+
+/** A fold of the player's games so far, beside the board. */
+const history = (d: Director, title: string) => inMain(d).locator('summary', { hasText: title }).first()
+
 const gameOver = (d: Director) => d.page.getByRole('group', { name: 'Game over' })
 
 /** Resigns the game on the board (the button asks once more) and waits for the game to end. */
@@ -17,10 +47,10 @@ async function resign(d: Director) {
 }
 
 /** Plays a few opening moves as White, waiting for the opponent between them. */
-async function openingMoves(d: Director, pause = 1800) {
+async function openingMoves(d: Director, pause = 1200) {
   await play(d, 'e2e4', pause)
   await playFirstLegal(d, 'w', ['g1f3', 'd2d4', 'b1c3'], pause)
-  await playFirstLegal(d, 'w', ['f1c4', 'f1b5', 'b1c3', 'd2d4'], pause)
+  if (d.remaining() > 6) await playFirstLegal(d, 'w', ['f1c4', 'f1b5', 'b1c3', 'd2d4'], pause)
 }
 
 export const film: VideoFilm = {
@@ -95,7 +125,7 @@ export const film: VideoFilm = {
         await d.click(radio(d, 'Viktor'), 300)
         await d.click(button(d, /^Play Viktor/), 1200)
         await d.cue('and talk you through')
-        await openingMoves(d, 2200)
+        await openingMoves(d, 1800)
       },
     },
     7: {
@@ -110,28 +140,22 @@ export const film: VideoFilm = {
     },
     8: {
       before: async (d) => {
+        await earlierGames(d)
         await d.goto('/play')
+        await d.page.getByText('Maia is ready').first().waitFor({ timeout: 120_000 })
       },
       act: async (d) => {
-        await d.point(
-          inMain(d)
-            .getByText(/^played$/i)
-            .first(),
-        )
+        await d.click(history(d, 'Games'), 300)
         await d.cue('your score')
-        await d.point(
-          inMain(d)
-            .getByText(/^score$/i)
-            .first(),
-        )
+        await d.click(history(d, 'Results'), 300)
         await d.cue('your performance rating')
         await d.point(
           inMain(d)
-            .getByText(/^performance$/i)
+            .getByText(/^Performance/)
             .first(),
         )
         await d.cue('against each strength')
-        await d.point(inMain(d).getByText('By opponent rating').first())
+        await d.point(inMain(d).getByRole('table').getByRole('row').last())
       },
     },
     9: closingScene('Next,', 'Importing and reviewing games'),

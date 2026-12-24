@@ -13,7 +13,7 @@ export const film: VideoFilm = {
     await d.goto('/puzzles/woodpecker/new')
     await d.page.getByLabel('Name').first().fill(SET)
     await d.page.getByRole('radio', { name: '50', exact: true }).nth(0).click()
-    await button(d, /^Create set of 50/).click()
+    await button(d, 'Create').click()
     await d.page.locator('.cg-wrap.manipulable').first().waitFor()
     // The session opens scrolled as far as the form's Create button was.
     await d.page.evaluate('scrollTo(0, 0)')
@@ -36,8 +36,9 @@ export const film: VideoFilm = {
     3: {
       act: async (d) => {
         await d.click(d.page.getByRole('link', { name: 'New set' }).or(button(d, 'New set')).first(), 700)
-        await d.point(radio(d, 'Developing'))
+        await d.point(radio(d, /^Developing/))
         await d.cue('keep a daily schedule')
+        await d.click(radio(d, 'Schedule'), 400)
         await pointFirst(d, inMain(d).getByText(/cycle 1 takes/))
         await d.cue('about half the time')
         await pointFirst(d, inMain(d).getByText(/target|half/i), inMain(d).getByText(/cycle 1 takes/))

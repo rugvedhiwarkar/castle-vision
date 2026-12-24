@@ -15,7 +15,7 @@ const backupSchema = z.object({
   key: z.string(),
   at: z.number(),
   items: z.number().int().nonnegative(),
-  /** A version that lost when both devices changed the same thing, or progress the player chose to replace. */
+  /** A version that lost when both devices changed the same thing, or one replaced when signing in. */
   reason: z.enum(['conflict', 'replaced']),
 })
 
@@ -30,6 +30,8 @@ const syncStateSchema = z.object({
   known: z.record(z.string(), z.record(z.string(), z.tuple([z.string(), z.number()]))),
   syncedAt: z.number().nullable(),
   backups: z.array(backupSchema),
+  /** Signing in added this device's progress to the account's, and the player has not yet closed the message saying so. */
+  joined: z.boolean().catch(false),
 })
 
 export type SyncState = z.output<typeof syncStateSchema>
@@ -41,6 +43,7 @@ export const NEVER_SYNCED: SyncState = {
   known: {},
   syncedAt: null,
   backups: [],
+  joined: false,
 }
 
 /** Storage is injectable so tests can give each pretend device its own. */

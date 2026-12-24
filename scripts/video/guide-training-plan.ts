@@ -53,7 +53,7 @@ export const film: VideoFilm = {
         await d.cue('the opening review')
         await d.point(session(d, 2))
         await d.cue('Under each')
-        await d.click(session(d, 1), 300)
+        await d.click(session(d, 2), 300)
         await d.point(
           inMain(d)
             .getByText(/lose the most ground/)

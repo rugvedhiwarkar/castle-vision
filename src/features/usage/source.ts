@@ -16,6 +16,8 @@ export const LINK_SOURCES = [
   'product-hunt',
   'discord',
   'github',
+  // The link in a shared Daily Puzzle result.
+  'daily',
 ] as const
 
 /** A club's or a creator's own code, such as `club-pune`: given out by hand, so not on the list. */

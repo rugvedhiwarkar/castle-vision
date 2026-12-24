@@ -20,6 +20,12 @@ interface BoardLayoutProps {
   order: readonly [Part, Part, Part]
   /** Panels as tall as the board, with lists that scroll inside them and buttons at their foot. */
   fill?: boolean
+  /**
+   * What a phone shows. `scroll` (the default) is the whole column. `screen` fits the first panel and the board under it
+   * into one screen, as a coach talking over a board; what follows the board is left out, so it must be reachable
+   * elsewhere. `picture` is for a board that only illustrates a choice: small, and left out below everything else.
+   */
+  phone?: 'scroll' | 'screen' | 'picture'
   children: ReactNode
 }
 
@@ -28,7 +34,15 @@ interface BoardLayoutProps {
  * window's height, or the size the player dragged it to, and the panels move with it. An ActionBar
  * inside lands at the foot of the right panel, or at the bottom of a window too narrow for both.
  */
-export function BoardLayout({ label, left, right, order, fill = false, children }: BoardLayoutProps) {
+export function BoardLayout({
+  label,
+  left,
+  right,
+  order,
+  fill = false,
+  phone = 'scroll',
+  children,
+}: BoardLayoutProps) {
   const beside = useBesideBoard()
   const windowSlot = use(ActionBarSlot)
   const [foot, setFoot] = useState<HTMLElement | null>(null)
@@ -42,6 +56,7 @@ export function BoardLayout({ label, left, right, order, fill = false, children 
             styles.layout,
             order.indexOf('left') < order.indexOf('right') && styles.leftFirst,
             fill && styles.fill,
+            phone !== 'scroll' && styles[phone],
           )}
           data-board-layout=""
         >

@@ -83,6 +83,13 @@ export const PUBLIC_PAGES: readonly PageMeta[] = [
     picture: 'puzzles',
   },
   {
+    path: '/daily',
+    title: 'Daily Chess Puzzle',
+    description:
+      'One chess puzzle a day, the same for everyone. Solve it, keep your streak and send your result to a friend.',
+    picture: 'puzzles',
+  },
+  {
     path: '/puzzles/themes',
     title: 'Chess Puzzles by Theme',
     description: 'Train one idea at a time: forks, pins, checkmates and more, with puzzles near your level.',
@@ -93,6 +100,20 @@ export const PUBLIC_PAGES: readonly PageMeta[] = [
     title: 'Puzzle Storm',
     description: 'How many chess puzzles can you solve before the clock runs out?',
     picture: 'puzzles',
+  },
+  {
+    path: '/train',
+    title: 'Chess Training',
+    description:
+      'Puzzles, endgames, openings and the names of the squares: every way to train at chess, free.',
+    picture: 'puzzles',
+  },
+  {
+    path: '/analyse',
+    title: 'Analyse Your Chess',
+    description:
+      'Review your own games, explore openings and check any position with Stockfish, in your browser.',
+    picture: 'home',
   },
   {
     path: '/coordinates',

@@ -1,8 +1,8 @@
 /** On screen for the opening practice guide (docs/video/guide-opening-practice-script.md). */
 import { Chess } from 'chess.js'
-import { boardFen, cacheMaia, inMain, link, navigate, play, skipWelcome } from './app.ts'
+import { boardFen, cacheMaia, inMain, link, play, skipWelcome } from './app.ts'
 import type { VideoFilm } from './film.ts'
-import { closingScene, nextPuzzle, playerSide, pointFirst, titleScene } from './guides.ts'
+import { closingScene, missedCard, nextPuzzle, playerSide, pointFirst, titleScene } from './guides.ts'
 import type { Director } from '../lib/videoDirector.ts'
 
 /** A pawn move to the centre for the side to move, the d-pawn or the e-pawn as asked. */
@@ -18,8 +18,15 @@ async function centrePawn(d: Director, file: 'd' | 'e'): Promise<string> {
   return move.from + move.to
 }
 
+/** Random as ever, until a scene sets `nextRandom`. The app keeps the function it finds at its start. */
+const STEERED_RANDOM = `(() => {
+  const random = Math.random
+  Math.random = () => window.nextRandom ?? random()
+})()`
+
 export const film: VideoFilm = {
   setup: async (d) => {
+    await d.page.addInitScript(STEERED_RANDOM)
     await skipWelcome(d)
     await cacheMaia(d)
   },
@@ -39,7 +46,10 @@ export const film: VideoFilm = {
     },
     3: {
       act: async (d) => {
+        // The exercises come in random order: this order starts with the two Viktor talks about.
+        await d.page.evaluate('window.nextRandom = 0.22')
         await d.click(link(d, /^Exercises/), 1200)
+        await d.page.evaluate('window.nextRandom = undefined')
         await d.cue('Here, pawn to d5')
         await play(d, await centrePawn(d, 'd'), 1200)
       },
@@ -80,9 +90,14 @@ export const film: VideoFilm = {
       },
     },
     7: {
+      before: async (d) => {
+        await missedCard(d, 'principles.cards', 'centre-pawn')
+        await d.goto('/opening-practice')
+      },
       act: async (d) => {
-        await navigate(d, '/opening-practice')
-        await pointFirst(d, inMain(d).getByText(/come back for review/))
+        await d.point(inMain(d).locator('a[href="/opening-practice/review"]').first())
+        await d.cue('so it comes back')
+        await d.click(inMain(d).locator('a[href="/opening-practice/review"]').first(), 900)
       },
     },
     8: closingScene('Next,', 'The opening explorer'),

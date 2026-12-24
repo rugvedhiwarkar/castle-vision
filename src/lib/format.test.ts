@@ -19,7 +19,9 @@ describe('formatSeconds', () => {
 
 describe('formatWait', () => {
   it.each([
-    [10_000, 'now'],
+    [-10_000, 'now'],
+    [0, 'now'],
+    [10_000, 'in less than a minute'],
     [60_000, 'in 1 minute'],
     [10 * 60_000, 'in 10 minutes'],
     [90 * 60_000, 'in 2 hours'],

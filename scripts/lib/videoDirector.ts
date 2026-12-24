@@ -64,14 +64,14 @@ export const overlayScript = (format: VideoFormat) => `(() => {
       @keyframes cv-video-ripple { from { transform: scale(.4); opacity: 1 } to { transform: scale(1.5); opacity: 0 } }
       #cv-video-card { position: fixed; inset: 0; z-index: 2147483645; display: flex; flex-direction: column;
         align-items: center; justify-content: center; gap: 22px; text-align: center; opacity: 0;
-        transition: opacity .7s ease; pointer-events: none; color: #f1f5f9;
+        transition: opacity .7s ease; pointer-events: none; color: #ffefd6;
         font-family: var(--font-sans, system-ui, sans-serif);
-        background: radial-gradient(ellipse at 50% 40%, rgba(30,64,120,.92), rgba(5,10,28,.98) 70%); }
+        background: #232f28; }
       #cv-video-card.shown { opacity: 1 }
       #cv-video-card img { width: 92px; height: 92px }
-      #cv-video-card .brand { font-size: 22px; letter-spacing: .08em; color: #94a3b8; text-transform: lowercase }
+      #cv-video-card .brand { font-size: 22px; letter-spacing: 0; color: #e5cfa8; text-transform: lowercase }
       #cv-video-card h1 { margin: 0; font-size: 50px; font-weight: 700; max-width: 1000px; line-height: 1.15 }
-      #cv-video-card p { margin: 0; font-size: 26px; color: #cbd5e1 }
+      #cv-video-card p { margin: 0; font-size: 26px; color: #e5cfa8 }
       .cv-video-tall #cv-video-pointer { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
         background: rgba(255,255,255,.38); border: 2px solid rgba(255,255,255,.85); filter: drop-shadow(0 1px 4px rgba(0,0,0,.5)) }
       .cv-video-tall #cv-video-pointer svg { display: none }
@@ -225,7 +225,9 @@ export class Director {
 
   /** Opens an address of the app and shows the pointer where it last was. */
   async goto(path: string) {
-    await this.page.goto(`http://localhost:4173${path}`, { waitUntil: 'networkidle' })
+    await this.page.goto(`http://localhost:4173${path}`, { timeout: 120_000 })
+    // Off camera, so give the page time to settle; downloads in the background may never let it go quiet.
+    await this.page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => undefined)
     await this.page.mouse.move(this.pointer.x, this.pointer.y)
   }
 

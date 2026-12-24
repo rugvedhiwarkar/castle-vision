@@ -55,6 +55,7 @@ export function ThemesPage() {
     <BoardLayout
       label="Example puzzle"
       order={['left', 'board', 'right']}
+      phone="picture"
       fill
       left={{
         label: 'Theme groups',

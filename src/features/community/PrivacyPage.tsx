@@ -129,14 +129,15 @@ export function PrivacyPage() {
         <p>
           To see what helps players, Castle Vision counts what is done with it: the app opened (installed or
           in a tab, and on a phone, tablet or computer), the welcome finished (with the level chosen), course
-          chapters started and finished, tests taken, puzzles solved, Woodpecker sets finished, games against
-          Maia or the coach finished, games imported, game reviews opened, questions to the coach and endgame
-          play-outs, pages that asked for a sign-in, and sign-in buttons pressed. To see whether players come
-          back, your device also remembers the week it was first used. To see where new visitors stop, a
-          device used for the first time also remembers that day and counts, once each: the first visit,
-          getting past the welcome, the first training finished, the first press of a sign-in button, and
-          coming back the next day and the next week. If one of our own links first brought you here, such as
-          one in a video or from your chess club, your device remembers and counts which link it was.
+          chapters started and finished, tests taken, puzzles solved, Daily Puzzles finished and shared,
+          Woodpecker sets finished, games against Maia or the coach finished, games imported, game reviews
+          opened, questions to the coach and endgame play-outs, pages that asked for a sign-in, and sign-in
+          buttons pressed. To see whether players come back, your device also remembers the week it was first
+          used. To see where new visitors stop, a device used for the first time also remembers that day and
+          counts, once each: the first visit, getting past the welcome, the first training finished, the first
+          press of a sign-in button, and coming back the next day and the next week. If one of our own links
+          first brought you here, such as one in a video, from your chess club or in a friend’s Daily Puzzle,
+          your device remembers and counts which link it was.
         </p>
         <p>
           Your device adds these up by day and sends the totals shortly after you open the app and when you

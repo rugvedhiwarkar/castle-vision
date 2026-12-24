@@ -174,3 +174,25 @@ describe('solution helpers', () => {
     expect(steps.at(-1)?.fen).toBe(positionAtPly(line, 5))
   })
 })
+
+describe('a puzzle whose wrong moves may be tried again', () => {
+  const line = preparePuzzle(MULTI_MOVE)
+  const start = playSetup(line, initialPuzzleState(line))
+  const retry = { retry: true }
+
+  it('takes a wrong move back, and marks how each move was found', () => {
+    const wrong = submitMove(line, start, move('h6g6'), retry)
+    expect(wrong).toMatchObject({ phase: 'awaiting-player', fen: start.fen, ply: 0, mistake: move('h6g6') })
+    const found = submitMove(line, wrong, move('e6e7'), retry)
+    expect(found).toMatchObject({ phase: 'awaiting-reply', mistake: null, marks: ['helped'] })
+    const second = submitMove(line, playReply(line, found), move('b3c1'), retry)
+    const hinted = requestHint(playReply(line, second))
+    const solved = submitMove(line, hinted, move('h6c1'), retry)
+    expect(solved).toMatchObject({ phase: 'solved', marks: ['helped', 'first', 'helped'] })
+    expect(solvedUnaided(solved)).toBe(false)
+  })
+
+  it('still fails at the first mistake without it', () => {
+    expect(submitMove(line, start, move('h6g6')).phase).toBe('failed')
+  })
+})

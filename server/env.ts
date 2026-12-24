@@ -7,8 +7,8 @@
 /** The slice of Cloudflare D1 the server uses. */
 export interface Database {
   prepare: (query: string) => Statement
-  /** Runs the statements in one transaction: all of them, or none. */
-  batch: (statements: Statement[]) => Promise<unknown[]>
+  /** Runs the statements in one transaction, all of them or none, and answers with each one's rows. */
+  batch: (statements: Statement[]) => Promise<{ results: unknown[] }[]>
 }
 
 export interface Statement {

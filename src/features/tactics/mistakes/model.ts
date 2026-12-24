@@ -1,10 +1,10 @@
 /**
- * Blunder puzzles: every puzzle missed anywhere (rated puzzles, Puzzle Storm), and every
+ * Blunder puzzles: every puzzle missed anywhere (rated puzzles, Puzzle Storm, the Daily Puzzle), and every
  * puzzle made from a mistake in the owner's games, waits here until it is solved cleanly in review. A failed review counts as another miss and sends
  * the puzzle to the back of the queue, so it comes round again later rather than at once.
  */
 
-export type MissSource = 'puzzles' | 'storm' | 'games'
+export type MissSource = 'puzzles' | 'storm' | 'daily' | 'games'
 
 export interface Miss {
   puzzleId: string
@@ -28,12 +28,13 @@ export interface PendingMistake {
 
 /**
  * Misses from rated puzzle history, storm runs (each dated by when its run ended) and the
- * owner's games: a puzzle made from a game counts as missed when it was made.
+ * owner's games: a puzzle made from a game counts as missed when it was made. `daily` holds the Daily Puzzles missed.
  */
 export function collectMisses(
   rounds: readonly { puzzleId: string; at: number; solved: boolean }[],
   runs: readonly { at: number; missed: readonly string[] }[],
   gamePuzzles: readonly { id: string; createdAt: number }[] = [],
+  daily: readonly { puzzleId: string; at: number }[] = [],
 ): Miss[] {
   const misses: Miss[] = []
   for (const round of rounds) {
@@ -44,6 +45,7 @@ export function collectMisses(
   }
   for (const puzzle of gamePuzzles)
     misses.push({ puzzleId: puzzle.id, at: puzzle.createdAt, source: 'games' })
+  for (const { puzzleId, at } of daily) misses.push({ puzzleId, at, source: 'daily' })
   return misses
 }
 

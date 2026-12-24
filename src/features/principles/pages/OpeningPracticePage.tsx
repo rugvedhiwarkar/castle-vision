@@ -87,6 +87,7 @@ export function OpeningPracticePage() {
     <BoardLayout
       label="Rule board"
       order={['left', 'board', 'right']}
+      phone="picture"
       fill
       left={{
         label: 'Rules',

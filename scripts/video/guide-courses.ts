@@ -7,8 +7,12 @@ import type { Director } from '../lib/videoDirector.ts'
 
 const CENTRE = chapterMoves('principles/centre')
 const course = (d: Director, id: string) => inMain(d).locator(`a[href="/courses/${id}"]`).first()
+/** A part of the course page's chapter list, folded until it is clicked. */
+const coursePart = (d: Director, title: string) => inMain(d).locator('summary', { hasText: title }).first()
+const chapter = (d: Director, title: string) => inMain(d).getByRole('link', { name: title }).first()
 const summary = (d: Director) => d.page.locator('[class*="_summary_"]').first()
-const waitingForMove = async (d: Director) => (await d.page.locator('.cg-wrap.manipulable').count()) > 0
+/** The board can be dragged while Viktor still talks; Next says when he waits for the move. */
+const waitingForMove = (d: Director) => d.page.getByRole('button', { name: /^Your move/ }).isVisible()
 
 export const film: VideoFilm = {
   setup: skipWelcome,
@@ -29,13 +33,21 @@ export const film: VideoFilm = {
       act: async (d) => {
         await d.click(course(d, 'opening-principles'), 900)
         await d.cue('A course is a list')
-        await d.scroll(450, 1500)
+        await d.click(coursePart(d, 'The three jobs'), 300)
+        await d.point(chapter(d, 'Develop'))
+        await d.click(coursePart(d, 'Saving time'), 400)
         await d.cue('tests along the way')
-        await d.scroll(450, 1500)
+        await pointFirst(
+          d,
+          inMain(d)
+            .getByText(/^Test: /)
+            .filter({ visible: true })
+            .last(),
+        )
         await d.cue('Your progress')
         await d.point(
           inMain(d)
-            .getByText(/moves learnt/)
+            .getByText(/^\d+ of \d+ done/)
             .first(),
         )
       },
@@ -54,7 +66,7 @@ export const film: VideoFilm = {
         await d.cue('I play the opponent')
         await stepLesson(d, CENTRE, () => waitingForMove(d))
         await d.cue('press next')
-        await d.point(d.page.locator('[data-action-bar]').first())
+        await d.point(d.page.getByRole('group', { name: 'Lesson controls' }))
       },
     },
     5: {

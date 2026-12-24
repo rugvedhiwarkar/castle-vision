@@ -13,8 +13,8 @@ import {
   centred,
   GREEN,
   IVORY,
+  largePiece,
   logo,
-  pieceImage,
   reelCover,
   rook,
   savePictures,
@@ -68,13 +68,43 @@ function banner(): Picture {
   }
 }
 
+/** The middle of YouTube's banner, at Reddit's shape. */
+const redditBanner = (): Picture => ({
+  file: 'profile/reddit-banner.png',
+  width: 1920,
+  height: 384,
+  background: IVORY,
+  body: at(
+    'left:0;top:-348px;width:2560px;height:1440px;transform:scale(.75);transform-origin:0 0',
+    banner().body,
+  ),
+})
+
+/** Discord's profile banner, also the picture on its cards. The profile picture covers its lower left corner. */
+function discordBanner(): Picture {
+  const height = 480
+  const square = height / 4
+  return {
+    file: 'profile/discord-banner.png',
+    width: 1360,
+    height,
+    background: IVORY,
+    body:
+      at(`left:760px;top:${-2 * square}px`, board(POSITIONS.opera, square * 8, 0)) +
+      at(
+        `left:64px;top:80px;color:${GREEN}`,
+        `<div style="display:flex;align-items:center;gap:26px">${logo(112)}<h1 style="font-size:72px;white-space:nowrap;color:${GREEN}">castle vision</h1></div><p style="font-size:32px;margin-top:24px;white-space:nowrap">${TAGLINE}</p>`,
+      ),
+  }
+}
+
 /** A story-sized cover; Instagram shows a circle from its middle. */
 const highlight = (name: string, piece: Piece | null, tone: Tone): Picture => ({
   file: `profile/highlight-${name.toLowerCase()}.png`,
   width: 1080,
   height: 1920,
   background: tone === 'light' ? TAN : GREEN,
-  body: centred('inset:0', piece ? pieceImage((tone === 'light' ? 'b' : 'w') + piece, 480) : rook(430)),
+  body: centred('inset:0', piece ? largePiece(piece, 480, tone) : rook(430)),
 })
 
 const TONES: readonly Tone[] = ['light', 'dark']
@@ -82,6 +112,8 @@ const TONES: readonly Tone[] = ['light', 'dark']
 const PICTURES: Picture[] = [
   avatar(),
   banner(),
+  redditBanner(),
+  discordBanner(),
   highlight('Start', null, 'dark'),
   highlight('Puzzles', 'N', 'light'),
   highlight('Lessons', 'B', 'dark'),

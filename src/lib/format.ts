@@ -17,10 +17,11 @@ export const formatDate = (epochMs: number): string => dateFormatter.format(epoc
 
 const inUnits = (n: number, unit: string): string => `in ${n} ${unit}${n === 1 ? '' : 's'}`
 
-/** A wait in words, rounded to the largest whole unit: "in 10 minutes", "in 3 days", "now". */
+/** A wait in words, rounded to the largest whole unit: "in 10 minutes", "in 3 days"; "now" once it is over. */
 export function formatWait(ms: number): string {
+  if (ms <= 0) return 'now'
   const minutes = Math.round(ms / 60_000)
-  if (minutes < 1) return 'now'
+  if (minutes < 1) return 'in less than a minute'
   if (minutes < 60) return inUnits(minutes, 'minute')
   const hours = Math.round(minutes / 60)
   if (hours < 24) return inUnits(hours, 'hour')

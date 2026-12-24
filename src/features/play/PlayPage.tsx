@@ -67,6 +67,7 @@ function SetupScreen({ waiting, onPlay }: SetupScreenProps) {
       <BoardLayout
         label="Board"
         order={['left', 'right', 'board']}
+        phone="picture"
         left={{
           label: 'Opponent',
           content: <OpponentPanel settings={settings} onChange={setSettings} />,

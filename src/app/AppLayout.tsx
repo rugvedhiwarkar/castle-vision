@@ -1,7 +1,8 @@
-import { Suspense, useCallback, useEffect, useId, useState } from 'react'
-import { CircleUserRound, Info, LogIn, MessageSquare, Menu, Settings, UserRound, X } from 'lucide-react'
-import { Link, NavLink, Outlet, useLocation, useMatches } from 'react-router'
+import { Suspense, useEffect, useId, useState } from 'react'
+import { Info, LogIn, MessageSquare, Settings, UserRound } from 'lucide-react'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router'
 import { ActionBarSlot } from '@/components/ui/actionBarSlot'
+import { FocusBarSlot } from '@/components/ui/focusBarSlot'
 import { Logo } from '@/components/ui/Logo'
 import { useBackgroundGameAnalysis } from '@/features/games/backgroundAnalysis'
 import { useProfiles } from '@/features/profiles/actions'
@@ -9,19 +10,18 @@ import { Avatar } from '@/features/profiles/components/Avatar'
 import { activeProfile } from '@/features/profiles/model'
 import { cx } from '@/lib/cx'
 import { ABOUT_PATH } from '@/features/about/paths'
-import { accountLink, type AccountLink } from '@/features/community/account'
+import { accountMenu } from '@/features/community/account'
 import { useAccount } from '@/features/community/accountStore'
 import { ACCOUNT_PATH } from '@/features/community/paths'
 import { FEEDBACK_URL } from './buildConfig'
 import { ExternalMenuItem, LinkMenuItem, MenuExpander, MenuItem, MenuSidePages, NavMenu } from './NavMenu'
 import { SocialLinks } from './SocialLinks'
 import { titleAt } from './pageMeta'
+import { TabBar } from './TabBar'
 import { UpdateBar } from './UpdateBar'
 import { CloudBar } from '@/features/cloud/CloudSave'
-import { HOME, NAV, entryContains, sectionContains, type Section } from './sections'
+import { NAV, entryContains, sectionContains, type Section } from './sections'
 import styles from './AppLayout.module.css'
-
-const DRAWER_ID = 'app-drawer'
 
 /** What a route can tell the shell through its `handle`. */
 export interface RouteHandle {
@@ -29,22 +29,17 @@ export interface RouteHandle {
   wide?: boolean
 }
 
-function Brand({ onNavigate }: { onNavigate?: () => void }) {
+function Brand() {
   return (
     <div className={styles.brandRow}>
-      <Link to="/" className={styles.brand} onClick={onNavigate} aria-label="Castle Vision, home">
+      <Link to="/" className={styles.brand} aria-label="Castle Vision, home">
         <Logo className={styles.mark} size={36} />
         <span className={styles.brandText}>
           castle vision
           <span className={styles.brandSub}>chess training</span>
         </span>
       </Link>
-      <Link
-        to={ABOUT_PATH}
-        className={styles.beta}
-        onClick={onNavigate}
-        title="Castle Vision is in beta: about it"
-      >
+      <Link to={ABOUT_PATH} className={styles.beta} title="Castle Vision is in beta: about it">
         beta
       </Link>
     </div>
@@ -53,31 +48,21 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
 
 /**
  * App shell, as on Lichess: a top bar with the menus over the full width of the page.
- * On narrow screens the bar keeps the logo and a menu button, which slides every page in
- * as a drawer.
+ * On narrow screens the bar keeps the logo and the profile's menu, and the areas are tabs along
+ * the bottom edge. A training screen there takes both bars' place with its own (FocusBar).
  */
 export function AppLayout() {
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [focusBarSlot, setFocusBarSlot] = useState<HTMLElement | null>(null)
   const [actionBarSlot, setActionBarSlot] = useState<HTMLElement | null>(null)
-  const closeDrawer = useCallback(() => setDrawerOpen(false), [])
   const { pathname } = useLocation()
   const wide = useMatches().some((match) => (match.handle as RouteHandle | undefined)?.wide)
   const profile = activeProfile(useProfiles())
-  const account = accountLink(useAccount(profile.id))
+  const account = accountMenu(useAccount(profile.id))
 
   // The page first opened arrives with its own title, which would otherwise stay on every page after it.
   useEffect(() => {
     document.title = titleAt(pathname)
   }, [pathname])
-
-  useEffect(() => {
-    if (!drawerOpen) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDrawerOpen(false)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [drawerOpen])
 
   // Imported games are analysed in the background while the app is open.
   useBackgroundGameAnalysis()
@@ -120,13 +105,13 @@ export function AppLayout() {
             }
           >
             <ul className={styles.menuList}>
-              {account && (
+              {account?.signedIn === false && (
                 <li>
                   <LinkMenuItem
                     to={ACCOUNT_PATH}
-                    icon={<AccountIcon account={account} size={18} />}
-                    label={account.label}
-                    description={account.description}
+                    icon={<LogIn size={18} aria-hidden="true" />}
+                    label="Sign in"
+                    description={`With ${account.ways}`}
                   />
                 </li>
               )}
@@ -137,6 +122,7 @@ export function AppLayout() {
                     label: 'Profile',
                     icon: UserRound,
                   }}
+                  description={account?.signedIn ? `Signed in as ${account.name}` : undefined}
                 />
               </li>
               <li>
@@ -172,86 +158,35 @@ export function AppLayout() {
             </ul>
           </NavMenu>
         </div>
-
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-label="Open menu"
-          aria-controls={DRAWER_ID}
-          aria-expanded={drawerOpen}
-          onClick={() => setDrawerOpen(true)}
-        >
-          <Menu size={22} aria-hidden="true" />
-        </button>
       </header>
 
-      <aside
-        id={DRAWER_ID}
-        className={cx(styles.drawer, 'glass', drawerOpen && styles.open)}
-        aria-label="Main menu"
-      >
-        <div className={styles.drawerHeader}>
-          <Brand onNavigate={closeDrawer} />
-          <button type="button" className={styles.closeButton} aria-label="Close menu" onClick={closeDrawer}>
-            <X size={20} aria-hidden="true" />
-          </button>
-        </div>
-        <DrawerNav pathname={pathname} onNavigate={closeDrawer} />
-        <div className={styles.drawerFooter}>
-          <NavLink to="/profile" className={drawerItemClass} onClick={closeDrawer}>
-            <Avatar profile={profile} size={22} />
-            {profile.name}
-          </NavLink>
-          {account && (
-            <Link to={ACCOUNT_PATH} className={styles.drawerItem} onClick={closeDrawer}>
-              <AccountIcon account={account} size={18} />
-              {account.signedIn ? account.description : account.label}
-            </Link>
-          )}
-          <NavLink to="/preferences" className={drawerItemClass} onClick={closeDrawer}>
-            <Settings size={18} aria-hidden="true" />
-            Preferences
-          </NavLink>
-          <NavLink to={ABOUT_PATH} className={drawerItemClass} onClick={closeDrawer}>
-            <Info size={18} aria-hidden="true" />
-            About
-          </NavLink>
-          {FEEDBACK_URL && (
-            <a href={FEEDBACK_URL} target="_blank" rel="noreferrer" className={styles.drawerItem}>
-              <MessageSquare size={18} aria-hidden="true" />
-              Send feedback
-            </a>
-          )}
-          <div className={styles.social}>
-            <SocialLinks />
-          </div>
-        </div>
-      </aside>
-
-      {drawerOpen && <div className={styles.scrim} aria-hidden="true" onClick={closeDrawer} />}
+      {/* A training screen's slim bar renders here on phones, in place of the bars above and below (see FocusBar). */}
+      <div ref={setFocusBarSlot} className={cx(styles.focusBarSlot, 'glass')} />
 
       <UpdateBar />
       <CloudBar />
 
       <main className={styles.main}>
         <div className={cx(styles.content, wide && styles.wide)}>
-          <ActionBarSlot value={actionBarSlot}>
-            <Suspense fallback={<p className={styles.loading}>Loading…</p>}>
-              <Outlet />
-            </Suspense>
-          </ActionBarSlot>
+          <FocusBarSlot value={focusBarSlot}>
+            <ActionBarSlot value={actionBarSlot}>
+              <Suspense fallback={<p className={styles.loading}>Loading…</p>}>
+                <Outlet />
+              </Suspense>
+            </ActionBarSlot>
+          </FocusBarSlot>
         </div>
       </main>
 
       {/* Pages' action bars render here, pinned to the window's bottom edge (see ActionBar). */}
       <div ref={setActionBarSlot} className={cx(styles.actionBarSlot, wide && styles.wide)} />
+
+      <TabBar pathname={pathname} />
+
+      {/* A new page opens at its top, one opened before where it was left, as tabs do in a phone's own apps. */}
+      <ScrollRestoration getKey={(location) => location.pathname} />
     </div>
   )
-}
-
-function AccountIcon({ account, size }: { account: AccountLink; size: number }) {
-  const Icon = account.signedIn ? CircleUserRound : LogIn
-  return <Icon size={size} aria-hidden="true" />
 }
 
 /** A menu's sections in a list; the sub-pages of one that has them open in a column to its right. */
@@ -295,64 +230,5 @@ function MenuSections({ sections, pathname }: { sections: readonly Section[]; pa
           ),
       )}
     </>
-  )
-}
-
-const drawerItemClass = ({ isActive }: { isActive: boolean }) =>
-  cx(styles.drawerItem, isActive && styles.drawerItemActive)
-
-/** Every page, by the top bar's grouping, for the narrow screens' drawer. */
-function DrawerNav({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
-  const link = (section: Section) => (
-    <li key={section.path}>
-      <NavLink
-        to={section.path}
-        end={section.end}
-        className={() => drawerItemClass({ isActive: sectionContains(section, pathname) })}
-        onClick={onNavigate}
-      >
-        <section.icon size={18} aria-hidden="true" />
-        {section.label}
-      </NavLink>
-      {section.children && (
-        <ul className={styles.drawerNested} aria-label={`${section.label} pages`}>
-          {section.children.map((page) => (
-            <li key={page.path}>
-              <NavLink
-                to={page.path}
-                end={page.end ?? false}
-                className={({ isActive }) => cx(styles.drawerNestedLink, isActive && styles.drawerItemActive)}
-                onClick={onNavigate}
-              >
-                <page.icon size={15} aria-hidden="true" />
-                {page.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      )}
-    </li>
-  )
-
-  return (
-    <nav aria-label="Main" className={styles.drawerNav}>
-      <ul className={styles.drawerList}>{link(HOME)}</ul>
-      {NAV.map((entry) =>
-        entry.kind === 'menu' ? (
-          <div key={entry.label} className={styles.drawerGroup}>
-            <p className={styles.drawerGroupTitle} id={`drawer-${entry.label}`}>
-              {entry.label}
-            </p>
-            <ul className={styles.drawerList} aria-labelledby={`drawer-${entry.label}`}>
-              {entry.sections.map(link)}
-            </ul>
-          </div>
-        ) : (
-          <ul key={entry.section.path} className={styles.drawerList}>
-            {link(entry.section)}
-          </ul>
-        ),
-      )}
-    </nav>
   )
 }

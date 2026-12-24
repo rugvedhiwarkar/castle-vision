@@ -164,22 +164,23 @@ export function DownloadSave({ className }: { className?: string | undefined }) 
   )
 }
 
-/** The first sign-in on a profile with progress, to an account whose save has progress too. */
+/** Signing in with another account than the one this profile's progress was saved to. */
 function Choice() {
   return (
     <>
       <p className={styles.note}>
-        Your account already holds saved progress, and so does this profile. Which should it keep? Whatever is
-        replaced stays on this device as a backup you can download.
+        The progress on this device was last saved to a different account. Which should this account keep? Its
+        own starts empty if the account is new. Whatever is replaced stays on this device as a backup you can
+        download.
       </p>
       <div className={styles.choices}>
-        <Button variant="primary" onClick={() => void cloudController.choose('merge')}>
-          <Combine size={16} aria-hidden="true" />
-          Combine both (recommended)
-        </Button>
-        <Button onClick={() => void cloudController.choose('remote')}>
+        <Button variant="primary" onClick={() => void cloudController.choose('remote')}>
           <CloudDownload size={16} aria-hidden="true" />
-          Use the saved progress
+          Use this account’s
+        </Button>
+        <Button onClick={() => void cloudController.choose('join')}>
+          <Combine size={16} aria-hidden="true" />
+          Combine both
         </Button>
         <Button onClick={() => void cloudController.choose('local')}>
           <Laptop size={16} aria-hidden="true" />
@@ -190,9 +191,20 @@ function Choice() {
   )
 }
 
-/** Offers changes another device saved; like the update bar, it never reloads the page on its own. */
+/**
+ * Offers changes another device saved; like the update bar, it never reloads the page on its own. After a sign-in that
+ * combined two devices' progress, it says so until closed.
+ */
 export function CloudBar() {
   const status = useCloudStatus()
+  const { joined } = useSyncExternalStore(syncStateStore.subscribe, syncStateStore.get, syncStateStore.get)
+  if (joined && status.phase === 'ready')
+    return (
+      <div className={styles.bar} role="status">
+        <span>Signed in. This device’s progress was added to your account.</span>
+        <Button onClick={() => syncStateStore.set((state) => ({ ...state, joined: false }))}>OK</Button>
+      </div>
+    )
   if (status.phase !== 'load-waiting') return null
   return (
     <div className={styles.bar} role="status">

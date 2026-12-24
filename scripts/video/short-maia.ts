@@ -14,6 +14,7 @@ export const film: VideoFilm = {
     await radio(d, 'White').click()
     await button(d, /^Play Maia/).click()
     await d.page.locator('.cg-wrap.manipulable').first().waitFor({ timeout: 60_000 })
+    await d.page.getByText(/^Downloading Maia/).waitFor({ state: 'hidden', timeout: 120_000 })
     await d.wait(800)
   },
   scenes: {

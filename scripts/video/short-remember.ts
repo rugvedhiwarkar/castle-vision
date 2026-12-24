@@ -22,7 +22,10 @@ export const film: VideoFilm = {
       GAMBIT,
       async () =>
         (await d.page.locator('[class*="_summary_"]').count()) > 0 ||
-        (await d.page.getByText(/tomorrow|new moves today|daily/i).count()) > 0,
+        (await d.page
+          .locator('main')
+          .getByText(/tomorrow|new moves today|daily/i)
+          .count()) > 0,
     )
     await d.page.clock.fastForward('11:00')
     await d.goto('/openings/review')

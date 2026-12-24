@@ -25,13 +25,32 @@ const WIDTH = 1080
 const HEIGHT = 1350
 const PHONE = FORMATS.tall
 
-/** The page below the app's top bar, as a phone shows it. */
-async function screen(d: Director, path: string, ready = 'main'): Promise<Buffer> {
+/** What the phone shows from `top` down, without the strip kept free for a scrollbar. */
+async function view(d: Director, top = 56): Promise<Buffer> {
+  await d.page.mouse.move(-50, -50)
+  const width = Number(await d.page.evaluate('document.body.getBoundingClientRect().width'))
+  return d.page.screenshot({ clip: { x: 0, y: top, width, height: Math.min(600, PHONE.height - top) } })
+}
+
+/** Opens a page and waits until `ready` shows and has settled. */
+async function open(d: Director, path: string, ready = 'main') {
   await d.goto(path)
   await d.page.locator(ready).first().waitFor()
   await d.wait(1500)
+}
+
+/** The page as a phone shows it, from below the app's top bar or from just above an element. */
+async function screen(d: Director, path: string, ready?: string, above?: string): Promise<Buffer> {
+  await open(d, path, ready)
+  const box = above ? await d.page.locator(above).first().boundingBox() : null
+  return view(d, box ? box.y - 14 : undefined)
+}
+
+/** A page's board alone, whole: with the page around it, a phone's screen leaves room for half of it only. */
+async function pageBoard(d: Director, path: string): Promise<Buffer> {
+  await open(d, path, 'cg-board piece')
   await d.page.mouse.move(-50, -50)
-  return d.page.screenshot({ clip: { x: 0, y: 56, width: PHONE.width, height: 600 } })
+  return d.page.locator('cg-container').first().screenshot()
 }
 
 /** The board alone, on the analysis board at `fen` (White to move, so White is at the bottom), with Stockfish switched off. */
@@ -54,7 +73,7 @@ const CAROUSELS: Record<string, Slide[]> = {
     {
       title: 'Get better at chess. Free.',
       line: 'Puzzles, lessons, endgames and real games, in your browser, for every level.',
-      shot: (d) => screen(d, '/puzzles', 'cg-board'),
+      shot: (d) => screen(d, '/puzzles', 'cg-board', 'main >> text=/find the best move/'),
     },
     {
       title: 'Puzzles at your level',
@@ -64,12 +83,12 @@ const CAROUSELS: Record<string, Slide[]> = {
     {
       title: 'Lessons with a coach',
       line: 'Viktor teaches move by move, from first moves to the Vienna Game.',
-      shot: (d) => screen(d, '/courses/endgame-fundamentals/learn/queen-mate', 'cg-board'),
+      shot: (d) => pageBoard(d, '/courses/endgame-fundamentals/learn/queen-mate'),
     },
     {
       title: 'Endgames against perfect defence',
       line: 'The tablebase defends every ending, so you learn to win it for real.',
-      shot: (d) => screen(d, '/endgames', 'main a'),
+      shot: (d) => pageBoard(d, '/endgames'),
     },
     {
       title: 'Play an opponent like a person',
@@ -81,10 +100,10 @@ const CAROUSELS: Record<string, Slide[]> = {
       line: 'Import from Chess.com or Lichess. Stockfish marks every move.',
       shot: async (d) => {
         await importOperaGame(d)
-        await d.page.mouse.move(-50, -50)
-        await d.page.getByRole('table').first().scrollIntoViewIfNeeded()
+        const table = d.page.getByRole('table').first()
+        await table.evaluate((element) => element.scrollIntoView({ block: 'center' }))
         await d.wait(800)
-        return d.page.screenshot({ clip: { x: 0, y: 56, width: PHONE.width, height: 600 } })
+        return view(d, Math.max(56, ((await table.boundingBox())?.y ?? 0) - 14))
       },
     },
     { title: 'Free at castlevision.app', line: 'No account needed. Your progress stays in your browser.' },
@@ -106,7 +125,7 @@ const CAROUSELS: Record<string, Slide[]> = {
       shot: async (d) => {
         await d.goto('/puzzles/woodpecker/new')
         await d.page.getByLabel('Name').first().fill('Warm-up set')
-        await button(d, /^Create set of/).click()
+        await button(d, 'Create').click()
         await d.page.locator('.cg-wrap.manipulable').first().waitFor()
         return screen(d, '/puzzles/woodpecker')
       },

@@ -24,10 +24,11 @@ export interface Kept {
 }
 
 /**
- * How the two sides are combined. `merge` decides item by item; `remote` and `local` replace one side with the other,
- * for the first sign-in, when the player chooses whose progress to keep.
+ * How the two sides are combined. `merge` decides item by item. `join` does so at a first sign-in, where the two share
+ * no past: the account's version stands where a store cannot combine both, since a new device's name, level and
+ * settings are often only the defaults. `remote` and `local` replace one side with the other.
  */
-export type Strategy = 'merge' | 'remote' | 'local'
+export type Strategy = 'merge' | 'join' | 'remote' | 'local'
 
 /**
  * A store's own way to combine two versions both sides changed, given their common version where known; undefined to
@@ -78,7 +79,7 @@ const kept = (version: Version, side: string, key: string): Kept => {
 type Choice = { take: 'local' | 'remote' } | { take: 'both-changed' }
 
 function choose(strategy: Strategy, base: string, local: string, remote: string): Choice {
-  if (strategy !== 'merge') return { take: strategy }
+  if (strategy === 'remote' || strategy === 'local') return { take: strategy }
   if (local === remote || remote === base) return { take: 'local' }
   if (local === base) return { take: 'remote' }
   return { take: 'both-changed' }
@@ -104,7 +105,7 @@ export function mergePart({
     let choice = choose(strategy, hashOf(base.get(key)), hashOf(l), hashOf(r))
     let combined: Kept | undefined
     // Only a real disagreement keeps the beaten version: one side's change replacing an old version loses nothing.
-    const disagreed = strategy !== 'merge' || choice.take === 'both-changed'
+    const disagreed = strategy === 'remote' || strategy === 'local' || choice.take === 'both-changed'
 
     if (choice.take === 'both-changed') {
       const ours = l && kept(l, 'local', key)
@@ -114,6 +115,7 @@ export function mergePart({
           ? resolve?.(key, { base: base.get(key)?.value, local: ours.value, remote: theirs.value })
           : undefined
       if (value !== undefined) combined = { value, savedAt: now }
+      else if (strategy === 'join') choice = { take: 'remote' }
       else {
         // A deletion counts as saved when its side last synced the item; the later change wins, this device on a tie.
         const localTime = l?.savedAt ?? base.get(key)?.savedAt ?? 0

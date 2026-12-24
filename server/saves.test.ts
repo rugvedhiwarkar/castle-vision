@@ -170,6 +170,34 @@ describe('the cloud save', () => {
     expect(bucket.objects.size).toBe(1)
   })
 
+  it('answers with the save as its own write left it, whatever another device writes right after', async () => {
+    const { env, deps, bucket, read, meta } = await setup()
+    const write = (DB: Env['DB'], part: string, baseRevision: number) =>
+      writePart({ DB, SAVES: bucket }, deps, {
+        accountId: ASHA,
+        part,
+        baseRevision,
+        bytes: new Uint8Array(gzipSync(JSON.stringify({ part }))).buffer,
+        device: null,
+      })
+    let games: string | undefined
+    const interruptedDb: Env['DB'] = {
+      ...env.DB,
+      batch: async (statements) => {
+        const answers = await env.DB.batch(statements)
+        // The first batch only reads the save; the second is the write.
+        if (statements.length > 2) games = (await write(env.DB, 'games', 1)).kind
+        return answers
+      },
+    }
+    const laptop = await write(interruptedDb, 'entries', 0)
+    expect(games).toBe('saved')
+    expect(laptop).toMatchObject({ kind: 'saved', meta: { revision: 1, parts: [{ name: 'entries' }] } })
+    expect((await write(env.DB, 'games', laptop.meta.revision)).kind).toBe('stale')
+    expect(await unzipJson(await read('entries'))).toEqual({ part: 'entries' })
+    expect((await meta()).revision).toBe(2)
+  })
+
   it('keeps each account’s save to itself', async () => {
     const { put, read, meta } = await setup()
     await put('entries', { player: 'Asha' }, 0)

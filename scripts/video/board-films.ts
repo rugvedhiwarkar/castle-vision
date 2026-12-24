@@ -57,6 +57,10 @@ const arrowsFrom = (from: string, targets: string) => targets.split(' ').map((to
 
 const AFTER_TWO_KNIGHTS = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3'
 
+const EMPTY = '8/8/8/8/8/8/8/8 w - - 0 1'
+/** The black king has only b1 left, so Qc2 is stalemate. */
+const LAST_SQUARE = '8/8/8/8/8/3K4/3Q4/k7 w - - 14 8'
+
 export const BOARD_FILMS = {
   'three-rules': {
     kind: 'clip',
@@ -104,6 +108,52 @@ export const BOARD_FILMS = {
         { fen: RETI, title: 'Richard Réti, 1921' },
         { cue: 'at castlevision', end: true },
       ],
+    ],
+  },
+  // Ends with the king really guarding the queen, as Viktor says; the older clip mated from a6.
+  'queen-mate': {
+    kind: 'clip',
+    narration: 'short-queen-mate',
+    tone: 'dark',
+    scenes: [
+      [{ fen: '8/8/8/3k4/8/8/8/Q3K3 w - - 0 1', title: 'A queen up. Now what?' }],
+      [
+        { title: "A knight's move away", moves: 'Qf6' },
+        {
+          cue: 'Every time I move',
+          title: 'Make the box smaller',
+          moves: 'Ke4 Qg5 Kd3 Qf4 Kc2 Qe3 Kb1 Qd2',
+          every: 0.6,
+        },
+      ],
+      [
+        { title: 'On the edge: stop' },
+        { cue: 'Bring your king', title: 'Bring your king', moves: 'Ka1 Ke2 Kb1 Kd3 Ka1', every: 0.4 },
+        { cue: 'Take my last', title: 'Too early', moves: 'Qc2' },
+        { cue: 'Stalemate.', title: 'Stalemate', squares: ['a2', 'b1', 'b2'] },
+      ],
+      [
+        { fen: LAST_SQUARE, title: 'King first', moves: 'Kc3 Kb1', every: 0.6 },
+        { cue: 'with your king', title: 'Checkmate', moves: 'Qb2#' },
+      ],
+      [{ end: true }],
+    ],
+  },
+  'find-e5': {
+    kind: 'clip',
+    narration: 'short-find-e5',
+    tone: 'light',
+    scenes: [
+      [{ fen: EMPTY, title: 'Where is e5?' }],
+      [
+        { title: 'Here is e5', squares: ['e5'] },
+        { cue: 'A square appears', title: 'Where is g4?' },
+        { cue: 'you tap it', title: 'Here is g4', squares: ['g4'] },
+        { cue: 'against the clock', title: 'Where is b7?' },
+        { cue: 'One minute', title: 'Here is b7', squares: ['b7'] },
+      ],
+      [{ fen: START, title: 'Moves get easy to read', moves: 'e4 e5 Nf3 Nc6 Bc4', every: 0.9 }],
+      [{ end: true }],
     ],
   },
   'three-rules-lesson': {

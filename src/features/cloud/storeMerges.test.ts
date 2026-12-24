@@ -66,6 +66,7 @@ const woodpeckerSet = (attempts: number) => ({
     },
   ],
 })
+const testResult = (best: number, last: number, attempts: number) => ({ best, last, total: 10, attempts })
 const answer = (question: string, at: number) => ({ fen: 'f', question, answer: 'a', model: null, at })
 
 describe('store merges', () => {
@@ -123,8 +124,28 @@ describe('store merges', () => {
 
     const { base: _, ...apart } = versions
     expect(merge('tactics.trainer.progress', apart).glicko).toEqual(phoneGlicko)
+    // A new device's first puzzle, however recent, leaves an established rating alone, whichever side has it.
+    const established = progress({ ...start, rating: 1900 }, [round('b', 6), round('a', 5)])
+    const newcomer = progress(laptopGlicko, [round('first', 99)])
+    for (const sides of [
+      { local: newcomer, remote: established },
+      { local: established, remote: newcomer },
+    ])
+      expect(merge('tactics.trainer.progress', sides).glicko.rating).toBe(1900)
     const levelSet = { ...versions, local: progress({ ...start, rating: 1800 }, [shared]) }
     expect(merge('tactics.trainer.progress', levelSet).glicko).toEqual(phoneGlicko)
+  })
+
+  it('keeps the tests taken on either device, with the best score', () => {
+    const versions = {
+      local: { 'c/mates': testResult(8, 8, 1), 'c/pawns': testResult(5, 5, 1) },
+      remote: { 'c/mates': testResult(9, 7, 3) },
+    }
+    expect(merge('endgames.tests', versions)).toEqual({
+      'c/mates': testResult(9, 7, 3),
+      'c/pawns': testResult(5, 5, 1),
+    })
+    expect(merge('endgames.tests', { ...versions, base: {} })['c/mates']).toEqual(testResult(9, 7, 4))
   })
 
   it('treats a welcome finished on either device as finished', () => {

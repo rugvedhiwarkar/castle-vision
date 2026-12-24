@@ -1,6 +1,6 @@
 /** On screen for the coordinates guide (docs/video/guide-coordinates-script.md). */
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
-import { answerCoordinate, button, radio, skipWelcome } from './app.ts'
+import { answerCoordinate, button, radio, skipWelcome, inMain } from './app.ts'
 import type { VideoFilm } from './film.ts'
 import { answerPathQuestion, closingScene, pointFirst, titleScene } from './guides.ts'
 import type { Director } from '../lib/videoDirector.ts'
@@ -37,13 +37,13 @@ export const film: VideoFilm = {
         await d.cue('the whole board')
         await d.point(button(d, /^Whole board/))
         await d.cue('Fifteen questions')
-        await d.point(d.page.getByText(/Each step is 15 questions/).first())
+        await d.point(d.page.getByText(/of 15 right to open the next step/).first())
       },
     },
     3: {
       act: async (d) => {
         await d.click(button(d, /^Files/), 900)
-        for (let question = 0; question < 9; question += 1) await answerPathQuestion(d)
+        while (d.remaining() > 2) await answerPathQuestion(d)
       },
     },
     4: {
@@ -54,7 +54,7 @@ export const film: VideoFilm = {
         await d.cue('In Find')
         await d.point(radio(d, 'Find'))
         await d.click(button(d, /^Start/), 600)
-        for (let question = 0; question < 9; question += 1) await answerCoordinate(d)
+        while (d.remaining() > 2) await answerCoordinate(d)
       },
     },
     5: {
@@ -102,13 +102,14 @@ export const film: VideoFilm = {
         await d.click(radio(d, 'Weak'), 400)
         await d.cue('As you learn them')
         await d.click(button(d, /^Start/), 600)
-        for (let question = 0; question < 6; question += 1) await answerCoordinate(d)
+        for (let answer = 0; answer < 3 || d.remaining() > 2; answer += 1) await answerCoordinate(d)
       },
     },
     9: {
-      // The 30-second round runs out off camera.
+      // The 30-second round is played out off camera.
       before: async (d) => {
-        await d.page.getByRole('region', { name: 'Round summary' }).waitFor({ timeout: 45_000 })
+        const summary = d.page.getByRole('region', { name: 'Round summary' })
+        while (!(await summary.isVisible())) await answerCoordinate(d).catch(() => undefined)
       },
       act: async (d) => {
         await d.point(d.page.getByRole('region', { name: 'Round summary' }))
@@ -119,11 +120,7 @@ export const film: VideoFilm = {
           d.page.getByRole('region', { name: 'Round summary' }),
         )
         await d.cue('the squares to work on')
-        await pointFirst(
-          d,
-          d.page.getByRole('list', { name: 'Squares to work on' }),
-          d.page.getByRole('region', { name: 'Round summary' }),
-        )
+        await d.click(inMain(d).locator('summary', { hasText: 'Your squares' }), 500)
       },
     },
     10: closingScene('Next up', 'Puzzles'),

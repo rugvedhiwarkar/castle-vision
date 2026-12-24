@@ -33,6 +33,16 @@ import { mediaDir, narrationPath, videoNames, type Narration, type VideoName } f
 import { concatList } from './lib/videoFrames.ts'
 import type { Piece, VideoFilm } from './video/film.ts'
 
+/** Keeps the app from offering a build made while filming, whose bar would cover the scene (src/app/pwa.ts). */
+const HIDE_UPDATES = `(() => {
+  const registration = ServiceWorkerRegistration.prototype
+  const listen = registration.addEventListener
+  Object.defineProperty(registration, 'waiting', { get: () => null })
+  registration.addEventListener = function (type, ...rest) {
+    if (type !== 'updatefound') listen.call(this, type, ...rest)
+  }
+})()`
+
 /** How long a chapter card stays up, fades included. */
 const CARD_SECONDS = 2.2
 
@@ -102,6 +112,8 @@ for (const name of names) {
     })
     // oxlint-disable-next-line no-await-in-loop
     await context.addInitScript(overlayScript(format))
+    // oxlint-disable-next-line no-await-in-loop
+    await context.addInitScript(HIDE_UPDATES)
     // oxlint-disable-next-line no-await-in-loop
     const director = new Director(await context.newPage(), format)
     // oxlint-disable-next-line no-await-in-loop

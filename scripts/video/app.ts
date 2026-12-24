@@ -40,12 +40,22 @@ export const link = (d: Director, name: string | RegExp) => d.page.getByRole('li
 export const radio = (d: Director, name: string | RegExp) =>
   d.page.getByRole('radio', { name, exact: typeof name === 'string' }).first()
 
+/** The game review's Best, with or without its key; a move marked "best" in the list begins with the word too. */
+export const bestButton = (d: Director) => button(d, /^Best\s*B?$/)
+
 export const inMain = (d: Director) => d.page.locator('main')
 /** A button in the page by its exact text, whatever role it has (the filters are radios). */
 export const mainButton = (d: Director, text: string) =>
   inMain(d)
     .locator('button')
     .filter({ hasText: new RegExp(`^${text}$`) })
+    .first()
+/** A theme to train, in the theme menu and a new Woodpecker set: a link with one theme, a toggle with several. */
+export const themeButton = (d: Director, name: string) =>
+  inMain(d)
+    .locator('li')
+    .locator('a, button')
+    .filter({ hasText: new RegExp(`^${name}$`) })
     .first()
 export const rowHeader = (d: Director, name: string) =>
   d.page.getByRole('rowheader', { name, exact: true }).first()
@@ -94,7 +104,8 @@ export async function openFromMenu(d: Director, menu: string, page: RegExp) {
   // The top bar comes first; a page may have a button of the same name (the explorer's Analyse).
   await d.click(d.page.getByRole('button', { name: menu, exact: true }).first(), 450)
   await d.click(d.page.getByRole('link', { name: page }).first(), 200)
-  await d.page.waitForLoadState('networkidle')
+  // On camera, so not for long: a download in the background may never let the page go quiet.
+  await d.page.waitForLoadState('networkidle', { timeout: 2500 }).catch(() => undefined)
 }
 
 /** The pieces on the first board, square by square, from chessground's own piece elements. */
@@ -169,6 +180,27 @@ export async function navigate(d: Director, path: string, pause = 700) {
   )
   await d.page.waitForURL((url) => url.pathname + url.search === path)
   await d.wait(pause)
+}
+
+/** Opens pages with a board once off camera, so a scene that moves to them does not wait for their files. */
+export async function warm(d: Director, paths: readonly string[]) {
+  for (const path of paths) {
+    await d.goto(path)
+    await d.page.locator('cg-board piece').first().waitFor({ timeout: 60_000 })
+  }
+}
+
+/** Loads Maia off camera and comes back to `path`: the page keeps her ready until it is loaded anew. */
+export async function maiaReady(d: Director, path: string) {
+  await navigate(d, '/play')
+  await d.page.getByText('Maia is ready').first().waitFor({ timeout: 120_000 })
+  await navigate(d, path)
+}
+
+/** Scrolls back to the page's top, where a phone shows the coach's words over the whole board. */
+export async function toTop(d: Director) {
+  await d.page.evaluate('scrollTo(0, 0)')
+  await d.wait(300)
 }
 
 interface PuzzleLine {

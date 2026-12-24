@@ -5,7 +5,7 @@ import type { VideoFilm } from './film.ts'
 import { closingScene, pointFirst, titleScene } from './guides.ts'
 
 /** A position to paste: king and queen against a lone king. */
-const FEN = '7k/8/8/8/8/8/8/QK6 w - - 0 1'
+const FEN = '7k/8/8/8/8/8/8/KQ6 w - - 0 1'
 
 export const film: VideoFilm = {
   setup: skipWelcome,
@@ -42,8 +42,12 @@ export const film: VideoFilm = {
       },
     },
     5: {
+      // The arrow's checkbox keeps the focus from the last scene, and with it the arrow keys.
+      before: async (d) => {
+        await d.page.evaluate('document.activeElement?.blur()')
+      },
       act: async (d) => {
-        for (const move of ['e2e4', 'e7e5', 'g1f3', 'b8c6']) await play(d, move, 500)
+        for (const move of ['e2e4', 'e7e5', 'g1f3', 'b8c6']) await play(d, move, 150)
         await d.cue('Step back')
         await d.press('ArrowLeft', 450)
         await d.press('ArrowLeft', 450)

@@ -6,8 +6,8 @@
 
 /**
  * The versions a merge sees: this device's, the cloud's, and both sides' common version as of their last sync, which
- * tells a deletion from an addition. `base` is undefined when there is no common past (a first sign-in's Combine
- * both), so whatever either side has survives.
+ * tells a deletion from an addition. `base` is undefined when there is no common past (a first
+ * sign-in), so whatever either side has survives.
  */
 export interface Versions<T> {
   base: T | undefined

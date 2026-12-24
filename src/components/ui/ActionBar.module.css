@@ -32,6 +32,11 @@
   margin-inline-start: auto;
 }
 
+/* Nothing to press yet: its place is kept, so the page does not move when a button comes. */
+.bar:not(:has(button, a)) {
+  visibility: hidden;
+}
+
 /* Phones: slimmer buttons, so a full bar (the game review's six) still fits on one line. */
 @media (max-width: 560px) {
   .bar {

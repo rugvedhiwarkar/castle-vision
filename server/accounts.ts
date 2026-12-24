@@ -102,7 +102,10 @@ export async function recordSignIn(
   ])
 }
 
-/** Another way into an existing account. The caller checks that it belongs to no other account. */
+/**
+ * Another way into an existing account, one per provider; false when the account already has that provider's. The
+ * caller checks that it belongs to no other account.
+ */
 export async function linkIdentity(
   db: Database,
   {
@@ -111,8 +114,15 @@ export async function linkIdentity(
     user,
     now,
   }: { accountId: string; provider: ProviderId; user: ProviderUser; now: number },
-): Promise<void> {
-  await insertIdentity(db, accountId, provider, user, now).run()
+): Promise<boolean> {
+  const added = await db
+    .prepare(
+      `INSERT INTO identities (provider, user_id, account_id, name, created_at) SELECT ?1, ?2, ?3, ?4, ?5
+       WHERE NOT EXISTS (SELECT 1 FROM identities WHERE account_id = ?3 AND provider = ?1) RETURNING provider`,
+    )
+    .bind(provider, user.id, accountId, user.name, now)
+    .first()
+  return added !== null
 }
 
 const insertIdentity = (
@@ -138,12 +148,16 @@ export async function unlinkIdentity(
 ): Promise<UnlinkResult> {
   const account = await findAccount(db, accountId)
   if (!account?.identities.some((identity) => identity.provider === provider)) return 'missing'
-  if (account.identities.length === 1) return 'last'
-  await db
-    .prepare('DELETE FROM identities WHERE account_id = ?1 AND provider = ?2')
+  // Checked by the deletion itself, so removing two ways at once cannot take both. An account from before one way per
+  // provider may have two of the same, which go together.
+  const { results } = await db
+    .prepare(
+      `DELETE FROM identities WHERE account_id = ?1 AND provider = ?2
+       AND EXISTS (SELECT 1 FROM identities WHERE account_id = ?1 AND provider <> ?2) RETURNING provider`,
+    )
     .bind(accountId, provider)
-    .run()
-  return 'removed'
+    .all()
+  return results.length > 0 ? 'removed' : 'last'
 }
 
 /** Forgets an account entirely: everything the community keeps about it is in these two tables, for now. */

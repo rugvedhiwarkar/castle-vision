@@ -168,6 +168,7 @@ export function NewSetPage() {
     <BoardLayout
       label="Puzzle from the set"
       order={['left', 'right', 'board']}
+      phone="picture"
       fill
       left={{
         label: 'Set',

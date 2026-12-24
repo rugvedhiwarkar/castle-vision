@@ -33,7 +33,8 @@ export function useWelcomeReturn(): { back: WelcomeReturn; notice: string | null
     account,
     cloud,
     linked: account.phase === 'signed-in' && sync.accountId === account.account.id,
-    welcomePending: onboarding.status === 'pending',
+    // Progress just combined with the account's is a save too, even where neither side finished the welcome.
+    welcomePending: onboarding.status === 'pending' && !sync.joined,
   })
   const text = back.kind === 'notice' ? back.text : null
   // Kept once the address no longer says how the sign-in went.

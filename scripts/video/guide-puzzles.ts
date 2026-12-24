@@ -38,7 +38,7 @@ export const film: VideoFilm = {
         await d.cue('or harder ones')
         await d.point(radio(d, 'Hardest'))
         await d.cue('Change the difficulty')
-        for (const choice of ['easiest', 'easier', 'normal', 'harder', 'hardest'])
+        for (const choice of ['Easiest', 'Easier', 'Normal', 'Harder', 'Hardest'])
           await d.point(radio(d, choice), 350)
         await d.click(radio(d, 'Normal'), 400)
       },

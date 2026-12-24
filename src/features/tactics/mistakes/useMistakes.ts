@@ -6,6 +6,8 @@ import { usePersistentState } from '@/hooks/usePersistentState'
 import { usePreferences } from '@/preferences/usePreferences'
 import { preparePuzzle } from '../puzzle'
 import type { PuzzleLookup } from '../puzzleLookup'
+import { missedDaily } from '../daily/model'
+import { dailyResultsStore } from '../daily/persistence'
 import { stormRunsStore } from '../storm/persistence'
 import { trainerProgressStore } from '../trainer/persistence'
 import type { PuzzleOutcome } from '../usePuzzleRunner'
@@ -28,16 +30,18 @@ const inScope = (sources: readonly MissSource[], scope: ReviewScope): boolean =>
 export function usePendingMistakes(lookup: PuzzleLookup | null): PendingMistake[] {
   const [progress] = usePersistentState(trainerProgressStore)
   const [runs] = usePersistentState(stormRunsStore)
+  const [daily] = usePersistentState(dailyResultsStore)
   const [reviews] = usePersistentState(mistakeReviewsStore)
   const { records: gamePuzzles } = useOwnPuzzles()
   return useMemo(
     () =>
       lookup
-        ? pendingMistakes(collectMisses(progress.history, runs, gamePuzzles), reviews).filter((mistake) =>
-            lookup.has(mistake.puzzleId),
-          )
+        ? pendingMistakes(
+            collectMisses(progress.history, runs, gamePuzzles, missedDaily(daily)),
+            reviews,
+          ).filter((mistake) => lookup.has(mistake.puzzleId))
         : [],
-    [progress.history, runs, gamePuzzles, reviews, lookup],
+    [progress.history, runs, gamePuzzles, daily, reviews, lookup],
   )
 }
 

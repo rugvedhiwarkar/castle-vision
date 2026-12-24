@@ -36,7 +36,7 @@ const newcomerStep = z.enum([
 export const linkSource = z
   .string()
   .regex(
-    /^(?:youtube|instagram|reddit|lichess|hacker-news|product-hunt|discord|github|(?:club|creator)-[a-z0-9]{1,24})$/,
+    /^(?:youtube|instagram|reddit|lichess|hacker-news|product-hunt|discord|github|daily|(?:club|creator)-[a-z0-9]{1,24})$/,
   )
 
 /** Every event the app may count, with what its detail may be; the app's list (src/features/usage) must match. */
@@ -56,6 +56,10 @@ export const USAGE_EVENTS = {
   'chapter-finished': slug,
   'test-finished': slug,
   'puzzle-solved': none,
+  /** The Daily Puzzle, solved or with its solution shown. */
+  'daily-finished': z.enum(['solved', 'shown']),
+  /** Its result sent or copied. */
+  'daily-shared': none,
   'woodpecker-set-finished': none,
   'game-finished': z.enum(['maia', 'coach']),
   /** Counted per game imported, by where they came from. */
@@ -87,6 +91,14 @@ export const USAGE_EVENTS = {
 
 export type UsageEvent = keyof typeof USAGE_EVENTS
 
+/** Counted by the server alone, which sees them happen: a device sending one is refused. */
+const SERVER_EVENTS: ReadonlySet<string> = new Set<UsageEvent>([
+  'signed-in',
+  'account-created',
+  'account-from',
+  'sign-in-failed',
+])
+
 const countSchema = z
   .object({
     event: z.string(),
@@ -94,6 +106,7 @@ const countSchema = z
     count: z.number().int().min(1).max(10_000),
   })
   .refine(({ event, detail }) => {
+    if (SERVER_EVENTS.has(event)) return false
     const rule = Object.hasOwn(USAGE_EVENTS, event) ? USAGE_EVENTS[event as UsageEvent] : undefined
     return rule?.safeParse(detail).success === true
   })

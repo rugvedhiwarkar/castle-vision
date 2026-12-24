@@ -135,6 +135,24 @@ describe('backups', () => {
     expect(target.blobs.data.size).toBe(0)
   })
 
+  it('leaves out AI keys and the Lichess token, in new backups and when restoring old ones', async () => {
+    const secrets = {
+      'coach.settings': 'ai-key',
+      'lichess.auth': 'token',
+      'lichess.pendingLogin': 'verifier',
+    }
+    const source = profileStorage({
+      'castle-vision:preferences': '{"v":1,"data":{}}',
+      ...Object.fromEntries(Object.entries(secrets).map(([key, value]) => [`castle-vision:${key}`, value])),
+    })
+    const backup = await collectBackup('castle-vision', source.deps, PROFILE, 42)
+    expect(backup.keyValues).toEqual({ preferences: '{"v":1,"data":{}}' })
+    const target = profileStorage()
+    const old = { ...backup, keyValues: { ...backup.keyValues, ...secrets } }
+    await restoreBackup(old, 'castle-vision@p2', target.deps)
+    expect([...target.storage.data.keys()]).toEqual(['castle-vision@p2:preferences'])
+  })
+
   it('explains files that are not backups', () => {
     expect(() => parseBackup('not json')).toThrow(new BackupError('This file is not a Castle Vision backup.'))
     expect(() => parseBackup('{"format":"something-else"}')).toThrow('not a Castle Vision backup')

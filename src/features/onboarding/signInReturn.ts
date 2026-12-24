@@ -15,7 +15,7 @@ export type WelcomeReturn =
   | { kind: 'waiting' }
   /** The save is here: training carries on from Home, without the welcome's questions. */
   | { kind: 'home' }
-  /** A choice or a refusal the Account card explains: both sides have progress, or another profile has the account. */
+  /** A choice or a refusal the Account card explains: this progress was another account's, or another profile has it. */
   | { kind: 'account' }
   /** The save could not be fetched: offline, or the account's save is from a newer version. */
   | { kind: 'problem' }

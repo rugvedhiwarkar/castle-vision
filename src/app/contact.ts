@@ -1,15 +1,18 @@
+import type { SOCIAL_LOGOS } from './socialLogos'
+
 /** Where players write to the developer: forwarded by Cloudflare Email Routing, so no personal address is shown. */
 export const CONTACT_EMAIL = 'hello@castlevision.app'
 
 interface SocialPage {
   name: string
-  /** Null until the page exists: it is then shown as coming soon. */
-  href: string | null
+  logo: keyof typeof SOCIAL_LOGOS
+  href: string
 }
 
-/** Castle Vision's own pages elsewhere. Give Discord its invite link here once the community opens. */
+/** Castle Vision's own pages elsewhere. The Discord invite never expires. */
 export const SOCIAL_PAGES: readonly SocialPage[] = [
-  { name: 'Instagram', href: 'https://www.instagram.com/castlevisionchess/' },
-  { name: 'YouTube', href: 'https://www.youtube.com/@castlevisionchess' },
-  { name: 'Discord', href: null },
+  { name: 'Instagram', logo: 'instagram', href: 'https://www.instagram.com/castlevisionchess/' },
+  { name: 'YouTube', logo: 'youtube', href: 'https://www.youtube.com/@castlevisionchess' },
+  { name: 'Reddit', logo: 'reddit', href: 'https://www.reddit.com/user/castle-vision-chess/' },
+  { name: 'Discord', logo: 'discord', href: 'https://discord.gg/8zPn9kfjKh' },
 ]

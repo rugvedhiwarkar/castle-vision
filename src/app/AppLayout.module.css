@@ -4,6 +4,8 @@
   /* A page's action bar (components/ui/ActionBar) and the gap under it; 0 while none is shown. */
   --action-bar-height: 64px;
   --action-bar-block: 0px;
+  /* The tab bar of narrow screens, with the phone's own strip below it (the home indicator). */
+  --tab-bar-block: 0px;
 
   min-height: 100dvh;
 }
@@ -150,124 +152,13 @@
   list-style: none;
 }
 
-.menuButton,
-.closeButton {
-  display: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text);
-}
-
-.menuButton:hover,
-.closeButton:hover {
-  background: var(--color-surface-raised);
-}
-
-/* ---------- Drawer (narrow screens) ---------- */
-.drawer,
-.scrim {
-  display: none;
-}
-
-.drawerHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--space-2);
-}
-
-.drawerNav {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.drawerGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.drawerGroupTitle {
-  margin: 0;
-  padding: 0 var(--space-3);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: var(--color-text-muted);
-}
-
-.drawerList {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.drawerItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: 9px var(--space-3);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-
-.drawerItem:hover {
-  color: var(--color-text);
-  background: var(--color-surface-raised);
-}
-
-.drawerItemActive,
-.drawerItemActive:hover {
-  background: var(--color-surface-raised);
-  color: var(--color-accent);
-}
-
-.drawerNested {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 2px 0 var(--space-1) 22px;
-  padding: 0 0 0 var(--space-2);
-  border-left: 1px solid var(--color-border);
-  list-style: none;
-}
-
-.drawerNestedLink {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 6px var(--space-2);
-  border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-
-.drawerNestedLink:hover {
-  color: var(--color-text);
-  background: var(--color-surface-raised);
-}
-
 .social {
   padding: var(--space-2) var(--space-2) var(--space-1);
 }
 
-.drawerFooter {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
+/* Shown on narrow screens only, while a training screen fills it. */
+.focusBarSlot {
+  display: none;
 }
 
 /* ---------- Content ---------- */
@@ -389,82 +280,86 @@
   display: none;
 }
 
-/* ---------- Narrow screens: logo, menu button and drawer ---------- */
+/* ---------- Narrow screens: tabs along the bottom, and a training screen's own bar ---------- */
 @media (max-width: 900px) {
-  .topBar {
-    justify-content: space-between;
-    padding: 0 var(--space-4);
+  .shell {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --tab-bar-block: calc(58px + var(--safe-bottom));
+    --action-bar-gap: 0px;
+    --page-top: var(--space-4);
+    --page-bottom: var(--space-5);
+    --page-inline: var(--space-4);
   }
 
-  .barNav,
-  .account {
+  .shell:has([data-focus-bar]) {
+    --top-bar-height: 48px;
+    --tab-bar-block: var(--safe-bottom);
+    --action-bar-gap: var(--space-2);
+    --page-top: var(--space-1);
+    --page-bottom: var(--space-2);
+    --page-inline: var(--space-2);
+  }
+
+  .shell:has([data-focus-bar]) :is(.topBar, [data-tab-bar]) {
     display: none;
   }
 
-  .menuButton,
-  .closeButton {
-    display: grid;
+  .topBar {
+    justify-content: space-between;
+    padding: 0 var(--space-3) 0 var(--space-4);
   }
 
-  .drawer {
-    position: fixed;
-    inset: 0 auto 0 0;
-    z-index: 40;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    width: min(260px, 85vw);
-    padding: var(--space-5) var(--space-3);
-    overflow-y: auto;
-    box-shadow: var(--shadow-lg);
-    transform: translateX(-105%);
-    /* Hidden once slid out, so its links leave the tab order and screen-reader tree. */
-    visibility: hidden;
-    transition:
-      transform 220ms var(--ease-out),
-      visibility 0s linear 220ms;
-    /* Opaque, like the top bar's menus: the page behind would show through its links. */
-    background: var(--surface-solid);
+  .barNav,
+  .accountName {
+    display: none;
   }
 
-  .open {
-    transform: none;
-    visibility: visible;
-    transition: transform 220ms var(--ease-out);
-  }
-
-  .scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
+  .focusBarSlot:not(:empty) {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: block;
-    background: rgb(0 0 0 / 0.45);
+    block-size: var(--top-bar-height);
+    background: var(--color-surface);
   }
 
-  .content {
-    --shell-block: calc(var(--top-bar-height) + var(--space-4) + var(--space-6) + var(--action-bar-block));
-
-    padding: var(--space-4) var(--space-4) calc(var(--space-6) + var(--action-bar-block));
+  :global(:root[data-background]:not([data-glass])) .focusBarSlot {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
-  .actionBarSlot {
-    inset-block-end: var(--space-2);
-    padding-inline: var(--space-2);
-  }
-
-  :global(:root[data-background]) .content {
-    --shell-block: calc(
-      var(--top-bar-height) + var(--space-4) + var(--space-6) + 2 * var(--space-4) + var(--action-bar-block)
-    );
-  }
-
+  /* A framed pane would cost a phone its width, so the pane fills the screen whatever Preferences say. */
+  .content,
+  :global(:root[data-background]) .content,
   :global(:root[data-background][data-panel='full']) .content {
-    --shell-block: calc(var(--top-bar-height) + var(--space-4) + var(--space-6) + var(--action-bar-block));
+    --shell-block: calc(
+      var(--top-bar-height) + var(--page-top) + var(--page-bottom) + var(--action-bar-block) +
+        var(--tab-bar-block)
+    );
+    --sticky-top: calc(var(--top-bar-height) + var(--page-top));
 
-    padding-inline: var(--space-4);
+    box-sizing: border-box;
+    width: 100%;
+    margin-block: 0;
+    padding: var(--page-top) max(var(--page-inline), env(safe-area-inset-right, 0px))
+      calc(var(--page-bottom) + var(--action-bar-block) + var(--tab-bar-block))
+      max(var(--page-inline), env(safe-area-inset-left, 0px));
+    border-radius: 0;
+    box-shadow: none;
   }
 
+  :global(:root[data-background]) .shell .content,
+  :global(:root[data-background]) .shell:has([data-action-bar]) .content {
+    min-height: calc(100dvh - var(--top-bar-height));
+  }
+
+  .actionBarSlot,
+  :global(:root[data-background]) .actionBarSlot,
   :global(:root[data-background][data-panel='full']) .actionBarSlot {
-    inset-block-end: var(--space-2);
+    /* Right on the tabs, or a little above the screen's edge where a training screen has none. */
+    inset-block-end: calc(var(--tab-bar-block) + var(--action-bar-gap));
+    width: auto;
+    padding-inline: var(--space-2);
+    padding-block-end: 0;
   }
 }

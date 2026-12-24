@@ -7,6 +7,8 @@ import { BoardLayout } from '@/components/ui/BoardLayout'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { FocusBar } from '@/components/ui/FocusBar'
+import { useCompactShell } from '@/components/ui/focusBarSlot'
 import { useBesideBoard } from '@/components/ui/useBesideBoard'
 import { AnalysisDialog } from '@/features/analysis/components/AnalysisDialog'
 import { INITIAL_FEN, isInCheck, sideToMove } from '@/lib/chess/position'
@@ -89,6 +91,7 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
   const [analysing, setAnalysing] = useState(false)
   const outline = useCourseOutline(course)
   const beside = useBesideBoard()
+  const compact = useCompactShell()
   const { practice, principles, basics } = compiled.chapter
   const exercised = Boolean(practice || principles || basics?.exercises || basics?.firstGame)
   const aids = course.boardAids ?? NO_AIDS
@@ -154,17 +157,48 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
         }`
       : null
 
+  const tools = (
+    <>
+      {explorer && (
+        <Link
+          to={explorerPath(played)}
+          className={styles.tool}
+          aria-label="Explore this position"
+          title="Explore this position"
+        >
+          <Compass size={18} aria-hidden="true" />
+        </Link>
+      )}
+      <button
+        type="button"
+        className={styles.tool}
+        aria-label="Analyse with Stockfish"
+        title="Analyse with Stockfish"
+        onClick={() => setAnalysing(true)}
+      >
+        <Cpu size={18} aria-hidden="true" />
+      </button>
+    </>
+  )
+
   return (
     <>
+      <FocusBar
+        back={{ to: courseHref, label: course.title }}
+        title={compiled.chapter.title}
+        progress={!finished && `${segment?.lineNumber ?? 1}/${lesson.lesson.lineCount}`}
+        tools={tools}
+      />
       <BoardLayout
         label="Lesson board"
-        order={['board', 'right', 'left']}
+        order={compact ? ['right', 'board', 'left'] : ['board', 'right', 'left']}
         fill
+        // Once the chapter is over, its summary needs the whole page.
+        phone={finished ? 'scroll' : 'screen'}
         left={{
           label: 'Course',
           content: (
             <>
-              {!beside && counter}
               <CourseOutline
                 course={course}
                 outline={outline}
@@ -179,50 +213,34 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
           label: 'Coach',
           content: (
             <>
-              <header className={styles.header}>
-                <div className={styles.heading}>
-                  <h1 className={styles.title}>{compiled.chapter.title}</h1>
-                  {explorer && (
-                    <Link
-                      to={explorerPath(played)}
-                      className={styles.tool}
-                      aria-label="Explore this position"
-                      title="Explore this position"
-                    >
-                      <Compass size={18} aria-hidden="true" />
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    className={styles.tool}
-                    aria-label="Analyse with Stockfish"
-                    title="Analyse with Stockfish"
-                    onClick={() => setAnalysing(true)}
-                  >
-                    <Cpu size={18} aria-hidden="true" />
-                  </button>
-                </div>
-                <p className={styles.meta}>
-                  {waiting === 'done'
-                    ? 'Lesson complete'
-                    : `Line ${segment?.lineNumber ?? 1} of ${lesson.lesson.lineCount}`}
-                  {!demo && (
-                    <>
-                      {' · '}
-                      <span className={styles.points}>{state.points} points</span>
-                    </>
-                  )}
-                  {mode === 'replay' && !demo && waiting !== 'done' && (
-                    <span title="Your review schedule is not affected"> · replay</span>
-                  )}
-                </p>
-                <p className={styles.moves}>
-                  {movesLabel(
-                    played,
-                    played[0]?.fenBefore ?? compiled.lines[0]?.moves[0]?.fenBefore ?? INITIAL_FEN,
-                  )}
-                </p>
-              </header>
+              {!compact && (
+                <header className={styles.header}>
+                  <div className={styles.heading}>
+                    <h1 className={styles.title}>{compiled.chapter.title}</h1>
+                    {tools}
+                  </div>
+                  <p className={styles.meta}>
+                    {waiting === 'done'
+                      ? 'Lesson complete'
+                      : `Line ${segment?.lineNumber ?? 1} of ${lesson.lesson.lineCount}`}
+                    {!demo && (
+                      <>
+                        {' · '}
+                        <span className={styles.points}>{state.points} points</span>
+                      </>
+                    )}
+                    {mode === 'replay' && !demo && waiting !== 'done' && (
+                      <span title="Your review schedule is not affected"> · replay</span>
+                    )}
+                  </p>
+                  <p className={styles.moves}>
+                    {movesLabel(
+                      played,
+                      played[0]?.fenBefore ?? compiled.lines[0]?.moves[0]?.fenBefore ?? INITIAL_FEN,
+                    )}
+                  </p>
+                </header>
+              )}
               {waiting === 'done' ? (
                 <div className={styles.card} role="status">
                   <h2 className={styles.cardTitle}>Chapter complete</h2>
@@ -357,6 +375,7 @@ function LessonSession({ course, compiled, mode, manifest }: LessonSessionProps)
             )
           }
         />
+        {!beside && !finished && counter && <div className={styles.counter}>{counter}</div>}
       </BoardLayout>
       {analysing && (
         <AnalysisDialog

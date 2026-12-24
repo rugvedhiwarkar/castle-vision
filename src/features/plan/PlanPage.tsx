@@ -46,6 +46,7 @@ export function PlanPage() {
     <BoardLayout
       label="Session board"
       order={['left', 'board', 'right']}
+      phone="picture"
       fill
       left={{
         label: 'Plan',

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { mergeRecords, type StoreMerge } from '@/lib/storage/merges'
 import { createPersistentStore } from '@/lib/storage/persistentStore'
 import { pick, shuffle, type Rng } from '@/lib/random'
 import { countUsage } from '@/features/usage/usage'
@@ -56,6 +57,19 @@ const resultSchema = z.object({
   attempts: z.number().int().positive(),
 }) satisfies z.ZodType<TestResult>
 
+/**
+ * Tests taken on two devices keep the best score and add up their attempts since the last sync (without a common past
+ * the larger count stands). Results carry no time, so the last score is the side's that took the test more often.
+ */
+const mergeTests: StoreMerge<Record<string, TestResult>> = (versions) =>
+  mergeRecords(versions, (local, remote, base) => {
+    const { last, total } = local.attempts > remote.attempts ? local : remote
+    const attempts = versions.base
+      ? local.attempts + remote.attempts - (base?.attempts ?? 0)
+      : Math.max(local.attempts, remote.attempts)
+    return { best: Math.max(local.best, remote.best), last, total, attempts: Math.max(1, attempts) }
+  })
+
 /** Results by `<course id>/<chapter id>`. */
 export const testResultsStore = createPersistentStore({
   key: 'endgames.tests',
@@ -63,6 +77,7 @@ export const testResultsStore = createPersistentStore({
   version: 1,
   schema: z.record(z.string().min(1), resultSchema),
   fallback: {},
+  merge: mergeTests,
 })
 
 export const testKey = (courseId: string, chapterId: string): string => `${courseId}/${chapterId}`

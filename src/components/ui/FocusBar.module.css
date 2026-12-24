@@ -1,0 +1,45 @@
+/* Equal ends keep the title centred; a long title gives way to what stands beside it. */
+.bar {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+  align-items: center;
+  gap: var(--space-1);
+  block-size: 100%;
+  padding-inline: var(--space-1);
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.progress {
+  padding-inline: var(--space-2);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}

@@ -1,35 +1,25 @@
 import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
-import { INITIAL_FEN, sideToMove } from '@/lib/chess/position'
+import { INITIAL_FEN, positionProblem } from '@/lib/chess/position'
 import { AnalysisBoard } from './components/AnalysisBoard'
 import styles from './AnalysisPage.module.css'
-
-const isValidFen = (fen: string): boolean => {
-  try {
-    sideToMove(fen)
-    return true
-  } catch {
-    return false
-  }
-}
 
 /** A free analysis board; `?fen=` opens a given position, so positions can be linked to. */
 export function AnalysisPage() {
   const [params, setParams] = useSearchParams()
   const requested = params.get('fen')?.trim() ?? ''
-  const fen = requested && isValidFen(requested) ? requested : INITIAL_FEN
+  const linkProblem = requested ? positionProblem(requested) : null
+  const fen = requested && !linkProblem ? requested : INITIAL_FEN
   const [draft, setDraft] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(linkProblem)
 
   const load = (event: FormEvent) => {
     event.preventDefault()
     const next = draft.trim()
-    if (!isValidFen(next)) {
-      setError('That is not a valid position (FEN).')
-      return
-    }
-    setError(null)
+    const problem = positionProblem(next)
+    setError(problem)
+    if (problem) return
     setDraft('')
     setParams({ fen: next })
   }

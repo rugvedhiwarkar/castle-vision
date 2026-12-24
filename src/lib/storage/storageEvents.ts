@@ -30,5 +30,19 @@ export function reportStorageChange(change: StorageChange): void {
   }
 }
 
+type AppliedListener = (part: string) => void
+
+const appliedListeners = new Set<AppliedListener>()
+
+/** Hears of a part of the save the sync wrote straight to storage, around the stores holding it in memory. */
+export function onStorageApplied(listener: AppliedListener): () => void {
+  appliedListeners.add(listener)
+  return () => appliedListeners.delete(listener)
+}
+
+export function reportStorageApplied(part: string): void {
+  for (const listener of appliedListeners) listener(part)
+}
+
 /** The part of a cloud save holding key/value entries. */
 export const ENTRIES_PART = 'entries'

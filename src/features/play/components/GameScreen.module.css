@@ -161,3 +161,14 @@
 .controls > :first-child:nth-last-child(5) {
   grid-column: 1 / -1;
 }
+
+/* In the bar of a phone the icons speak for themselves; asking to confirm a resignation does not. */
+@media (max-width: 560px) {
+  button:not(.confirmResign) > .buttonLabel {
+    display: none;
+  }
+
+  .status {
+    padding: var(--space-2) var(--space-3);
+  }
+}

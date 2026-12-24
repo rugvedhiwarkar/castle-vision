@@ -32,7 +32,10 @@ export interface PuzzleState {
   /** Index into `solution` of the next move to be played. */
   ply: number
   lastMove: UciMove | null
-  /** The first incorrect move, if any; one mistake fails the puzzle (Woodpecker scoring). */
+  /**
+   * The incorrect move that failed the puzzle: one mistake is enough (Woodpecker scoring). Where wrong moves may be
+   * tried again, the latest wrong try at the current move.
+   */
   mistake: UciMove | null
   /** Help asked for the current move: 1 names the piece, 2 shows the whole move. */
   hint: HintLevel
@@ -40,7 +43,12 @@ export interface PuzzleState {
   assisted: boolean
   /** The player asked for the solution instead of moving. */
   gaveUp: boolean
+  /** How each of the player's correct moves was found, in order. */
+  marks: readonly MoveMark[]
 }
+
+/** A move found at the first try, or after a hint or a wrong try. */
+export type MoveMark = 'first' | 'helped'
 
 export type HintLevel = 0 | 1 | 2
 
@@ -94,6 +102,7 @@ export const initialPuzzleState = (line: PuzzleLine): PuzzleState => ({
   hint: 0,
   assisted: false,
   gaveUp: false,
+  marks: [],
 })
 
 export function playSetup(line: PuzzleLine, state: PuzzleState): PuzzleState {
@@ -115,15 +124,22 @@ export function positionAtPly(line: PuzzleLine, ply: number): string {
 /**
  * Plays the player's move. Any move that matches the solution or delivers checkmate is
  * accepted (puzzles can have several mating moves on the final ply); anything else fails.
- * Illegal moves leave the state untouched.
+ * With `retry`, a wrong move is taken back instead and the player may try again. Illegal moves
+ * leave the state untouched.
  */
-export function submitMove(line: PuzzleLine, state: PuzzleState, move: UciMove): PuzzleState {
+export function submitMove(
+  line: PuzzleLine,
+  state: PuzzleState,
+  move: UciMove,
+  { retry = false }: { retry?: boolean } = {},
+): PuzzleState {
   if (state.phase !== 'awaiting-player') return state
   const applied = applyMove(state.fen, move)
   const expected = line.solution[state.ply]
   if (!applied || !expected) return state
 
   if (!sameMove(move, expected) && !applied.isCheckmate) {
+    if (retry) return { ...state, mistake: move, assisted: true }
     return { ...state, phase: 'failed', fen: applied.fen, lastMove: move, mistake: move }
   }
 
@@ -135,7 +151,9 @@ export function submitMove(line: PuzzleLine, state: PuzzleState, move: UciMove):
     fen: applied.fen,
     ply,
     lastMove: move,
+    mistake: null,
     hint: 0,
+    marks: [...state.marks, state.hint > 0 || state.mistake ? 'helped' : 'first'],
   }
 }
 

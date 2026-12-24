@@ -20,6 +20,8 @@ export interface UsageDetails {
   'chapter-finished': string
   'test-finished': string
   'puzzle-solved': ''
+  'daily-finished': 'solved' | 'shown'
+  'daily-shared': ''
   'woodpecker-set-finished': ''
   'game-finished': 'maia' | 'coach'
   'games-imported': 'lichess' | 'chesscom' | 'pgn'
@@ -47,6 +49,8 @@ export const APP_USAGE_EVENTS = [
   'chapter-finished',
   'test-finished',
   'puzzle-solved',
+  'daily-finished',
+  'daily-shared',
   'woodpecker-set-finished',
   'game-finished',
   'games-imported',

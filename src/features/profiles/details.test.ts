@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { profileDetailsText, withProfileDetails } from './details'
-import { DEFAULT_PROFILE, type ProfilesState } from './model'
+import { DEFAULT_PROFILE, updateProfile, type ProfilesState } from './model'
 
 const LEVEL = { band: 'club', rating: 1400, source: 'typed' } as const
 
@@ -49,9 +49,12 @@ describe('profile details', () => {
     expect(withProfileDetails(before, JSON.stringify({ v: 1, data: letter })).profiles[0]?.avatar).toBeNull()
   })
 
-  it('keep names unique on the device', () => {
-    const from = { ...state('Ben'), active: 'p1' }
-    expect(withProfileDetails(state(), profileDetailsText(from)).profiles[0]?.name).not.toBe('Ben')
+  it('keep the account’s name even where another profile has it, so syncing never renames the player', () => {
+    const text = profileDetailsText(state('Ben'))
+    const synced = withProfileDetails(state(), text)
+    expect(profileDetailsText(synced)).toBe(text)
+    // Leaving the name field without a change is no rename either.
+    expect(updateProfile(synced, 'p1', { name: 'Ben' }).profiles[0]?.name).toBe('Ben')
   })
 
   it('change nothing when the text is unreadable or from a newer version', () => {

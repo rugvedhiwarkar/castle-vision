@@ -18,6 +18,8 @@ describe('usage events', () => {
       ['game-finished', 'coach'],
       ['games-imported', 'chesscom'],
       ['puzzle-solved', ''],
+      ['daily-finished', 'shown'],
+      ['daily-shared', ''],
       ['returning', '2026-12-14'],
       ['sign-in-pressed', 'google'],
       ...NEWCOMER_STEPS.map((step): [string, string] => ['newcomer', `2026-12-14:${step}`]),

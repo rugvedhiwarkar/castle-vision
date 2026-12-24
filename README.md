@@ -45,6 +45,7 @@ The app runs at http://localhost:4173 and rebuilds itself whenever the code chan
 | `npm run data:lichess`              | Fetch Lichess boards and piece sets (see below)    |
 | `npm run data:themes`               | Rebuild the colour themes from Monkeytype          |
 | `npm run previews:art`              | Pictures shown when a page is shared               |
+| `npm run data:daily-puzzles`        | Choose the Daily Puzzles, from the bundled pool    |
 | `npm run data:puzzle-themes`        | Rebuild the puzzle theme catalogue from Lichess    |
 | `npm run data:openings`             | Rebuild the opening-name lookup (see below)        |
 | `npm run check:course -- id`        | Audit a course against Lichess (see below)         |
@@ -66,7 +67,7 @@ The app runs at http://localhost:4173 and rebuilds itself whenever the code chan
 
 ```
 src/
-  app/            Router, top bar layout with dropdown menus (drawer on mobile), route error handling
+  app/            Router, top bar layout with dropdown menus (tabs on phones), route error handling
   components/     Shared UI: chessboard (chessground binding), promotion picker, buttons, controls
   features/       One folder per training area
     coordinates/  model.ts (pure reducer) · stats.ts · persistence.ts · hook · components/
@@ -475,7 +476,8 @@ welcome and see a card asking for their level; everything is changeable later on
 Several people can share one device: **Profile** (the avatar menu at the top right) switches between profiles,
 adds new ones and deletes old ones with all their data. Each profile has a name, an avatar colour, a level, an optional
 rating goal and the Chess.com username its games come from. **Download a backup** saves a profile to one file;
-**Restore from a backup** adds it on any device as a new profile, never overwriting anything.
+**Restore from a backup** adds it on any device as a new profile, never overwriting anything. The file leaves out AI
+keys and the Lichess connection, so it is safe to pass on; set those up again after restoring.
 
 **Your stats** (`/stats`) brings every area together: Chess.com ratings by speed against the goal, game results,
 accuracy and its trend, blunders and mistakes per game, results by speed and by opening, the puzzle rating and its
@@ -529,3 +531,5 @@ Stockfish.js by Nathan Rugg (both GPL-3.0). The Syzygy endgame tables are by Ron
 redistributed; the tablebase reader follows Fathom (MIT) and Stockfish's `tbprobe.cpp` (GPL-3.0).
 Piece sets are by their respective authors under GPL-compatible licences; see
 [public/pieces/LICENSES.md](public/pieces/LICENSES.md).
+The logos linking to other sites (`src/app/socialLogos.ts`) come from
+[Simple Icons](https://github.com/simple-icons/simple-icons) (CC0) and are their owners' trademarks.

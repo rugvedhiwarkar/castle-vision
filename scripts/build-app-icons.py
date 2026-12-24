@@ -15,6 +15,10 @@ from PIL import Image, ImageDraw
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 
+# Raise it whenever the drawing changes, and rename the icons in the manifest, index.html and
+# vite.precache.ts to match: Chrome keeps an installed app's old icon until the address changes.
+VERSION = 2
+
 GREEN = "#232f28"
 # The left, middle and right faces of the tower under one light, for each direction a band faces.
 UPRIGHT = ("#ffefd6", "#e5cfa8", "#a38e73")
@@ -104,15 +108,15 @@ def write_icon(name: str, size: int, *, full_bleed: bool) -> None:
         mask = Image.new("L", (large, large), 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, large - 1, large - 1), large * CORNER, fill=255)
         icon.putalpha(mask.resize((size, size), Image.Resampling.LANCZOS))
-    icon.save(PUBLIC / "icons" / name, optimize=True)
+    icon.save(PUBLIC / "icons" / f"{name}.v{VERSION}.png", optimize=True)
 
 
 def main() -> None:
     write_logo()
-    write_icon("icon-192.png", 192, full_bleed=False)
-    write_icon("icon-512.png", 512, full_bleed=False)
-    write_icon("icon-maskable-512.png", 512, full_bleed=True)
-    write_icon("apple-touch-icon.png", 180, full_bleed=True)
+    write_icon("icon-192", 192, full_bleed=False)
+    write_icon("icon-512", 512, full_bleed=False)
+    write_icon("icon-maskable-512", 512, full_bleed=True)
+    write_icon("apple-touch-icon", 180, full_bleed=True)
 
 
 if __name__ == "__main__":

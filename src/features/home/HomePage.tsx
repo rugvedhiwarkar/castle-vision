@@ -30,6 +30,8 @@ import { NoticeCard } from '@/features/entry/NoticeCard'
 import { SignInCard } from '@/features/community/SignInCard'
 import { Avatar } from '@/features/profiles/components/Avatar'
 import { activeProfile } from '@/features/profiles/model'
+import { dailyResultsStore } from '@/features/tactics/daily/persistence'
+import { dayAt } from '@/features/tactics/daily/schedule'
 import { mistakeReviewsStore } from '@/features/tactics/mistakes/persistence'
 import { stormRunsStore } from '@/features/tactics/storm/persistence'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
@@ -58,6 +60,7 @@ export function HomePage() {
   const [sets] = usePersistentState(setsStore)
   const [memory] = usePersistentState(memoryStore)
   const [reviews] = usePersistentState(mistakeReviewsStore)
+  const [daily] = usePersistentState(dailyResultsStore)
   const [coordinates] = usePersistentState(coordinatesHistoryStore)
   const [maiaGames] = usePersistentState(gameHistoryStore)
   const { records: games } = useGames()
@@ -71,6 +74,7 @@ export function HomePage() {
     ...runs.map((run) => run.at),
     ...woodpeckerAttempts.flatMap((attempt) => (attempt.at === null ? [] : [attempt.at])),
     ...reviews.map((review) => review.at),
+    ...Object.values(daily).map((result) => result.at),
     ...memories.flatMap((entry) => [entry.introducedAt, entry.lastReviewAt]),
     ...coordinates.map((round) => round.finishedAt),
     ...maiaGames.flatMap((game) => (game.endedAt === null ? [] : [game.endedAt])),
@@ -240,11 +244,13 @@ function CarryOnCard({ lesson }: { lesson: CarryOn | null }) {
   )
 }
 
-/** The Training Plan's sessions, each opening its own trainer. */
+/** The Training Plan's sessions, each opening its own trainer, and the Daily Puzzle. */
 function TodayCard({ now }: { now: number }) {
   const [settings] = usePersistentState(planSettingsStore)
   const { plan, today } = usePlan(settings, now)
   const { rows, warmup } = useTodayRows(plan, today, now)
+  const [daily] = usePersistentState(dailyResultsStore)
+  const dailyDone = daily[dayAt(now)] !== undefined
   const next = rows.find(({ status }) => status !== 'done')
   return (
     <section className={cx(styles.card, styles.today)} aria-labelledby="today-title">
@@ -282,6 +288,15 @@ function TodayCard({ now }: { now: number }) {
             </li>
           )
         })}
+        <li>
+          <Link to="/daily" className={styles.task}>
+            <span className={cx(styles.mark, dailyDone && styles.done)} aria-hidden="true">
+              {dailyDone && <Check size={12} strokeWidth={3} />}
+            </span>
+            Daily Puzzle
+            <span className={styles.minutes}>{dailyDone ? 'Done' : '2 min'}</span>
+          </Link>
+        </li>
       </ul>
     </section>
   )

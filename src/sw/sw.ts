@@ -30,10 +30,15 @@ const MATCH: CacheQueryOptions = { ignoreVary: true }
 const cacheable = (response: Response): boolean =>
   response.ok && response.type === 'basic' && !isPageInstead(response)
 
+/** Never throws: a file that could not be kept, for want of space say, still reaches the page that asked for it. */
 async function store(cacheName: string, request: Request, response: Response): Promise<void> {
   if (!cacheable(response)) return
-  const cache = await caches.open(cacheName)
-  await cache.put(request, response)
+  try {
+    const cache = await caches.open(cacheName)
+    await cache.put(request, response)
+  } catch {
+    // Fetched again the next time it is needed.
+  }
 }
 
 async function cacheFirst(request: Request, cacheName: string): Promise<Response> {

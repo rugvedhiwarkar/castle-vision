@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { createRecordStore, memoryBackend, type RecordBackend } from './recordStore'
+import { reportStorageApplied } from './storageEvents'
 
 const schema = z.object({ id: z.string(), score: z.number() })
 type Item = z.output<typeof schema>
@@ -96,6 +97,56 @@ describe('createRecordStore', () => {
     const { store } = setup([['a', envelope(2, { id: 'a', score: 1 })]])
     store.subscribe(() => {})
     await vi.waitFor(() => expect(store.get().status).toBe('ready'))
+  })
+
+  it('reads again when something else changed the records while it was reading them', async () => {
+    const { store, backend } = setup([['a', envelope(2, { id: 'a', score: 1 })]])
+    const { getAll } = backend
+    let release: (() => void) | undefined
+    const held = new Promise<void>((resolve) => (release = resolve))
+    backend.getAll = async () => {
+      const read = await getAll()
+      await held
+      return read
+    }
+    const loaded = store.load()
+    await backend.putMany([['a', envelope(2, { id: 'a', score: 2 })]])
+    reportStorageApplied('test')
+    release?.()
+    await loaded
+    expect(store.find('a')).toEqual({ id: 'a', score: 2 })
+  })
+
+  it('hears of another tab’s change while it is loading', async () => {
+    const channel = Object.assign(new EventTarget(), { postMessage: () => {} })
+    vi.stubGlobal(
+      'BroadcastChannel',
+      vi.fn(function () {
+        return channel
+      }),
+    )
+    const { store, backend } = setup([['a', envelope(2, { id: 'a', score: 1 })]])
+    vi.unstubAllGlobals()
+    const { getAll } = backend
+    const reads = vi.fn<() => Promise<unknown[]>>(async () => {
+      const read = await getAll()
+      if (reads.mock.calls.length === 1) {
+        await backend.putMany([['a', envelope(2, { id: 'a', score: 2 })]])
+        channel.dispatchEvent(new Event('message'))
+      }
+      return read
+    })
+    backend.getAll = reads
+    await store.load()
+    expect(store.find('a')).toEqual({ id: 'a', score: 2 })
+  })
+
+  it('loads what the cloud sync wrote around it', async () => {
+    const { store, backend } = setup()
+    await store.load()
+    await backend.putMany([['a', envelope(2, { id: 'a', score: 1 })]])
+    reportStorageApplied('test')
+    await vi.waitFor(() => expect(store.find('a')).toEqual({ id: 'a', score: 1 }))
   })
 
   it('reports a backend that cannot be read', async () => {

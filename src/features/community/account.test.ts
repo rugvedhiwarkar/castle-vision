@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
-  accountLink,
+  accountMenu,
   accountStateOf,
   fetchAccount,
   removeSignInMethod,
@@ -114,6 +114,7 @@ describe('signInMessage', () => {
     expect(signInMessage('signed-in', 'google', signedIn)).toBe('You are signed in with Google.')
     expect(signInMessage('linked', 'lichess', signedIn)).toBe('Lichess is now another way to sign in.')
     expect(signInMessage('taken', 'google', signedIn)).toMatch(/That Google account already signs in/)
+    expect(signInMessage('has-one', 'google', signedIn)).toMatch(/You already sign in with a Google account/)
     expect(signInMessage('signed-in', 'google', signedOut)).toBeNull()
   })
 
@@ -136,29 +137,28 @@ describe('signInMessage', () => {
   })
 })
 
-describe('accountLink', () => {
+describe('accountMenu', () => {
   it('offers to sign in with the ways the server has, or names who is signed in', () => {
-    expect(accountLink({ phase: 'signed-out', providers: [...PROVIDERS] })).toEqual({
+    expect(accountMenu({ phase: 'signed-out', providers: [...PROVIDERS] })).toEqual({
       signedIn: false,
-      label: 'Sign in',
-      description: 'With Discord, Google or Lichess',
+      ways: 'Discord, Google or Lichess',
     })
-    expect(accountLink({ phase: 'signed-out', providers: ['discord', 'lichess'] })?.description).toBe(
-      'With Discord or Lichess',
-    )
-    expect(accountLink({ phase: 'signed-out', providers: ['lichess'] })?.description).toBe('With Lichess')
+    expect(accountMenu({ phase: 'signed-out', providers: ['discord', 'lichess'] })).toEqual({
+      signedIn: false,
+      ways: 'Discord or Lichess',
+    })
+    expect(accountMenu({ phase: 'signed-out', providers: ['lichess'] })).toEqual({
+      signedIn: false,
+      ways: 'Lichess',
+    })
     expect(
-      accountLink({ phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS], cloudSave: true }),
-    ).toEqual({
-      signedIn: true,
-      label: 'Account',
-      description: 'Signed in as Asha',
-    })
+      accountMenu({ phase: 'signed-in', account: ACCOUNT, providers: [...PROVIDERS], cloudSave: true }),
+    ).toEqual({ signedIn: true, name: 'Asha' })
   })
 
-  it('offers nothing while the account is unknown, or when no way to sign in is on', () => {
-    expect(accountLink({ phase: 'loading' })).toBeNull()
-    expect(accountLink({ phase: 'unavailable' })).toBeNull()
-    expect(accountLink({ phase: 'signed-out', providers: [] })).toBeNull()
+  it('says nothing while the account is unknown, or when no way to sign in is on', () => {
+    expect(accountMenu({ phase: 'loading' })).toBeNull()
+    expect(accountMenu({ phase: 'unavailable' })).toBeNull()
+    expect(accountMenu({ phase: 'signed-out', providers: [] })).toBeNull()
   })
 })

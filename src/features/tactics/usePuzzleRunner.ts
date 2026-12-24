@@ -15,6 +15,7 @@ import {
   solutionSteps,
   solvedUnaided,
   submitMove,
+  type MoveMark,
   type PuzzleLine,
   type PuzzleState,
 } from './puzzle'
@@ -28,6 +29,10 @@ export interface PuzzleOutcome {
   solved: boolean
   /** A hint or the solution was used. */
   assisted: boolean
+  /** The player asked for the solution. */
+  gaveUp: boolean
+  /** How each of the player's correct moves was found. */
+  marks: readonly MoveMark[]
   /** Thinking time: from the player's first opportunity to move until the decisive move. */
   ms: number
 }
@@ -53,6 +58,8 @@ export interface PuzzleRunnerOptions {
   replyDelayMs?: number
   /** Replay the solution after a mistake; off when the next puzzle follows at once. */
   revealSolution?: boolean
+  /** Takes a wrong move back so the player can try again, instead of failing the puzzle (the Daily Puzzle). */
+  retry?: boolean
 }
 
 const systemClock = () => performance.now()
@@ -68,6 +75,7 @@ export function usePuzzleRunner(
     setupDelayMs = SETUP_DELAY_MS,
     replyDelayMs = REPLY_DELAY_MS,
     revealSolution = true,
+    retry = false,
   }: PuzzleRunnerOptions,
 ) {
   const [state, setState] = useState<PuzzleState>(() => initialPuzzleState(line))
@@ -84,7 +92,13 @@ export function usePuzzleRunner(
     (next: PuzzleState) => {
       if (next.phase !== 'solved' && next.phase !== 'failed') return
       const ms = startedAt.current === null ? 0 : now() - startedAt.current
-      onFinishRef.current({ solved: solvedUnaided(next), assisted: next.assisted, ms })
+      onFinishRef.current({
+        solved: solvedUnaided(next),
+        assisted: next.assisted,
+        gaveUp: next.gaveUp,
+        marks: next.marks,
+        ms,
+      })
     },
     [now, onFinishRef],
   )
@@ -114,13 +128,19 @@ export function usePuzzleRunner(
 
   const commit = useCallback(
     (move: UciMove) => {
-      const next = submitMove(line, state, move)
+      const next = submitMove(line, state, move, { retry })
       if (next === state) return
+      if (next.phase === 'awaiting-player') {
+        setState(next)
+        // The board has already made the move: put the piece back.
+        setRevision((value) => value + 1)
+        return
+      }
       if (next.phase !== 'failed') onCorrectMoveRef.current?.()
       setState(next)
       finish(next)
     },
-    [line, state, finish, onCorrectMoveRef],
+    [line, state, finish, onCorrectMoveRef, retry],
   )
 
   const move = useCallback(
@@ -205,7 +225,7 @@ export function usePuzzleRunner(
 
   const highlights = useMemo(() => {
     const map = new Map<Square, SquareHighlight>()
-    if (state.phase === 'failed' && state.mistake && !playback) map.set(state.mistake.to, 'wrong')
+    if (state.mistake && !playback) map.set(state.mistake.to, 'wrong')
     if (state.phase === 'solved' && state.lastMove) map.set(state.lastMove.to, 'correct')
     const hinted = hintedMove(line, state)
     if (hinted && state.hint === 1) map.set(hinted.from, 'hint')

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { createPersistentStore, type KeyValueStorage } from './persistentStore'
+import { ENTRIES_PART, onStorageChange, reportStorageApplied } from './storageEvents'
 
 function memoryStorage(
   initial: Record<string, string> = {},
@@ -111,6 +112,48 @@ describe('createPersistentStore', () => {
     store.set({ count: 7 })
     expect(store.get()).toEqual({ count: 7 })
     expect(console.error).toHaveBeenCalledOnce()
+  })
+
+  it('builds on what another tab saved while nothing here was listening', () => {
+    const storage = memoryStorage()
+    const store = makeStore(storage)
+    store.subscribe(() => {})()
+    store.set({ count: 1 })
+    makeStore(storage).set({ count: 20 })
+    expect(store.get()).toEqual({ count: 20 })
+    // Listening, but the other tab's event has not arrived yet.
+    store.subscribe(() => {})
+    makeStore(storage).set({ count: 30 })
+    store.set(({ count }) => ({ count: count + 1 }))
+    expect(makeStore(storage).get()).toEqual({ count: 31 })
+  })
+
+  it('takes what the cloud sync wrote around it, and says so', () => {
+    const storage = memoryStorage()
+    const store = makeStore(storage)
+    const listener = vi.fn<() => void>()
+    store.subscribe(listener)
+    expect(store.get()).toBe(FALLBACK)
+    storage.setItem('castle-vision:test', '{"v":2,"data":{"count":8}}')
+    reportStorageApplied('games')
+    expect(listener).not.toHaveBeenCalled()
+    reportStorageApplied(ENTRIES_PART)
+    reportStorageApplied(ENTRIES_PART)
+    expect(store.get()).toEqual({ count: 8 })
+    expect(listener).toHaveBeenCalledTimes(1)
+  })
+
+  it('never writes over a value a newer version of the app saved', () => {
+    const newer = '{"v":3,"data":{"total":9}}'
+    const storage = memoryStorage({ 'castle-vision:test': newer })
+    const store = makeStore(storage)
+    const reported = vi.fn<() => void>()
+    const stop = onStorageChange(reported)
+    store.set({ count: 1 })
+    stop()
+    expect(store.get()).toEqual({ count: 1 })
+    expect(storage.data.get('castle-vision:test')).toBe(newer)
+    expect(reported).not.toHaveBeenCalled()
   })
 
   it('treats unavailable storage as empty', () => {

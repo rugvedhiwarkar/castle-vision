@@ -32,6 +32,7 @@ export function EndgamesPage() {
     <BoardLayout
       label="Ending board"
       order={['left', 'board', 'right']}
+      phone="picture"
       fill
       left={{
         label: 'Endings',

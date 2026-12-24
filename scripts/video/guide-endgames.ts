@@ -2,7 +2,16 @@
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
 import { boardFen, button, fastestMate, inMain, navigate, play, skipWelcome } from './app.ts'
 import type { VideoFilm } from './film.ts'
-import { closingScene, drawingMove, playerSide, pointFirst, slowerWin, titleScene } from './guides.ts'
+import {
+  closingScene,
+  drawingMove,
+  missedCard,
+  nextPuzzle,
+  playerSide,
+  pointFirst,
+  slowerWin,
+  titleScene,
+} from './guides.ts'
 import type { Director } from '../lib/videoDirector.ts'
 
 const ending = (d: Director, id: string) => inMain(d).locator(`a[href="/endgames?ending=${id}"]`).first()
@@ -45,12 +54,14 @@ export const film: VideoFilm = {
       act: async (d) => {
         await d.click(ending(d, 'queen-mate'), 400)
         await d.click(inMain(d).getByRole('link', { name: 'Drills', exact: true }), 900)
-        await play(d, fastestMate(await whiteToMove(d)), 1200)
+        await play(d, fastestMate(await whiteToMove(d)), 600)
         await d.cue('Here, any move')
+        await nextPuzzle(d)
         await play(d, fastestMate(await whiteToMove(d)), 1200)
       },
     },
     4: {
+      before: nextPuzzle,
       act: async (d) => {
         await play(d, slowerWin(await whiteToMove(d)), 1500)
         await d.cue("but I'll point out")
@@ -95,11 +106,15 @@ export const film: VideoFilm = {
       },
     },
     7: {
+      before: async (d) => {
+        await missedCard(d, 'endgames.cards', 'queen-mate')
+        await d.goto('/endgames')
+      },
       act: async (d) => {
-        await navigate(d, '/endgames/review')
-        await d.point(inMain(d).getByRole('heading').first())
-        await d.cue('alongside your other reviews')
-        await pointFirst(d, inMain(d).getByText(/due|card|review/i))
+        await d.point(inMain(d).locator('a[href="/endgames/review"]').first())
+        await d.cue('The endgame review')
+        await d.click(inMain(d).locator('a[href="/endgames/review"]').first(), 900)
+        await d.point(d.page.locator('cg-board').first())
       },
     },
     8: {

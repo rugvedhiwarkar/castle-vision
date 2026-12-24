@@ -1,7 +1,7 @@
 import type { z } from 'zod'
 import { declareStore } from './cloud'
 import { STORAGE_NAMESPACE } from './names'
-import { reportStorageChange } from './storageEvents'
+import { onStorageApplied, reportStorageChange } from './storageEvents'
 
 /**
  * A collection of validated, versioned records too large for localStorage (such as games
@@ -77,11 +77,13 @@ export function createRecordStore<S extends z.ZodType>({
   cloud,
 }: RecordStoreOptions<S>): RecordStore<z.output<S>> {
   type T = z.output<S>
-  declareStore({ kind: 'records', key: name, scope: 'profile', cloud, schema })
+  declareStore({ kind: 'records', key: name, scope: 'profile', cloud, version, schema })
   const listeners = new Set<() => void>()
   let byId = new Map<string, T>()
   let snapshot: RecordSnapshot<T> = { status: 'loading', records: [] }
   let loading: Promise<void> | null = null
+  /** The backend changed after the load under way may have read it. */
+  let changedWhileLoading = false
   const channel =
     typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(`${STORAGE_NAMESPACE}:${name}`)
 
@@ -114,7 +116,12 @@ export function createRecordStore<S extends z.ZodType>({
   const load = (): Promise<void> => {
     loading ??= (async () => {
       try {
-        const raws = await backend().getAll()
+        let raws: unknown[]
+        do {
+          changedWhileLoading = false
+          // oxlint-disable-next-line no-await-in-loop -- read again only because the last read is out of date
+          raws = await backend().getAll()
+        } while (changedWhileLoading)
         const next = new Map<string, T>()
         for (const raw of raws) {
           const record = decode(raw)
@@ -132,7 +139,19 @@ export function createRecordStore<S extends z.ZodType>({
     return loading
   }
 
-  channel?.addEventListener('message', () => void load())
+  /** Loads what changed outside this store, after any load under way. */
+  const reload = () => {
+    if (loading) changedWhileLoading = true
+    else void load()
+  }
+
+  channel?.addEventListener('message', reload)
+  if (cloud)
+    onStorageApplied((part) => {
+      if (part !== name) return
+      announce()
+      if (loading || snapshot.status !== 'loading') reload()
+    })
 
   const report = (key: string) => {
     if (cloud) reportStorageChange({ part: name, key })

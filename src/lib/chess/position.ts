@@ -29,6 +29,38 @@ export const sideToMove = (fen: string): Color => (load(fen).turn() === 'w' ? 'w
 
 export const isInCheck = (fen: string): boolean => load(fen).inCheck()
 
+/**
+ * Why `fen` cannot be analysed, in words for the player; null for a position that can. chess.js
+ * reads any legal placement of the pieces, but Stockfish may crash on one no game can reach: a
+ * king that could be captured, or more pieces than a side starts with.
+ */
+export function positionProblem(fen: string): string | null {
+  let chess: Chess
+  try {
+    chess = load(fen)
+  } catch {
+    return 'That is not a valid position (FEN).'
+  }
+  const pieces = chess.board().flat()
+  for (const [side, name] of [
+    ['w', 'White'],
+    ['b', 'Black'],
+  ] as const) {
+    const own = pieces.filter((piece) => piece?.color === side)
+    if (own.length > 16) return `${name} has more than 16 pieces, so no game can reach this position.`
+    if (own.filter((piece) => piece?.type === 'p').length > 8)
+      return `${name} has more than 8 pawns, so no game can reach this position.`
+  }
+  const turn = chess.turn()
+  const waiting = turn === 'w' ? 'b' : 'w'
+  const king = chess.findPiece({ type: 'k', color: waiting })[0]
+  if (king && chess.isAttacked(king, turn))
+    return turn === 'w'
+      ? 'Black is in check, so it cannot be White’s move.'
+      : 'White is in check, so it cannot be Black’s move.'
+  return null
+}
+
 /** Applies a move; returns `null` when it is illegal in the given position. */
 export function applyMove(fen: string, move: UciMove): AppliedMove | null {
   const chess = load(fen)

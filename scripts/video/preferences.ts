@@ -54,25 +54,26 @@ export const film: VideoFilm = {
         await d.click(d.page.getByRole('link', { name: /^Profile/ }).first(), 700)
         await d.type(d.page.getByLabel('Name', { exact: true }).first(), 'Alex', 60)
         await d.cue('your colour')
-        await d.click(radio(d, 'Teal'))
+        await d.click(button(d, 'Change your picture'), 400)
+        await d.click(button(d, 'Initial on teal'), 200)
         await d.cue('Pick the level')
-        await d.click(radio(d, 'Club player'))
+        await d.click(radio(d, 'Club'))
         await d.cue('type your rating')
-        await d.point(d.page.getByPlaceholder('For example 1100'))
+        await d.point(d.page.getByLabel('Rating', { exact: true }))
         await d.cue('let me read it')
-        await d.point(d.page.getByPlaceholder('Lichess username'))
+        await d.point(d.page.getByLabel('Chess username'))
         await d.cue('Your level tunes')
-        await d.point(d.page.getByText(/Sets Maia’s strength/).first())
+        await d.point(d.page.getByRole('heading', { name: 'Your Level' }))
       },
     },
     3: {
       act: async (d) => {
-        await d.type(d.page.getByPlaceholder('For example 1500'), '1600', 90)
+        await d.type(d.page.getByLabel('Rating goal'), '1600', 90)
         await d.cue('Sharing a computer')
         await d.click(button(d, 'Add a profile'), 300)
         await d.type(d.page.getByLabel('Name', { exact: true }).last(), 'Jo', 90)
         await d.cue('a backup')
-        await d.point(button(d, 'Download a backup'))
+        await d.point(button(d, 'Download'))
       },
     },
     4: {
@@ -83,23 +84,21 @@ export const film: VideoFilm = {
       act: async (d) => {
         await openSection(d, 'Theme', 'theme')
         const theme = section(d, 'theme')
-        const THEME_AT_START =
-          (await theme.locator('[data-id][aria-checked="true"]').getAttribute('data-id')) ?? 'dark'
         await d.cue('Follow your computer')
         await d.click(radio(d, 'Follow system'), 500)
         await d.cue('or choose from')
         await d.click(radio(d, 'Choose a theme'), 300)
-        for (const name of ['dracula', 'catppuccin', 'aurora', THEME_AT_START])
+        for (const name of ['dracula', 'catppuccin', 'aurora', 'castle_vision_green'])
           await d.click(theme.locator(`[data-id="${name}"]`), 450)
         await d.cue('Glass panels')
-        await d.click(theme.getByRole('radio', { name: 'Off', exact: true }).first(), 500)
-        await d.click(theme.getByRole('radio', { name: 'On', exact: true }).first(), 300)
+        await d.click(theme.getByRole('radio', { name: 'On', exact: true }).first(), 700)
+        await d.click(theme.getByRole('radio', { name: 'Off', exact: true }).first(), 300)
         await d.cue('a gradient')
-        await d.click(radio(d, 'Gradient'), 900)
+        await d.click(theme.getByText('Forest', { exact: true }), 900)
         await d.cue('your own picture')
         await d.point(radio(d, 'My image'))
         await d.cue('never leaves')
-        await d.click(radio(d, 'Default'), 300)
+        await d.click(theme.getByText('Mist', { exact: true }), 300)
       },
     },
     5: {
@@ -149,9 +148,9 @@ export const film: VideoFilm = {
         await d.click(training.getByRole('radio', { name: 'Off', exact: true }), 500)
         await d.click(training.getByRole('radio', { name: 'On', exact: true }), 300)
         await d.cue('lite starts')
-        await d.point(radio(d, /^lite/))
+        await d.point(radio(d, /^Lite/))
         await d.cue('full strength')
-        await d.point(radio(d, /^full/))
+        await d.point(radio(d, /^Full/))
       },
     },
     8: {

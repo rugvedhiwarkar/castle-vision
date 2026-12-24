@@ -3,8 +3,10 @@
 import { Chess } from 'chess.js'
 import type { Director } from '../lib/videoDirector.ts'
 import {
+  maiaReady,
   answerCoordinate,
   boardFen,
+  bestButton,
   button,
   cacheMaia,
   closeSignInCards,
@@ -22,8 +24,11 @@ import {
   skipWelcome,
   solvePuzzle,
   stepToMove,
+  themeButton,
+  warm,
 } from './app.ts'
 import type { VideoFilm } from './film.ts'
+import { REST } from './guides.ts'
 
 /** The Opera Game's review address, once scene 12 has imported and analysed it. */
 let review = ''
@@ -74,7 +79,7 @@ export const film: VideoFilm = {
         await d.cue('analysing')
         await d.point(d.page.getByRole('button', { name: 'Analyse', exact: true }))
         // The top bar's menus open on hover: away from them, so none is open over the next page.
-        await d.point({ x: 640, y: 430 }, 600)
+        await d.point(REST, 600)
       },
     },
     2: {
@@ -126,16 +131,13 @@ export const film: VideoFilm = {
     },
     5: {
       before: async (d) => {
-        await d.goto('/puzzles/themes')
+        await d.goto('/puzzles/themes?group=motifs&theme=discoveredAttack')
       },
       act: async (d) => {
-        await d.point(inMain(d).locator('a[href="/puzzles?theme=fork"]').first())
+        await d.click(themeButton(d, 'Fork'), 300)
         await d.cue('back-rank')
-        await d.point(
-          inMain(d)
-            .getByRole('link', { name: /^Back rank mate/ })
-            .first(),
-        )
+        await d.click(link(d, 'Mate Patterns'), 300)
+        await d.click(themeButton(d, 'Back Rank Mate'), 300)
         await d.cue('Puzzle Storm')
         await openFromMenu(d, 'Train', /^Puzzle Storm/)
         await d.point(button(d, /^start/i))
@@ -151,11 +153,11 @@ export const film: VideoFilm = {
         await d.cue('And Woodpecker')
         await navigate(d, '/puzzles/woodpecker/new')
         await d.cue('one fixed set')
-        await d.click(radio(d, 'Intermediate'), 500)
+        await d.click(radio(d, /^Intermediate/), 500)
         await d.cue('again and again')
-        await d.point(button(d, /^Create set/))
+        await d.point(button(d, 'Create'))
         await d.cue('until the patterns')
-        await d.click(button(d, /^Create set/), 900)
+        await d.click(button(d, 'Create'), 900)
       },
     },
     7: {
@@ -175,7 +177,7 @@ export const film: VideoFilm = {
         await d.cue('while lesson courses')
         await d.click(link(d, 'All courses'), 600)
         await d.click(inMain(d).locator('a[href="/courses/first-moves"]').first(), 700)
-        await d.click(inMain(d).getByText('The pieces', { exact: true }), 300)
+        await d.click(inMain(d).locator('summary', { hasText: 'The pieces' }), 300)
         await d.click(link(d, 'The rook'), 500)
         await d.point(link(d, /^Practice/))
       },
@@ -194,7 +196,9 @@ export const film: VideoFilm = {
         // Next, once the lesson shows it; the action bar it sits in otherwise.
         const next = button(d, /^(Next|Skip)/)
         await next.waitFor({ timeout: 3000 }).catch(() => undefined)
-        await d.point((await next.isVisible()) ? next : d.page.locator('[data-action-bar]').first())
+        await d.point(
+          (await next.isVisible()) ? next : d.page.getByRole('group', { name: 'Lesson controls' }),
+        )
         await d.cue('Enter, Space')
         await stepToMove(d)
         await play(d, 'b1c3', 900)
@@ -205,6 +209,7 @@ export const film: VideoFilm = {
     9: {
       before: async (d) => {
         await d.goto('/opening-practice/centre-pawn/exercises')
+        await maiaReady(d, '/opening-practice/centre-pawn/exercises')
         await d.page.locator('.cg-wrap.manipulable').first().waitFor()
       },
       act: async (d) => {
@@ -219,6 +224,7 @@ export const film: VideoFilm = {
     },
     10: {
       before: async (d) => {
+        await warm(d, ['/endgames/queen-mate/drills', '/endgames/queen-mate'])
         await d.goto('/endgames')
       },
       act: async (d) => {
@@ -238,7 +244,7 @@ export const film: VideoFilm = {
       before: async (d) => {
         await d.goto('/play')
         await d.page.getByRole('radio', { name: 'White', exact: true }).click()
-        await d.page.getByText('Maia is ready').first().waitFor()
+        await d.page.getByText('Maia is ready').first().waitFor({ timeout: 120_000 })
       },
       act: async (d) => {
         await d.point(radio(d, 'Maia'))
@@ -266,9 +272,9 @@ export const film: VideoFilm = {
         await d.cue('which speeds')
         await d.point(inMain(d).getByText('Rapid', { exact: true }).first())
         await d.cue('Analysis only starts')
-        await d.point(inMain(d).getByText('Analyse later', { exact: true }).first())
+        await d.point(radio(d, 'Later'))
         await d.cue('in the background')
-        await d.point(inMain(d).getByText('Analyse now', { exact: true }).first())
+        await d.point(radio(d, 'Now'))
       },
     },
     13: {
@@ -290,7 +296,7 @@ export const film: VideoFilm = {
         await d.cue('explain what happened')
         await d.click(button(d, /^Explain/), 900)
         await d.cue('show the best move')
-        await d.click(button(d, /^Best/), 900)
+        await d.click(bestButton(d), 900)
         await d.cue('retry the position')
         await d.click(button(d, /^Retry/), 700)
         await d.cue('Play your own moves')

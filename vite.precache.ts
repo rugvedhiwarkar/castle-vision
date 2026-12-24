@@ -7,7 +7,7 @@ export const SERVICE_WORKER = 'sw.js'
 const PLACEHOLDER = '__PRECACHE_MANIFEST__'
 
 /** Public files the installed app needs before anything else is used. */
-const PUBLIC_FILES = ['manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png']
+const PUBLIC_FILES = ['manifest.webmanifest', 'favicon.svg', 'icons/icon-192.v2.png', 'icons/icon-512.v2.png']
 
 /** Larger build files (the ONNX runtime, for one) are cached when first used instead. */
 const MAX_PRECACHE_BYTES = 1_500_000

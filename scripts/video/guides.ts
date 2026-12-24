@@ -7,14 +7,27 @@
 import { readFileSync } from 'node:fs'
 import { Chess } from 'chess.js'
 import { threePieceMateDistance } from '../../src/lib/chess/endgame/threePiece.ts'
+import { review } from '../../src/features/openings/srs.ts'
 import type { Locator } from 'playwright'
 import { explorer, readToken } from '../lib/lichess.ts'
 import type { Director } from '../lib/videoDirector.ts'
 import { boardFen, button, closeSignInCards, play, puzzleLine, solvePuzzle } from './app.ts'
 import type { SceneFilm } from './film.ts'
 
-/** Where the pointer rests away from the top bar, whose menus open on hover. */
-export const REST = { x: 640, y: 430 }
+/** Where the pointer rests: below the top bar's menus, which stay open while it is on them. */
+export const REST = { x: 640, y: 590 }
+
+/**
+ * Makes `id` a card missed two days ago in a feature's store of concept cards (its key and shape are
+ * src/features/cards/conceptCards.ts's), so its review has one due: in the app that takes a whole session.
+ */
+export async function missedCard(d: Director, store: 'endgames.cards' | 'principles.cards', id: string) {
+  const missedAt = Date.now() - 2 * 86_400_000
+  const cards = { [id]: review(undefined, 'again', missedAt) }
+  await d.page.evaluate(
+    `localStorage.setItem('castle-vision:${store}', ${JSON.stringify(JSON.stringify({ v: 1, data: cards }))})`,
+  )
+}
 
 /** A guide's first scene: its title card over `path`, fading into the page, then `then`. */
 export function titleScene(path: string, title: string, then?: (d: Director) => Promise<void>): SceneFilm {
@@ -278,7 +291,9 @@ export function slowerWin(fen: string): string {
     .toSorted((a, b) => a.plies - b.plies)
   const fastest = wins[0]
   if (!fastest) throw new Error(`No winning move in ${fen}`)
-  return (wins.find(({ plies }) => plies >= fastest.plies + 2) ?? fastest).uci
+  // Slower by more than two plies and at most eight: what the drills call right, but slower.
+  const slower = wins.find(({ plies }) => plies > fastest.plies + 2 && plies <= fastest.plies + 8)
+  return (slower ?? fastest).uci
 }
 
 /** A move that throws a won three-piece ending away. */

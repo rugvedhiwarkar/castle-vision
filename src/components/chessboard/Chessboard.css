@@ -31,6 +31,8 @@
   container-type: inline-size;
   user-select: none;
   touch-action: manipulation;
+  /* Phones flash whatever is tapped, and to them the whole board is one tappable thing. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .chessboard__host {
@@ -280,6 +282,13 @@
 .chessboard__resize:focus-visible,
 .chessboard--resizing .chessboard__resize {
   background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+/* On a phone the board is as wide as the screen; the handle would only catch thumbs meant for the page. */
+@media (max-width: 760px) {
+  .chessboard__resize {
+    display: none;
+  }
 }
 
 body.board-resizing {

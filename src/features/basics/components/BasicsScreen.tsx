@@ -54,6 +54,7 @@ export function BasicsScreen({ run, title, back, summary }: BasicsScreenProps) {
       back={back}
       status={{ text: status, tone, turn }}
       remark={finished ? 'That’s the set. Look over your results.' : remark}
+      shortProgress={!finished && `${run.index + 1}/${run.total}`}
       progress={
         !finished &&
         `Exercise ${run.index + 1} of ${run.total}${exercise.kind === 'reach' || exercise.kind === 'capture' ? ` · ${run.moves} ${run.moves === 1 ? 'move' : 'moves'}` : ''}`

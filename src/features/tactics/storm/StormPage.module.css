@@ -60,6 +60,12 @@
   opacity: 0.8;
 }
 
+@media (hover: none) {
+  .kbd {
+    display: none;
+  }
+}
+
 /* ---------- Run ---------- */
 .clock {
   composes: glass from global;
@@ -138,6 +144,14 @@
 
   .scoreValue {
     font-size: 1.6rem;
+  }
+
+  .clock {
+    padding: var(--space-2);
+  }
+
+  .clockValue {
+    font-size: 2rem;
   }
 }
 

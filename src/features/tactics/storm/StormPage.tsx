@@ -5,6 +5,7 @@ import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { StatTile } from '@/components/ui/StatTile'
+import { FocusBar } from '@/components/ui/FocusBar'
 import { useBesideBoard } from '@/components/ui/useBesideBoard'
 import { AnalysisDialog } from '@/features/analysis/components/AnalysisDialog'
 import { useHotkeys } from '@/hooks/useHotkeys'
@@ -104,104 +105,107 @@ function StormSession({ pool, launched: initiallyLaunched, onRestart }: StormSes
   const current = state.run[state.index]
 
   return (
-    <BoardLayout
-      label="Puzzle"
-      order={['left', 'board', 'right']}
-      fill
-      left={{
-        label: 'Clock and score',
-        content: (
-          <>
-            <div
-              className={cx(
-                styles.clock,
-                remaining <= 20_000 && state.phase === 'playing' && styles.clockLow,
-              )}
-            >
-              <span
-                className={styles.clockValue}
-                role="timer"
-                aria-label={`${Math.ceil(remaining / 1000)} seconds left`}
-              >
-                {formatClock(remaining)}
-              </span>
-              {change && (
-                <span
-                  key={change.at}
-                  className={cx(styles.clockChange, change.ms > 0 ? styles.gain : styles.loss)}
-                  aria-live="polite"
-                >
-                  {change.ms > 0 ? '+' : '−'}
-                  {Math.abs(change.ms / 1000)}s
-                </span>
-              )}
-            </div>
-
-            <div className={styles.score}>
-              <span className={styles.scoreValue} aria-live="polite">
-                {score}
-              </span>
-              <span className={styles.scoreLabel}>puzzles solved</span>
-            </div>
-
-            {beside && <div ref={setStatusSlot} />}
-          </>
-        ),
-      }}
-      right={{
-        label: 'Combo',
-        content: (
-          <>
-            <div className={styles.combo}>
-              <div className={styles.comboHead}>
-                <span>
-                  combo <strong className={styles.comboValue}>{state.combo}</strong>
-                </span>
-                <span className={styles.comboNext}>
-                  +{milestone.seconds}s at {milestone.at}
-                </span>
-              </div>
+    <>
+      <FocusBar back={{ to: '/train', label: 'Train' }} title="Puzzle Storm" />
+      <BoardLayout
+        label="Puzzle"
+        order={['left', 'board', 'right']}
+        fill
+        left={{
+          label: 'Clock and score',
+          content: (
+            <>
               <div
-                className={styles.comboTrack}
-                role="progressbar"
-                aria-label="Progress to the next time bonus"
-                aria-valuemin={milestone.from}
-                aria-valuemax={milestone.at}
-                aria-valuenow={state.combo}
+                className={cx(
+                  styles.clock,
+                  remaining <= 20_000 && state.phase === 'playing' && styles.clockLow,
+                )}
               >
-                <div className={styles.comboFill} style={{ width: `${comboProgress * 100}%` }} />
+                <span
+                  className={styles.clockValue}
+                  role="timer"
+                  aria-label={`${Math.ceil(remaining / 1000)} seconds left`}
+                >
+                  {formatClock(remaining)}
+                </span>
+                {change && (
+                  <span
+                    key={change.at}
+                    className={cx(styles.clockChange, change.ms > 0 ? styles.gain : styles.loss)}
+                    aria-live="polite"
+                  >
+                    {change.ms > 0 ? '+' : '−'}
+                    {Math.abs(change.ms / 1000)}s
+                  </span>
+                )}
               </div>
-            </div>
 
-            <ResultStrip results={state.results} />
+              <div className={styles.score}>
+                <span className={styles.scoreValue} aria-live="polite">
+                  {score}
+                </span>
+                <span className={styles.scoreLabel}>puzzles solved</span>
+              </div>
 
-            <ActionBar label="Storm controls">
-              <Button onClick={storm.end} disabled={state.phase !== 'playing'}>
-                <Flag size={16} aria-hidden="true" />
-                End run
-              </Button>
-            </ActionBar>
-          </>
-        ),
-      }}
-    >
-      {line && current ? (
-        <PuzzleBoard
-          key={`${state.index}-${current.id}`}
-          line={line}
-          onStart={storm.onStart}
-          onCorrectMove={storm.onCorrectMove}
-          onFinish={storm.onFinish}
-          setupDelayMs={state.index === 0 ? 400 : 120}
-          replyDelayMs={180}
-          revealSolution={false}
-          assists={false}
-          statusTarget={statusSlot}
-        />
-      ) : (
-        <p>Out of puzzles.</p>
-      )}
-    </BoardLayout>
+              {beside && <div ref={setStatusSlot} />}
+            </>
+          ),
+        }}
+        right={{
+          label: 'Combo',
+          content: (
+            <>
+              <div className={styles.combo}>
+                <div className={styles.comboHead}>
+                  <span>
+                    combo <strong className={styles.comboValue}>{state.combo}</strong>
+                  </span>
+                  <span className={styles.comboNext}>
+                    +{milestone.seconds}s at {milestone.at}
+                  </span>
+                </div>
+                <div
+                  className={styles.comboTrack}
+                  role="progressbar"
+                  aria-label="Progress to the next time bonus"
+                  aria-valuemin={milestone.from}
+                  aria-valuemax={milestone.at}
+                  aria-valuenow={state.combo}
+                >
+                  <div className={styles.comboFill} style={{ width: `${comboProgress * 100}%` }} />
+                </div>
+              </div>
+
+              <ResultStrip results={state.results} />
+
+              <ActionBar label="Storm controls">
+                <Button onClick={storm.end} disabled={state.phase !== 'playing'}>
+                  <Flag size={16} aria-hidden="true" />
+                  End run
+                </Button>
+              </ActionBar>
+            </>
+          ),
+        }}
+      >
+        {line && current ? (
+          <PuzzleBoard
+            key={`${state.index}-${current.id}`}
+            line={line}
+            onStart={storm.onStart}
+            onCorrectMove={storm.onCorrectMove}
+            onFinish={storm.onFinish}
+            setupDelayMs={state.index === 0 ? 400 : 120}
+            replyDelayMs={180}
+            revealSolution={false}
+            assists={false}
+            statusTarget={statusSlot}
+          />
+        ) : (
+          <p>Out of puzzles.</p>
+        )}
+      </BoardLayout>
+    </>
   )
 }
 

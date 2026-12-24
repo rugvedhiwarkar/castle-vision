@@ -1,6 +1,7 @@
 import { getBlob } from '@/lib/storage/blobStore'
 import type { PersistentStore } from '@/lib/storage/persistentStore'
 import { fittedBackgroundSize, type Size } from './backgroundFit'
+import { OUR_ARTWORK, OUR_ARTWORK_VERSION, type BoardTheme } from './catalog'
 import {
   DEFAULT_PREFERENCES,
   boardThemeById,
@@ -30,10 +31,16 @@ export const defaultBackgroundUrl = (base = '/'): string => `${base}backgrounds/
 /** IndexedDB key of the uploaded background image. */
 export const BACKGROUND_BLOB_KEY = 'background-image'
 
-export const pieceImageUrl = (setId: string, code: PieceCode, base = '/'): string =>
-  `${base}pieces/${setId}/${code}.${pieceSetById(setId).format}`
+/** Our own artwork may still be redrawn; the rest never changes, so its saved copies stay valid. */
+const versionQuery = (author: string): string => (author === OUR_ARTWORK ? `?v=${OUR_ARTWORK_VERSION}` : '')
 
-export const boardImageUrl = (file: string, base = '/'): string => `${base}boards/${file}`
+export function pieceImageUrl(setId: string, code: PieceCode, base = '/'): string {
+  const { format, author } = pieceSetById(setId)
+  return `${base}pieces/${setId}/${code}.${format}${versionQuery(author)}`
+}
+
+export const boardImageUrl = ({ file, author }: Pick<BoardTheme, 'file' | 'author'>, base = '/'): string =>
+  `${base}boards/${file}${versionQuery(author)}`
 
 const gradientCss = (id: BackgroundGradientId): string =>
   (BACKGROUND_GRADIENTS.find((gradient) => gradient.id === id) ?? BACKGROUND_GRADIENTS[0]).css
@@ -51,7 +58,7 @@ export function appearanceVariables(
 ): Record<string, string> {
   const theme = boardThemeById(preferences.boardTheme)
   const variables: Record<string, string> = {
-    '--board-image': cssUrl(boardImageUrl(theme.file, base)),
+    '--board-image': cssUrl(boardImageUrl(theme, base)),
     // Approximate square colours, for UI drawn over the board (promotion picker, samples).
     '--board-light': theme.coordOnDark,
     '--board-dark': theme.coordOnLight,

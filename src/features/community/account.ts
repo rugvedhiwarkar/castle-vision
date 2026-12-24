@@ -133,6 +133,11 @@ const SIGN_IN_RESULTS = {
     say: (name: string) =>
       `That ${name} account already signs in to another Castle Vision account, so it was not added. Sign out and sign in with it to use that account.`,
   },
+  'has-one': {
+    when: 'signed-in',
+    say: (name: string) =>
+      `You already sign in with a ${name} account, so this one was not added. Remove the first one to use another.`,
+  },
   cancelled: { when: 'signed-out', say: () => 'Sign-in was cancelled. Nothing was saved.' },
   expired: { when: 'any', say: () => 'That sign-in took too long or did not start here. Try again.' },
   failed: { when: 'any', say: (name: string) => `${name} could not sign you in just now. Try again.` },
@@ -167,21 +172,19 @@ export function providerList(providers: readonly Provider[]): string {
   return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`
 }
 
-export interface AccountLink {
-  signedIn: boolean
-  label: string
-  description: string
-}
+/** What the top bar's profile menu says about the account; null while it is unknown or there are no accounts here. */
+export type AccountMenu =
+  /** Signing in is an entry of its own. */
+  | { signedIn: false; ways: string }
+  /** The account is on the Profile page, so that entry names it instead of a second one leading there. */
+  | { signedIn: true; name: string }
 
-/** What the top bar's profile menu offers for the account; nothing while it is unknown or there are no accounts here. */
-export function accountLink(state: AccountState): AccountLink | null {
+export function accountMenu(state: AccountState): AccountMenu | null {
   switch (state.phase) {
     case 'signed-in':
-      return { signedIn: true, label: 'Account', description: `Signed in as ${state.account.name}` }
+      return { signedIn: true, name: state.account.name }
     case 'signed-out':
-      return state.providers.length > 0
-        ? { signedIn: false, label: 'Sign in', description: `With ${providerList(state.providers)}` }
-        : null
+      return state.providers.length > 0 ? { signedIn: false, ways: providerList(state.providers) } : null
     default:
       return null
   }

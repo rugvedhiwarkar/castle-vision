@@ -13,6 +13,8 @@ import { useProfiles } from '@/features/profiles/actions'
 import { activeProfile } from '@/features/profiles/model'
 import { collectMisses, pendingMistakes } from '@/features/tactics/mistakes/model'
 import { mistakeReviewsStore } from '@/features/tactics/mistakes/persistence'
+import { missedDaily } from '@/features/tactics/daily/model'
+import { dailyResultsStore } from '@/features/tactics/daily/persistence'
 import { stormRunsStore } from '@/features/tactics/storm/persistence'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
 import { isSetComplete, nextPuzzleId } from '@/features/woodpecker/model'
@@ -67,6 +69,7 @@ export function usePlan(
   const { records: gamePuzzles } = useOwnPuzzles()
   const [progress] = usePersistentState(trainerProgressStore)
   const [runs] = usePersistentState(stormRunsStore)
+  const [daily] = usePersistentState(dailyResultsStore)
   const [reviews] = usePersistentState(mistakeReviewsStore)
   const [sets] = usePersistentState(setsStore)
   const [memory] = usePersistentState(memoryStore)
@@ -80,7 +83,10 @@ export function usePlan(
     .toSorted((a, b) => b.createdAt - a.createdAt)[0]
   const today = set?.schedule ? todayProgress(set, set.schedule, now) : null
   const opening = progressOf(cards, memory, now)
-  const blunders = pendingMistakes(collectMisses(progress.history, runs, gamePuzzles), reviews)
+  const blunders = pendingMistakes(
+    collectMisses(progress.history, runs, gamePuzzles, missedDaily(daily)),
+    reviews,
+  )
   const newCards = nextNewCards(cards, memory, newAllowance(openingSettings.newPerDay, memory, now, cardIds))
   const dueCard = cards
     .filter((card) => memory[card.id] && isDue(memory[card.id] as Memory, now))

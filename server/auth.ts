@@ -51,7 +51,7 @@ const SESSION_PATH = '/api'
 type Mode = 'sign-in' | 'link'
 
 export type SignInResult =
-  'signed-in' | 'linked' | 'taken' | 'cancelled' | 'expired' | 'failed' | 'unavailable'
+  'signed-in' | 'linked' | 'taken' | 'has-one' | 'cancelled' | 'expired' | 'failed' | 'unavailable'
 
 const redirect = (location: string, cookies: readonly string[] = []): Response => {
   const headers = new Headers({ location, 'cache-control': 'no-store' })
@@ -184,8 +184,10 @@ export async function finishSignIn(
       const signedIn = await sessionAccount(request, env, deps, pending.profile)
       if (!signedIn) return finish('expired')
       if (linkedTo && linkedTo !== signedIn.id) return finish('taken')
-      if (!linkedTo) await linkIdentity(env.DB, { accountId: signedIn.id, provider: providerId, user, now })
-      return finish('linked')
+      const linked =
+        linkedTo !== null ||
+        (await linkIdentity(env.DB, { accountId: signedIn.id, provider: providerId, user, now }))
+      return finish(linked ? 'linked' : 'has-one')
     }
 
     const accountId = linkedTo ?? deps.newAccountId()

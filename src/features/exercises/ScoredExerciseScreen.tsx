@@ -83,6 +83,11 @@ export function ScoredExerciseScreen<E extends ScoredExercise, V extends ScoredV
         phase.kind !== 'finished' &&
         (progress ?? `Position ${Math.min(run.index + 1, run.total)} of ${run.total}`)
       }
+      shortProgress={
+        phase.kind !== 'finished' &&
+        progress === undefined &&
+        `${Math.min(run.index + 1, run.total)}/${run.total}`
+      }
       facts={phase.kind !== 'finished' && facts}
       actions={
         <ActionBar

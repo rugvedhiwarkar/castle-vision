@@ -1,9 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { fieldKeepsKey } from './hotkeyField'
 import { useLatest } from './useLatest'
-
-const isEditableTarget = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
 const PAGE_SCOPE = Symbol('page')
 
@@ -31,8 +28,8 @@ export function useHotkeyScope(): symbol {
 }
 
 /**
- * Subscribes a window-level keydown handler, ignoring keystrokes aimed at form fields
- * and modified chords (Ctrl/Meta/Alt) so browser shortcuts keep working. Only fires
+ * Subscribes a window-level keydown handler, ignoring keystrokes a focused form field
+ * uses itself and modified chords (Ctrl/Meta/Alt) so browser shortcuts keep working. Only fires
  * while the component's {@link HotkeyScope} is the innermost one open.
  */
 export function useHotkeys(handler: (event: KeyboardEvent) => void, enabled = true): void {
@@ -45,7 +42,7 @@ export function useHotkeys(handler: (event: KeyboardEvent) => void, enabled = tr
       if (scopes.at(-1) !== scope) return
       if (event.defaultPrevented || event.repeat) return
       if (event.ctrlKey || event.metaKey || event.altKey) return
-      if (isEditableTarget(event.target)) return
+      if (event.target instanceof HTMLElement && fieldKeepsKey(event.target, event.key)) return
       handlerRef.current(event)
     }
     window.addEventListener('keydown', onKeyDown)

@@ -1,10 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, Copy, Flag, GraduationCap, Handshake, RotateCcw, Undo2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Flag,
+  GraduationCap,
+  Handshake,
+  RotateCcw,
+  Undo2,
+} from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { Chessboard } from '@/components/chessboard/Chessboard'
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
+import { ActionBar } from '@/components/ui/ActionBar'
 import { BoardLayout } from '@/components/ui/BoardLayout'
 import { Button } from '@/components/ui/Button'
+import { FocusBar } from '@/components/ui/FocusBar'
+import { useCompactShell } from '@/components/ui/focusBarSlot'
 import { AnalyseButton } from '@/features/analysis/components/AnalyseButton'
 import { useClipboard } from '@/hooks/useClipboard'
 import { useHotkeys } from '@/hooks/useHotkeys'
@@ -82,6 +96,7 @@ export function GameScreen({ game, onBack }: { game: Game; onBack: () => void })
     playerRating: game.playerRating,
     style: game.style,
   }
+  const compact = useCompactShell()
   const orientation: Color = flipped ? maia : game.playerColor
   const over = game.outcome !== null
   const headline = outcomeHeadline(game)
@@ -120,6 +135,50 @@ export function GameScreen({ game, onBack }: { game: Game; onBack: () => void })
   else if (controller.maiaToMove) status = 'Waiting for Maia to load…'
   else status = 'Your move.'
 
+  const moveList = (
+    <MoveList sans={timeline.sans} shownPly={controller.shownPly} onSelect={controller.review} fill />
+  )
+  const gameButtons = (
+    <>
+      <Button aria-label="Takeback" onClick={controller.undo} disabled={!controller.canTakeBack}>
+        <Undo2 size={16} aria-hidden="true" />
+        <span className={styles.buttonLabel}>Takeback</span>
+      </Button>
+      <Button
+        aria-label="Draw"
+        onClick={() => void controller.offerDraw()}
+        disabled={!controller.canOfferDraw}
+        title={
+          timeline.sans.length < MIN_DRAW_PLY
+            ? `${name} only considers draws after move ${MIN_DRAW_PLY / 2}.`
+            : undefined
+        }
+      >
+        <Handshake size={16} aria-hidden="true" />
+        <span className={styles.buttonLabel}>Draw</span>
+      </Button>
+      {!compact && pgnButton}
+      {confirmingResign ? (
+        <Button
+          className={styles.confirmResign}
+          aria-label="Confirm resign"
+          onClick={() => {
+            cancelResign()
+            controller.resign()
+          }}
+        >
+          <Flag size={16} aria-hidden="true" />
+          <span className={styles.buttonLabel}>Confirm</span>
+        </Button>
+      ) : (
+        <Button aria-label="Resign" onClick={() => setConfirmingResign(true)}>
+          <Flag size={16} aria-hidden="true" />
+          <span className={styles.buttonLabel}>Resign</span>
+        </Button>
+      )}
+    </>
+  )
+
   const topPlayer = orientation === game.playerColor ? 'maia' : 'you'
   const players = {
     maia: (
@@ -148,19 +207,27 @@ export function GameScreen({ game, onBack }: { game: Game; onBack: () => void })
 
   return (
     <>
-      <h1 className="visually-hidden">Game against {name}</h1>
+      <FocusBar
+        back={{ onClick: onBack, label: 'Play' }}
+        title={name}
+        progress={game.opponent === 'coach' ? `plays like ${game.maiaRating}` : null}
+      />
+      {!compact && <h1 className="visually-hidden">Game against {name}</h1>}
       <BoardLayout
         label="Game"
-        order={['board', 'left', 'right']}
+        order={compact ? ['left', 'board', 'right'] : ['board', 'left', 'right']}
         fill
+        phone={over ? 'scroll' : 'screen'}
         left={{
           label: 'Opponent',
           content: (
             <>
-              <button type="button" className={styles.back} onClick={onBack}>
-                <ArrowLeft size={16} aria-hidden="true" />
-                Play
-              </button>
+              {!compact && (
+                <button type="button" className={styles.back} onClick={onBack}>
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  Play
+                </button>
+              )}
 
               {over && game.outcome ? (
                 <div className={styles.result} role="status">
@@ -205,8 +272,27 @@ export function GameScreen({ game, onBack }: { game: Game; onBack: () => void })
                   commentary={commentary}
                   shownPly={controller.shownPly}
                   onSelect={controller.review}
-                  fill
+                  fill={!(compact && over)}
                 />
+              )}
+              {compact && !over && !commentary && moveList}
+              {compact && !over && (
+                <ActionBar label="Game controls" start={gameButtons}>
+                  <Button
+                    aria-label="Previous move"
+                    disabled={controller.shownPly === 0}
+                    onClick={() => controller.review(controller.shownPly - 1)}
+                  >
+                    <ChevronLeft size={18} aria-hidden="true" />
+                  </Button>
+                  <Button
+                    aria-label="Next move"
+                    disabled={controller.live}
+                    onClick={() => controller.review(controller.shownPly + 1)}
+                  >
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </Button>
+                </ActionBar>
               )}
 
               {over ? (
@@ -243,43 +329,11 @@ export function GameScreen({ game, onBack }: { game: Game; onBack: () => void })
                   />
                 </div>
               ) : (
-                <div className={styles.controls} role="group" aria-label="Game controls">
-                  <Button onClick={controller.undo} disabled={!controller.canTakeBack}>
-                    <Undo2 size={16} aria-hidden="true" />
-                    Takeback
-                  </Button>
-                  <Button
-                    onClick={() => void controller.offerDraw()}
-                    disabled={!controller.canOfferDraw}
-                    title={
-                      timeline.sans.length < MIN_DRAW_PLY
-                        ? `${name} only considers draws after move ${MIN_DRAW_PLY / 2}.`
-                        : undefined
-                    }
-                  >
-                    <Handshake size={16} aria-hidden="true" />
-                    Draw
-                  </Button>
-                  {pgnButton}
-                  {confirmingResign ? (
-                    <Button
-                      className={styles.confirmResign}
-                      aria-label="Confirm resign"
-                      onClick={() => {
-                        cancelResign()
-                        controller.resign()
-                      }}
-                    >
-                      <Flag size={16} aria-hidden="true" />
-                      Confirm
-                    </Button>
-                  ) : (
-                    <Button onClick={() => setConfirmingResign(true)}>
-                      <Flag size={16} aria-hidden="true" />
-                      Resign
-                    </Button>
-                  )}
-                </div>
+                !compact && (
+                  <div className={styles.controls} role="group" aria-label="Game controls">
+                    {gameButtons}
+                  </div>
+                )
               )}
             </>
           ),
@@ -289,16 +343,13 @@ export function GameScreen({ game, onBack }: { game: Game; onBack: () => void })
           content: (
             <>
               {players[topPlayer]}
-              <MoveList
-                sans={timeline.sans}
-                shownPly={controller.shownPly}
-                onSelect={controller.review}
-                fill
-              />
+              {moveList}
               {players[topPlayer === 'maia' ? 'you' : 'maia']}
-              <p className={styles.keys}>
-                <kbd>←</kbd> <kbd>→</kbd> review moves · <kbd>F</kbd> flip board
-              </p>
+              {!compact && (
+                <p className={styles.keys}>
+                  <kbd>←</kbd> <kbd>→</kbd> review moves · <kbd>F</kbd> flip board
+                </p>
+              )}
             </>
           ),
         }}

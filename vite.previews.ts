@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { loadEnv, type Plugin } from 'vite'
 import { documentTitle, HOME_META, PUBLIC_PAGES, SITE_NAME, type PageMeta } from './src/app/pageMeta.ts'
 
@@ -74,6 +76,8 @@ export const robots = (site: string | null): string =>
 
 export function pagePreviews(): Plugin {
   let site: string | null = null
+  /** Vite's index.html as it was before it took the home page's tags. */
+  let html = ''
   return {
     name: 'castle-vision:page-previews',
     apply: 'build',
@@ -86,16 +90,22 @@ export function pagePreviews(): Plugin {
     generateBundle(_options, bundle) {
       const index = bundle['index.html']
       if (index?.type !== 'asset') return this.error('index.html was not built')
-      const html = String(index.source)
-      for (const page of PUBLIC_PAGES.filter(({ path }) => path !== '/'))
-        this.emitFile({
-          type: 'asset',
-          fileName: fileOf(page.path),
-          source: previewPage(html, page, { site, ownAddress: true }),
-        })
+      html = String(index.source)
       index.source = previewPage(html, HOME_META, { site, ownAddress: false })
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots(site) })
       if (site) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(site) })
+    },
+    // Written here, not emitted: the bundler skips a file it already emitted in an earlier build, so after a rebuild
+    // (npm run serve) these pages would go on loading the code of the first one.
+    async writeBundle({ dir }) {
+      if (!dir) return this.error('The build has no output folder for the pages')
+      await Promise.all(
+        PUBLIC_PAGES.filter(({ path }) => path !== '/').map(async (page) => {
+          const file = join(dir, fileOf(page.path))
+          await mkdir(dirname(file), { recursive: true })
+          await writeFile(file, previewPage(html, page, { site, ownAddress: true }))
+        }),
+      )
     },
   }
 }

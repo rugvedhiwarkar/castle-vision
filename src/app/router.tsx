@@ -42,6 +42,26 @@ export const router = createBrowserRouter(
               }),
             },
             {
+              path: 'train',
+              lazy: async () => {
+                const [{ HubPage }, { TRAIN_HUB }] = await Promise.all([
+                  import('./HubPage'),
+                  import('./sections'),
+                ])
+                return { element: <HubPage hub={TRAIN_HUB} /> }
+              },
+            },
+            {
+              path: 'analyse',
+              lazy: async () => {
+                const [{ HubPage }, { ANALYSE_HUB }] = await Promise.all([
+                  import('./HubPage'),
+                  import('./sections'),
+                ])
+                return { element: <HubPage hub={ANALYSE_HUB} /> }
+              },
+            },
+            {
               path: 'coordinates',
               lazy: async () => ({
                 Component: (await import('@/features/coordinates/CoordinateTrainer')).CoordinateTrainer,
@@ -51,6 +71,12 @@ export const router = createBrowserRouter(
               path: 'puzzles',
               lazy: async () => ({
                 Component: (await import('@/features/tactics/pages/TrainerPage')).TrainerPage,
+              }),
+            },
+            {
+              path: 'daily',
+              lazy: async () => ({
+                Component: (await import('@/features/tactics/daily/DailyPage')).DailyPage,
               }),
             },
             {

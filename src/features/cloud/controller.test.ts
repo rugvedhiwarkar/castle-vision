@@ -42,7 +42,8 @@ function setup(overrides: Partial<ControllerDeps> = {}) {
     timers,
     outcomes,
     requests,
-    unlink: () => void (linked = null),
+    /** As if never synced, or last synced with `other`. */
+    unlink: (other: string | null = null) => void (linked = other),
   }
 }
 
@@ -134,9 +135,20 @@ describe('the cloud controller', () => {
       expect(deps.reload).toHaveBeenCalled()
     })
 
-    it('asks when both have progress, and does what the player chose', async () => {
-      const { controller, requests, unlink } = setup()
+    it('combines both without asking when both have progress, and reloads', async () => {
+      const { controller, deps, outcomes, requests, unlink } = setup()
       unlink()
+      outcomes.push({ kind: 'synced', applied: true })
+      controller.setAccount(SIGNED_IN)
+      await settle()
+      expect(requests.map((request) => request.strategy)).toEqual(['join'])
+      expect(requests[0]?.canApply()).toBe(true)
+      expect(deps.reload).toHaveBeenCalled()
+    })
+
+    it('asks when this progress was last saved to another account, and does what the player chose', async () => {
+      const { controller, requests, unlink } = setup()
+      unlink('b'.repeat(32))
       controller.setAccount(SIGNED_IN)
       await settle()
       expect(controller.status()).toEqual({ phase: 'choose' })
@@ -144,9 +156,18 @@ describe('the cloud controller', () => {
       controller.noteChange({ part: 'entries', key: 'preferences' })
       await controller.syncNow()
       expect(requests).toHaveLength(0)
-      await controller.choose('merge')
-      expect(requests.map((request) => request.strategy)).toEqual(['merge'])
+      await controller.choose('join')
+      expect(requests.map((request) => request.strategy)).toEqual(['join'])
       expect(requests[0]?.canApply()).toBe(true)
+    })
+
+    it('asks before saving another account’s progress to one without a save', async () => {
+      const { controller, requests, unlink } = setup({ cloudHasSave: async () => false })
+      unlink('b'.repeat(32))
+      controller.setAccount(SIGNED_IN)
+      await settle()
+      expect(controller.status()).toEqual({ phase: 'choose' })
+      expect(requests).toHaveLength(0)
     })
 
     it('refuses an account another profile here already syncs with', async () => {

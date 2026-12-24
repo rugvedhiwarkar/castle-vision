@@ -167,3 +167,63 @@
 .voice button {
   padding: 10px;
 }
+
+/* A phone: the coach beside his words, over the board. Next is in the bar below it. */
+@media (max-width: 760px) {
+  .panel {
+    --portrait-radius: var(--radius-md);
+
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(96px, 1fr) auto;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: var(--space-2);
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: start;
+    gap: var(--space-2);
+  }
+
+  .avatar {
+    inline-size: 88px;
+    block-size: 88px;
+    border-radius: var(--radius-md);
+  }
+
+  .name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .voice {
+    margin: 0;
+  }
+
+  .voice button {
+    flex: 1;
+    padding: 9px 0;
+  }
+
+  .bubbles {
+    min-block-size: 0;
+    max-block-size: none;
+  }
+
+  .choices {
+    grid-column: 1 / -1;
+    gap: var(--space-1);
+  }
+}

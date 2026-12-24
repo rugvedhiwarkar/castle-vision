@@ -1,6 +1,6 @@
 /** On screen for the short "The Opera Game in forty seconds" (docs/video/short-opera-game-script.md). */
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
-import { button, importOperaGame, skipWelcome } from './app.ts'
+import { button, importOperaGame, skipWelcome, toTop } from './app.ts'
 import type { VideoFilm } from './film.ts'
 import type { Director } from '../lib/videoDirector.ts'
 import { endScene } from './shorts.ts'
@@ -17,6 +17,7 @@ export const film: VideoFilm = {
     await importOperaGame(d)
     await button(d, 'Start review').click()
     await d.wait(800)
+    await toTop(d)
   },
   scenes: {
     1: {

@@ -363,6 +363,25 @@ describe('ways to sign in', () => {
     expect(resultOf(await signIn('lichess', env, deps, { link: true })).account).toBe('expired')
   })
 
+  it('keeps one way in per provider, and never removes the last provider', async () => {
+    const { env, deps, sqlite } = setup()
+    const session = sessionOf(await signIn('discord', env, deps))
+    // The account's Discord is another one than the one now signing in to be added.
+    sqlite.prepare("UPDATE identities SET user_id = 'other'").run()
+    expect(resultOf(await signIn('discord', env, deps, { link: true, session })).account).toBe('has-one')
+    expect(count(sqlite, 'identities')).toBe(1)
+
+    // An account that got two of the same before that was refused.
+    sqlite
+      .prepare(
+        "INSERT INTO identities SELECT provider, 'second', account_id, name, created_at FROM identities",
+      )
+      .run()
+    const unlink = () => unlinkIdentity(asking('POST', session, PROFILE, { provider: 'discord' }), env, deps)
+    expect((await unlink()).status).toBe(409)
+    expect(count(sqlite, 'identities')).toBe(2)
+  })
+
   it('removes a way in while another remains', async () => {
     const { env, deps } = setup()
     const session = sessionOf(await signIn('discord', env, deps))

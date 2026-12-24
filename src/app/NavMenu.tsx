@@ -7,6 +7,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
@@ -101,13 +102,15 @@ export function NavMenu({ trigger, label, active = false, align = 'start', child
     links(panelRef.current)[0]?.focus()
   }, [open])
 
-  const onPointerEnter = () => {
+  // Only a mouse hovers: a tap also enters and leaves, and would close the menu it has just opened.
+  const onPointerEnter = (event: ReactPointerEvent) => {
+    if (event.pointerType !== 'mouse') return
     cancelClose()
     if (!open) byHover.current = true
     setOpen(true)
   }
-  const onPointerLeave = () => {
-    if (!byHover.current) return
+  const onPointerLeave = (event: ReactPointerEvent) => {
+    if (event.pointerType !== 'mouse' || !byHover.current) return
     cancelClose()
     closeTimer.current = window.setTimeout(close, CLOSE_DELAY_MS)
   }
@@ -147,8 +150,8 @@ export function NavMenu({ trigger, label, active = false, align = 'start', child
     <div
       ref={rootRef}
       className={styles.root}
-      onMouseEnter={onPointerEnter}
-      onMouseLeave={onPointerLeave}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       onBlur={onBlur}
     >
       <button
@@ -185,14 +188,14 @@ const links = (panel: HTMLElement | null): HTMLElement[] =>
   )
 
 /** One page in a menu: its icon, name and a line about it. */
-export function MenuItem({ page }: { page: PageLink }) {
+export function MenuItem({ page, description }: { page: PageLink; description?: string | undefined }) {
   return (
     <NavLink
       to={page.path}
       end={page.end ?? false}
       className={({ isActive }) => cx(styles.item, isActive && styles.itemActive)}
     >
-      <MenuItemContent icon={<page.icon size={18} />} label={page.label} />
+      <MenuItemContent icon={<page.icon size={18} />} label={page.label} description={description} />
     </NavLink>
   )
 }

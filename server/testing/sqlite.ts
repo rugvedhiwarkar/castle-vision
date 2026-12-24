@@ -34,7 +34,7 @@ export function sqliteDb(migrations: readonly string[] = migrationFiles()): Test
   }
   migrate(migrations)
 
-  const statement = (query: string, values: unknown[] = []): Statement & { execute: () => void } => {
+  const statement = (query: string, values: unknown[] = []): Statement & { execute: () => unknown[] } => {
     const prepared = () => sqlite.prepare(query)
     const params = () => values.map(sqlValue)
     return {
@@ -42,7 +42,7 @@ export function sqliteDb(migrations: readonly string[] = migrationFiles()): Test
       first: async <T>() => (prepared().get(...params()) ?? null) as T | null,
       all: async <T>() => ({ results: prepared().all(...params()) as T[] }),
       run: async () => prepared().run(...params()),
-      execute: () => void prepared().run(...params()),
+      execute: () => prepared().all(...params()),
     }
   }
 
@@ -51,13 +51,15 @@ export function sqliteDb(migrations: readonly string[] = migrationFiles()): Test
     batch: async (statements) => {
       sqlite.exec('BEGIN')
       try {
-        for (const each of statements) (each as ReturnType<typeof statement>).execute()
+        const answers = statements.map((each) => ({
+          results: (each as ReturnType<typeof statement>).execute(),
+        }))
         sqlite.exec('COMMIT')
+        return answers
       } catch (error) {
         sqlite.exec('ROLLBACK')
         throw error
       }
-      return statements.map(() => ({}))
     },
   }
   return { db, sqlite, migrate }

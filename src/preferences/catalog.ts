@@ -4,6 +4,16 @@
  * public/pieces; see public/pieces/LICENSES.md for attributions.
  */
 
+/** The author named on the artwork made by scripts/build-castle-set.py. */
+export const OUR_ARTWORK = 'Castle Vision'
+
+/**
+ * Which drawing of our own pieces and boards the files hold, part of their addresses. Browsers refresh saved pictures
+ * one by one, so under an unchanged address a redrawn set would show old and new pieces side by side. A test fails
+ * when the files change without this, and names the new value.
+ */
+export const OUR_ARTWORK_VERSION = 'f3923843657f'
+
 export interface BoardTheme {
   id: string
   label: string

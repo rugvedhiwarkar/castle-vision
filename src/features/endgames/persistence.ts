@@ -30,7 +30,7 @@ const NO_RESULTS: EndingResults = { played: 0, solved: 0, clean: 0, lastPlayed: 
 
 /**
  * Play-outs finished on two devices add up: each count gains what each side added since their last sync. With no
- * common past (a first sign-in's Combine both) the larger count stands, so nothing is counted twice.
+ * common past (a first sign-in) the larger count stands, so nothing is counted twice.
  */
 export const mergeResults = (
   versions: Versions<Readonly<Record<string, EndingResults>>>,

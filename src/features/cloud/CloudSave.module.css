@@ -55,7 +55,7 @@
 .bar {
   composes: glass from global;
   position: fixed;
-  inset-block-end: calc(var(--space-4) + var(--action-bar-block, 0px) + 4rem);
+  inset-block-end: calc(var(--space-4) + var(--action-bar-block, 0px) + var(--tab-bar-block, 0px) + 4rem);
   inset-inline: 50% auto;
   z-index: 50;
   display: flex;

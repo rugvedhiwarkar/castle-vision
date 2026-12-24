@@ -11,6 +11,7 @@ import {
   legalDestinations,
   movesFor,
   positionKey,
+  positionProblem,
   sideToMove,
 } from './position'
 
@@ -18,6 +19,24 @@ const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 const PROMOTION = '8/4P3/8/8/8/8/k7/6K1 w - - 0 1'
 
 const play = (sans: string[]): string => sans.reduce((fen, san) => applySan(fen, san)?.fen ?? '', INITIAL_FEN)
+
+describe('positionProblem', () => {
+  it.each([
+    ['the starting position', START],
+    ['a side to move that is in check', '4k3/8/8/8/8/8/4R3/4K3 b - - 0 1'],
+    ['a promoted second queen', '4k3/8/8/8/8/8/PPPPPPP1/RNBQKBQR w KQ - 0 1'],
+  ])('accepts %s', (_, fen) => expect(positionProblem(fen)).toBeNull())
+
+  it.each([
+    ['text that is no FEN', 'hello', 'not a valid position'],
+    ['a missing king', '8/8/8/8/8/8/4R3/4K3 w - - 0 1', 'not a valid position'],
+    ['Black in check with White to move', '4k3/8/8/8/8/8/4R3/4K3 w - - 0 1', 'Black is in check'],
+    ['White in check with Black to move', '4k3/4r3/8/8/8/8/8/4K3 b - - 0 1', 'White is in check'],
+    ['kings side by side', '8/8/8/3kK3/8/8/8/8 w - - 0 1', 'Black is in check'],
+    ['nine pawns', '4k3/8/8/8/8/P7/PPPPPPPP/4K3 w - - 0 1', 'more than 8 pawns'],
+    ['seventeen pieces', '4k3/8/8/8/8/N7/PPPPPPPP/RNBQKBNR w - - 0 1', 'more than 16 pieces'],
+  ])('refuses %s', (_, fen, reason) => expect(positionProblem(fen)).toContain(reason))
+})
 
 describe('position', () => {
   it('reports the side to move', () => {

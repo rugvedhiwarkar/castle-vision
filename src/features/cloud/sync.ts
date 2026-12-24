@@ -1,6 +1,6 @@
 import type { PersistentStore } from '@/lib/storage/persistentStore'
 import type { SaveApi, SaveMeta } from './api'
-import { decodePart, encodePart, fingerprint } from './format'
+import { decodePart, encodePart, fingerprint, SaveFormatError } from './format'
 import { ENTRIES_PART } from '@/lib/storage/storageEvents'
 import { CLOUD_PARTS, type LocalSave, type PartItems } from './local'
 import { mergePart, type Lost, type MergeResult, type Strategy, type TextMerge, type Version } from './merge'
@@ -25,6 +25,8 @@ export interface SyncDeps {
   ) => Promise<KeptBackup | null>
   /** The stores' own merges by part and key, loaded only when a sync has to merge. */
   merges?: () => Promise<MergeLookup>
+  /** Whether an item was saved by a newer version of the app than this one, which must then leave the save alone. */
+  isNewer?: (part: string, key: string, text: string) => boolean
   /** The common past's text of every item a store merges, kept between syncs. */
   bases?: BaseStore
   now: () => number
@@ -65,6 +67,9 @@ const ATTEMPTS = 3
 const knownVersions = (known: SyncState['known'][string] | undefined): Map<string, Version> =>
   new Map(Object.entries(known ?? {}).map(([key, [hash, savedAt]]) => [key, { hash, savedAt }]))
 
+const revisionsOf = (meta: SaveMeta): SyncState['parts'] =>
+  Object.fromEntries(meta.parts.map((part) => [part.name, part.revision]))
+
 /** `base` with the kept texts whose fingerprint still matches: a text from any other sync is ignored. */
 async function withTexts(base: Map<string, Version>, texts: Readonly<Record<string, string>> = {}) {
   await Promise.all(
@@ -86,6 +91,25 @@ async function withFingerprints(items: ReadonlyMap<string, { value: string; save
   return versions
 }
 
+/** The texts of the items a store merges, as the next sync's common past keeps them. */
+function mergedTexts(
+  parts: Iterable<readonly [string, ReadonlyMap<string, { value?: string }>]>,
+  mergeOf: MergeLookup,
+): Bases {
+  const bases: Bases = {}
+  for (const [part, items] of parts) {
+    const texts = [...items].flatMap(([key, { value }]) =>
+      value !== undefined && mergeOf(part, key) !== undefined ? [[key, value] as const] : [],
+    )
+    if (texts.length > 0) bases[part] = Object.fromEntries(texts)
+  }
+  return bases
+}
+
+/** The versions of a part's items, as the next sync's common past keeps them. */
+const knownOf = (items: ReadonlyMap<string, Version>): SyncState['known'][string] =>
+  Object.fromEntries([...items].map(([key, { hash, savedAt }]) => [key, [hash, savedAt]]))
+
 /** Whether the entries kept outside the profile's storage are as last synced: no store reports their changes. */
 async function outsideUnchanged(local: LocalSave, items: PartItems, state: SyncState): Promise<boolean> {
   const entries = items.get(ENTRIES_PART)
@@ -99,16 +123,27 @@ async function outsideUnchanged(local: LocalSave, items: PartItems, state: SyncS
   return same.every(Boolean)
 }
 
+/** Refused because the save, or this device, changed meanwhile; `applied` once the cloud's changes were taken in. */
+interface Stale {
+  kind: 'stale'
+  applied: boolean
+}
+
 export async function syncOnce(deps: SyncDeps, request: SyncRequest): Promise<SyncOutcome> {
+  let applied = false
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+    // Once the cloud's changes are in, the two have a common past: combining from scratch would count them twice.
+    const next: SyncRequest = applied ? { ...request, strategy: 'merge' } : request
     // oxlint-disable-next-line no-await-in-loop -- each attempt starts from the save the last one was refused by
-    const outcome = await attemptSync(deps, request)
-    if (outcome !== 'stale') return outcome
+    const outcome = await attemptSync(deps, next)
+    if (outcome.kind === 'synced') return { kind: 'synced', applied: applied || outcome.applied }
+    if (outcome.kind !== 'stale') return outcome
+    applied ||= outcome.applied
   }
   return { kind: 'busy' }
 }
 
-async function attemptSync(deps: SyncDeps, request: SyncRequest): Promise<SyncOutcome | 'stale'> {
+async function attemptSync(deps: SyncDeps, request: SyncRequest): Promise<SyncOutcome | Stale> {
   const { api, local, now } = deps
   const strategy = request.strategy ?? 'merge'
   const meta = await api.meta()
@@ -130,15 +165,19 @@ async function attemptSync(deps: SyncDeps, request: SyncRequest): Promise<SyncOu
     return { kind: 'synced', applied: false }
   const remoteRevisions = new Map(meta.parts.map((part) => [part.name, part.revision]))
   const mergeOf: MergeLookup = (await deps.merges?.()) ?? (() => undefined)
-  const bases = linked && deps.bases ? await deps.bases.read() : {}
+  let bases = linked && deps.bases ? await deps.bases.read() : {}
 
   const results = new Map<string, MergeResult>()
+  const remotes = new Map<string, ReadonlyMap<string, Version>>()
   await Promise.all(
     CLOUD_PARTS.map(async (part) => {
-      const base = linked
-        ? await withTexts(knownVersions(state.known[part]), bases[part])
-        : new Map<string, Version>()
       const remoteRevision = remoteRevisions.get(part)
+      // A part synced before and gone now was emptied from the account, not deleted item by item: it is uploaded again.
+      const emptied = remoteRevision === undefined && state.parts[part] !== undefined
+      const base =
+        linked && !emptied
+          ? await withTexts(knownVersions(state.known[part]), bases[part])
+          : new Map<string, Version>()
       const remote =
         remoteRevision === undefined
           ? new Map<string, Version>()
@@ -154,6 +193,10 @@ async function attemptSync(deps: SyncDeps, request: SyncRequest): Promise<SyncOu
           localVersions.set(key, { hash, savedAt, value })
         }),
       )
+      for (const [key, { value }] of [...localVersions, ...remote])
+        if (value !== undefined && deps.isNewer?.(part, key, value))
+          throw new SaveFormatError('The save holds progress from a newer version of Castle Vision.')
+      remotes.set(part, remote)
       results.set(
         part,
         mergePart({
@@ -174,23 +217,64 @@ async function attemptSync(deps: SyncDeps, request: SyncRequest): Promise<SyncOu
 
   const lost = new Map([...results].map(([part, result]) => [part, result.lost] as const))
   await deps.keepBackup(lost, strategy === 'merge' ? 'conflict' : 'replaced')
-  if (applying) await local.apply(toApply)
+  if (applying) {
+    // Something the player did since the items were read would be written over: merge again with it.
+    const latestItems = await local.read()
+    for (const [part, changes] of toApply)
+      for (const key of changes.keys())
+        if (latestItems.get(part)?.get(key) !== localItems.get(part)?.get(key))
+          return { kind: 'stale', applied: false }
+    await local.apply(toApply)
+    // This device now holds everything the cloud had, so that is the common past from here on, even if the upload
+    // below fails: merged against the old one again, the cloud's additions would count twice. Revision 0 keeps the
+    // next sync from taking this device for up to date.
+    if (deps.bases) {
+      bases = mergedTexts(remotes, mergeOf)
+      await deps.bases.write(bases)
+    }
+    const before = deps.state.refresh()
+    deps.state.set({
+      ...before,
+      accountId: request.accountId,
+      revision: 0,
+      parts: revisionsOf(meta),
+      known: Object.fromEntries([...remotes].map(([part, items]) => [part, knownOf(items)])),
+      joined: strategy === 'join' || before.joined,
+    })
+  }
 
   let latest: SaveMeta = meta
-  for (const [part, result] of results) {
-    if (!result.changedRemote) continue
+  for (const part of CLOUD_PARTS) {
+    const result = results.get(part)
+    if (!result?.changedRemote) continue
     // oxlint-disable-next-line no-await-in-loop -- each write names the revision the one before it made
     const written = await api.writePart(part, await encodePart(result.merged), latest.revision)
-    if (!written) return 'stale'
+    if (!written) return { kind: 'stale', applied: applying }
     latest = written
+    // The part is common past from here on too, in case a later one fails and another device builds on this one.
+    if (linked || applying) {
+      if (deps.bases) {
+        bases = { ...bases, ...mergedTexts([[part, result.merged]], mergeOf) }
+        // oxlint-disable-next-line no-await-in-loop -- kept before the next part can fail
+        await deps.bases.write(bases)
+      }
+      const revision = revisionsOf(written)[part]
+      // oxlint-disable-next-line no-await-in-loop -- as above
+      const known = knownOf(await withFingerprints(result.merged))
+      deps.state.set((current) => ({
+        ...current,
+        revision: 0,
+        ...(revision === undefined ? {} : { parts: { ...current.parts, [part]: revision } }),
+        known: { ...current.known, [part]: known },
+      }))
+    }
   }
 
   if (deps.bases) {
-    const kept: Bases = {}
-    for (const [part, result] of results) {
-      const texts = [...result.merged].filter(([key]) => mergeOf(part, key) !== undefined)
-      if (texts.length > 0) kept[part] = Object.fromEntries(texts.map(([key, item]) => [key, item.value]))
-    }
+    const kept = mergedTexts(
+      [...results].map(([part, result]) => [part, result.merged] as const),
+      mergeOf,
+    )
     if (JSON.stringify(kept) !== JSON.stringify(bases)) await deps.bases.write(kept)
   }
 
@@ -206,13 +290,15 @@ async function attemptSync(deps: SyncDeps, request: SyncRequest): Promise<SyncOu
       known[part] = Object.fromEntries(entries)
     }),
   )
+  const current = deps.state.refresh()
   deps.state.set({
-    ...deps.state.refresh(),
+    ...current,
     accountId: request.accountId,
     revision: latest.revision,
-    parts: Object.fromEntries(latest.parts.map((part) => [part.name, part.revision])),
+    parts: revisionsOf(latest),
     known,
     syncedAt: now(),
+    joined: strategy === 'join' || current.joined,
   })
   // Changes made while this sync ran are newer than its snapshot, so they wait for the next one.
   const stillPending: PendingChanges = {}

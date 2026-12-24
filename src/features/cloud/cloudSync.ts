@@ -1,13 +1,18 @@
 import { useSyncExternalStore } from 'react'
 import { blobStoreFor } from '@/lib/storage/blobStore'
-import { CLOUD_BLOB_PREFIX } from '@/lib/storage/cloud'
+import { CLOUD_BLOB_PREFIX, isNewerItem, isNewerThan } from '@/lib/storage/cloud'
 import { profileNamespace, readActiveProfileId, STORAGE_NAMESPACE } from '@/lib/storage/names'
 import { backupFileName, downloadBlob } from '@/lib/download'
 import { indexedDbBackend } from '@/lib/storage/recordStore'
 import { ENTRIES_PART, onStorageChange, type StorageChange } from '@/lib/storage/storageEvents'
 import { accountStore } from '@/features/community/accountStore'
 import { profileHasProgress } from '@/features/onboarding/gate'
-import { PROFILE_DETAILS_KEY, profileDetailsText, withProfileDetails } from '@/features/profiles/details'
+import {
+  PROFILE_DETAILS_KEY,
+  PROFILE_DETAILS_VERSION,
+  profileDetailsText,
+  withProfileDetails,
+} from '@/features/profiles/details'
 import { activeProfile, detailsOf } from '@/features/profiles/model'
 import { profilesStore } from '@/features/profiles/persistence'
 import { deviceKind, saveApi } from './api'
@@ -45,6 +50,10 @@ function syncDeps(): SyncDeps {
     state: syncStateStore,
     changes: pendingChangesStore,
     merges: () => import('./storeMerges').then((module) => module.storeMerge),
+    isNewer: (part, key, text) =>
+      part === ENTRIES_PART && key === PROFILE_DETAILS_KEY
+        ? isNewerThan(PROFILE_DETAILS_VERSION, text)
+        : isNewerItem(part, key, text),
     bases: {
       async read() {
         const blob = await blobs.get(BASES_BLOB)

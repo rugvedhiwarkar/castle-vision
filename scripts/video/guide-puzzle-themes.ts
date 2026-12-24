@@ -1,71 +1,67 @@
 /** On screen for the puzzle themes guide (docs/video/guide-puzzle-themes-script.md). */
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
-import { button, inMain, navigate, radio, skipWelcome, solvePuzzle } from './app.ts'
+import { inMain, link, navigate, radio, skipWelcome, solvePuzzle, themeButton } from './app.ts'
 import type { VideoFilm } from './film.ts'
 import { closingScene, tile, titleScene } from './guides.ts'
 import type { Director } from '../lib/videoDirector.ts'
 
-/** A theme on the themes page: a link with one theme, a toggle with several. */
-const theme = (d: Director, name: string) =>
-  inMain(d)
-    .locator('a, button')
-    .filter({ hasText: new RegExp(`^${name}[\\d.]+k?`) })
-    .first()
+/** A group of themes, left of the board. */
+const group = (d: Director, name: string) =>
+  d.page.getByRole('navigation', { name: 'Theme groups' }).getByRole('link', { name })
 
 export const film: VideoFilm = {
   setup: skipWelcome,
   scenes: {
-    1: titleScene('/puzzles/themes', 'Puzzle themes'),
+    1: titleScene('/puzzles/themes?group=motifs&theme=discoveredAttack', 'Puzzle themes'),
     2: {
       act: async (d) => {
         await d.cue('Forks')
-        await d.point(theme(d, 'Fork'))
+        await d.point(themeButton(d, 'Fork'), 400)
         await d.cue('pins')
-        await d.point(theme(d, 'Pin'))
+        await d.point(themeButton(d, 'Pin'), 400)
         await d.cue('skewers')
-        await d.point(theme(d, 'Skewer'))
+        await d.point(themeButton(d, 'Skewer'), 300)
         await d.cue('mate in two')
-        await d.point(theme(d, 'Mate in 2'))
+        await d.click(group(d, 'Mates'), 200)
+        await d.point(themeButton(d, 'Mate in 2'), 500)
         await d.cue('back-rank')
-        await d.point(theme(d, 'Back rank mate'))
+        await d.click(group(d, 'Mate Patterns'), 200)
+        await d.click(themeButton(d, 'Back Rank Mate'), 200)
         await d.cue('endgame technique')
-        await d.point(theme(d, 'Rook endgame'))
-        await d.cue('There are dozens')
-        await d.scroll(600, 2000)
-        await d.scroll(-600, 1200)
+        await d.click(group(d, 'Phases'), 200)
+        await d.point(themeButton(d, 'Rook Endgame'), 500)
+        await d.cue('grouped so')
+        await d.click(group(d, 'Motifs'), 300)
       },
     },
     3: {
       act: async (d) => {
-        await d.click(theme(d, 'Fork'), 900)
+        await d.click(themeButton(d, 'Fork'), 700)
+        await d.click(link(d, 'Start'), 900)
         await solvePuzzle(d, 900)
       },
     },
     4: {
       before: async (d) => {
-        await d.goto('/puzzles/themes')
+        await d.goto('/puzzles/themes?group=motifs&theme=discoveredAttack')
       },
       act: async (d) => {
-        await d.click(radio(d, 'Several themes'), 500)
-        await d.click(theme(d, 'Fork'), 300)
-        await d.click(theme(d, 'Pin'), 300)
-        await d.click(theme(d, 'Skewer'), 300)
+        await d.click(radio(d, 'Several'), 500)
+        await d.click(themeButton(d, 'Fork'), 300)
+        await d.click(themeButton(d, 'Pin'), 300)
+        await d.click(themeButton(d, 'Skewer'), 300)
         await d.cue('With any')
-        await d.point(radio(d, 'Any theme'))
+        await d.point(radio(d, 'Any of These'))
         await d.cue('With all')
-        await d.click(radio(d, 'All themes'), 500)
+        await d.click(radio(d, 'All of These'), 500)
         await d.cue('so you get fewer')
-        await d.point(
-          inMain(d)
-            .getByText(/· [\d,]+ puzzles?/)
-            .first(),
-        )
-        await d.click(radio(d, 'Any theme'), 300)
+        await d.point(d.page.locator('cg-board').first())
+        await d.click(radio(d, 'Any of These'), 300)
       },
     },
     5: {
       act: async (d) => {
-        await d.click(button(d, /^start/i), 1200)
+        await d.click(link(d, 'Start'), 1200)
         await d.point(tile(d, 'Rating'))
         await d.cue('so rare themes')
         await d.point(d.page.locator('cg-board').first())

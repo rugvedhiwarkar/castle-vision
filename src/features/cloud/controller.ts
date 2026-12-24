@@ -22,7 +22,7 @@ export type CloudStatus =
   | { phase: 'ready'; syncedAt: number | null; problem: CloudProblem | null }
   /** Progress from another device is waiting: the Load bar. */
   | { phase: 'load-waiting'; syncedAt: number | null }
-  /** First sign-in on a profile with progress, to an account whose save has progress too. */
+  /** This profile's progress was last saved to another account: it may be someone else's. */
   | { phase: 'choose' }
   /** The account already syncs with another profile on this device. */
   | { phase: 'taken'; profileName: string }
@@ -57,7 +57,7 @@ export interface CloudController {
   syncNow(): Promise<void>
   /** The Load bar: takes the cloud's changes and reloads. */
   load(): Promise<void>
-  /** The first sign-in's choice when both sides have progress. */
+  /** The player's choice when this profile's progress was last saved to another account. */
   choose(strategy: Strategy): Promise<void>
   /**
    * Saves everything to the account before this profile is removed from the device (signing out on a shared
@@ -117,7 +117,7 @@ export function createCloudController(deps: ControllerDeps): CloudController {
     }
   }
 
-  /** A sign-in this profile has not synced with: upload, download or ask, by what each side holds. */
+  /** An account this profile has not synced with: upload, download, combine or ask, by what each side holds. */
   const link = async () => {
     if (!account) return
     const taken = deps.otherProfileWith(account.accountId)
@@ -128,9 +128,11 @@ export function createCloudController(deps: ControllerDeps): CloudController {
         deps.cloudHasSave(),
         deps.hasLocalProgress(),
       ])
+      // Asked for an account without a save too: on a shared computer, a new player's would take the last one's.
+      if (localHasProgress && deps.linkedAccount() !== null) return publish({ phase: 'choose' })
       if (!cloudHasSave) return await runSync({ strategy: 'local', canApply: () => true })
       if (!localHasProgress) return await runSync({ strategy: 'remote', canApply: () => true })
-      publish({ phase: 'choose' })
+      await runSync({ strategy: 'join', canApply: () => true })
     } catch (error) {
       ready(problemOf(error))
     }

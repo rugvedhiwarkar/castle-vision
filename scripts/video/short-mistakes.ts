@@ -1,6 +1,16 @@
 /** On screen for the short "Your blunders make the best puzzles" (docs/video/short-mistakes-script.md). */
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
-import { button, importOperaGame, inMain, navigate, radio, rowHeader, skipWelcome } from './app.ts'
+import {
+  bestButton,
+  button,
+  importOperaGame,
+  inMain,
+  navigate,
+  radio,
+  rowHeader,
+  skipWelcome,
+  toTop,
+} from './app.ts'
 import type { VideoFilm } from './film.ts'
 import { endScene } from './shorts.ts'
 
@@ -16,11 +26,13 @@ export const film: VideoFilm = {
     // 9...b5, Black's mistake: the position after it, with its mark.
     for (let ply = 0; ply < 18; ply += 1) await d.press('ArrowRight', 60)
     await d.wait(800)
+    // Back up to the coach and the board, from the list of moves the review scrolled to.
+    await toTop(d)
   },
   scenes: {
     1: {
       act: async (d) => {
-        await d.click(button(d, /^Best/), 900)
+        await d.click(bestButton(d), 900)
       },
     },
     2: {

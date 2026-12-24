@@ -39,7 +39,10 @@ export const film: VideoFilm = {
       GAMBIT,
       async () =>
         (await d.page.locator('[class*="_summary_"]').count()) > 0 ||
-        (await d.page.getByText(/tomorrow|new moves today|daily/i).count()) > 0,
+        (await d.page
+          .locator('main')
+          .getByText(/tomorrow|new moves today|daily/i)
+          .count()) > 0,
     )
     // Cards replayed in the lesson move to the ten-minute step: jump past it.
     await d.page.clock.fastForward('11:00')
@@ -90,8 +93,12 @@ export const film: VideoFilm = {
       },
     },
     6: {
+      // A day later, so the cards answered above are due again.
+      before: async (d) => {
+        await d.page.clock.fastForward('30:00:00')
+        await d.goto('/plan')
+      },
       act: async (d) => {
-        await navigate(d, '/plan')
         await d.cue('The plan puts it')
         await d.point(inMain(d).getByText('Opening Review', { exact: true }).first())
       },

@@ -137,7 +137,11 @@ export function updateProfile(
   const updated: Profile = {
     ...target,
     ...patch,
-    name: patch.name === undefined ? target.name : uniqueName(state, patch.name, id),
+    // Left as it is unless it changes: a name synced from the player's account may match another profile's.
+    name:
+      patch.name === undefined || patch.name === target.name
+        ? target.name
+        : uniqueName(state, patch.name, id),
   }
   return {
     ...state,

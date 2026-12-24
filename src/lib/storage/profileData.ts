@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { BlobStore } from './blobStore'
-import { CLOUD_BLOB_PREFIX, SYNC_BOOKKEEPING_KEYS } from './cloud'
+import { CLOUD_BLOB_PREFIX, SECRET_KEYS, SYNC_BOOKKEEPING_KEYS } from './cloud'
 import type { EnumerableStorage } from './legacyData'
 import { RECORD_COLLECTIONS, type RecordCollection } from './names'
 import type { RecordBackend } from './recordStore'
@@ -79,9 +79,10 @@ export function fromBase64(base64: string): Uint8Array<ArrayBuffer> {
 
 /**
  * A backup holds the player's progress, not this device's link to an account: restored as a new profile, a copy of the
- * link would sync a second profile with the same account. Older files may still hold it, so restoring skips it too.
+ * link would sync a second profile with the same account. Nor does it hold the player's AI keys or Lichess token, since
+ * the file may be passed on. Older files may still hold either, so restoring skips them too.
  */
-const isProfileData = (key: string): boolean => !SYNC_BOOKKEEPING_KEYS.has(key)
+const isProfileData = (key: string): boolean => !SYNC_BOOKKEEPING_KEYS.has(key) && !SECRET_KEYS.has(key)
 
 export async function collectBackup(
   namespace: string,

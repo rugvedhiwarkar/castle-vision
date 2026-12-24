@@ -74,3 +74,10 @@
   margin: 0;
   font-size: 1.1rem;
 }
+
+/* A short phone keeps the room for the coach's words. */
+@media (max-width: 760px) and (max-height: 720px) {
+  .counter {
+    display: none;
+  }
+}

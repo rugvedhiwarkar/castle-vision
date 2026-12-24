@@ -2,7 +2,7 @@
   composes: glass from global;
   position: fixed;
   /* Above a page's action bar, when one is shown (AppLayout's --action-bar-block). */
-  inset-block-end: calc(var(--space-4) + var(--action-bar-block, 0px));
+  inset-block-end: calc(var(--space-4) + var(--action-bar-block, 0px) + var(--tab-bar-block, 0px));
   inset-inline: 50% auto;
   z-index: 50;
   display: flex;

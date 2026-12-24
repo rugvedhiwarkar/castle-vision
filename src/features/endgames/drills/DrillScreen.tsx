@@ -69,6 +69,7 @@ export function DrillScreen({ run, title, summary, backTo = ENDGAMES_PATH }: Dri
       }
       speaking={phase.kind === 'judging'}
       progress={phase.kind !== 'finished' && `Position ${Math.min(run.index + 1, run.total)} of ${run.total}`}
+      shortProgress={phase.kind !== 'finished' && `${Math.min(run.index + 1, run.total)}/${run.total}`}
       actions={
         <ActionBar label="Drill controls">
           {canGoOn && (

@@ -43,27 +43,50 @@ const prefixOf = (accountId: string) => `saves/${accountId}/`
 
 const isDevice = (value: unknown): value is Device => DEVICES.includes(value as Device)
 
-export async function readMeta(db: Database, accountId: string): Promise<SaveMeta> {
-  const save = await db
-    .prepare('SELECT revision FROM saves WHERE account_id = ?1')
-    .bind(accountId)
-    .first<{ revision: number }>()
-  const { results } = await db
+interface SaveRow {
+  revision: number
+  last_write: string
+}
+
+interface PartRow {
+  part: string
+  revision: number
+  size: number
+  saved_at: number
+  device: string | null
+}
+
+/** Reads the save's rows; always run in one batch, so that no other write lands between the two. */
+const metaQueries = (db: Database, accountId: string) => [
+  db.prepare('SELECT revision, last_write FROM saves WHERE account_id = ?1').bind(accountId),
+  db
     .prepare(
       'SELECT part, revision, size, saved_at, device FROM save_parts WHERE account_id = ?1 ORDER BY part',
     )
-    .bind(accountId)
-    .all<{ part: string; revision: number; size: number; saved_at: number; device: string | null }>()
+    .bind(accountId),
+]
+
+/** The save as the answers to {@link metaQueries} describe it, and the write that set its revision. */
+function metaOf(answers: readonly { results: unknown[] }[]): { meta: SaveMeta; lastWrite: string | null } {
+  const [saves, parts] = answers
+  const save = saves?.results[0] as SaveRow | undefined
   return {
-    revision: save?.revision ?? 0,
-    parts: results.map((row) => ({
-      name: row.part,
-      revision: row.revision,
-      size: row.size,
-      savedAt: row.saved_at,
-      device: isDevice(row.device) ? row.device : null,
-    })),
+    lastWrite: save?.last_write ?? null,
+    meta: {
+      revision: save?.revision ?? 0,
+      parts: ((parts?.results ?? []) as PartRow[]).map((row) => ({
+        name: row.part,
+        revision: row.revision,
+        size: row.size,
+        savedAt: row.saved_at,
+        device: isDevice(row.device) ? row.device : null,
+      })),
+    },
   }
+}
+
+export async function readMeta(db: Database, accountId: string): Promise<SaveMeta> {
+  return metaOf(await db.batch(metaQueries(db, accountId))).meta
 }
 
 const currentObject = (db: Database, accountId: string, part: string) =>
@@ -109,7 +132,8 @@ export interface PartWrite {
 /**
  * Stores one part, if the save is still at `baseRevision`. The bytes go to a new object first; one D1 transaction then
  * moves the revision on and points the part at it, only if no other write got there first. So two devices writing at
- * once never overwrite each other, and a write that fails half-way leaves the last good save in place.
+ * once never overwrite each other, and a write that fails half-way leaves the last good save in place. The same
+ * transaction reads who won and the save as this write left it: read afterwards, both could be another device's.
  */
 export async function writePart(storage: SaveStorage, deps: Deps, write: PartWrite): Promise<WriteResult> {
   const { DB: db, SAVES: bucket } = storage
@@ -128,7 +152,7 @@ export async function writePart(storage: SaveStorage, deps: Deps, write: PartWri
   const key = `${prefixOf(accountId)}${part}/${revision}-${token}`
   const now = deps.now()
   await bucket.put(key, bytes, { httpMetadata: { contentType: 'application/gzip' } })
-  await db.batch([
+  const [, , ...answers] = await db.batch([
     baseRevision === 0
       ? db
           .prepare(
@@ -152,18 +176,16 @@ export async function writePart(storage: SaveStorage, deps: Deps, write: PartWri
            device = excluded.device`,
       )
       .bind(accountId, part, revision, key, bytes.byteLength, now, device, token),
+    ...metaQueries(db, accountId),
   ])
 
-  const won = await db
-    .prepare('SELECT 1 AS won FROM saves WHERE account_id = ?1 AND last_write = ?2')
-    .bind(accountId, token)
-    .first()
-  if (!won) {
+  const after = metaOf(answers)
+  if (after.lastWrite !== token) {
     await bucket.delete(key)
-    return { kind: 'stale', meta: await readMeta(db, accountId) }
+    return { kind: 'stale', meta: after.meta }
   }
   if (previous) await bucket.delete(previous.object_key)
-  return { kind: 'saved', meta: await readMeta(db, accountId) }
+  return { kind: 'saved', meta: after.meta }
 }
 
 /**

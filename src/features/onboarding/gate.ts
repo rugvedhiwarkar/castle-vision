@@ -2,6 +2,7 @@ import { gamesStore } from '@/features/games/store'
 import { historyStore as coordinatesHistoryStore } from '@/features/coordinates/persistence'
 import { memoryStore } from '@/features/openings/persistence'
 import { gameHistoryStore } from '@/features/play/persistence'
+import { dailyResultsStore } from '@/features/tactics/daily/persistence'
 import { stormRunsStore } from '@/features/tactics/storm/persistence'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
 import { setsStore } from '@/features/woodpecker/persistence'
@@ -48,8 +49,12 @@ async function readActivity(): Promise<ProfileActivity> {
   }
 }
 
-/** Whether this profile holds any training worth keeping, as the first cloud sync weighs it. */
-export const profileHasProgress = async (): Promise<boolean> => hasHistory(await readActivity())
+/**
+ * Whether this profile holds any training worth keeping, as the first cloud sync weighs it. The Daily Puzzle counts here
+ * but not for the welcome: a newcomer who came by a shared puzzle should still be welcomed.
+ */
+export const profileHasProgress = async (): Promise<boolean> =>
+  Object.keys(dailyResultsStore.get()).length > 0 || hasHistory(await readActivity())
 
 /** Home's check, run before it renders; reads the stores only while the answer is still open. */
 export async function shouldShowWelcome(now = Date.now()): Promise<boolean> {

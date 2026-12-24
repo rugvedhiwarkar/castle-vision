@@ -1,9 +1,11 @@
 /** On screen for the introduction video (docs/video/introduction-script.md). */
+/* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
 import {
   boardFen,
   cacheMaia,
   closeSignInCards,
   fastestMate,
+  bestButton,
   button,
   importOperaGame,
   link,
@@ -13,6 +15,7 @@ import {
   radio,
   solvePuzzle,
   stepToMove,
+  warm,
 } from './app.ts'
 import type { VideoFilm } from './film.ts'
 
@@ -56,9 +59,9 @@ export const film: VideoFilm = {
         await d.click(link(d, 'Go to Home'), 900)
         await d.click(d.page.getByRole('link', { name: 'Plan', exact: true }), 600)
         await d.cue('twenty minutes')
-        await d.click(radio(d, '20 min'))
+        await d.click(radio(d, '20'))
         await d.cue('an hour and a half')
-        await d.click(radio(d, '90 min'))
+        await d.click(radio(d, '90'))
       },
     },
     4: {
@@ -74,7 +77,7 @@ export const film: VideoFilm = {
         await d.cue('the endgames')
         await d.scroll(220, 1100)
         await d.cue('Each course says')
-        await d.point(d.page.getByText(/For players about 800.1300/).first())
+        await d.point(d.page.getByText(/Rated 800.1300/).first())
       },
     },
     5: {
@@ -111,7 +114,7 @@ export const film: VideoFilm = {
       before: async (d) => {
         await d.goto('/play')
         await d.page.getByRole('radio', { name: 'White', exact: true }).click()
-        await d.page.getByText('Maia is ready').first().waitFor()
+        await d.page.getByText('Maia is ready').first().waitFor({ timeout: 120_000 })
       },
       act: async (d) => {
         await d.point(radio(d, 'Maia'))
@@ -136,16 +139,18 @@ export const film: VideoFilm = {
         await d.click(d.page.locator(`a[href="${review}"]`).first(), 1200)
         await d.point(d.page.getByText(/Accuracy and move marks/).first())
         await d.cue('Step through the game')
-        await d.click(button(d, 'Start review'), 900)
-        await d.press('ArrowRight', 500)
+        await d.click(button(d, 'Start review'), 400)
+        // To 8.Nc3, an inaccuracy of Morphy's: Best and Retry have nothing to offer on a best or book move.
+        for (let ply = 0; ply < 15; ply += 1) await d.press('ArrowRight', 90)
         await d.cue('see the better move')
-        await d.click(button(d, /^Best/), 900)
+        await d.click(bestButton(d), 900)
         await d.cue('try the position again')
         await d.click(button(d, /^Retry/), 600)
       },
     },
     9: {
       before: async (d) => {
+        await warm(d, ['/endgames', '/endgames/queen-mate'])
         await d.goto('/analysis')
         await d.wait(1500)
       },
@@ -155,7 +160,9 @@ export const film: VideoFilm = {
         await d.move('g1', 'f3', undefined, 900)
         await d.cue('And in endgame practice')
         await openFromMenu(d, 'Train', /^Endgames/)
+        await d.click(d.page.locator('a[href="/endgames?ending=queen-mate"]').first(), 300)
         await d.click(d.page.locator('a[href="/endgames/queen-mate"]').first(), 900)
+        await d.page.locator('.cg-wrap.manipulable').first().waitFor()
         await play(d, fastestMate(await boardFen(d, 'w')))
       },
     },
@@ -165,7 +172,7 @@ export const film: VideoFilm = {
         await closeSignInCards(d)
       },
       act: async (d) => {
-        await d.point(d.page.getByText(/This week/).first())
+        await d.point(d.page.getByText('This Week').first())
         await d.cue('Open castle vision dot app')
         await d.card('castlevision.app', 'Free, in your browser')
       },

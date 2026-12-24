@@ -39,6 +39,7 @@ const LINK_NAMES: Readonly<Record<string, string>> = {
   'product-hunt': 'Product Hunt',
   discord: 'Discord',
   github: 'GitHub',
+  daily: 'A shared Daily Puzzle',
 }
 
 /** `reddit` → `Reddit`, and `club-pune` → `Club: pune`. */

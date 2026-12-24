@@ -58,6 +58,10 @@ export const film: VideoFilm = {
       },
     },
     7: {
+      before: async (d) => {
+        await d.page.keyboard.press('Escape')
+        await d.page.evaluate('document.activeElement?.blur()')
+      },
       act: async (d) => {
         await pointFirst(
           d,

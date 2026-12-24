@@ -1,16 +1,13 @@
 /** On screen for the Woodpecker Method guide (docs/video/guide-woodpecker-script.md). */
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
-import { button, inMain, radio, skipWelcome } from './app.ts'
+import { button, inMain, radio, skipWelcome, themeButton } from './app.ts'
 import type { VideoFilm } from './film.ts'
 import { closingScene, nextPuzzle, pointFirst, quickSolve, solveSeveral, titleScene } from './guides.ts'
 import type { Director } from '../lib/videoDirector.ts'
 
 const WARM_UP = 'Warm-up set'
-const toggle = (d: Director, name: string) =>
-  inMain(d)
-    .locator('button')
-    .filter({ hasText: new RegExp(`^${name}[\\d.]+k?$`) })
-    .first()
+/** A level of the new set; its name also holds its rating range. */
+const level = (d: Director, name: string) => radio(d, new RegExp(`^${name}`))
 
 export const film: VideoFilm = {
   // A small set, its first cycle solved but for the last puzzle, for scenes 7 to 9.
@@ -20,8 +17,9 @@ export const film: VideoFilm = {
     await d.page.getByLabel('Name').first().fill(WARM_UP)
     await d.page.getByRole('radio', { name: '50', exact: true }).nth(0).click()
     // Fifty a day, so today's goal never stops the cycle.
+    await radio(d, 'Schedule').click()
     await d.page.getByRole('radio', { name: '50', exact: true }).nth(1).click()
-    await button(d, /^Create set of 50/).click()
+    await button(d, 'Create').click()
     // Every puzzle but the last, read from the session's own counter ("Puzzle 50/50").
     // Headless Edge's tab crashes after a few dozen puzzles on one page, so the set is reopened now and then.
     let solved = 0
@@ -59,27 +57,27 @@ export const film: VideoFilm = {
       act: async (d) => {
         await d.click(pointNew(d), 900)
         await d.cue('First choose a level')
-        await d.point(radio(d, 'Developing'))
+        await d.point(level(d, 'Developing'))
         await d.cue('so pick a level below')
         await d.point(
-          inMain(d)
-            .getByText(/rated \d+–\d+/)
+          level(d, 'Developing')
+            .getByText(/\d+–\d+/)
             .first(),
         )
       },
     },
     4: {
       act: async (d) => {
-        await d.click(radio(d, 'Foundation'), 300)
+        await d.click(level(d, 'Foundation'), 300)
         await d.cue('Developing suits')
-        await d.click(radio(d, 'Developing'), 300)
+        await d.click(level(d, 'Developing'), 300)
         await d.cue('Intermediate brings')
-        await d.click(radio(d, 'Intermediate'), 300)
+        await d.click(level(d, 'Intermediate'), 300)
         await d.cue('and Advanced')
-        await d.click(radio(d, 'Advanced'), 300)
+        await d.click(level(d, 'Advanced'), 300)
         await d.cue('Or set your own')
-        await d.click(radio(d, 'Custom'), 600)
-        await d.click(radio(d, 'Developing'), 300)
+        await d.click(level(d, 'Custom'), 600)
+        await d.click(level(d, 'Developing'), 300)
       },
     },
     5: {
@@ -88,21 +86,23 @@ export const film: VideoFilm = {
         await d.cue('a hundred is a good first set')
         await d.click(radio(d, '100'), 400)
         await d.cue('keep to certain themes')
-        await d.click(toggle(d, 'Fork'), 400)
-        await d.click(toggle(d, 'Fork'), 300)
+        await d.click(radio(d, 'Motifs'), 300)
+        await d.click(themeButton(d, 'Fork'), 500)
+        await d.click(themeButton(d, 'Fork'), 200)
         await d.cue('from your own mistakes')
-        await d.point(radio(d, 'Your mistakes'))
+        await d.point(radio(d, 'Mistakes'))
       },
     },
     6: {
       act: async (d) => {
+        await d.click(radio(d, 'Schedule'), 400)
         await d.click(radio(d, '20'), 400)
         await d.cue('on which days')
         await d.point(d.page.getByRole('button', { name: 'Monday' }).or(radio(d, /^Mon/)).first())
         await d.point(d.page.getByRole('button', { name: 'Saturday' }).or(radio(d, /^Sat/)).first(), 900)
         await d.cue('gets through')
         await pointFirst(d, inMain(d).getByText(/cycle 1 takes/))
-        await d.click(button(d, /^Create set of 100/), 900)
+        await d.click(button(d, 'Create'), 900)
       },
     },
     7: {

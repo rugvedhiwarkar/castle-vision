@@ -73,7 +73,8 @@ const sameGlicko = (a: Glicko, b: Glicko) =>
 /**
  * The rating after puzzles solved on two devices: the device that solved the latest puzzle keeps its rating, and the
  * other device's puzzles since the last sync are rated on top of it in the order they were played. With no common past
- * the later rating stands alone, as replaying a whole second history would count it twice.
+ * (a first sign-in) the rating with more puzzles behind it stands alone, the account's on a tie: a new device's first
+ * puzzle must not replace an established rating, and replaying a whole second history would count it twice.
  */
 function mergedGlicko(
   base: TrainerProgress | undefined,
@@ -83,8 +84,8 @@ function mergedGlicko(
   if (sameGlicko(local.glicko, remote.glicko)) return local.glicko
   if (base && sameGlicko(local.glicko, base.glicko)) return remote.glicko
   if (base && sameGlicko(remote.glicko, base.glicko)) return local.glicko
+  if (!base) return local.history.length > remote.history.length ? local.glicko : remote.glicko
   const [winner, other] = newestRound(remote) > newestRound(local) ? [remote, local] : [local, remote]
-  if (!base) return winner.glicko
   const known = new Set([...winner.history, ...base.history].map(roundId))
   return other.history
     .filter((round) => !known.has(roundId(round)))

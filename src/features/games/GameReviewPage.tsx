@@ -18,6 +18,8 @@ import { Chessboard, type BoardShape, type MovableConfig } from '@/components/ch
 import { PromotionPicker } from '@/components/chessboard/PromotionPicker'
 import { ActionBar } from '@/components/ui/ActionBar'
 import { Button } from '@/components/ui/Button'
+import { FocusBar } from '@/components/ui/FocusBar'
+import { useCompactShell } from '@/components/ui/focusBarSlot'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { AnalyseButton } from '@/features/analysis/components/AnalyseButton'
 import { EvalBar } from '@/features/analysis/components/EvalBar'
@@ -130,10 +132,15 @@ const JUDGE_DEPTH = 14
 /** Wide enough for the moves, the board with its evaluation bar, and the coach side by side. */
 const THREE_COLUMNS = '(min-width: 1100px)'
 
+/** A phone, where the coach talks over the board; keep in step with GameReviewPage.module.css. */
+const ONE_COLUMN = '(max-width: 639px)'
+
 function Review({ game }: { game: Game }) {
   useEffect(() => countUsage('review-opened', ''), [])
   useWatchedAnalysis(game.id)
   const threeColumns = useMediaQuery(THREE_COLUMNS)
+  const oneColumn = useMediaQuery(ONE_COLUMN)
+  const compact = useCompactShell()
   const fens = useMemo(() => positionsOf(game), [game])
   const names = useOpeningNames()
   const review = useMemo(() => {
@@ -384,12 +391,16 @@ function Review({ game }: { game: Game }) {
   )
   const header = (
     <header className={styles.header}>
-      <Link to="/games" className={styles.back} aria-label="Your Games" title="Your Games">
-        <ArrowLeft size={16} aria-hidden="true" />
-      </Link>
-      <h1 className={styles.title}>
-        {game.white.name} <span className={styles.vs}>vs</span> {game.black.name}
-      </h1>
+      {!compact && (
+        <>
+          <Link to="/games" className={styles.back} aria-label="Your Games" title="Your Games">
+            <ArrowLeft size={16} aria-hidden="true" />
+          </Link>
+          <h1 className={styles.title}>
+            {game.white.name} <span className={styles.vs}>vs</span> {game.black.name}
+          </h1>
+        </>
+      )}
       <p className={styles.meta}>
         {game.url && (
           <>
@@ -530,14 +541,25 @@ function Review({ game }: { game: Game }) {
 
   return (
     <div className={styles.layout}>
+      <FocusBar
+        back={{ to: '/games', label: 'Your Games' }}
+        title={`${game.white.name} vs ${game.black.name}`}
+        progress={!summary && review !== null && `${ply}/${last}`}
+      />
+      {oneColumn && (
+        <aside className={styles.panel} aria-label="Review">
+          {summary && header}
+          {coached}
+        </aside>
+      )}
       <section className={styles.stage} aria-label="Game board">
         {chessboard}
         {graph}
       </section>
 
-      <aside className={styles.panel} aria-label="Review">
-        {header}
-        {coached}
+      <aside className={styles.panel} aria-label={oneColumn ? 'Moves' : 'Review'}>
+        {!oneColumn && header}
+        {!oneColumn && coached}
         {askCoach}
         {!summary && (
           <>

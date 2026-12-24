@@ -3,7 +3,7 @@ import type { EnumerableStorage } from '@/lib/storage/legacyData'
 import type { RecordCollection } from '@/lib/storage/names'
 import { profileKeys } from '@/lib/storage/profileData'
 import type { RecordBackend } from '@/lib/storage/recordStore'
-import { ENTRIES_PART } from '@/lib/storage/storageEvents'
+import { ENTRIES_PART, reportStorageApplied } from '@/lib/storage/storageEvents'
 
 /** The parts of a cloud save this version of the app knows; a part a newer version adds is left alone. */
 export const CLOUD_PARTS: readonly string[] = [ENTRIES_PART, ...CLOUD_COLLECTIONS]
@@ -17,7 +17,8 @@ export type PartChanges = ReadonlyMap<string, ReadonlyMap<string, string | null>
 /**
  * This profile's saved data as the sync sees it: key/value entries as their stored text, records as the JSON of their
  * stored envelope. Writes go straight to storage, around the stores, so applying the cloud's changes is never mistaken
- * for a change made here; the page reloads after it, so no store keeps an old value.
+ * for a change made here. The stores are told to read them at once: the page reloads after the sync, but what the
+ * player does before then must build on the new values, not save the old ones over them.
  */
 export interface LocalSave {
   /** Keys of the `entries` part kept outside the profile's storage, whose changes no store reports. */
@@ -76,6 +77,7 @@ export function localSave({ namespace, storage, records, outside = {} }: LocalSt
         if (value === null) storage.removeItem(`${namespace}:${key}`)
         else storage.setItem(`${namespace}:${key}`, value)
       }
+      reportStorageApplied(ENTRIES_PART)
       await Promise.all(
         [...changes].map(async ([part, items]) => {
           if (!isCollection(part)) return
@@ -88,6 +90,7 @@ export function localSave({ namespace, storage, records, outside = {} }: LocalSt
           }
           if (writes.length > 0) await backend.putMany(writes)
           await Promise.all(deletions.map((key) => backend.delete(key)))
+          if (items.size > 0) reportStorageApplied(part)
         }),
       )
     },

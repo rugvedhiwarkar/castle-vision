@@ -3,7 +3,7 @@
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  border-radius: 50%;
+  border-radius: var(--portrait-radius, 50%);
   aspect-ratio: 1;
 }
 
@@ -11,7 +11,7 @@
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  border-radius: 50%;
+  border-radius: var(--portrait-radius, 50%);
   object-fit: cover;
   background: #232c37;
 }
@@ -21,7 +21,7 @@
   position: absolute;
   inset: -3px;
   border: 2px solid var(--color-accent);
-  border-radius: 50%;
+  border-radius: var(--portrait-radius, 50%);
   opacity: 0;
   content: '';
   pointer-events: none;

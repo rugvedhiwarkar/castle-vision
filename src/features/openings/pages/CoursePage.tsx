@@ -55,6 +55,7 @@ function CourseView({ course }: { course: Course }) {
     <BoardLayout
       label="Chapter board"
       order={['left', 'board', 'right']}
+      phone="picture"
       fill
       left={{
         label: 'Course',

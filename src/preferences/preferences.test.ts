@@ -1,7 +1,8 @@
-import { existsSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { appearanceVariables, defaultBackgroundUrl, panelVariables } from './appearance'
-import { offeredPieceSets } from './catalog'
+import { PIECE_CODES, appearanceVariables, defaultBackgroundUrl, panelVariables } from './appearance'
+import { OUR_ARTWORK, OUR_ARTWORK_VERSION, offeredPieceSets } from './catalog'
 import { BOARD_THEMES, DEFAULT_PREFERENCES, PIECE_SETS, animationMs } from './model'
 import { preferencesSchema } from './persistence'
 import { contrast, ensureContrast, minContrast, mix } from '@/lib/color'
@@ -87,6 +88,14 @@ describe('appearanceVariables', () => {
     expect(appearanceVariables({ boardTheme: 'brown', pieceSet: 'sbs-wood' })['--piece-bP']).toBe(
       'url("/pieces/sbs-wood/bP.webp")',
     )
+  })
+
+  it('addresses our own artwork by its version, so a redrawn set is never mixed with saved old pieces', () => {
+    const variables = appearanceVariables({ boardTheme: 'castle-wood', pieceSet: 'castle' })
+    expect(variables['--board-image']).toBe(`url("/boards/castle-wood.webp?v=${OUR_ARTWORK_VERSION}")`)
+    for (const code of PIECE_CODES) {
+      expect(variables[`--piece-${code}`]).toBe(`url("/pieces/castle/${code}.svg?v=${OUR_ARTWORK_VERSION}")`)
+    }
   })
 })
 
@@ -210,6 +219,21 @@ describe.skipIf(!existsSync('public/boards'))('artwork on disk', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+
+  it('has a new version for our own pieces and boards whenever their files change', () => {
+    const files = [
+      ...PIECE_SETS.filter((set) => set.author === OUR_ARTWORK).flatMap((set) =>
+        PIECE_CODES.map((code) => `public/pieces/${set.id}/${code}.${set.format}`),
+      ),
+      ...BOARD_THEMES.filter((theme) => theme.author === OUR_ARTWORK).map(
+        (theme) => `public/boards/${theme.file}`,
+      ),
+    ]
+    expect(files.length).toBeGreaterThan(PIECE_CODES.length)
+    const hash = createHash('sha256')
+    for (const file of files) hash.update(readFileSync(file))
+    expect(OUR_ARTWORK_VERSION).toBe(hash.digest('hex').slice(0, 12))
   })
 })
 

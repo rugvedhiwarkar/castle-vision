@@ -126,6 +126,17 @@ describe('mergePart', () => {
     expect(mine.changedRemote).toBe(true)
   })
 
+  it('joins two pasts at a first sign-in, the account’s version standing where both differ', () => {
+    // Saved here long after the account's: a new device's defaults are always newer.
+    const local = items({ settings: v('defaults', 900), here: v('mine', 900) })
+    const remote = items({ settings: v('chosen', 100), there: v('saved', 100) })
+    const result = merge({ local, remote, strategy: 'join' })
+    expect(values(result.merged)).toEqual({ settings: 'chosen', here: 'mine', there: 'saved' })
+    expect(Object.fromEntries(result.toApply)).toEqual({ settings: 'chosen', there: 'saved' })
+    expect(result.changedRemote).toBe(true)
+    expect(result.lost).toEqual([{ key: 'settings', side: 'local', value: 'defaults' }])
+  })
+
   it('converges: after both devices sync, a second sync changes nothing', () => {
     // Generated histories: random edits on two devices from a shared start, synced laptop first, then phone.
     let seed = 7

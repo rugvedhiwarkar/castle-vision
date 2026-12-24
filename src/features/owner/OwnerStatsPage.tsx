@@ -37,6 +37,8 @@ const EVENT_LABELS: readonly (readonly [string, string])[] = [
   ['chapter-finished', 'Finished a chapter'],
   ['test-finished', 'Took a test'],
   ['puzzle-solved', 'Solved a puzzle'],
+  ['daily-finished', 'Finished the Daily Puzzle'],
+  ['daily-shared', 'Shared a Daily Puzzle'],
   ['woodpecker-set-finished', 'Finished a Woodpecker set'],
   ['game-finished', 'Finished a game against Maia or the coach'],
   ['games-imported', 'Imported a game'],

@@ -36,6 +36,7 @@
     "data:advanced-exercises": "node scripts/score-opening-exercises.ts",
     "data:lichess": "node scripts/fetch-lichess-assets.ts",
     "data:themes": "node scripts/build-app-themes.ts",
+    "data:daily-puzzles": "node scripts/build-daily-puzzles.ts",
     "data:puzzle-themes": "node scripts/build-puzzle-themes.ts",
     "data:sounds": "node scripts/build-sound-pack.ts",
     "data:openings": "node scripts/build-opening-names.ts",

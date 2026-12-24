@@ -37,21 +37,24 @@ export function PuzzleBoard({
       status = 'Get ready…'
       break
     case 'awaiting-player':
+      if (state.mistake && state.hint === 0) tone = 'danger'
       status =
         state.hint === 1
           ? 'Hint: move the highlighted piece'
           : state.hint === 2
             ? 'Hint: play the move on the arrow'
-            : state.ply === 0
-              ? `${side} to move — find the best move`
-              : 'Good. Keep going…'
+            : state.mistake
+              ? 'Not that move. Try again.'
+              : state.ply === 0
+                ? `${side} to move — find the best move`
+                : 'Good. Keep going…'
       break
     case 'awaiting-reply':
       status = 'Correct!'
       tone = 'success'
       break
     case 'solved':
-      status = state.assisted ? 'Solved with a hint' : 'Solved'
+      status = state.assisted && !options.retry ? 'Solved with a hint' : 'Solved'
       tone = 'success'
       break
     case 'failed':
@@ -87,7 +90,7 @@ export function PuzzleBoard({
   )
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-status-line={statusTarget ? undefined : ''}>
       {statusTarget ? createPortal(statusLine, statusTarget) : statusLine}
       <Chessboard
         resizable

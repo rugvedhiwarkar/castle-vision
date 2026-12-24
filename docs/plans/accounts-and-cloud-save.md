@@ -231,7 +231,7 @@ Where it differs from the plan:
 
 - **Signing in on a profile with progress, account without a save:** this profile's progress is uploaded.
 - **Account with a save, profile new or empty:** the save is downloaded into it.
-- **Both have progress:** the player chooses **Combine both** (recommended, the merge above with no common past),
+- **Both have progress** (changed 2026-12-24, see "Joining without a question"): the player chooses **Combine both** (recommended, the merge above with no common past),
   **Use the saved progress** or **Use this device's**; whichever is replaced is kept as a downloadable backup.
 - **A new device:** the welcome page gains "Already have an account? Sign in", which makes a profile and downloads the
   save, skipping the level questions.
@@ -239,6 +239,18 @@ Where it differs from the plan:
   profile it is linked to.
 - **Signing out** asks whether to keep this profile's progress on this device or remove it (for shared computers).
 - **Deleting the account** deletes the save from R2 and D1 at once; the device keeps its own copy.
+
+**Joining without a question (2026-12-24, the owner's request).** The owner signed in on their phone, met the choice
+above and found it confusing: it is one account. Now both sides are combined at once (strategy `join` in `merge.ts`):
+
+- Training adds up through the stores' merges. Where a store cannot combine both (name, level, settings, an unfinished
+  game), the **account's** version stands and this device's is kept as a backup. Before, a new device's defaults won.
+- The puzzle rating with more puzzles behind it stands, the account's on a tie; test results now merge too.
+- A bar says "This device's progress was added to your account" until it is closed (`joined` in the sync state).
+- The choice is left for one case: this profile was last saved to a **different** account, so the progress may be
+  someone else's. "Use this account's" comes first there. It is asked for an account without a save too, which would
+  otherwise have taken the last player's progress.
+- Accepted: someone who trained on a device without ever signing in has their progress joined to the next account.
 
 ### Nudges
 

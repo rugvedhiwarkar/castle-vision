@@ -88,7 +88,7 @@ export function LookSwatch({ boardTheme, pieceSet }: { boardTheme: string; piece
     <span className={styles.swatch}>
       <img
         className={styles.board}
-        src={boardImageUrl(boardThemeById(boardTheme).file, base)}
+        src={boardImageUrl(boardThemeById(boardTheme), base)}
         alt=""
         loading="lazy"
         decoding="async"

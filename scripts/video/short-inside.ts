@@ -12,6 +12,9 @@ import {
   skipWelcome,
   solvePuzzle,
   button,
+  maiaReady,
+  toTop,
+  warm,
 } from './app.ts'
 import type { VideoFilm } from './film.ts'
 import { endScene, hookScene } from './shorts.ts'
@@ -27,6 +30,12 @@ export const film: VideoFilm = {
       await solvePuzzle(d, 400)
     }),
     2: {
+      before: async (d) => {
+        await warm(d, ['/courses/endgame-fundamentals/learn/queen-mate', '/endgames/queen-mate'])
+        await d.goto('/puzzles')
+        await maiaReady(d, '/puzzles')
+        await d.page.locator('cg-board piece').first().waitFor()
+      },
       act: async (d) => {
         await d.cue('Lessons where')
         await navigate(d, '/courses/endgame-fundamentals/learn/queen-mate', 300)
@@ -49,7 +58,8 @@ export const film: VideoFilm = {
       act: async (d) => {
         await d.point(rowHeader(d, 'Best move'))
         await d.cue('and Stockfish')
-        await d.click(button(d, 'Start review'), 500)
+        await d.click(button(d, 'Start review'), 200)
+        await toTop(d)
         for (let ply = 0; ply < 9; ply += 1) await d.press('ArrowRight', 280)
       },
     },

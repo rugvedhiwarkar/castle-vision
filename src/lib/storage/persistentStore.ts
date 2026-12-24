@@ -1,8 +1,8 @@
 import type { z } from 'zod'
-import { declareStore } from './cloud'
+import { declareStore, isNewerThan } from './cloud'
 import type { StoreMerge, Versions } from './merges'
 import { APP_ID, STORAGE_NAMESPACE } from './names'
-import { ENTRIES_PART, reportStorageChange } from './storageEvents'
+import { ENTRIES_PART, onStorageApplied, reportStorageChange } from './storageEvents'
 
 /** The subset of the Web Storage API the store depends on; injectable for tests. */
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
@@ -82,7 +82,9 @@ const browserStorage = (): KeyValueStorage | undefined => {
 /**
  * Reads never throw: unavailable storage, corrupt JSON, unknown versions and schema
  * violations all resolve to `fallback`, so persisted data can never crash the app.
- * Changes made in other tabs are picked up through the `storage` event.
+ * Changes made in other tabs are picked up through the `storage` event while anyone listens, and by reading
+ * storage again otherwise and before every write, so a tab never saves an old value over another tab's work.
+ * A value a newer version of the app saved is never written over: changes then last only as long as the page.
  */
 export function createPersistentStore<S extends z.ZodType>({
   key,
@@ -96,10 +98,11 @@ export function createPersistentStore<S extends z.ZodType>({
   merge,
 }: PersistentStoreOptions<S>): PersistentStore<z.output<S>> {
   type T = z.output<S>
-  declareStore({ kind: 'value', key, scope, cloud, schema })
+  declareStore({ kind: 'value', key, scope, cloud, version, schema })
   const storageKey = scope === 'device' ? `${APP_ID}.${key}` : `${STORAGE_NAMESPACE}:${key}`
   const listeners = new Set<() => void>()
-  let cache: { value: T } | undefined
+  /** The value, and the text storage held when it was read or written. */
+  let cache: { value: T; raw: string | null } | undefined
 
   /** The value stored as `raw`, or undefined when it cannot be read. */
   const decode = (raw: string): T | undefined => {
@@ -117,13 +120,20 @@ export function createPersistentStore<S extends z.ZodType>({
 
   const encode = (value: T): string => JSON.stringify({ v: version, data: value } satisfies Envelope)
 
-  const load = (): T => {
+  const read = (): string | null => {
     try {
-      const raw = storage()?.getItem(storageKey)
-      return raw == null ? fallback : (decode(raw) ?? fallback)
+      return storage()?.getItem(storageKey) ?? null
     } catch {
-      return fallback
+      return null
     }
+  }
+
+  /** The value as storage holds it now: the cached one, the very same object, while the stored text is unchanged. */
+  const current = (): T => {
+    const raw = read()
+    if (!cache || cache.raw !== raw)
+      cache = { value: raw === null ? fallback : (decode(raw) ?? fallback), raw }
+    return cache.value
   }
 
   const mergeText =
@@ -152,7 +162,8 @@ export function createPersistentStore<S extends z.ZodType>({
     if (travels) reportStorageChange({ part: ENTRIES_PART, key })
   }
 
-  const get = (): T => (cache ??= { value: load() }).value
+  /** With no listener, no `storage` event is heard either, so only storage knows. */
+  const get = (): T => (cache && listeners.size > 0 ? cache.value : current())
 
   const onStorageEvent = (event: StorageEvent) => {
     if (event.key !== storageKey && event.key !== null) return
@@ -160,18 +171,28 @@ export function createPersistentStore<S extends z.ZodType>({
     emit()
   }
 
+  if (travels)
+    onStorageApplied((part) => {
+      if (part !== ENTRIES_PART || !cache) return
+      const before = cache
+      current()
+      if (cache !== before) emit()
+    })
+
   return {
     key: storageKey,
     name: key,
     ...(mergeText ? { merge: mergeText } : {}),
     get,
     set(update) {
-      const previous = get()
+      const previous = current()
       const next = typeof update === 'function' ? (update as (previous: T) => T)(previous) : update
       if (Object.is(next, previous)) return
-      cache = { value: next }
-      persist(next)
-      report()
+      const stored = read()
+      const newer = stored !== null && isNewerThan(version, stored)
+      if (!newer) persist(next)
+      cache = { value: next, raw: read() }
+      if (!newer) report()
       emit()
     },
     refresh() {
@@ -184,12 +205,14 @@ export function createPersistentStore<S extends z.ZodType>({
       } catch {
         // Nothing to remove when storage is unavailable.
       }
-      cache = { value: fallback }
+      cache = { value: fallback, raw: read() }
       report()
       emit()
     },
     subscribe(listener) {
       if (listeners.size === 0 && typeof window !== 'undefined') {
+        // Another tab may have changed it while no one here was listening.
+        if (cache) current()
         window.addEventListener('storage', onStorageEvent)
       }
       listeners.add(listener)

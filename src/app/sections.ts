@@ -2,16 +2,19 @@ import {
   Bird,
   Bot,
   CalendarClock,
+  CalendarDays,
   ChartColumn,
   Compass,
   Cpu,
   Crown,
+  Dumbbell,
   Flag,
   GraduationCap,
   Grid3x3,
   House,
   LayoutGrid,
   Puzzle,
+  Search,
   Shuffle,
   Swords,
   TrendingUp,
@@ -60,6 +63,7 @@ export const entryContains = (entry: NavEntry, pathname: string): boolean =>
 
 export const PUZZLE_PAGES: readonly PageLink[] = [
   { path: '/puzzles', label: 'Puzzles', icon: Shuffle, end: true },
+  { path: '/daily', label: 'Daily Puzzle', icon: CalendarDays },
   { path: '/puzzles/themes', label: 'Puzzle Themes', icon: LayoutGrid },
   { path: '/puzzles/storm', label: 'Puzzle Storm', icon: Zap },
   {
@@ -103,6 +107,7 @@ export const NAV: readonly NavEntry[] = [
         label: 'Puzzles',
         icon: Puzzle,
         children: PUZZLE_PAGES,
+        alsoActiveUnder: ['/daily'],
       },
       { path: '/courses', label: 'Courses', icon: GraduationCap },
       {
@@ -132,3 +137,61 @@ export const NAV: readonly NavEntry[] = [
     ],
   },
 ]
+
+const PLAN: PageLink = { path: '/plan', label: 'Training Plan', icon: CalendarClock }
+const DAILY_PATH = '/daily'
+
+/** The sections of a top bar menu, whose pages the tabs' own pages list too. */
+const menuSections = (label: string): readonly Section[] =>
+  NAV.flatMap((entry) => (entry.kind === 'menu' && entry.label === label ? entry.sections : []))
+
+/** One of the tabs along the bottom of narrow screens. */
+export interface Tab extends PageLink {
+  /** Address prefixes that belong to the tab besides its own. */
+  areas: readonly string[]
+}
+
+/** A tab whose page lists an area's pages in groups. */
+export interface Hub extends Tab {
+  groups: readonly { title: string; pages: readonly PageLink[] }[]
+}
+
+const COURSES_PATH = '/courses'
+const practice = menuSections('Train').filter(({ path, children }) => path !== COURSES_PATH && !children)
+const analyse = menuSections('Analyse')
+
+export const TRAIN_HUB: Hub = {
+  path: '/train',
+  label: 'Train',
+  icon: Dumbbell,
+  areas: [PLAN, ...practice].map(({ path }) => path).concat('/puzzles', DAILY_PATH),
+  groups: [
+    { title: 'Today', pages: [PLAN, ...PUZZLE_PAGES.filter(({ path }) => path === DAILY_PATH)] },
+    { title: 'Puzzles', pages: PUZZLE_PAGES.filter(({ path }) => path !== DAILY_PATH) },
+    { title: 'Practice', pages: practice },
+  ],
+}
+
+export const ANALYSE_HUB: Hub = {
+  path: '/analyse',
+  label: 'Analyse',
+  icon: Search,
+  areas: analyse.map(({ path }) => path),
+  groups: [
+    { title: 'You', pages: analyse.filter(({ path }) => path === '/games' || path === '/stats') },
+    { title: 'Boards', pages: analyse.filter(({ path }) => path !== '/games' && path !== '/stats') },
+  ],
+}
+
+/** Home, then what players come for most; the profile and preferences are behind the picture in the top bar. */
+export const TABS: readonly Tab[] = [
+  { ...HOME, areas: [] },
+  { path: COURSES_PATH, label: 'Courses', icon: GraduationCap, areas: ['/openings/review'] },
+  TRAIN_HUB,
+  { path: '/play', label: 'Play', icon: Bot, areas: [] },
+  ANALYSE_HUB,
+]
+
+/** Whether `pathname` is one of the tab's pages, so the tab is marked as the current one. */
+export const tabContains = (tab: Tab, pathname: string): boolean =>
+  tab.path === '/' ? pathname === '/' : [tab.path, ...tab.areas].some((path) => isAtOrUnder(pathname, path))

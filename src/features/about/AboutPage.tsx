@@ -134,7 +134,6 @@ export function AboutPage() {
 
       <section aria-labelledby="about-follow">
         <h2 id="about-follow">Follow Castle Vision</h2>
-        <p>A Discord community is coming soon.</p>
         <div className={styles.social}>
           <SocialLinks />
         </div>
@@ -173,8 +172,12 @@ export function AboutPage() {
           ))}
         </ul>
         <p>
-          The coach’s voice was recorded with Google’s Gemini text-to-speech. The coaches’ portraits and the
-          course text were made for Castle Vision.
+          The logos of other sites are from{' '}
+          <a href="https://simpleicons.org" target="_blank" rel="noreferrer">
+            Simple Icons
+          </a>{' '}
+          (CC0) and belong to their owners. The coach’s voice was recorded with Google’s Gemini
+          text-to-speech. The coaches’ portraits and the course text were made for Castle Vision.
         </p>
       </section>
 

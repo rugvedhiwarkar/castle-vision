@@ -77,6 +77,9 @@
 /* Too narrow for three columns: both panels go on the right. */
 @media (max-width: 960px) {
   .layout {
+    /* Smaller than on a desktop if it must be: a phone on its side is short, and the bar below covers the rest. */
+    --stage: min(var(--board-size, 900px), max(220px, 100dvh - var(--shell-block, 0px)));
+
     grid-template-areas:
       'stage right'
       'stage left';
@@ -111,9 +114,68 @@
     grid-area: auto;
   }
 
+  /* The width decides here, not the size a player dragged the board to on a wide screen. */
+  .layout {
+    --stage: max(240px, 100dvh - var(--shell-block, 0px));
+  }
+
   .stage {
     position: static;
+    box-sizing: border-box;
     width: min(100%, var(--stage));
     margin-inline: auto;
+  }
+
+  .picture {
+    --stage: clamp(200px, 100dvh - var(--shell-block, 0px) - 270px, 420px);
+  }
+
+  .picture > .panel ~ .panel ~ .stage {
+    display: none;
+  }
+
+  /* Results shown in the board's place take the page's own height instead. */
+  .screen:has(:global(.chessboard)) {
+    --stage: max(240px, 100dvh - var(--shell-block, 0px) - 176px);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: stretch;
+    block-size: calc(100dvh - var(--shell-block, 0px));
+  }
+
+  .screen:has(:global(.chessboard)) > .stage {
+    flex: none;
+    gap: var(--space-2);
+  }
+
+  .screen:has(:global(.chessboard)) > .panel:first-child {
+    flex: 1 1 0;
+    min-block-size: 120px;
+  }
+
+  .screen:has(:global(.chessboard)) > .panel:first-child > .body {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .screen > .stage ~ .panel {
+    display: none;
+  }
+}
+
+/* A phone on its side: height is scarce and width is not, so a puzzle's status line goes left of its board. */
+@media (max-width: 960px) and (max-height: 500px) {
+  .layout:has([data-status-line]) {
+    --status: 132px;
+    --stage: calc(max(200px, 100dvh - var(--shell-block, 0px)) + var(--status) + var(--space-3));
+  }
+
+  .stage [data-status-line] {
+    display: grid;
+    grid-template-columns: var(--status) minmax(0, 1fr);
+    align-items: start;
   }
 }

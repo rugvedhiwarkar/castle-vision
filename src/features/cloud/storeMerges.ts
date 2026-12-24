@@ -2,6 +2,7 @@ import { conceptCardsStore as endgameCardsStore } from '@/features/endgames/dril
 import { basicsCardsStore } from '@/features/basics/practice'
 import { coachAnswersStore, coachNotesStore, coachWalkthroughsStore } from '@/features/coach/persistence'
 import { historyStore, pathStore, squareBookStore } from '@/features/coordinates/persistence'
+import { testResultsStore } from '@/features/endgames/drills/tests'
 import { endgameResultsStore } from '@/features/endgames/persistence'
 import { deletedGamesStore, sideLinesStore } from '@/features/games/store'
 import { ratingEstimatesStore } from '@/features/games/useRatingEstimate'
@@ -10,6 +11,7 @@ import { onboardingStore } from '@/features/onboarding/persistence'
 import { memoryStore, watchedStore } from '@/features/openings/persistence'
 import { gameHistoryStore } from '@/features/play/persistence'
 import { principleCardsStore, principleResultsStore } from '@/features/principles/persistence'
+import { dailyResultsStore } from '@/features/tactics/daily/persistence'
 import { mistakeReviewsStore } from '@/features/tactics/mistakes/persistence'
 import { stormRunsStore } from '@/features/tactics/storm/persistence'
 import { trainerProgressStore } from '@/features/tactics/trainer/persistence'
@@ -32,10 +34,12 @@ export const MERGING_STORES: readonly Pick<PersistentStore<unknown>, 'name' | 'm
   middlegameCardsStore,
   principleCardsStore,
   endgameResultsStore,
+  testResultsStore,
   principleResultsStore,
   trainerProgressStore,
   mistakeReviewsStore,
   stormRunsStore,
+  dailyResultsStore,
   setsStore,
   gameHistoryStore,
   historyStore,

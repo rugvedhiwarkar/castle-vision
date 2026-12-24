@@ -2,6 +2,7 @@
 /* oxlint-disable no-await-in-loop -- filming is one step after another, each on camera in turn */
 import {
   analyseFirstGame,
+  bestButton,
   button,
   inMain,
   navigate,
@@ -92,18 +93,18 @@ export const film: VideoFilm = {
       act: async (d) => {
         await d.click(button(d, 'Start review'), 600)
         await d.cue('Each move gets its mark')
-        // To 8.Nc3, an inaccuracy of Morphy's.
-        for (let ply = 0; ply < 15; ply += 1) await d.press('ArrowRight', 140)
+        // To 9...b5, an error at every depth; Stockfish calls 8.Nc3 good in some runs, and then there is no Retry.
+        for (let ply = 0; ply < 18; ply += 1) await d.press('ArrowRight', 110)
         await d.cue('Press explain')
         await d.click(button(d, /^Explain/), 900)
       },
     },
     8: {
       act: async (d) => {
-        await d.click(button(d, /^Best/), 1200)
+        await d.click(bestButton(d), 1200)
         await d.cue('press retry')
         await d.click(button(d, /^Retry/), 900)
-        await playFirstLegal(d, 'w', ['d1b3', 'c1g5', 'e1g1'], 900)
+        await playFirstLegal(d, 'b', ['b8a6'], 900)
       },
     },
     9: {
@@ -111,7 +112,8 @@ export const film: VideoFilm = {
         await d.press('ArrowRight', 500)
         await d.press('ArrowRight', 700)
         await d.cue('Just play it')
-        await playFirstLegal(d, 'w', ['c1g5', 'e1g1', 'f1b5', 'a2a3'], 1200)
+        // After 10...cxb5: another move for White, instead of the 11.Bxb5+ of the game.
+        await playFirstLegal(d, 'w', ['g5f6'], 1200)
         await d.cue('Your side lines')
         await pointFirst(d, d.page.getByRole('list', { name: 'Moves' }), d.page.locator('main'))
       },

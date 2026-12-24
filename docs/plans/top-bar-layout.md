@@ -84,3 +84,8 @@ Each step is its own commit, so the app works between them.
 2. **Menu names:** Train, Play, Analyse and Plan, with Home behind the logo. Anything to rename or move?
 3. **Evaluation bar side:** beside the board on the coach's side (right), or on the left as on Lichess?
 4. **Remove the foldable sidebar groups** built earlier today, since a top bar has no groups to fold?
+
+## Phones (2026-12-24)
+
+The drawer below 900px is gone. Narrow screens have five tabs along the bottom, and training screens a slim bar of their
+own in place of both bars, with the coach over the board; see "Phones" in CLAUDE.md.
